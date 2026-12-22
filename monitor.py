@@ -1,5 +1,6 @@
-"""Monitor oficial SEC EDGAR + descubrimiento EFTS + noticias filtradas.
-Solo usa la librería estándar (Python 3.9+, probado en lógica 3.12).
+"""Monitor oficial SEC EDGAR v3 + descubrimiento EFTS + gobernanza + noticias filtradas.
+Solo usa la librería estándar (Python 3.9+, probado en 3.12).
+Compatible con monitor.yml sin cambios.
 """
 import gzip
 import json
@@ -16,17 +17,21 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 # ─── CONFIGURACIÓN ────────────────────────────────────────────────────────────
+# nombre: nombre corto para informes/GNews; efts: frase exacta en SEC EFTS
 ANCLAS = {
-    "NVDA": "Nvidia",
-    "MSFT": "Microsoft",
-    "AMZN": "Amazon",
-    "AVGO": "Broadcom",
-    "MU": "Micron",
+    "NVDA": {"nombre": "Nvidia", "efts": "NVIDIA Corporation"},
+    "MSFT": {"nombre": "Microsoft", "efts": "Microsoft Corporation"},
+    "AMZN": {"nombre": "Amazon", "efts": "Amazon.com"},
+    "AVGO": {"nombre": "Broadcom", "efts": "Broadcom Inc."},
+    "MU": {"nombre": "Micron", "efts": "Micron Technology"},
 }
 
-# Añade aquí tus empresas pequeñas/medianas a vigilar (puede ser <1B y ~10B):
-# "TICKER": {"nombre": "Nombre Empresa", "anclas": ["NVDA"], "rss": ["https://.../feed"]}
-CANDIDATAS = {}
+# Empresas pequeñas/medianas en vigilancia (CLNE descartada 1/10 por evento waiver 2021)
+CANDIDATAS = {
+    "WOLF": {"nombre": "Wolfspeed", "anclas": ["MU"], "rss": []},
+    "XE": {"nombre": "X-Energy", "anclas": ["AMZN"], "rss": []},
+    "ELVA": {"nombre": "Electrovaya", "anclas": ["AMZN"], "rss": []},
+}
 
 # RSS directos opcionales (GlobeNewswire, Business Wire, IR) para leer cuerpo completo
 RSS_EXTRA = []  # ej. [("Infraestructura IA PR", "https://www.globenewswire.com/RssFeed/...")]
@@ -34,11 +39,16 @@ RSS_EXTRA = []  # ej. [("Infraestructura IA PR", "https://www.globenewswire.com/
 MCAP_OBJETIVO_MAX = 10_000   # M$ (referencia orientativa; permite <1B)
 MCAP_LIMITE_MAX = 15_000     # M$ (techo blando para marcar fuera de foco)
 
-FORMULARIOS = {"10-K", "10-Q", "8-K", "20-F", "6-K"}
+FORMULARIOS_ANCLA = {"10-K", "10-Q", "8-K", "20-F", "6-K"}
+FORMULARIOS_CANDIDATA = {
+    "10-K", "10-Q", "8-K", "20-F", "6-K",
+    "SC 13D", "SC 13D/A", "SC 13G", "SC 13G/A",
+    "DEF 14A", "4",
+}
 ITEMS_INTERES_EFTS = {"1.01", "1.02", "2.01", "2.03", "3.02", "7.01", "8.01"}
 DIAS = 7
 MAX_NOTICIAS = 5
-MAX_EFTS_POR_ANCLA = 4
+MAX_EFTS_POR_ANCLA = 5
 INCLUIR_GNEWS_ANCLAS = True
 BUSCAR_TERCEROS_EFTS = True
 
@@ -48,7 +58,14 @@ INFORME = Path("informe.md")
 TAGS_INSTANT = {
     "activos": ["Assets"],
     "caja": ["CashAndCashEquivalentsAtCarryingValue", "Cash"],
-    "inv_cp": ["ShortTermInvestments", "MarketableSecuritiesCurrent"],
+    "inv_cp": [
+        "ShortTermInvestments",
+        "MarketableSecuritiesCurrent",
+        "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+        "OtherShortTermInvestments",
+        "MarketableSecurities",
+    ],
+    "caja_y_inv_cp": ["CashCashEquivalentsAndShortTermInvestments"],
     "deuda_lp": [
         "LongTermDebtNoncurrent",
         "LongTermDebt",
@@ -92,8 +109,12 @@ ITEMS_8K = {
     "9.01": "Estados/anexos (EX-99)",
 }
 
+# ─── PATRONES DE FILTRADO Y BANDERAS v3 ──────────────────────────────────────
+PATRON_SUFIJO_EXCLUIDO = re.compile(r"-(WT|WS|U|UN|R)$", re.I)
+
 PATRON_RUIDO = re.compile(
-    r"\b(motley fool|24/7 wall st|investorplace|zacks|tipranks|"
+    r"\b(motley fool|24/7 wall st|investorplace|zacks|tipranks|simply wall st|"
+    r"marketbeat|insider monkey|gurufocus|defense world|americanbankingnews|"
     r"could be worth|price prediction|favorite stocks|top stocks|"
     r"stocks to buy|should you buy|if you invested|millionaire|"
     r"why .+ stock|here's why|better buy|wall street says)\b",
@@ -113,6 +134,54 @@ PATRON_ESPECULATIVO = re.compile(
     r"rumor|reportedly|considering|may seek)\b",
     re.I,
 )
+
+PATRON_SOCIO_TICKER = re.compile(
+    r"\((?:Nasdaq|NYSE|NYSE American|NYSE Arca|ASX|TSX|LSE|OTCQX)\s*:\s*([A-Z0-9.\-]{1,6})\)",
+    re.I,
+)
+
+BANDERAS_FUERTES = [
+    ("premium", r"\bpremium\b"),
+    ("above VWAP", r"\babove\s+(?:the\s+)?vwap\b"),
+    ("non-refundable", r"\b(non-refundable|not\s+be\s+entitled\s+to\s+a\s+refund)\b"),
+    ("OSC / DoW", r"\b(office\s+of\s+strategic\s+capital|department\s+of\s+war)\b"),
+    ("delayed draw", r"\bdelayed\s+draw\b"),
+    ("redeem notes", r"\b(redeem|redemption).{0,40}senior\s+secured\s+notes\b"),
+    ("take-or-pay", r"\btake-or-pay\b"),
+    ("prepayment", r"\bprepayment\b"),
+    ("minimum purchase", r"\bminimum\s+purchase\b"),
+    ("exclusivity", r"\bexclusiv(e|ity)\b"),
+]
+
+BANDERAS_CAUTELA = [
+    ("pre-funded warrant", r"\bpre-funded\s+warrant"),
+    ("waiver/vesting", r"\b(waiver|vesting\s+events?)\b"),
+    ("feasibility", r"\bfeasibility\s+determination\b"),
+    ("FID", r"\bfinal\s+investment\s+decision\b"),
+    ("binding PO", r"\bbinding\s+purchase\s+order\b"),
+    ("ownership cap", r"\b(beneficial\s+ownership.{0,30}(4\.99|9\.99|19\.99)%|(4\.99|9\.99|19\.99)%\s+(?:cap|blocker))\b"),
+    ("lock-up", r"\block-?up\b"),
+    ("board/observer", r"\b(board\s+seat|board\s+observer)\b"),
+    ("registration rights", r"\bregistration\s+rights\b"),
+    ("termination for convenience", r"\btermination\s+for\s+convenience\b"),
+    ("warrant", r"\bwarrants?\b"),
+    ("related party", r"\brelated\s+part(y|ies)\b"),
+    ("non-cash charge", r"\bnon-cash\s+charge\b"),
+    ("SBC", r"\bstock-based\s+compensation\b"),
+    ("restricted cash", r"\brestricted\s+cash\b"),
+]
+
+BANDERAS_CONTROL = [
+    ("Fundamental Transaction", r"\bfundamental\s+transaction\b"),
+    ("voting power >50%", r"\b(voting\s+power|more\s+than\s+(?:fifty\s+percent|50%))\b"),
+    ("CFIUS / foreign person", r"\b(cfius|foreign\s+person)\b"),
+]
+
+STOPWORDS_TITULO = {
+    "the", "and", "for", "with", "that", "from", "this", "into", "over",
+    "after", "about", "amid", "says", "said", "will", "stock", "shares",
+    "inc", "corp", "ltd", "new", "deal", "report", "news",
+}
 
 
 # ─── RED Y PARSEO HTML ────────────────────────────────────────────────────────
@@ -149,13 +218,13 @@ def descargar(url, agente="monitor-personal", pausa=0.3, reintentos=3, accept="*
             raise
 
 
-def sec_bytes(url, pausa=0.25):
+def sec_bytes(url, pausa=0.25, accept="*/*"):
     contacto = os.environ["SEC_CONTACT"]
-    return descargar(url, f"monitor-personal {contacto}", pausa=pausa)
+    return descargar(url, f"monitor-personal {contacto}", pausa=pausa, accept=accept)
 
 
 def sec(url, pausa=0.25):
-    return json.loads(sec_bytes(url, pausa=pausa))
+    return json.loads(sec_bytes(url, pausa=pausa, accept="application/json"))
 
 
 class ExtractorTexto(HTMLParser):
@@ -210,6 +279,55 @@ def limpiar_celda(txt):
     return re.sub(r"\s+", " ", str(txt or "")).replace("|", "/").strip()
 
 
+# ─── ESCÁNER DE BANDERAS Y SOCIOS OCULTOS (v3) ────────────────────────────────
+def escanear_banderas(texto):
+    if not texto:
+        return []
+    salida = []
+    for icono, lista in (("🟢", BANDERAS_FUERTES), ("🟡", BANDERAS_CAUTELA), ("🔴", BANDERAS_CONTROL)):
+        encontradas = [eti for eti, pat in lista if re.search(pat, texto, re.I)]
+        if encontradas:
+            salida.append(f"{icono} " + ", ".join(encontradas))
+    return salida
+
+
+def detectar_socios_cotizados(texto, excluir_tickers=None):
+    if not texto:
+        return []
+    excluir = {t.upper() for t in (excluir_tickers or set()) if t}
+    vistos = set()
+    socios = []
+    for m in PATRON_SOCIO_TICKER.finditer(texto):
+        t = m.group(1).upper().strip(".")
+        if t and t not in excluir and t not in vistos and not PATRON_SUFIJO_EXCLUIDO.search(t):
+            vistos.add(t)
+            socios.append(t)
+    return socios
+
+
+def deduplicar_noticias(items, umbral=0.55):
+    def tokens(titulo):
+        palabras = re.findall(r"[a-z0-9]{3,}", titulo.lower())
+        return {w for w in palabras if w not in STOPWORDS_TITULO}
+
+    unicas = []
+    vistas_tok = []
+    for it in items:
+        tok = tokens(it["titulo"])
+        duplicado = False
+        if tok:
+            for prev in vistas_tok:
+                union = tok | prev
+                if union and (len(tok & prev) / len(union)) >= umbral:
+                    duplicado = True
+                    break
+        if not duplicado:
+            unicas.append(it)
+            if tok:
+                vistas_tok.append(tok)
+    return unicas
+
+
 # ─── DATOS OFICIALES SEC EDGAR (XBRL) ─────────────────────────────────────────
 def _filas_unidad(gaap, etiquetas):
     salida = []
@@ -245,7 +363,6 @@ def _ultimo_flujo(gaap, etiquetas, preferir_no_cero=False):
             candidatos.append((f, tag, idx, moneda, dias))
     if not candidatos:
         return None
-    # Ignora periodos raros <60 días si existen periodos estándar
     regulares = [x for x in candidatos if x[4] >= 60]
     pool = regulares or candidatos
     max_end = max(x[0]["end"] for x in pool)
@@ -367,6 +484,45 @@ def precio_orientativo(ticker):
     return float(meta["regularMarketPrice"]), meta.get("currency", "USD")
 
 
+def estimar_mcap_rapida(ticker, cik):
+    try:
+        px, cur = precio_orientativo(ticker)
+        hh = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
+        acc_info = _obtener_acciones(hh.get("facts", {}))
+        if acc_info and cur == "USD":
+            mcap_m = px * acc_info["val"] / 1e6
+            return mcap_m, f"{mcap_m:,.0f} M$ ({clasificar_mcap(mcap_m)})"
+    except Exception:
+        pass
+    return None, "s/d"
+
+
+def _calcular_liquidez(inst, ref_bal):
+    """Calcula liquidez total rescatando CashCashEquivalentsAndShortTermInvestments sin doble conteo."""
+    caja = inst["caja"]
+    inv_cp = inst["inv_cp"]
+    caja_y_inv = inst["caja_y_inv_cp"]
+    caja_ok = caja and not _es_desfasado(caja["end"], ref_bal)
+    inv_ok = inv_cp and not _es_desfasado(inv_cp["end"], ref_bal)
+    combo_ok = caja_y_inv and not _es_desfasado(caja_y_inv["end"], ref_bal)
+
+    if combo_ok and (not inv_ok):
+        liquidez_tot = caja_y_inv["val"]
+        if caja_ok and caja_y_inv["moneda"] == caja["moneda"] and caja_y_inv["val"] >= caja["val"]:
+            inv_derivada = {
+                "val": caja_y_inv["val"] - caja["val"],
+                "end": caja_y_inv["end"],
+                "moneda": caja_y_inv["moneda"],
+            }
+            caja_txt = f"{_fmt_m(caja)} + {_fmt_m(inv_derivada)} inv. (combo)"
+        else:
+            caja_txt = f"{_fmt_m(caja_y_inv)} (caja+inv. c/p)"
+        return liquidez_tot, caja_txt, True, caja_ok
+    liquidez_tot = (caja["val"] if caja_ok else 0) + (inv_cp["val"] if inv_ok else 0)
+    caja_txt = f"{_fmt_m(caja)}" + (f" + {_fmt_m(inv_cp)} inv." if inv_cp else "")
+    return liquidez_tot, caja_txt, False, caja_ok
+
+
 def snapshot_oficial(ticker, nombre, rol, cik):
     h = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     facts = h.get("facts", {})
@@ -384,11 +540,14 @@ def snapshot_oficial(ticker, nombre, rol, cik):
     ref_bal = max(fechas_bal) if fechas_bal else None
     alertas = []
 
+    liquidez_tot, caja_txt, uso_combo_liquidez, caja_ok = _calcular_liquidez(inst, ref_bal)
+
     for clave, eti in (("caja", "Caja"), ("inv_cp", "Inv. c/p"), ("deuda_cp", "Deuda c/p"), ("deuda_lp", "Deuda l/p")):
+        if clave == "inv_cp" and uso_combo_liquidez:
+            continue
         if inst[clave] and _es_desfasado(inst[clave]["end"], ref_bal):
             alertas.append(f"{eti} desfasada ({inst[clave]['end']} vs {ref_bal}) [{inst[clave]['tag']}]")
 
-    # Ratios de flujo solo cuando las fechas coinciden exactamente
     ing, ebit, cfo, capex, inter = (
         flujo["ingresos"],
         flujo["ebit"],
@@ -413,17 +572,11 @@ def snapshot_oficial(ticker, nombre, rol, cik):
 
     cob_txt = "s/d"
     if ebit and inter and (ebit["start"], ebit["end"]) == (inter["start"], inter["end"]):
-        if inter["val"] > 0:
-            cob_txt = f"{ebit['val'] / inter['val']:.1f}×"
-        else:
-            cob_txt = "n/a (0)"
+        cob_txt = f"{ebit['val'] / inter['val']:.1f}×" if inter["val"] > 0 else "n/a (0)"
 
-    # Deuda total y neta (sin mezclar fechas desfasadas)
-    dcp, dlp, caja, inv_cp = inst["deuda_cp"], inst["deuda_lp"], inst["caja"], inst["inv_cp"]
+    dcp, dlp = inst["deuda_cp"], inst["deuda_lp"]
     dcp_ok = dcp and not _es_desfasado(dcp["end"], ref_bal)
     dlp_ok = dlp and not _es_desfasado(dlp["end"], ref_bal)
-    caja_ok = caja and not _es_desfasado(caja["end"], ref_bal)
-    inv_ok = inv_cp and not _es_desfasado(inv_cp["end"], ref_bal)
 
     deuda_tot = None
     deuda_nota = ""
@@ -436,8 +589,7 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         deuda_tot = dcp["val"]
         deuda_nota = " (solo c/p)"
 
-    liquidez_tot = (caja["val"] if caja_ok else 0) + (inv_cp["val"] if inv_ok else 0)
-    if deuda_tot is not None and caja_ok:
+    if deuda_tot is not None and (caja_ok or uso_combo_liquidez):
         deuda_neta_txt = f"{(deuda_tot - liquidez_tot) / 1e6:,.0f} M${deuda_nota}"
     elif dlp and not dlp_ok:
         deuda_neta_txt = "s/d (deuda desfasada)"
@@ -464,6 +616,7 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         "ticker": ticker,
         "nombre": nombre,
         "ref_bal": ref_bal or "s/d",
+        "precio": precio,
         "precio_txt": f"{precio:,.2f} {moneda_px}" if precio is not None else "s/d",
         "mcap_m": mcap_m,
         "mcap_txt": f"{mcap_m:,.0f} M$" if mcap_m is not None else "s/d",
@@ -472,7 +625,7 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         "ebit_txt": f"{_fmt_m(ebit)} ({margen_ebit})" if ebit else "s/d",
         "cfo_txt": f"{_fmt_m(cfo)} ({_etiqueta_duracion(cfo['dias'])})" if cfo else "s/d",
         "fcf_txt": fcf_txt,
-        "caja_txt": f"{_fmt_m(caja)}" + (f" + {_fmt_m(inv_cp)} inv." if inv_cp else ""),
+        "caja_txt": caja_txt,
         "deuda_txt": (
             f"l/p: {_fmt_m(dlp)}"
             + (f" ({dlp['end']})" if dlp and _es_desfasado(dlp["end"], ref_bal) else "")
@@ -486,78 +639,219 @@ def snapshot_oficial(ticker, nombre, rol, cik):
             else "s/d"
         ),
         "alertas": alertas,
-        "flujo_tags": {k: v["tag"] for k, v in flujo.items() if v},
-        "inst_tags": {k: v["tag"] for k, v in inst.items() if v},
     }
 
 
-# ─── LECTURA PROFUNDA DE INFORMES SEC (8-K / 6-K / EX-99.1) ──────────────────
-def _resumen_html_sec(url, max_chars=900):
+# ─── LECTURA PROFUNDA DE INFORMES SEC (8-K / 6-K / SC 13D / FORM 4) ──────────
+def _descargar_texto_sec(url, max_bytes=1_800_000):
     crudo = sec_bytes(url, pausa=0.25)
-    if len(crudo) > 1_800_000:
+    if len(crudo) > max_bytes:
         return ""
     parser = ExtractorTexto(solo_parrafos=False)
     parser.feed(crudo.decode("utf-8", errors="replace"))
-    texto = parser.texto()
-    # Salta la portada formal para ir al cuerpo sustantivo del 8-K/comunicado
-    m = re.search(r"\bItem\s+[1-9]\.\d{2}\b", texto, re.I)
-    if m and m.start() < len(texto) - 100:
-        texto = texto[m.start():]
-    texto = re.sub(r"\s+", " ", texto).strip()
-    return texto[:max_chars] + ("…" if len(texto) > max_chars else "")
+    return parser.texto()
 
 
-def extraer_detalle_filing(cik, acc, primary_doc):
+def _recortar_texto(texto, max_chars=2000, keyword=None, patron_inicio=None):
+    if not texto:
+        return ""
+    plano = re.sub(r"\s+", " ", texto).strip()
+    if keyword:
+        m_kw = re.search(re.escape(keyword), plano, re.I)
+        if m_kw:
+            ini = max(0, m_kw.start() - min(350, max_chars // 4))
+            fin = min(len(plano), ini + max_chars)
+            pref = "…" if ini > 0 else ""
+            suf = "…" if fin < len(plano) else ""
+            return f"{pref}{plano[ini:fin].strip()}{suf}"
+    if patron_inicio:
+        m = re.search(patron_inicio, plano, re.I)
+        if m and m.start() < len(plano) - 100:
+            plano = plano[m.start():]
+    return plano[:max_chars] + ("…" if len(plano) > max_chars else "")
+
+
+def extraer_detalle_filing(cik, acc, primary_doc, keyword=None, es_13d=False, excluir_tickers=None):
     base = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/"
-    extracto = ""
-    exhibit_url = None
+    exhibit_99 = None
+    anexos_contrato = []
     try:
         idx = sec(base + "index.json", pausa=0.2)
         for it in idx.get("directory", {}).get("item", []):
             nombre = it.get("name", "")
-            if nombre.lower() == primary_doc.lower():
+            low = nombre.lower()
+            if low == primary_doc.lower() or not low.endswith((".htm", ".html", ".txt")):
                 continue
-            if re.search(r"(99[-_.]?1|press|release)", nombre, re.I) and nombre.lower().endswith((".htm", ".html", ".txt")):
-                size = int(it.get("size") or 0) if str(it.get("size") or "").isdigit() else 0
-                if size < 1_500_000:
-                    exhibit_url = base + nombre
-                    break
+            size = int(it.get("size") or 0) if str(it.get("size") or "").isdigit() else 0
+            if size >= 1_500_000:
+                continue
+            if not exhibit_99 and re.search(r"(99[-_.]?1|press|release)", low):
+                exhibit_99 = base + nombre
+            elif len(anexos_contrato) < 2 and re.search(r"(ex[-_.]?(10|4)[-_.]?\d|ex10|ex4)", low):
+                anexos_contrato.append((nombre, base + nombre))
     except Exception:
         pass
+
+    textos_escaneo = []
+    extracto = ""
     try:
-        if exhibit_url:
-            extracto = _resumen_html_sec(exhibit_url)
-        elif primary_doc.lower().endswith((".htm", ".html", ".txt")):
-            extracto = _resumen_html_sec(base + primary_doc)
+        url_obj = exhibit_99 or (base + primary_doc if primary_doc.lower().endswith((".htm", ".html", ".txt")) else None)
+        if url_obj:
+            txt_princ = _descargar_texto_sec(url_obj)
+            if txt_princ:
+                textos_escaneo.append(txt_princ)
+                if es_13d:
+                    extracto = _recortar_texto(
+                        txt_princ,
+                        max_chars=1500,
+                        patron_inicio=r"\bItem\s+4\.?\s+Purpose\s+of\s+Transaction\b",
+                    )
+                else:
+                    extracto = _recortar_texto(
+                        txt_princ,
+                        max_chars=2000,
+                        keyword=keyword,
+                        patron_inicio=r"\bItem\s+[1-9]\.\d{2}\b",
+                    )
+        if exhibit_99 and primary_doc.lower().endswith((".htm", ".html", ".txt")):
+            txt_8k = _descargar_texto_sec(base + primary_doc, max_bytes=600_000)
+            if txt_8k:
+                textos_escaneo.append(txt_8k)
+                if keyword and keyword.lower() not in extracto.lower() and keyword.lower() in txt_8k.lower():
+                    extracto = _recortar_texto(txt_8k, max_chars=2000, keyword=keyword)
+        for _, u_anexo in anexos_contrato:
+            txt_ax = _descargar_texto_sec(u_anexo, max_bytes=1_000_000)
+            if txt_ax:
+                textos_escaneo.append(txt_ax)
     except Exception:
         pass
-    return extracto, exhibit_url
+
+    combinado = "\n".join(textos_escaneo)
+    banderas = escanear_banderas(combinado)
+    socios = detectar_socios_cotizados(combinado, excluir_tickers=excluir_tickers)
+    return {
+        "extracto": extracto,
+        "exhibit_url": exhibit_99,
+        "anexos": anexos_contrato,
+        "banderas": banderas,
+        "socios": socios,
+    }
 
 
-def informes_recientes(cik, limite):
+def analizar_form4_xml(xml_bytes, precio_actual=None):
+    root = ET.fromstring(xml_bytes)
+
+    def _txt(elem, path):
+        el = elem.find(path)
+        return (el.text or "").strip() if el is not None else ""
+
+    nombre = _txt(root, ".//reportingOwner/reportingOwnerId/rptOwnerName") or "Insider"
+    titulo = _txt(root, ".//reportingOwner/reportingOwnerRelationship/officerTitle")
+    es_directivo = _txt(root, ".//reportingOwner/reportingOwnerRelationship/isOfficer") in ("1", "true", "True")
+    es_ceo_cfo = bool(re.search(r"\b(ceo|cfo|chief executive|chief financial|president)\b", titulo, re.I))
+    plan_10b5 = _txt(root, ".//aff10b5One") in ("1", "true", "True")
+
+    ventas_acc, ventas_val = 0.0, 0.0
+    compras_acc, compras_val = 0.0, 0.0
+    for tx in root.findall(".//nonDerivativeTable/nonDerivativeTransaction"):
+        code = _txt(tx, ".//transactionCoding/transactionCode").upper()
+        try:
+            acc = float(_txt(tx, ".//transactionAmounts/transactionShares/value") or 0)
+            px = float(_txt(tx, ".//transactionAmounts/transactionPricePerShare/value") or 0)
+        except ValueError:
+            continue
+        if code == "S":
+            ventas_acc += acc
+            ventas_val += acc * px
+        elif code == "P":
+            compras_acc += acc
+            compras_val += acc * px
+
+    strikes = []
+    for tx in root.findall(".//derivativeTable/derivativeTransaction"):
+        try:
+            st = float(_txt(tx, ".//conversionOrExercisePrice/value") or 0)
+            if st > 0:
+                strikes.append(st)
+        except ValueError:
+            continue
+    strike_medio = (sum(strikes) / len(strikes)) if strikes else None
+
+    partes = []
+    alerta_venta = False
+    if ventas_acc > 0:
+        px_med = ventas_val / ventas_acc if ventas_val > 0 else 0
+        etiqueta_plan = "con 10b5-1" if plan_10b5 else "⚠️ SIN 10b5-1"
+        if es_ceo_cfo and not plan_10b5:
+            alerta_venta = True
+        partes.append(f"Venta (Code S) {ventas_acc:,.0f} acc. @ ${px_med:,.2f} ({etiqueta_plan})")
+    if compras_acc > 0:
+        px_med = compras_val / compras_acc if compras_val > 0 else 0
+        partes.append(f"Compra (Code P) {compras_acc:,.0f} acc. @ ${px_med:,.2f}")
+    if strike_medio is not None:
+        comp = f" vs precio ${precio_actual:,.2f}" if precio_actual else ""
+        partes.append(f"Strike medio opciones: ${strike_medio:,.2f}{comp}")
+
+    if not partes:
+        return None
+    rol_txt = titulo if titulo else ("Officer" if es_directivo else "Insider/Director")
+    prefijo = "🚨 **ALERTA INSIDER (CEO/CFO sin 10b5-1):** " if alerta_venta else "Form 4: "
+    return f"{prefijo}{nombre} ({rol_txt}) — " + " · ".join(partes)
+
+
+def resumen_form4(cik, acc, primary_doc, precio_actual=None):
+    xml_doc = primary_doc.split("/")[-1]
+    if not xml_doc.lower().endswith(".xml"):
+        return None
+    url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{xml_doc}"
+    try:
+        return analizar_form4_xml(sec_bytes(url, pausa=0.2), precio_actual=precio_actual)
+    except Exception:
+        return None
+
+
+def informes_recientes(cik, limite, formularios):
     r = sec(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")["filings"]["recent"]
     items_lista = r.get("items") or [[] for _ in r["accessionNumber"]]
     salida = []
     for acc, form, fecha, doc, items in zip(
         r["accessionNumber"], r["form"], r["filingDate"], r["primaryDocument"], items_lista
     ):
-        if form in FORMULARIOS and fecha >= limite.date().isoformat():
+        if form in formularios and fecha >= limite.date().isoformat():
             url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{doc}"
             salida.append((acc, form, fecha, doc, items or [], url))
     return salida
 
 
 # ─── DESCUBRIMIENTO EFTS (TERCEROS QUE CITAN A LAS ANCLAS) ────────────────────
-def descubrir_efts(nombre, anchor_cik, cik_a_ticker, limite, vistos):
-    desde = limite.date().isoformat()
-    hasta = datetime.now(timezone.utc).date().isoformat()
-    q = urllib.parse.quote(f'"{nombre}"')
+def _consultar_efts_bloque(frase_exacta, forms, desde, hasta):
+    q = urllib.parse.quote(f'"{frase_exacta}"')
     url = (
         f"https://efts.sec.gov/LATEST/search-index?q={q}"
-        f"&forms=8-K,6-K&dateRange=custom&startdt={desde}&enddt={hasta}"
+        f"&forms={forms}&dateRange=custom&startdt={desde}&enddt={hasta}"
     )
-    datos = sec(url, pausa=0.35)
-    hits = datos.get("hits", {}).get("hits", [])
+    return sec(url, pausa=0.8)
+
+
+def descubrir_efts(frase_exacta, anchor_cik, cik_a_ticker, limite, vistos):
+    desde = limite.date().isoformat()
+    hasta = datetime.now(timezone.utc).date().isoformat()
+    hits = []
+    try:
+        hits = _consultar_efts_bloque(frase_exacta, "8-K,6-K", desde, hasta).get("hits", {}).get("hits", [])
+    except urllib.error.HTTPError as e:
+        if e.code == 500:
+            for f_ind in ("8-K", "6-K"):
+                try:
+                    time.sleep(2.0)
+                    hits.extend(
+                        _consultar_efts_bloque(frase_exacta, f_ind, desde, hasta).get("hits", {}).get("hits", [])
+                    )
+                except Exception:
+                    pass
+        else:
+            raise
+
     resultados = []
     vistos_local = set()
 
@@ -576,9 +870,11 @@ def descubrir_efts(nombre, anchor_cik, cik_a_ticker, limite, vistos):
         form = src.get("form", "")
         if form == "8-K" and items and not (items & ITEMS_INTERES_EFTS):
             continue
-        vistos_local.add(adsh)
         cik_emp = ciks_hit[0]
         ticker = cik_a_ticker.get(cik_emp, "")
+        if ticker and PATRON_SUFIJO_EXCLUIDO.search(ticker):
+            continue
+        vistos_local.add(adsh)
         display = (src.get("display_names") or [""])[0]
         doc = h.get("_id", "").split(":", 1)[1] if ":" in h.get("_id", "") else ""
         doc_url = (
@@ -662,7 +958,7 @@ def _parsear_rss(xml_bytes, limite, leer_cuerpo=False):
             "espec": espec,
         })
     items.sort(key=lambda x: (x["es_cat"], x["fecha"]), reverse=True)
-    return items
+    return deduplicar_noticias(items)
 
 
 def noticias_gnews(nombre, limite):
@@ -695,20 +991,32 @@ def main():
     raw_tickers = sec("https://www.sec.gov/files/company_tickers.json")
     ciks = {x["ticker"].upper(): int(x["cik_str"]) for x in raw_tickers.values()}
     cik_a_ticker = {int(x["cik_str"]): x["ticker"].upper() for x in raw_tickers.values()}
+    tickers_conocidos = set(ANCLAS.keys()) | set(CANDIDATAS.keys())
 
     todas = []
-    for t, nom in ANCLAS.items():
-        todas.append((t.upper(), nom, "Ancla", []))
+    for t, cfg in ANCLAS.items():
+        todas.append((t.upper(), cfg["nombre"], cfg["efts"], "Ancla", []))
     for t, cfg in CANDIDATAS.items():
-        todas.append((t.upper(), cfg["nombre"], "Candidata", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], "Candidata", cfg.get("rss", [])))
 
     filas_tabla = []
     secciones_emp = []
     hallazgos_efts = []
+    socios_detectados_global = {}  # ticker -> (origen, rango_txt)
     errores_globales = []
     conteo_novedades = 0
 
-    for ticker, nombre, rol, rss_lista in todas:
+    def registrar_socios(lista_socios, origen):
+        etiquetas = []
+        for s_t in lista_socios:
+            if s_t not in socios_detectados_global:
+                s_cik = ciks.get(s_t)
+                rango = estimar_mcap_rapida(s_t, s_cik)[1] if s_cik else "fuera de SEC / no USD"
+                socios_detectados_global[s_t] = (origen, rango)
+            etiquetas.append(f"`{s_t}` ({socios_detectados_global[s_t][1]})")
+        return etiquetas
+
+    for ticker, nombre, efts_frase, rol, rss_lista in todas:
         bloque = []
         cik = ciks.get(ticker)
         if cik is None:
@@ -717,8 +1025,10 @@ def main():
             continue
 
         # 1) Foto oficial de la empresa
+        precio_actual = None
         try:
             snap = snapshot_oficial(ticker, nombre, rol, cik)
+            precio_actual = snap.get("precio")
             filas_tabla.append(snap)
             if snap["alertas"]:
                 bloque.append("- **Alertas oficiales:** " + " · ".join(snap["alertas"]))
@@ -726,19 +1036,45 @@ def main():
             errores_globales.append(f"XBRL {ticker}: {e}")
             bloque.append(f"- ERROR en métricas oficiales SEC: {e}")
 
-        # 2) Informes nuevos SEC + lectura profunda 8-K / 6-K / EX-99.1
+        # 2) Informes nuevos SEC + lectura profunda + SC 13D/13G + Form 4
+        forms_obj = FORMULARIOS_ANCLA if rol == "Ancla" else FORMULARIOS_CANDIDATA
         try:
-            nuevos = [x for x in informes_recientes(cik, limite) if x[0] not in vistos]
+            nuevos = [x for x in informes_recientes(cik, limite, forms_obj) if x[0] not in vistos]
             for acc, form, fecha, doc, items, url in nuevos:
+                if form == "4":
+                    info_f4 = resumen_form4(cik, acc, doc, precio_actual=precio_actual)
+                    if info_f4:
+                        bloque.append(f"- {fecha} [{form}]({url}) — {info_f4}")
+                    vistos.add(acc)
+                    continue
+
                 etiquetas_item = ", ".join(f"{it} ({ITEMS_8K.get(it, 'otro')})" for it in items)
                 extra_item = f" — Items: {etiquetas_item}" if etiquetas_item else ""
-                bloque.append(f"- **Informe oficial:** {fecha} [{form}]({url}){extra_item}")
-                if form in ("8-K", "6-K"):
-                    extracto, ex_url = extraer_detalle_filing(cik, acc, doc)
-                    if ex_url:
-                        bloque.append(f"  - Anexo comunicado: [EX-99.1 / release]({ex_url})")
-                    if extracto:
-                        bloque.append(f"  - Extracto oficial: {extracto}")
+                tag_13 = (
+                    " [ESTRATEGIA / 13D]"
+                    if form.startswith("SC 13D")
+                    else (" [pasivo / 13G]" if form.startswith("SC 13G") else "")
+                )
+                bloque.append(f"- **Informe oficial:** {fecha} [{form}]({url}){tag_13}{extra_item}")
+
+                if form in ("8-K", "6-K") or form.startswith("SC 13D"):
+                    det = extraer_detalle_filing(
+                        cik,
+                        acc,
+                        doc,
+                        keyword=None,
+                        es_13d=form.startswith("SC 13D"),
+                        excluir_tickers=tickers_conocidos | {ticker},
+                    )
+                    if det["exhibit_url"]:
+                        bloque.append(f"  - Anexo comunicado: [EX-99.1 / release]({det['exhibit_url']})")
+                    if det["banderas"]:
+                        bloque.append("  - **Banderas:** " + " | ".join(det["banderas"]))
+                    if det["socios"]:
+                        soc_txt = registrar_socios(det["socios"], f"{ticker} {form} ({fecha})")
+                        bloque.append("  - **Socios cotizados citados:** " + ", ".join(soc_txt))
+                    if det["extracto"]:
+                        bloque.append(f"  - Extracto oficial: {det['extracto']}")
                 vistos.add(acc)
         except Exception as e:
             bloque.append(f"- ERROR en informes SEC: {e}")
@@ -746,34 +1082,39 @@ def main():
         # 3) Descubrimiento EFTS de terceras empresas citando a las anclas
         if BUSCAR_TERCEROS_EFTS and rol == "Ancla":
             try:
-                hits = descubrir_efts(nombre, cik, cik_a_ticker, limite, vistos)
+                hits = descubrir_efts(efts_frase, cik, cik_a_ticker, limite, vistos)
                 for h in hits:
                     etiquetas_item = ", ".join(f"{it} ({ITEMS_8K.get(it, 'otro')})" for it in h["items"])
                     rango_txt = "s/d"
                     if h["ticker"]:
-                        try:
-                            px, cur = precio_orientativo(h["ticker"])
-                            hh = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{h['cik']:010d}.json")
-                            acc_info = _obtener_acciones(hh.get("facts", {}))
-                            if acc_info and cur == "USD":
-                                mcap_m = px * acc_info["val"] / 1e6
-                                rango_txt = f"{mcap_m:,.0f} M$ ({clasificar_mcap(mcap_m)})"
-                        except Exception:
-                            pass
-                    extracto = ""
+                        _, rango_txt = estimar_mcap_rapida(h["ticker"], h["cik"])
+                    det = {"extracto": "", "banderas": [], "socios": []}
                     if h["doc"]:
                         try:
-                            extracto, _ = extraer_detalle_filing(h["cik"], h["adsh"], h["doc"])
+                            det = extraer_detalle_filing(
+                                h["cik"],
+                                h["adsh"],
+                                h["doc"],
+                                keyword=nombre,
+                                excluir_tickers=tickers_conocidos | {h["ticker"]},
+                            )
                         except Exception:
                             pass
-                    hallazgos_efts.append(
+                    linea_hit = (
                         f"- **{h['nombre']}**"
                         + (f" (`{h['ticker']}`)" if h["ticker"] else "")
                         + f" cita a **{nombre}** — {h['fecha']} [{h['form']}]({h['url']})"
                         + (f" · Items: {etiquetas_item}" if etiquetas_item else "")
                         + f" · Tamaño est.*: {rango_txt}"
-                        + (f"\n  - Extracto oficial: {extracto}" if extracto else "")
                     )
+                    if det["banderas"]:
+                        linea_hit += "\n  - **Banderas:** " + " | ".join(det["banderas"])
+                    if det["socios"]:
+                        soc_txt = registrar_socios(det["socios"], f"{h['ticker'] or h['nombre']} ({h['fecha']})")
+                        linea_hit += "\n  - **Socios cotizados citados:** " + ", ".join(soc_txt)
+                    if det["extracto"]:
+                        linea_hit += f"\n  - Extracto oficial (centrado en {nombre}): {det['extracto']}"
+                    hallazgos_efts.append(linea_hit)
                     vistos.add(h["clave"])
             except Exception as e:
                 errores_globales.append(f"EFTS {nombre}: {e}")
@@ -791,7 +1132,7 @@ def main():
             except Exception as e:
                 bloque.append(f"- ERROR en RSS directo: {e}")
 
-        # 5) Google News RSS filtrado (sin clickbait/opinión)
+        # 5) Google News RSS filtrado y deduplicado
         if rol == "Candidata" or INCLUIR_GNEWS_ANCLAS:
             try:
                 items = [n for n in noticias_gnews(nombre, limite) if n["link"] not in vistos]
@@ -808,7 +1149,7 @@ def main():
             conteo_novedades += 1
             secciones_emp.append(f"## {nombre} ({ticker} — {rol})\n" + "\n".join(bloque))
 
-    # 6) RSS extra sectoriales (ej. notas de prensa completas)
+    # 6) RSS extra sectoriales
     bloque_extra = []
     for eti, url in RSS_EXTRA:
         try:
@@ -823,7 +1164,7 @@ def main():
             errores_globales.append(f"RSS {eti}: {e}")
 
     # ─── ENSAMBLAJE DEL INFORME MARKDOWN ──────────────────────────────────────
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias v3\n"]
 
     lineas.append("## 1. Foto oficial (SEC EDGAR + precio orientativo*)\n")
     if filas_tabla:
@@ -865,6 +1206,12 @@ def main():
     lineas.append("\n".join(hallazgos_efts) if hallazgos_efts else "Sin nuevos `8-K`/`6-K` de terceros en la ventana.")
     lineas.append("")
 
+    if socios_detectados_global:
+        lineas.append("## 2b. Socios cotizados detectados dentro de comunicados\n")
+        for s_t, (origen, rango) in sorted(socios_detectados_global.items()):
+            lineas.append(f"- **`{s_t}`** — Tamaño est.*: {rango} · Citado en: {origen}")
+        lineas.append("")
+
     lineas.append("## 3. Novedades por empresa\n")
     lineas.append("\n\n".join(secciones_emp) if secciones_emp else "Sin novedades.")
     lineas.append("")
@@ -884,8 +1231,8 @@ def main():
 
     try:
         avisar(
-            f"Monitor: {conteo_novedades} empresas con seguimiento, "
-            f"{len(hallazgos_efts)} hallazgos EFTS de terceros. Revisa informe.md"
+            f"Monitor v3: {conteo_novedades} empresas con seguimiento, "
+            f"{len(hallazgos_efts)} hallazgos EFTS, {len(socios_detectados_global)} socios citados. Revisa informe.md"
         )
     except Exception as e:
         print("No se pudo avisar por Telegram:", e)
