@@ -1,20 +1,21 @@
 # Dossier de Auditoría SEC — IREN Ltd (IREN)
-_Generado automáticamente el 2026-12-23 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v1.1_
+_Generado automáticamente el 2026-12-23 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v1.2_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001878848
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: C3 · Cierre fiscal: 0630
 - **Último informe periódico incluido:** 10-Q (2026-11-05) — https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm
+- **Clasificación registrada (registro_clasificacion.json):** `VIGILANCIA_DEBIL (5.5/10)` · Vertical: CRYPTO_SEC · Auditoría: 2026-12-23
 - **Banderas globales en 10-Q:** ATM / emisión continua, Convertible / capped call, Deuda sénior / project finance, Contrato firme / take-or-pay, Litigio / regulación / delisting, Energía / MW / PPA
 
 ## 1. Foto de mercado
 
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
-| Precio | $12.25 USD | Cap. bursátil | $5.20B |
+| Precio | $12.23 USD | Cap. bursátil | $5.19B |
 | EV | $11.93B | Acciones / Float | 424.4M / 408.1M |
 | Rango 52s | $11.07 – $70.707 | Media 50d / 200d | $19.564 / $38.902 |
 | Short % Float | 31.7% | Short Ratio / Beta | 1.49 / 4.426 |
 | Consenso | buy (21 an.) | Target medio (rango) | $48.146 ($20–$80) |
-| EV/Ventas · EV/EBITDA | 17.165× · -389.181× | P/B · PER fwd | 0.9742325× · 45.37037× |
+| EV/Ventas · EV/EBITDA | 17.165× · -389.181× | P/B · PER fwd | 0.972634× · 27.177557× |
 | Empleados | 685 | Web / IR | https://iren.com · s/d |
 
 ## 2. Resumen oficial XBRL (verificación rápida)
@@ -32,11 +33,14 @@ _Generado automáticamente el 2026-12-23 · Carril A (Empresas cotizadas SEC) ·
 | Pasivo por warrants / derivados | $0.0 | 2026-06-30 | 10-K | `DerivativeLiabilities` |
 | Fondo de comercio (Goodwill) | $450.0M | 2026-09-30 | 10-Q | `Goodwill` |
 | Intangibles netos | $456.0M | 2026-09-30 | 10-Q | `IntangibleAssetsNetExcludingGoodwill` |
-| Ingresos diferidos / pasivo contr. | $448.0M | 2026-09-30 | 10-Q | `ContractWithCustomerLiability` |
+| Ingresos diferidos / pasivo contr. (total) | $448.0M | 2026-09-30 | 10-Q | `ContractWithCustomerLiabilityCurrent+ContractWithCustomerLiabilityNoncurrent` |
+|   ↳ Pasivo contractual c/p | $127.0M | 2026-09-30 | 10-Q | `ContractWithCustomerLiabilityCurrent` |
+|   ↳ Pasivo contractual l/p | $321.0M | 2026-09-30 | 10-Q | `ContractWithCustomerLiabilityNoncurrent` |
 | RPO (obligaciones pendientes) | $6.35B | 2026-09-30 | 10-Q | `RevenueRemainingPerformanceObligation` |
 | Activos totales | $20.61B | 2026-09-30 | 10-Q | `Assets` |
 | Patrimonio neto | $5.12B | 2026-09-30 | 10-Q | `StockholdersEquity` |
-| Acciones en circulación (último dato) | 357.38M acc. | 2026-04-30 | 10-Q | `EntityCommonStockSharesOutstanding` |
+| Acciones en portada del filing | 424.36M acc. | 2026-10-30 | portada | `cover_page` |
+| Acciones en circulación (XBRL) | 357.38M acc. | 2026-04-30 | 10-Q | `EntityCommonStockSharesOutstanding` |
 
 _Nota rápida XBRL: Deuda bruta (sin leases) = **$9.90B** · Caja libre = **$3.52B** · Deuda neta = **$6.38B** (verificar notas de deuda post-cierre)._
 
@@ -72,6 +76,17 @@ _Nota rápida XBRL: Deuda bruta (sin leases) = **$9.90B** · Caja libre = **$3.5
 | SBC (compensación en acciones) | 2025-07-01 → 2026-06-30 | 12m | $205.0M | 10-K |
 | SBC (compensación en acciones) | 2025-07-01 → 2026-03-31 | 9m | $162.1M | 10-Q |
 | SBC (compensación en acciones) | 2025-07-01 → 2025-12-31 | 6m | $130.6M | 10-Q |
+
+**Notas de auditoría XBRL (v1.2):**
+- Deferred revenue total sumado al 2026-09-30: c/p $127.0M + l/p $321.0M = **$448.0M**.
+- Portada del último informe: **424.36M acc.** al 2026-10-30.
+- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 357.38M al 2026-04-30) vs. portada (424.36M al 2026-10-30, +18.7%); usar dato de portada para dilución y MCap.
+- CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
+- Ingresos 2026-09-30 (3m): `Revenues`=$228.0M vs. `RevenueFromContractWithCustomerExcludingAssessedTax`=$200.0M; usar el total consolidado del P&G.
+
+**Líneas hardware/GPUs detectadas en el informe:**
+> | Payments for property, plant and equipment, net of computer hardware | (2,131) | (180) |
+> | Payments for computer hardware | (2,693) | (100) |
 
 ## 3. Eventos materiales recientes — 8-K / 6-K (2 en 90 días)
 
@@ -1185,3 +1200,8 @@ This Proxy Statement contains forward-looking statements within the meaning of S
 
 - **Presentaciones / decks PDF** de la web de *Investor Relations* (https://iren.com) (suelen contener mapas de MW, hojas de ruta y guías visuales no incluidas en EDGAR).
 - Toda la base oficial de auditoría (10-Q/10-K, 8-K/6-K, EX-99.1, extractos EX-10, Form 4, 13D/G y DEF 14A) ya está incluida arriba.
+
+## Avisos técnicos
+
+- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 357.38M al 2026-04-30) vs. portada (424.36M al 2026-10-30, +18.7%); usar dato de portada para dilución y MCap.
+- CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
