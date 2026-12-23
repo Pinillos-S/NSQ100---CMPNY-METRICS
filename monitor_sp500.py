@@ -1120,8 +1120,87 @@ def avisar(texto):
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", datos, timeout=30)
 
 
+SYNC_FILE = Path("sync_monitores.json")
+
+
+def sincronizar_desde_json(vertical):
+    """Sincroniza niveles y descartadas desde sync_monitores.json preservando metadatos locales."""
+    if not SYNC_FILE.exists():
+        return None
+    try:
+        data = json.loads(SYNC_FILE.read_text(encoding="utf-8"))
+        v = data.get("verticales", {}).get(vertical)
+        if not v:
+            return None
+    except Exception as e:
+        print(f"Aviso sync_monitores.json ({vertical}): {e}")
+        return None
+
+    meta = {}
+    for grupo in (ANCLAS, CANDIDATAS, VIGILANCIA_ALTA, VIGILANCIA_DEBIL, EVENTOS_GRANDES):
+        for t, cfg in grupo.items():
+            meta[t.upper()] = dict(cfg)
+
+    def _construir_cfg(item):
+        t = item["ticker"].upper()
+        base = dict(meta.get(t, {}))
+        base["nombre"] = item.get("nombre") or base.get("nombre") or t
+        if item.get("nota"):
+            base["nota"] = item["nota"]
+        base.setdefault("rss", [])
+        return base
+
+    for item in v.get("ANCLAS", []):
+        t = item["ticker"].upper()
+        if t not in ANCLAS:
+            base = dict(meta.get(t, {}))
+            base["nombre"] = item.get("nombre") or base.get("nombre") or t
+            base.setdefault("efts", base["nombre"])
+            ANCLAS[t] = base
+
+    CANDIDATAS.clear()
+    VIGILANCIA_ALTA.clear()
+    VIGILANCIA_DEBIL.clear()
+
+    for item in v.get("CANDIDATAS", []):
+        t = item["ticker"].upper()
+        if t not in ANCLAS:
+            CANDIDATAS[t] = _construir_cfg(item)
+
+    for item in v.get("VIGILANCIA_ALTA", []):
+        t = item["ticker"].upper()
+        if t not in ANCLAS:
+            VIGILANCIA_ALTA[t] = _construir_cfg(item)
+
+    for item in v.get("VIGILANCIA_DEBIL", []):
+        t = item["ticker"].upper()
+        if t not in ANCLAS:
+            VIGILANCIA_DEBIL[t] = _construir_cfg(item)
+
+    for item in v.get("PENDIENTE", []):
+        t = item["ticker"].upper()
+        rol = (item.get("rol") or "").upper()
+        if rol == "COLA" or t in ANCLAS:
+            continue
+        if rol in ("DIRECTA", "ASOCIADA") or t in meta:
+            VIGILANCIA_ALTA[t] = _construir_cfg(item)
+
+    for item in v.get("DESCARTADAS", []):
+        t = item["ticker"].upper()
+        DESCARTADAS_TICKERS.add(t)
+        cik_txt = str(item.get("cik_o_slug") or "").strip()
+        if cik_txt.isdigit():
+            DESCARTADAS_CIKS.add(int(cik_txt))
+        CANDIDATAS.pop(t, None)
+        VIGILANCIA_ALTA.pop(t, None)
+        VIGILANCIA_DEBIL.pop(t, None)
+
+    return data.get("generado")
+
+
 # ─── FLUJO PRINCIPAL ──────────────────────────────────────────────────────────
 def main():
+    sync_fecha = sincronizar_desde_json("SP500")
     vistos = set(json.loads(ESTADO.read_text(encoding="utf-8"))) if ESTADO.exists() else set()
     limite = datetime.now(timezone.utc) - timedelta(days=DIAS)
 
@@ -1360,6 +1439,8 @@ def main():
             errores_globales.append(f"RSS {eti}: {e}")
 
     lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias S&P 500 v3.2\n"]
+    if sync_fecha:
+        lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
     lineas.append("## 1. Foto oficial S&P 500 (SEC EDGAR + precio orientativo*)\n")
     if filas_tabla:
