@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Registro y clasificador centralizado de mercados, acciones y tokens (v1.0).
+"""Registro y clasificador centralizado de mercados, acciones y tokens (v1.1).
 
 Sustituye las notas dispersas entre chats y los diccionarios fijos por una única
 fuente de verdad (`registro_clasificacion.json`) en el repositorio, compatible con
@@ -29,7 +29,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-VERSION = "1.0"
+VERSION = "1.1"
 
 REGISTRO_PATH = Path(os.getenv("REGISTRO_PATH", "registro_clasificacion.json"))
 TABLERO_PATH = Path(os.getenv("TABLERO_PATH", "TABLERO_CLASIFICACION.md"))
@@ -213,8 +213,9 @@ def alertas_metricas(activo):
         elif m.get("coinbase_spot") is False or m.get("binance_spot") is False:
             falta = "CB" if m.get("coinbase_spot") is False else "BN"
             flags.append(f"falta {falta} Spot")
-        if m.get("capital_coverage_pct") is not None and _parse_float(m["capital_coverage_pct"]) < 80:
-            flags.append(f"ALM {_parse_float(m['capital_coverage_pct']):.1f}%")
+        alm = _parse_float(m.get("capital_coverage_pct"))
+        if alm is not None and alm < 80:
+            flags.append(f"ALM {alm:.1f}%")
 
     return flags
 
@@ -235,11 +236,9 @@ def registrar_activo(reg, datos):
     if not ticker:
         raise ValueError("El campo 'ticker' es obligatorio.")
     carril = VERTICAL_CARRIL[vertical]
-    override = (datos.get("estado_override") or "").strip().upper()
-    if override not in OVERRIDES_VALIDOS:
-        raise ValueError(f"estado_override inválido '{override}'. Usa: {', '.join(sorted(OVERRIDES_VALIDOS - {''}))}.")
-    if override == "AUTO":
-        override = ""
+    override_raw = (datos.get("estado_override") or "").strip().upper()
+    if override_raw not in OVERRIDES_VALIDOS:
+        raise ValueError(f"estado_override inválido '{override_raw}'. Usa: {', '.join(sorted(OVERRIDES_VALIDOS - {''}))}.")
 
     idx = _buscar_indice(reg, vertical, ticker)
     prev = dict(reg["activos"][idx]) if idx is not None else None
@@ -248,6 +247,17 @@ def registrar_activo(reg, datos):
     # Subnotas o nota manual
     subnotas_in = datos.get("subnotas")
     nota_manual = _parse_float(datos.get("nota_manual"))
+    tiene_nota_nueva = (
+        (subnotas_in is not None and any(subnotas_in.get(k) not in (None, "") for k in ("c1", "c2", "c3", "c4")))
+        or nota_manual is not None
+    )
+    if override_raw == "AUTO":
+        override = ""
+    elif override_raw == "":
+        prev_ov = (prev or {}).get("estado_override") or ""
+        override = "" if (tiene_nota_nueva and prev_ov in ("PENDIENTE", "ANCLA")) else prev_ov
+    else:
+        override = override_raw
     if subnotas_in is not None and any(subnotas_in.get(k) not in (None, "") for k in ("c1", "c2", "c3", "c4")):
         subnotas, nota_total = validar_subnotas(carril, subnotas_in, reg)
     elif nota_manual is not None:
@@ -405,7 +415,8 @@ def generar_tablero_md(reg):
         for f, v, tk, h in eventos[:20]:
             dn = _fmt_num(h.get("de_nota"), 1) if h.get("de_nota") is not None else "—"
             an = _fmt_num(h.get("a_nota"), 1) if h.get("a_nota") is not None else "—"
-            lineas.append(f"| {f} | `{v}` | **{tk}** | `{h.get('de_nivel')}` ({dn}) → `{h.get('a_nivel')}` ({an}) | {h.get('motivo', '')} |")
+            mot = (h.get("motivo") or "").replace("|", "/").replace("\n", " ")
+            lineas.append(f"| {f} | `{v}` | **{tk}** | `{h.get('de_nivel')}` ({dn}) → `{h.get('a_nivel')}` ({an}) | {mot} |")
         lineas.append("")
 
     return "\n".join(lineas).strip() + "\n"
