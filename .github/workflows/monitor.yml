@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python monitor.py
+      - run: python monitores/monitor.py
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -21,7 +21,7 @@ jobs:
       - run: |
           git config user.name monitor
           git config user.email monitor@users.noreply.github.com
-          git add vistos.json informe.md
+          git add datos/vistos.json informes/informe.md
           git commit -m "informe diario" || exit 0
           # Sube con reintentos: trae antes lo que otros workflows hayan publicado
           for intento in 1 2 3 4 5; do

@@ -63,7 +63,7 @@ jobs:
           DIAS: ${{ inputs.dias }}
           INCLUIR_10K: ${{ inputs.incluir_10k }}
           ENVIAR_TELEGRAM: "true"
-        run: python dossier_auditoria.py
+        run: python herramientas/dossier_auditoria.py
 
       - name: Subir dossier como Artifact (30 días)
         uses: actions/upload-artifact@v4

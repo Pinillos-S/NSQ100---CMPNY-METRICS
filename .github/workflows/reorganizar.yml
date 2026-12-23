@@ -1,0 +1,36 @@
+name: Reorganizar carpetas
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mover archivos a sus carpetas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p monitores herramientas informes datos
+          mover() {
+            destino="$1"; shift
+            for f in "$@"; do
+              if [ -f "$f" ]; then git mv -f "$f" "$destino/"; fi
+            done
+          }
+          mover monitores monitor.py monitor_sp500.py monitor_crypto_sec.py monitor_crypto_onchain.py portada.py
+          mover herramientas clasificar.py dossier_auditoria.py
+          mover datos *.json registro_clasificacion.csv
+          mover informes informe*.md TABLERO_CLASIFICACION.md
+          # copias de workflows que quedaron sueltas en la raíz
+          for f in clasificar.yml dossier_auditoria.yml monitor.yml monitor_crypto_onchain.yaml monitor_crypto_sec.yaml monitor_sp500.yml reorganizar.yml; do
+            if [ -f "$f" ]; then git rm -q "$f"; fi
+          done
+          if ! grep -q '"datos/vistos.json"' monitores/monitor.py; then
+            echo "::error::monitor.py es una versión antigua; no se ha movido nada"; exit 1
+          fi
+          if git diff --staged --quiet; then echo "Nada que mover"; exit 0; fi
+          git commit -m "Organizar el repositorio en carpetas"
+          git pull --rebase
+          git push
