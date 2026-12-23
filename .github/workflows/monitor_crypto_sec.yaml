@@ -1,0 +1,36 @@
+name: Monitor Crypto SEC
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-monitor-crypto-sec:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run monitor_crypto_sec.py
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitor_crypto_sec.py
+
+      - name: Commit updated report and state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add informe_crypto_sec.md vistos_crypto_sec.json
+          git diff --staged --quiet || git commit -m "Actualización monitor Crypto SEC $(date -u +'%Y-%m-%d')"
+          git push
