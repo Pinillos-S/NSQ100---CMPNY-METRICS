@@ -23,4 +23,11 @@ jobs:
           git config user.email monitor@users.noreply.github.com
           git add vistos.json informe.md
           git commit -m "informe diario" || exit 0
-          git push
+          # Sube con reintentos: trae antes lo que otros workflows hayan publicado
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios tras 5 intentos"
+          exit 1

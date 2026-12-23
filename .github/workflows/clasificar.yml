@@ -147,11 +147,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase || true
           git add registro_clasificacion.json TABLERO_CLASIFICACION.md registro_clasificacion.csv
           if [ -f sync_monitores.json ]; then git add sync_monitores.json; fi
-          git diff --staged --quiet || git commit -m "Clasificación (${ACCION}): ${TICKER:-tablero} $(date -u +'%Y-%m-%d')"
-          git push
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Clasificación (${ACCION}): ${TICKER:-tablero} $(date -u +'%Y-%m-%d')"
+          # Sube con reintentos: trae antes lo que otros workflows hayan publicado
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios tras 5 intentos"
+          exit 1
         env:
           ACCION: ${{ inputs.accion }}
           TICKER: ${{ inputs.ticker }}
