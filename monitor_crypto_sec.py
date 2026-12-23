@@ -1,14 +1,14 @@
-"""Monitor oficial SEC EDGAR Crypto — División 1 (v3.4) + EFTS + Carril B grandes (G) + niveles + IFRS.
+"""Monitor oficial SEC EDGAR Crypto — División 1 (v3.5) + EFTS + Carril B grandes (G) + niveles + IFRS.
 Solo usa la librería estándar (Python 3.9+, probado en 3.12).
 Diseñado para correr en paralelo a monitor.py (Nasdaq-100) y monitor_sp500.py (S&P 500).
 
-Cambios v3.4 (2026-12-23):
-- Fix crítico regex: restaurados 89 límites de palabra (\b) corruptos como byte \x08 en PATRON_* y BANDERAS_*.
-- _deuda_lp(): movidos SecuredDebt y SecuredLongTermDebt a TAGS_DEUDA_LP_SENIOR (+ SeniorSecuredNotes) para
-  evitar sombreado por LongTermDebtNoncurrent y sumar Senior Secured Notes + Convertibles (caso WULF).
-- _obtener_acciones(): filtro por duración en flujos (evita sumar 3m+9m), preferencia por periodo corto (~3m)
-  en respaldo, simetría dual-class y duración en dilución 1a (casos GLXY/CRCL) + aviso Up-C/dual-class en GLXY.
-- PATRON_RUIDO: añadido `electric choice` (ruido centros de datos Illinois en HUT).
+Cambios v3.5 (2026-12-23):
+- noticias_gnews(): añade `when:{DIAS}d` automáticamente si no está en la consulta para evitar
+  resultados antiguos en Google News RSS.
+- descubrir_efts(): descarta antes del límite MAX_EFTS_POR_ANCLA a las emisoras en DESCARTADAS
+  sin ITEMS_REAPARICION, preservando los 5 huecos de descubrimiento por ancla.
+- snapshot_oficial(): parámetro `dual_class_up_c` desacoplado de ANCLAS para funcionar en cualquier nivel.
+- sincronizar_desde_json(): soporte opcional para `EVENTOS_GRANDES` y limpieza al descartar.
 """
 import gzip
 import json
@@ -900,7 +900,7 @@ def _calcular_liquidez(inst, ref_bal):
     return liquidez_tot, caja_txt, False, caja_ok
 
 
-def snapshot_oficial(ticker, nombre, rol, cik):
+def snapshot_oficial(ticker, nombre, rol, cik, dual_class_up_c=False):
     h = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     facts = h.get("facts", {})
     gaap = _combinar_taxonomias(facts)
@@ -1004,10 +1004,7 @@ def snapshot_oficial(ticker, nombre, rol, cik):
 
     if acciones and acciones.get("es_dual_class"):
         alertas.append(f"Acciones dual-class sumadas [{acciones['tag']}]")
-    elif (
-        acciones
-        and ANCLAS.get(ticker.upper(), {}).get("dual_class_up_c")
-    ):
+    elif acciones and dual_class_up_c:
         alertas.append("Estructura dual-class/Up-C: XBRL puede reflejar solo Clase A (verificar Clase B en 10-Q)")
     if acciones and acciones.get("es_respaldo"):
         alertas.append(f"Acciones estimadas vía {acciones['tag']} ({acciones['end']})")
@@ -1279,6 +1276,11 @@ def descubrir_efts(frase_exacta, anchor_cik, cik_a_ticker, limite, vistos):
         ticker = cik_a_ticker.get(cik_emp, "")
         if ticker and PATRON_SUFIJO_EXCLUIDO.search(ticker):
             continue
+        # No consumir cupo MAX_EFTS_POR_ANCLA con emisoras descartadas sin ítem de reaparición material
+        es_desc = (ticker in DESCARTADAS_TICKERS) or (cik_emp in DESCARTADAS_CIKS)
+        if es_desc and form in ("8-K", "6-K") and not (items & ITEMS_REAPARICION):
+            vistos.add(clave)
+            continue
         vistos_local.add(adsh)
         display = (src.get("display_names") or [""])[0]
         doc = h.get("_id", "").split(":", 1)[1] if ":" in h.get("_id", "") else ""
@@ -1372,6 +1374,8 @@ def noticias_gnews(consulta, limite, ya_formateada=False):
         if ya_formateada
         else f'"{consulta}" (agreement OR supplier OR contract OR partnership OR investment OR offering OR custody OR 8-K)'
     )
+    if "when:" not in raw_q.lower():
+        raw_q = f"{raw_q} when:{DIAS}d"
     q = urllib.parse.quote(raw_q)
     url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
     xml = descargar(url, "Mozilla/5.0 (compatible; monitor-personal/1.0)", pausa=5.0, reintentos=3)
@@ -1448,6 +1452,13 @@ def sincronizar_desde_json(vertical):
         if t not in ANCLAS:
             VIGILANCIA_DEBIL[t] = _construir_cfg(item)
 
+    if "EVENTOS_GRANDES" in v:
+        EVENTOS_GRANDES.clear()
+        for item in v.get("EVENTOS_GRANDES", []):
+            t = item["ticker"].upper()
+            if t not in ANCLAS:
+                EVENTOS_GRANDES[t] = _construir_cfg(item)
+
     for item in v.get("PENDIENTE", []):
         t = item["ticker"].upper()
         rol = (item.get("rol") or "").upper()
@@ -1465,6 +1476,7 @@ def sincronizar_desde_json(vertical):
         CANDIDATAS.pop(t, None)
         VIGILANCIA_ALTA.pop(t, None)
         VIGILANCIA_DEBIL.pop(t, None)
+        EVENTOS_GRANDES.pop(t, None)
 
     return data.get("generado")
 
@@ -1493,19 +1505,19 @@ def main():
 
     todas = []
     for t, cfg in ANCLAS.items():
-        todas.append((t.upper(), cfg["nombre"], cfg["efts"], "Ancla Crypto", "ancla", []))
+        todas.append((t.upper(), cfg["nombre"], cfg["efts"], "Ancla Crypto", "ancla", [], bool(cfg.get("dual_class_up_c"))))
     for t, cfg in CANDIDATAS.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Candidata{nota}", "candidata", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Candidata{nota}", "candidata", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
     for t, cfg in VIGILANCIA_ALTA.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. alta{nota}", "vig_alta", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. alta{nota}", "vig_alta", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
     for t, cfg in VIGILANCIA_DEBIL.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. débil{nota}", "vig_debil", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. débil{nota}", "vig_debil", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
     for t, cfg in EVENTOS_GRANDES.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Grande{nota}", "grande", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Grande{nota}", "grande", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
 
     filas_tabla = []
     secciones_emp = []
@@ -1525,7 +1537,7 @@ def main():
             etiquetas.append(f"`{s_t}` ({socios_detectados_global[s_t][1]})")
         return etiquetas
 
-    for ticker, nombre, efts_frase, rol_eti, nivel, rss_lista in todas:
+    for ticker, nombre, efts_frase, rol_eti, nivel, rss_lista, dual_class_up_c in todas:
         bloque = []
         cik = ciks.get(ticker)
         if cik is None:
@@ -1535,7 +1547,7 @@ def main():
 
         precio_actual = None
         try:
-            snap = snapshot_oficial(ticker, nombre, rol_eti, cik)
+            snap = snapshot_oficial(ticker, nombre, rol_eti, cik, dual_class_up_c=dual_class_up_c)
             precio_actual = snap.get("precio")
             filas_tabla.append(snap)
             if snap["alertas"]:
@@ -1709,7 +1721,7 @@ def main():
         except Exception as e:
             errores_globales.append(f"RSS {eti}: {e}")
 
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias Crypto (Div. 1) v3.4\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias Crypto (Div. 1) v3.5\n"]
     if sync_fecha:
         lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
@@ -1783,7 +1795,7 @@ def main():
 
     try:
         avisar(
-            f"Monitor Crypto SEC v3.4: {conteo_novedades} empresas con seguimiento, "
+            f"Monitor Crypto SEC v3.5: {conteo_novedades} empresas con seguimiento, "
             f"{len(hallazgos_efts)} hallazgos EFTS, {len(hallazgos_grandes)} eventos grandes (>15B), "
             f"{len(socios_detectados_global)} socios citados. Revisa informe_crypto_sec.md"
         )
