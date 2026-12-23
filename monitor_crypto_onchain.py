@@ -1,15 +1,15 @@
-"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.2).
+"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.3).
 Solo usa la librería estándar (Python 3.12). Coste 0 en GitHub Actions.
 Fuentes públicas sin API key: DeFiLlama, CoinGecko Free, Coinbase Exchange,
 Binance Market Data (data-api.binance.vision), Snapshot GraphQL, GitHub REST y GNews filtrado.
 
-Cambios v1.2 (2026-12-23):
-- cargar_defillama() y resolver_llama(): guardado de `k_can` por entrada y soporte `llama_sumar=True`
-  para sumar protocolos fusionados cuyos submódulos aún tengan `parentProtocol` separado en DeFiLlama
-  (sin doble conteo si ya comparten `k_can`).
-- AERO: añadidos slugs `aero-dex` y familia `velodrome*`, activado `llama_sumar=True` y `gecko_ids_alt`
-  (`aero`, `aero-finance`) para rescatar TVL, Fees, Revenue, Holders Revenue y circulante post-fusión.
-- Alerta transparente en Sección 4 cuando se agregan múltiples `parentProtocol` en DeFiLlama.
+Cambios v1.3 (2026-12-23):
+- PROTOCOL_ALIASES independiente del nivel en sincronizar_desde_json() (corrige RUNE perdiendo
+  `thorchain-dex` y `thorchain-lending` al sincronizarse como vigilancia débil).
+- _formatear_captura(): captura transparente con % sobre Revenue (`Sí >=25%`, `Parcial 5-24.9%`,
+  `Mínima <5%`) y % rev/fees en modo Tesorería, tanto en Tabla 1 como en Radar.
+- Alertas tokenomics para captura mínima (<5% rev) y P/Fees extremo (>100x).
+- Versión unificada a v1.3 en User-Agent, informe Markdown y aviso Telegram.
 """
 import gzip
 import json
@@ -25,6 +25,18 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 # ─── CONFIGURACIÓN ON-CHAIN (CARRIL C: 0–10) ──────────────────────────────────
+# Metadatos por ticker independientes del nivel (persisten al mover niveles vía sync_monitores.json)
+PROTOCOL_ALIASES = {
+    "RUNE": {
+        "nombre": "THORChain",
+        "llama_keys": ["thorchain", "thorchain-dex", "thorchain-lending"],
+        "llama_sumar": True,
+        "gecko_id": "thorchain",
+        "snapshot": "",
+        "github": "thorchain/thornode",
+    },
+}
+
 # Anclas (>2.5B$ o referentes estructurales con ingresos reales verificables)
 ANCLAS = {
     "HYPE": {
@@ -212,7 +224,7 @@ STOPWORDS_TITULO = {
 # ─── RED ──────────────────────────────────────────────────────────────────────
 def descargar(url, pausa=0.3, reintentos=3, accept="application/json", data=None, headers_extra=None):
     headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; monitor-crypto-onchain/1.1)",
+        "User-Agent": "Mozilla/5.0 (compatible; monitor-crypto-onchain/1.3)",
         "Accept": accept,
         "Accept-Encoding": "gzip",
         "Accept-Language": "en-US,en;q=0.9",
@@ -330,6 +342,25 @@ def evaluar_overhang(mcap, fdv):
     else:
         eti = f"{ratio:.0f}% 🔴⚠️"
     return ratio, eti
+
+
+def _formatear_captura(f30, r30, hr30, radar=False):
+    """Etiqueta transparente de captura real (% sobre Revenue para holders; % sobre Fees en tesorería)."""
+    if hr30 and hr30 > 0:
+        if r30 and r30 > 0:
+            pct = hr30 / r30 * 100.0
+            if pct >= 25.0:
+                return f"Sí 🟢 ({pct:.0f}%)" if radar else f"Sí ({fmt_usd(hr30)}, {pct:.0f}% rev)"
+            if pct >= 5.0:
+                return f"Parcial 🟡 ({pct:.1f}%)" if radar else f"Parcial ({fmt_usd(hr30)}, {pct:.1f}% rev)"
+            return f"Mínima 🟠 ({pct:.2f}%)" if radar else f"Mínima ({fmt_usd(hr30)}, {pct:.2f}% rev)"
+        return "Sí 🟢" if radar else f"Sí ({fmt_usd(hr30)})"
+    if r30 and r30 > 0:
+        if f30 and f30 > 0:
+            tk = r30 / f30 * 100.0
+            return f"Tesorería 🟡 ({tk:.1f}% fees)" if radar else f"Tesorería (0 holders; {tk:.1f}% rev/fees)"
+        return "Tesorería 🟡" if radar else "Parcial (solo tesorería)"
+    return "No" if radar else "No / s/d"
 
 
 def escanear_banderas_gob(texto):
@@ -971,7 +1002,7 @@ def sincronizar_desde_json(vertical="CRYPTO_ONCHAIN"):
 
     def _construir_cfg(item):
         t = item["ticker"].upper()
-        base = dict(meta.get(t, {}))
+        base = {**PROTOCOL_ALIASES.get(t, {}), **meta.get(t, {})}
         slug = (item.get("cik_o_slug") or "").strip().lower()
         base["nombre"] = item.get("nombre") or base.get("nombre") or t
         if item.get("nota"):
@@ -1148,11 +1179,7 @@ def main():
 
         p_fees_mcap = f"{mcap / f_an:.1f}×" if (mcap and f_an) else "s/d"
         p_fees_fdv = f"{fdv / f_an:.1f}×" if (fdv and f_an) else "s/d"
-        captura_txt = (
-            f"Sí ({fmt_usd(hr30)})"
-            if (hr30 and hr30 > 0)
-            else ("Parcial (solo tesorería)" if (r30 and r30 > 0) else "No / s/d")
-        )
+        captura_txt = _formatear_captura(f30, r30, hr30, radar=False)
         tier1_txt = estado_tier1(ticker, cb_spot, bn_spot, bn_fut)
 
         filas_cartera.append(
@@ -1184,8 +1211,13 @@ def main():
             alertas_tok.append(nota_gecko_alt)
         if len(ll.get("padres_sumados", [])) > 1:
             alertas_tok.append("DeFiLlama agregado (" + " + ".join(ll["padres_sumados"]) + ")")
-        if (f30 and f30 > 500_000) and not (hr30 and hr30 > 0):
-            alertas_tok.append("⚠️ Sin captura directa para holders (Holders Rev = 0)")
+        if f30 and f30 > 500_000:
+            if not (hr30 and hr30 > 0):
+                alertas_tok.append("⚠️ Sin captura directa para holders (Holders Rev = 0)")
+            elif r30 and r30 > 0 and (hr30 / r30) < 0.05:
+                alertas_tok.append(f"⚠️ Captura mínima para holders ({hr30 / r30 * 100:.2f}% del rev)")
+        if mcap and f_an and (mcap / f_an) > 100.0:
+            alertas_tok.append(f"⚠️ P/Fees extremo ({mcap / f_an:.1f}×)")
         if mcap and vol and (vol / mcap) < 0.01:
             alertas_tok.append("Liquidez baja (Vol/MCap < 1%)")
         if alertas_tok:
@@ -1251,7 +1283,7 @@ def main():
         hr30 = item["hrev_30d"]
         f_an = f30 * 12.0 if f30 > 0 else None
         p_fees = f"{mcap / f_an:.1f}×" if f_an else "s/d"
-        captura = "Sí 🟢" if hr30 > 0 else ("Tesorería 🟡" if r30 > 0 else "No")
+        captura = _formatear_captura(f30, r30, hr30, radar=True)
         prioridad_ambos = 1 if faltante.startswith("Falta BN + CB") else 0
         prioridad_ov = 1 if (ratio_ov or 0) >= 50.0 else (0 if (ratio_ov or 0) >= OVERHANG_EXTREMO_PCT else -1)
         filas_radar.append(
@@ -1287,7 +1319,7 @@ def main():
             errores.append(f"GNews {eti}: {e}")
 
     # ─── CONSTRUCCIÓN DEL INFORME MARKDOWN ────────────────────────────────────
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.2\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.3\n"]
     if sync_fecha:
         lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
@@ -1405,7 +1437,7 @@ def main():
         macro_txt = f"Stablecoins {fmt_usd(macro['total'])} ({fmt_pct(macro['chg_30d'])} 30d)" if macro else "Macro s/d"
         nuevos_tot = len(nuevos_cb) + len(nuevos_bn) + len(nuevos_fut)
         avisar(
-            f"Monitor Crypto On-Chain v1.1: {macro_txt}, {nuevos_tot} altas nuevas Tier-1, "
+            f"Monitor Crypto On-Chain v1.3: {macro_txt}, {nuevos_tot} altas nuevas Tier-1, "
             f"{len(filas_radar)} en radar pre-listado (50–500M$, pool {len(pre_radar)}), "
             f"{conteo_alertas_gob} propuestas Snapshot, {len(noticias_listados)} avisos Roadmap/Alpha. "
             "Revisa informe_crypto_onchain.md"
