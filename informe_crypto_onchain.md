@@ -1,4 +1,4 @@
-# 2026-12-23 — Monitor On-Chain & Listados Crypto (Div. 2) v1.1
+# 2026-12-23 — Monitor On-Chain & Listados Crypto (Div. 2) v1.2
 
 ## 0. Termómetro Macro On-Chain (Liquidez Stablecoins)
 
@@ -9,16 +9,16 @@
 
 | Nivel / Rol | Token | Precio | MCap (Rango) | FDV (MCap/FDV) | TVL | Fees 30d (an.) | Rev. 30d | Captura token | P/Fees (MCap / FDV) | Listados Tier-1 |
 |---|---|---:|---|---|---|---|---|---|---:|---|
-| Ancla On-Chain | HYPE | $65.640 | $15.44B (Ancla (>2.5B)) | $62.23B (25% 🔴) | $7.28B | $116.6M ($1.40B/a) | $88.5M | Sí ($88.5M) | 11.0× / 44.5× | BN Spot + CB Spot |
-| Ancla On-Chain | AAVE | $89.780 | $1.39B (Medio (0.5–2.5B)) | $1.44B (97% 🟢) | $13.82B | $83.8M ($1.01B/a) | $21.3M | Parcial (solo tesorería) | 1.4× / 1.4× | BN Spot + CB Spot |
+| Ancla On-Chain | HYPE | $65.710 | $15.45B (Ancla (>2.5B)) | $62.29B (25% 🔴) | $7.28B | $116.6M ($1.40B/a) | $88.5M | Sí ($88.5M) | 11.0× / 44.5× | BN Spot + CB Spot |
+| Ancla On-Chain | AAVE | $89.380 | $1.38B (Medio (0.5–2.5B)) | $1.43B (97% 🟢) | $13.82B | $83.8M ($1.01B/a) | $21.3M | Parcial (solo tesorería) | 1.4× / 1.4× | BN Spot + CB Spot |
 | Ancla On-Chain | UNI | $4.210 | $2.55B (Ancla (>2.5B)) | $3.72B (69% 🟡) | $2.60B | $50.6M ($607.2M/a) | $6.3M | Sí ($6.3M) | 4.2× / 6.1× | BN Spot + CB Spot |
-| Ancla On-Chain | SKY | $0.0431 | $1.00B (Medio (0.5–2.5B)) | $1.01B (99% 🟢) | $4.51B | $27.2M ($326.6M/a) | $15.5M | Sí ($10.3M) | 3.1× / 3.1× | BN Spot + CB Spot |
-| Vig. alta pend. nota | PENDLE | $0.9113 | $158.7M (Núcleo (50–500M)) | $256.6M (62% 🟡) | $466.1M | $462k ($5.5M/a) | $458k | Sí ($288k) | 28.6× / 46.2× | BN Spot + CB Spot |
-| Vig. alta pend. nota | ENA | $0.1202 | $1.63B (Medio (0.5–2.5B)) | $1.80B (91% 🟢) | $5.39B | $19.3M ($231.1M/a) | $300k | Parcial (solo tesorería) | 7.1× / 7.8× | BN Spot + CB Spot |
-| Vig. alta pend. nota | JTO | $0.1549 | $85.6M (Núcleo (50–500M)) | $154.9M (55% 🟡) | $591.0M | $5.6M ($67.0M/a) | $295k | Sí ($7k) | 1.3× / 2.3× | BN Spot + CB Spot |
-| Vig. alta pend. nota | AERO | $0.3769 | $64.5M (Núcleo (50–500M)) | $1.01B (6% 🔴⚠️) | $46.7M | $595k ($7.1M/a) | $60k | Parcial (solo tesorería) | 9.0× / 141.9× | BN Spot + CB Spot |
-| Vig. alta pend. nota | MORPHO | $1.530 | $1.09B (Medio (0.5–2.5B)) | $1.53B (71% 🟡) | $8.83B | $38.1M ($456.9M/a) | s/d | No / s/d | 2.4× / 3.3× | BN Spot + CB Spot |
-| Vig. alta pend. nota | RAY | $1.200 | $325.0M (Núcleo (50–500M)) | $667.9M (49% 🔴) | $663.3M | $7.7M ($93.0M/a) | $1.2M | Sí ($779k) | 3.5× / 7.2× | BN Spot + CB Spot |
+| Ancla On-Chain | SKY | $0.0430 | $998.9M (Medio (0.5–2.5B)) | $1.01B (99% 🟢) | $4.51B | $27.2M ($326.6M/a) | $15.5M | Sí ($10.3M) | 3.1× / 3.1× | BN Spot + CB Spot |
+| Vig. alta pend. nota | PENDLE | $0.9110 | $158.7M (Núcleo (50–500M)) | $256.5M (62% 🟡) | $466.1M | $462k ($5.5M/a) | $458k | Sí ($288k) | 28.6× / 46.2× | BN Spot + CB Spot |
+| Vig. alta pend. nota | ENA | $0.1198 | $1.63B (Medio (0.5–2.5B)) | $1.80B (91% 🟢) | $5.39B | $19.3M ($231.1M/a) | $300k | Parcial (solo tesorería) | 7.0× / 7.8× | BN Spot + CB Spot |
+| Vig. alta pend. nota | JTO | $0.1566 | $86.5M (Núcleo (50–500M)) | $156.6M (55% 🟡) | $591.0M | $5.6M ($67.0M/a) | $295k | Sí ($7k) | 1.3× / 2.3× | BN Spot + CB Spot |
+| Vig. alta pend. nota | AERO | $0.3761 | $298.9M (Núcleo (50–500M)) | $803.2M (37% 🔴) | $267.1M | $10.4M ($124.9M/a) | $8.0M | Sí ($7.8M) | 2.4× / 6.4× | BN Spot + CB Spot |
+| Vig. alta pend. nota | MORPHO | $1.520 | $1.08B (Medio (0.5–2.5B)) | $1.52B (71% 🟡) | $8.83B | $38.1M ($456.9M/a) | s/d | No / s/d | 2.4× / 3.3× | BN Spot + CB Spot |
+| Vig. alta pend. nota | RAY | $1.200 | $324.6M (Núcleo (50–500M)) | $667.0M (49% 🔴) | $663.3M | $7.7M ($93.0M/a) | $1.2M | Sí ($779k) | 3.5× / 7.2× | BN Spot + CB Spot |
 
 *Fuentes: DeFiLlama (`TVL`, `Fees`, `Revenue`, `Holders Revenue` agregados por `parentProtocol`), CoinGecko (`MCap`, `FDV`, `Precio`) y APIs en vivo de Coinbase/Binance. MCap/FDV: 🟢 ≥75% (limpio) · 🟡 50–74% · 🔴 15–49% (overhang alto) · 🔴⚠️ <15% (overhang extremo o dato distorsionado por migración).*
 
@@ -26,11 +26,11 @@
 
 | Protocolo | Token | Categoría | MCap | MCap/FDV | Vol 24h | TVL | Fees 30d | Rev. 30d | Captura | P/Fees | Estado Tier-1 |
 |---|---|---|---:|---|---:|---:|---:|---:|---|---:|---|
-| Collector Crypt | CARDS | Physical TCG | $127.2M | 45% 🔴 | $2.0M | $0 | $9.2M | $9.2M | Sí 🟢 | 1.2× | Falta BN + CB |
-| THORChain DEX | RUNE | Dexs | $149.0M | 93% 🟢 | $85.7M | $47.3M | $5.2M | $1.5M | Sí 🟢 | 2.4× | Falta Coinbase |
-| deBridge | DBR | Bridge | $95.8M | 65% 🟡 | $1.7M | $1.2M | $341k | $341k | Sí 🟢 | 23.4× | Falta Binance |
-| SUNSwap V2 | SUN | Dexs | $250.5M | 97% 🟢 | $11.5M | $512.8M | $1.3M | $119k | Sí 🟢 | 16.5× | Falta Coinbase |
-| cap | CAP | Lending | $150.7M | 16% 🔴 | $7.1M | $100.3M | $307k | $9k | Tesorería 🟡 | 41.0× | Falta Binance |
+| Collector Crypt | CARDS | Physical TCG | $127.0M | 45% 🔴 | $2.0M | $0 | $9.2M | $9.2M | Sí 🟢 | 1.1× | Falta BN + CB |
+| THORChain DEX | RUNE | Dexs | $149.4M | 93% 🟢 | $85.9M | $47.3M | $5.2M | $1.5M | Sí 🟢 | 2.4× | Falta Coinbase |
+| deBridge | DBR | Bridge | $95.8M | 65% 🟡 | $1.6M | $1.2M | $341k | $341k | Sí 🟢 | 23.4× | Falta Binance |
+| SUNSwap V2 | SUN | Dexs | $250.7M | 97% 🟢 | $11.7M | $512.8M | $1.3M | $119k | Sí 🟢 | 16.5× | Falta Coinbase |
+| cap | CAP | Lending | $150.8M | 16% 🔴 | $6.0M | $100.3M | $307k | $9k | Tesorería 🟡 | 41.0× | Falta Binance |
 
 *Filtro anti-humo: Pool pre-filtrado hasta 180 protocolos agregados por `gecko_id` (Fees 30d ≥ $250k o Rev. ≥ $100k), Volumen 24h ≥ $1M y ausente en Binance Spot y/o Coinbase Spot. 🔴⚠️ <15%: overhang extremo o migración.*
 
@@ -40,18 +40,16 @@
 
 ### Anuncios Roadmap / Binance Alpha / Listados
 
-- **[Coinbase Roadmap / Listados]** [Coinbase Adds Another Altcoin to Its Listing Roadmap! - Bitcoin Sistemi](https://news.google.com/rss/articles/CBMiiwFBVV95cUxNblNVcERma3dPM1JhUlJfcnNfOG1rdGZFNjl6SklYOFVrX0Q2NFNSM1Vza0ZvdWV2Vk1hdlZCWURlY3pMeXNfeHp5UTJOb1VSX0U3QmpUSGFTWk1SUmdZdmVOcUpnLU54blZRSEtPTG1GcWM0dDNURllRby1tbW9YQWxRako0QldRTVZZ?oc=5) — *Bitcoin Sistemi*
-- **[Coinbase Roadmap / Listados]** [Coinbase Just Launched Stock Perpetual Futures for US Customers. Here's What Investors Need to Know. - AOL.com](https://news.google.com/rss/articles/CBMiigFBVV95cUxOcW9wUldSMFJ4UjJqa3RURWxFZ3o5dUZqWkZYNi02MEJiS0dkN0YtOUtZdlFVdVRZckZkM1IwUjE2cE5uRXVYQWtYV2UtQ2dSZ0dzZ3Z4UVd2UFN2NTludlZzWUVTR2pHdk1BNWhfUVMwdXM0Q1lCM2lOckNBX0o3NlpDRDBRZEc5Y2c?oc=5) — *AOL.com*
-- **[Coinbase Roadmap / Listados]** [Coinbase Lists 57 Perpetual Futures on U.S. Stocks and ETFs - www.tokenpost.com](https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zenpLWEFKeVJySmxSVElGTnNmMmh2eWdUYjc4d0RTR0czR3RYU1N6RXJNaUM1NHZzY3c4X2owYkEwWXZQQU9NcTBZN0dHNENSaWlBdHVYbVQ?oc=5) — *www.tokenpost.com*
-- **[Coinbase Roadmap / Listados]** [Coinbase Global (COIN) Is Rolling Out Tokenized Stocks And Perpetual Futures - Simply Wall St](https://news.google.com/rss/articles/CBMi4gFBVV95cUxONU5VX19Kc3U1RkxlRGlhaEhlaVRYZXBGdmxseGJ2T3pkRjVmc29DQmR2MV9WbzR3c0M3WFB0M182eXFESWxBcGFXU2hQRmNYMmNKUnBtVXBxaC1CR1NURmQ1bjFtSHJqenctSC14ekJHbHFGN25VNmFvek1nd3RBbGs1Rlh3ak5rbDFLZ2UxNTl5YXNJcnBMdDZvMHFOaFNwdXhlUkY4bVE1RFR0QkJlVGdzN2ppamoxZnB0V0FMV2JpMkp5allkVmQwOVlSWklMRG90R1AxNmxQRDN5OFRaUVRR0gHnAUFVX3lxTE92RVFsZlc1ekZVQU1ZcVJ2VEdDaGN2T0JTLXVVUnJuWkw1UzRXWDdGUzlWUjVGYUFMTVk0dWxud2lsRnZwVmdBX056bE54ck0tNnlLa29ybkJPSjFlSXlybWw1a3BRVE1zb29TOUF3bWlXWDUxdVhtSXBHRUdKQ25TNlBlYkVwZzVUdHlFZ2k0dkU5ckEyaENjWmlUSC00VVJDUGhyYmVyZzF5Mkw5LVl0djdob04zWG55Y0hIV1A5dkVkQ1BpdnNrVGxYME1BYVYwdm1BMDBZdFZkVzlXcGV4LWtiTnE5WQ?oc=5) — *Simply Wall St*
-- **[Coinbase Roadmap / Listados]** [Coinbase Global (COIN) Unveils Tokenized Stocks, Equity Perpetual Futures And AI Agents - Yahoo Finance](https://news.google.com/rss/articles/CBMipgFBVV95cUxQYWw4bFN1Wl9ZTVVyMV96UUJwOXk3T05tQnpER2dJczZnZV9fUkJCcXlNa3oyNXZfczdxVTUxZnFyV3JxaUdNZHNDVWc2ZGx5VFZIazlueGd6Q2stY3Fvem5rNWsxUTVnREtYVTVnbFNSdlBySktIMkhnd3FSU0diTl9YQjdkNjBabGw4S2pUQ1UzMHRTdU9RNnJrTVFnWkxvRlBpX3RB?oc=5) — *Yahoo Finance*
-- **[Coinbase Roadmap / Listados]** [Coinbase Australia Opens Perpetual Futures on Crypto, Stocks, Gold - CoinMarketCap](https://news.google.com/rss/articles/CBMijgFBVV95cUxPaGFKX25xS0pWZzVyeUtONi1tVGRTb29kWkZwVHJUS0lNUlctVEFjdFhmVTR4VWRJaDlFZjZ6MXN4YlRvbVVsalk2bGxHc2VXcE02QXFwN21lUnVZNlBmY1ZORDA2U01wLWVoU0VoMVFoRXppWmt3ZWdSR3Y1OGM1bmJUQmNieWN1enFYTmxn?oc=5) — *CoinMarketCap*
-- **[Binance Alpha / Futures / Listados]** [Binance XRP Spot Trading Slows as Sellers Lead on 25 of 30 Days - TOKENPOST](https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tNlRkTDRoa0hRa3E1LUpvNHZ3QmpGNUdaTkh4WDU0M3VvcW9meWhyUGd5NkV1aGV6MkZENjl3dlptcDIwaF9yWEtOb0o3OFNmci1ZYzVVdkU0QQ?oc=5) — *TOKENPOST*
-- **[Binance Alpha / Futures / Listados]** [DGrid AI Airdrop: How to Claim 43 DGAI Tokens on Binance Alpha? - CoinGabbar](https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOXFuTWxhaDhLa3FyRmhCa1RIM19rbkNQNUhxSmxLYXRsOHdhUVVBTUlCYUdYaVE0amsxOVhnSW1PV0hrMHZId0NFX2RPZWp5ZFgwRHFGbmlCUkRrcFNyUjRCdVBNUDBWaEFYbC05WjNfa191N2hUYzFzUm52dFBzV2NqaXdCdGNI?oc=5) — *CoinGabbar*
-- **[Binance Alpha / Futures / Listados]** [Binance ends spot trading for GLMR, MOVR, GNS and HEI with withdrawals open to Feb 21 - Startup Fortune](https://news.google.com/rss/articles/CBMisAFBVV95cUxPSmptTGIzX2V5dEJaUUF0R2FUR1M1blhENVV3dnYySmxDMFRZaU5ibmZ0T2VEaGlrYlduNnlQU1J5QTV3OTMzYlNOWm9OeEUyTnVNb0ZBdUs4dkN4MXBzN1FpQUhLMzNZWFBUbjd0TTBscnVFVXdybnY1TEVYZGJ6UFdVVExUYkVJNXZLMHk1Qnh0aFQtanM1czZBVkxuLVVpcDlYdDdWVTZ2TkFiejE4eQ?oc=5) — *Startup Fortune*
-- **[Binance Alpha / Futures / Listados]** [Binance Alpha Trading Competition: Trade Intuition (TRUST) and Share $200K Worth of Rewards (2026-12-23) - Binance](https://news.google.com/rss/articles/CBMihwFBVV95cUxNRUlhZV94Vm52d3gyLXlWbFBpSG1RSVVNdWNWcEZOd1NuNUpUWjY2dnFfX3VHNHYydE9mZHJmb19kUTM0LW81Y050clNiZEc4THJXdDE4c2ZxVU0wQVhzTWlCVDQ5V3o4eW5FY1ZIbzFzbXdwVWVhMXJROFl1eDJ5NUhmYVhjcVk?oc=5) — *Binance*
-- **[Binance Alpha / Futures / Listados]** [Binance Alpha Lists DGrid AI Token With 43-Token Airdrop - TOKENPOST](https://news.google.com/rss/articles/CBMiWEFVX3lxTFBPMnNCOUtuMFhScDJUakxGX1hBWHhzZWhsMzZqQzZiQTBGX1lOLTgtMkJuOXZyMzZ3OGJocDNNcFVBdkJoVTdLMl9HdFdZcElmTk5EYTBKcUs?oc=5) — *TOKENPOST*
-- **[Binance Alpha / Futures / Listados]** [Spot Trading Tournament Season 19: Trade to Share Up to 200,000 USDC Token Vouchers - Binance](https://news.google.com/rss/articles/CBMikAFBVV95cUxNNzd6Nkk5cWR1TXdPWWxGc1F0NEp6TmtxQldCdTJCT2RpSlp5MTZEbk1Yd2ZVa1ZMOU1PNTNnR20wbXNMSjRqSWZBSmFucTlldjFsLTd3QUd5SDFqcjdnd19PUXdIbllTYUZ0ZXMxNVRldV96ei03Ql9RLUFUVzdGeHJUU0FUMmFuTDBhRzBGNVY?oc=5) — *Binance*
+- **[Coinbase Roadmap / Listados]** [Coinbase Just Launched Stock Perpetual Futures for US Customers. Here's What Investors Need to Know. - Yahoo Finance](https://news.google.com/rss/articles/CBMipwFBVV95cUxNa21wbGZNVThBZ0pWckJ2OHlnb0FqbVFiTjRCUk43R3dXVGNWT2o1LW9vUEpXbTZsSVZDamRBdTF0Z21LRkt1alBGOHhXTDdGRk5FOUdxNVVZdDRFZzZkMGE0bDhEeW5TcS0xV2VQNk5pbG91QlFQd3hUaU81cWRtWE55Z0JPZ0tkSS1zakxZWnM2aWZrQnZPaGhSbGp6VmlaZGlwc3dWUQ?oc=5) — *Yahoo Finance*
+- **[Coinbase Roadmap / Listados]** [Coinbase launches single-stock perpetual futures for US investors - Crypto Briefing](https://news.google.com/rss/articles/CBMifEFVX3lxTE04VlRYT0kwWThFMWRScWpBc0VMNjhSakE1S0Fzekdrd1NTZjRDUHZLVGVwUk1wb1M3emtxX1pLYV9wU0ZJNTVaeVBVS1lRQnF2TGZ5R0l2ZktoZ09WcHExYWdteXhEd3p1ZGk0ZUs4N3c4TTV4Q2p2ZXFQdU4?oc=5) — *Crypto Briefing*
+- **[Coinbase Roadmap / Listados]** [Key facts: Coinbase eyes agentic finance; opens eligible Australian retail futures; adds 57 perpetuals - TradingView](https://news.google.com/rss/articles/CBMi8wFBVV95cUxQR1djelNxeGFSSV9xam9iWFd5RU44RzI1U0xQNjFHX1NwOWZjek5zLVBTT1JXdXZXYk9QZFJTX2hlME1EdktQNC0xSVFJODVBUUhqLXFpeXZnMU1YcnhvbVE1RWNBSnFIZVRDQTNXMy13ZGZMY2liOV9way1mbUFySURIUFZWamRqSjNEQjl0OThrUTN1Mk9hZlhvTWFZOW0tY3ZlQXptU0Y4Y0JOdDVfbVdpR2xSWkEwUUhiZ05HdG43Uzd6NGp0VmxHNXFURXNhUDh1bEo2eVY0Zzg2S2Nia2tESmFmbm56dEhwVWJnRE5sR3M?oc=5) — *TradingView*
+- **[Coinbase Roadmap / Listados]** [Coinbase Australia launches perpetual and dated futures to eligible retail customers - FX News Group](https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUl9NNHJoclpiMTZid24ybVFEcFA4Zm1fQUdkNDBBRGhKTDU0NHpMbXM2cUo4cFl1TVpMS2hvZDJjX0NpOHNZMkM5WWZNWVFROTduSmJRYVAwMTRCXzNtYkRPVWJsdlRRcTJhcVFZOUtQMVk5MjI3Tzk0S1pPVFgySG5hMzZwaWFITXNONF9zWXBaWjV2dG55TUlOVkNNZjZSYjNCa1YtWnNXdjZPX1F5cTNQelBScEF0c3dfckpSOVpOTHhZaC1mLVJvckQ4NTJf?oc=5) — *FX News Group*
+- **[Binance Alpha / Futures / Listados]** [Binance Futures Will Delist USDⓈ-M FLEXUSDT TradFi Perpetual Contract (2026-12-29) - Binance](https://news.google.com/rss/articles/CBMikAFBVV95cUxQZmR1aVlkLXc4dXM2NWVDNzJ6MC1GWHcxU094QzNrZmRvZTlKcXVCNk9GajdsMDdvOHBDalkwWktqNzZTLThKYjdzN2dwM1FtNGptbzVnS0VTRm5UaHJZbzlsSG9hMUo2OFZWUmM4b2d1VFptM1phOC02OVJGVXgxcFpwYzBiRnFxTXZ2NDJEbks?oc=5) — *Binance*
+- **[Binance Alpha / Futures / Listados]** [Ethereum Perpetual-to-Spot Volume Imbalance Widens on Binance - CryptoQuant](https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeGJHclNVUk5ORGlTc0x0aC11SGNOdXNKSWdVdENCUXpLMWZvaHYxd2d1LU1DQzhxZW5CbFB4N3dwZ3g0UlV3QlhuYmV2UVU0RlBVQ1hZUy04M3N6b2FLMkdkSi11UjNlanVhX29uc053al8zUVhwdXkwR3N6NWF3NGN0S2dkQlMwTExUUkVuR2pNR3RmeS1vVmlZOUctN0RxWEt1akVqVnZvMnc4MlZGMGxxdkNITzY0dWlPbTV0RkpNMnRNMmNFcw?oc=5) — *CryptoQuant*
+- **[Binance Alpha / Futures / Listados]** [Binance to Add Three bStocks Spot Trading Pairs on Dec. 23 - TOKENPOST](https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOa0N6Q2FLX0ZPMURtRzFtdWthWmRUNU1KaklNSmpYWXBvWGY4UEgxZnctdG1HTkIzdXFPMkpVdVRoUFFjM1N0dW5MZDlxVHBnV1VUYWRGRDc?oc=5) — *TOKENPOST*
+- **[Binance Alpha / Futures / Listados]** [Binance Futures Will Apply Last Price Protected Mechanism on USDⓈ-Margined INITUSDT Perpetual Contract (2026-12-22) - Binance](https://news.google.com/rss/articles/CBMikAFBVV95cUxOT3ZzSVhEWXpZX0Y2d21DclRXQTg1ZVJQT3NJZDJEbG5JRnRIYXZnV3hlS2ozX00waWR4dmlkYVo4dEs4SEU1WEswSmZCZkZaaHpvSG1OTjdib19SUENLOXhISHp3TTFJTmpsMzNrWEtYTFJvZFA5dS0tdi1uOFVWTmJmeHV0bVc5NF9nbjlYc2c?oc=5) — *Binance*
+- **[Binance Alpha / Futures / Listados]** [Binance to Activate INIT Perpetual Contract Price Protection - www.tokenpost.com](https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xYWtLZ0g4X2NJcTQwWjVKcG5pUnYxb0tMSWhsem9mX284NE53aUhOZTYyS2VPMkdKenB6d0xRUFVkaW1sYzFIRlpBbXVGbHpwOFFSMWFjSmxlZw?oc=5) — *www.tokenpost.com*
+- **[Binance Alpha / Futures / Listados]** [Binance Futures Will List USDⓈ-M & COIN-M Quarterly 0625 Delivery Contracts (2026-12-25) - Binance](https://news.google.com/rss/articles/CBMikAFBVV95cUxQNmhfSFpQOVBMRTUtV01NUjIxeFRmRXB4eV8zcHQtcnRvbEhuOV9yeHR1LVJqV3poY2VXUkJEUGlvb1NFR3otWlU1TUZqOWxSSzJEeng4UUtDQ1dBX3I0S0dKM2hqaTBldGpBQl9XX2NjZlpHU2FqN3BPcjB1R1ZWd0pJVUNUY3FGRy1WZlBuTVA?oc=5) — *Binance*
 
 ## 4. Novedades por protocolo (Gobernanza Snapshot, Código GitHub y Alertas)
 
@@ -65,7 +63,7 @@
 - **Alertas tokenomics:** ⚠️ Sin captura directa para holders (Holders Rev = 0)
 
 ## Aero (ex-Aerodrome + Velodrome) (AERO — Vig. alta pend. nota)
-- **Alertas tokenomics:** 🚨 Overhang extremo / posible migración (MCap/FDV 6% — verificar circulante real) · ⚠️ Sin captura directa para holders (Holders Rev = 0)
+- **Alertas tokenomics:** ⚠️ Overhang alto (MCap/FDV 37%) · CoinGecko alternativo (`aero`)
 
 ## Morpho (MORPHO — Vig. alta pend. nota)
 - **Alertas tokenomics:** ⚠️ Sin captura directa para holders (Holders Rev = 0)
