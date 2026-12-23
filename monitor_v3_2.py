@@ -1,4 +1,4 @@
-"""Monitor oficial SEC EDGAR v3.1 + descubrimiento EFTS + niveles de vigilancia + IFRS.
+"""Monitor oficial SEC EDGAR v3.2 + descubrimiento EFTS + Carril B grandes (G) + niveles + IFRS.
 Solo usa la librería estándar (Python 3.9+, probado en 3.12).
 Compatible con monitor.yml sin cambios.
 """
@@ -40,10 +40,22 @@ VIGILANCIA_DEBIL = {
     "ELVA": {"nombre": "Electrovaya", "anclas": ["AMZN"], "nota": "4,0/10", "rss": []},
 }
 
-# Nivel 4 — DESCARTADAS (< 4,0 o fuera de enfoque): fuera de lista activa
-# - CLNE (1,0/10): waiver de warrants de Amazon de 2021
-# - TZIC (0,0/10): spin-off de defensa de KBR sin tesis con MSFT
-# - BXDC (6,5/10): excluida por ser REIT inmobiliario apalancado (sale-leaseback con AMZN)
+# Carril B — GRANDES (> 15.000 M$, clasificación 0–10G): seguimiento de eventos puntuales
+# Niveles G: ≥ 7,0G accionable · 5,0G–6,5G radar táctico · < 5,0G archivo
+# Solo filings SEC (10-K/Q, 8-K/6-K, 20-F, SC 13D/G, DEF 14A, Form 4), sin GNews por defecto
+EVENTOS_GRANDES = {
+    # Ej.: "VST": {"nombre": "Vistra", "nota": "ej. 5,5G", "rss": []},
+    # Ej.: "STMEF": {"nombre": "STMicroelectronics", "nota": "ej. 6,0G", "rss": []},
+}
+
+# Nivel 4 — DESCARTADAS (< 4,0 o fuera de enfoque): silenciadas salvo ítem material nuevo
+# - CLNE (1,0/10, CIK 0001368265): waiver de warrants de Amazon de 2021
+# - TZIC (0,0/10, CIK 0002101664): spin-off de defensa de KBR sin tesis con MSFT
+# - BXDC (6,5/10, CIK 0002100161): excluida por ser REIT inmobiliario apalancado (sale-leaseback con AMZN)
+DESCARTADAS_TICKERS = {"TZIC", "CLNE", "BXDC"}
+DESCARTADAS_CIKS = {2101664, 1368265, 2100161}
+ITEMS_REAPARICION = {"1.01", "1.02", "1.03", "2.01", "2.03", "2.04", "3.02", "4.02"}
+ITEMS_GRANDE_CLAVE = {"1.01", "1.02", "1.03", "2.01", "2.03", "2.04", "3.02", "4.02"}
 
 # RSS directos opcionales (GlobeNewswire, Business Wire, IR) para leer cuerpo completo
 RSS_EXTRA = []  # ej. [("Infraestructura IA PR", "https://www.globenewswire.com/RssFeed/...")]
@@ -59,7 +71,7 @@ FORMULARIOS_COMPLETO = {
 }
 FORMULARIOS_DEBIL = {"8-K", "6-K", "SC 13D", "SC 13D/A"}
 
-ITEMS_INTERES_EFTS = {"1.01", "1.02", "2.01", "2.03", "3.02", "7.01", "8.01"}
+ITEMS_INTERES_EFTS = {"1.01", "1.02", "1.03", "2.01", "2.03", "2.04", "3.02", "4.02", "7.01", "8.01"}
 DIAS = 7
 MAX_NOTICIAS = 5
 MAX_EFTS_POR_ANCLA = 5
@@ -144,15 +156,29 @@ ITEMS_8K = {
     "9.01": "Estados/anexos (EX-99)",
 }
 
-# ─── PATRONES DE FILTRADO Y BANDERAS v3.1 ────────────────────────────────────
+# ─── PATRONES DE FILTRADO Y BANDERAS v3.2 ────────────────────────────────────
 PATRON_SUFIJO_EXCLUIDO = re.compile(r"-(WT|WS|U|UN|R)$", re.I)
 
 PATRON_RUIDO = re.compile(
     r"\b(motley fool|24/7 wall st|investorplace|zacks|tipranks|simply wall st|"
     r"marketbeat|insider monkey|gurufocus|defense world|americanbankingnews|"
+    r"newsbreak|traders union|overclocking|"
     r"could be worth|price prediction|favorite stocks|top stocks|"
     r"stocks to buy|should you buy|if you invested|millionaire|"
     r"why .+ stock|here's why|better buy|wall street says)\b",
+    re.I,
+)
+PATRON_ADMIN_EFTS = re.compile(
+    r"\b(scheme booklet|redomiciliation|redomicile|change of domicile)\b",
+    re.I,
+)
+PATRON_EVENTO_GRANDE = re.compile(
+    r"\b(spin-?off|spinoff|separation|divestiture|tender offer|"
+    r"accelerated share repurchase|share repurchase|special dividend|"
+    r"final investment decision|\bfid\b|joint venture|merger|acquisition|"
+    r"bankruptcy|restructuring|termination|"
+    r"multi-?billion|commercial agreement|supply agreement|warrant agreement|"
+    r"strategic (?:agreement|collaboration|engagement))\b",
     re.I,
 )
 PATRON_CATALIZADOR = re.compile(
@@ -1058,10 +1084,13 @@ def _parsear_rss(xml_bytes, limite, leer_cuerpo=False):
     return deduplicar_noticias(items)
 
 
-def noticias_gnews(nombre, limite):
-    q = urllib.parse.quote(
-        f'"{nombre}" (agreement OR supplier OR contract OR partnership OR investment OR offering OR 8-K)'
+def noticias_gnews(consulta, limite, ya_formateada=False):
+    raw_q = (
+        consulta
+        if ya_formateada
+        else f'"{consulta}" (agreement OR supplier OR contract OR partnership OR investment OR offering OR 8-K)'
     )
+    q = urllib.parse.quote(raw_q)
     url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
     xml = descargar(url, "Mozilla/5.0 (compatible; monitor-personal/1.0)", pausa=5.0, reintentos=3)
     return _parsear_rss(xml, limite, leer_cuerpo=False)
@@ -1093,7 +1122,9 @@ def main():
         | set(CANDIDATAS.keys())
         | set(VIGILANCIA_ALTA.keys())
         | set(VIGILANCIA_DEBIL.keys())
+        | set(EVENTOS_GRANDES.keys())
     )
+    gnews_por_ticker = {t.upper(): cfg.get("gnews") for t, cfg in ANCLAS.items()}
 
     todas = []
     for t, cfg in ANCLAS.items():
@@ -1107,10 +1138,14 @@ def main():
     for t, cfg in VIGILANCIA_DEBIL.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
         todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. débil{nota}", "vig_debil", cfg.get("rss", [])))
+    for t, cfg in EVENTOS_GRANDES.items():
+        nota = f" {cfg['nota']}" if cfg.get("nota") else ""
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Grande{nota}", "grande", cfg.get("rss", [])))
 
     filas_tabla = []
     secciones_emp = []
     hallazgos_efts = []
+    hallazgos_grandes = []
     socios_detectados_global = {}  # ticker -> (origen, rango_txt)
     errores_globales = []
     conteo_novedades = 0
@@ -1210,10 +1245,16 @@ def main():
             try:
                 hits = descubrir_efts(efts_frase, cik, cik_a_ticker, limite, vistos)
                 for h in hits:
+                    items_hit = set(h["items"])
+                    es_descartada = (h["ticker"] in DESCARTADAS_TICKERS) or (h["cik"] in DESCARTADAS_CIKS)
+                    if es_descartada and h["form"] == "8-K" and not (items_hit & ITEMS_REAPARICION):
+                        vistos.add(h["clave"])
+                        continue
+
                     etiquetas_item = ", ".join(f"{it} ({ITEMS_8K.get(it, 'otro')})" for it in h["items"])
-                    rango_txt = "s/d"
+                    mcap_m, rango_txt = None, "s/d"
                     if h["ticker"]:
-                        _, rango_txt = estimar_mcap_rapida(h["ticker"], h["cik"])
+                        mcap_m, rango_txt = estimar_mcap_rapida(h["ticker"], h["cik"])
                     det = {"extracto": "", "banderas": [], "socios": []}
                     if h["doc"]:
                         try:
@@ -1226,12 +1267,28 @@ def main():
                             )
                         except Exception:
                             pass
+
+                    es_grande = (mcap_m is not None and mcap_m > MCAP_LIMITE_MAX) or (h["ticker"] in EVENTOS_GRANDES)
+                    es_admin = bool(PATRON_ADMIN_EFTS.search(det["extracto"] or ""))
+                    tiene_bandera_critica = any(b.startswith(("🟢", "🔴")) for b in det["banderas"])
+                    es_evento_grande = bool(
+                        (items_hit & ITEMS_GRANDE_CLAVE)
+                        or PATRON_EVENTO_GRANDE.search(det["extracto"] or "")
+                        or tiene_bandera_critica
+                        or (h["ticker"] in EVENTOS_GRANDES)
+                    )
+                    if es_grande and not es_evento_grande:
+                        vistos.add(h["clave"])
+                        continue
+
+                    aviso_reap = " 🔄 [reaparición material]" if es_descartada else ""
+                    aviso_admin = " ⚠️ [evento admin/redomiciliación]" if es_admin else ""
                     linea_hit = (
                         f"- **{h['nombre']}**"
                         + (f" (`{h['ticker']}`)" if h["ticker"] else "")
                         + f" cita a **{nombre}** — {h['fecha']} [{h['form']}]({h['url']})"
                         + (f" · Items: {etiquetas_item}" if etiquetas_item else "")
-                        + f" · Tamaño est.*: {rango_txt}"
+                        + f" · Tamaño est.*: {rango_txt}{aviso_reap}{aviso_admin}"
                     )
                     if det["banderas"]:
                         linea_hit += "\n  - **Banderas:** " + " | ".join(det["banderas"])
@@ -1240,7 +1297,11 @@ def main():
                         linea_hit += "\n  - **Socios cotizados citados:** " + ", ".join(soc_txt)
                     if det["extracto"]:
                         linea_hit += f"\n  - Extracto oficial (centrado en {nombre}): {det['extracto']}"
-                    hallazgos_efts.append(linea_hit)
+
+                    if es_grande:
+                        hallazgos_grandes.append(linea_hit)
+                    else:
+                        hallazgos_efts.append(linea_hit)
                     vistos.add(h["clave"])
             except Exception as e:
                 errores_globales.append(f"EFTS {nombre}: {e}")
@@ -1261,7 +1322,8 @@ def main():
         # 5) Google News RSS filtrado y deduplicado (excluido en vigilancia débil para evitar ruido)
         if nivel in ("candidata", "vig_alta") or (nivel == "ancla" and INCLUIR_GNEWS_ANCLAS):
             try:
-                items = [n for n in noticias_gnews(nombre, limite) if n["link"] not in vistos]
+                q_custom = gnews_por_ticker.get(ticker) if nivel == "ancla" else None
+                items = [n for n in noticias_gnews(q_custom or nombre, limite, ya_formateada=bool(q_custom)) if n["link"] not in vistos]
                 for n in items[:MAX_NOTICIAS]:
                     marca = " ⚠️ [posible no vinculante / estudio / preliminar]" if n["espec"] else ""
                     tag = " [catalizador]" if n["es_cat"] else ""
@@ -1290,7 +1352,7 @@ def main():
             errores_globales.append(f"RSS {eti}: {e}")
 
     # ─── ENSAMBLAJE DEL INFORME MARKDOWN ──────────────────────────────────────
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias v3.1\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias v3.2\n"]
 
     lineas.append("## 1. Foto oficial (SEC EDGAR + precio orientativo*)\n")
     if filas_tabla:
@@ -1338,6 +1400,11 @@ def main():
             lineas.append(f"- **`{s_t}`** — Tamaño est.*: {rango} · Citado en: {origen}")
         lineas.append("")
 
+    if hallazgos_grandes:
+        lineas.append("## 2c. Radar táctico grandes (>15B — clasificación G)\n")
+        lineas.append("\n".join(hallazgos_grandes))
+        lineas.append("")
+
     lineas.append("## 3. Novedades por empresa\n")
     lineas.append("\n\n".join(secciones_emp) if secciones_emp else "Sin novedades.")
     lineas.append("")
@@ -1357,8 +1424,9 @@ def main():
 
     try:
         avisar(
-            f"Monitor v3.1: {conteo_novedades} empresas con seguimiento, "
-            f"{len(hallazgos_efts)} hallazgos EFTS, {len(socios_detectados_global)} socios citados. Revisa informe.md"
+            f"Monitor v3.2: {conteo_novedades} empresas con seguimiento, "
+            f"{len(hallazgos_efts)} hallazgos EFTS, {len(hallazgos_grandes)} eventos grandes (>15B), "
+            f"{len(socios_detectados_global)} socios citados. Revisa informe.md"
         )
     except Exception as e:
         print("No se pudo avisar por Telegram:", e)
