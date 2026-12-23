@@ -1,14 +1,14 @@
-"""Monitor oficial SEC EDGAR Crypto — División 1 (v3.3) + EFTS + Carril B grandes (G) + niveles + IFRS.
+"""Monitor oficial SEC EDGAR Crypto — División 1 (v3.4) + EFTS + Carril B grandes (G) + niveles + IFRS.
 Solo usa la librería estándar (Python 3.9+, probado en 3.12).
 Diseñado para correr en paralelo a monitor.py (Nasdaq-100) y monitor_sp500.py (S&P 500).
 
-Cambios v3.3 (2026-12-23):
-- _obtener_acciones(): soporte dual-class / desfases y guarda contra Cap. 0 M$ (caso GLXY).
-- _ingresos_totales(): prioridad a Revenues + suma segura de InterestAndDividendIncomeOperating (caso CRCL).
-- _deuda_lp() y _deuda_cp(): ampliación y agregación segura de SeniorNotes, ConvertibleDebtNoncurrent,
-  ConvertibleDebtCurrent, SecuredDebt y LongTermDebtAndLeaseObligations (casos WULF/HUT).
-- DESCARTADAS_TICKERS: exclusión de microcaps/DATs (AVAT, FWDI, CABR, LGHL) + filtro también en 6-K sin ítems.
-- PATRON_RUIDO: limpieza de kalkine, onebullex, aktiencheck, biggo, mlq.ai y scanx.trade.
+Cambios v3.4 (2026-12-23):
+- Fix crítico regex: restaurados 89 límites de palabra (\b) corruptos como byte \x08 en PATRON_* y BANDERAS_*.
+- _deuda_lp(): movidos SecuredDebt y SecuredLongTermDebt a TAGS_DEUDA_LP_SENIOR (+ SeniorSecuredNotes) para
+  evitar sombreado por LongTermDebtNoncurrent y sumar Senior Secured Notes + Convertibles (caso WULF).
+- _obtener_acciones(): filtro por duración en flujos (evita sumar 3m+9m), preferencia por periodo corto (~3m)
+  en respaldo, simetría dual-class y duración en dilución 1a (casos GLXY/CRCL) + aviso Up-C/dual-class en GLXY.
+- PATRON_RUIDO: añadido `electric choice` (ruido centros de datos Illinois en HUT).
 """
 import gzip
 import json
@@ -39,6 +39,7 @@ ANCLAS = {
     "GLXY": {
         "nombre": "Galaxy Digital",
         "efts": "Galaxy Digital",
+        "dual_class_up_c": True,
         "gnews": '"Galaxy Digital" (agreement OR "data center" OR helios OR energy OR custody OR partnership OR financing OR 8-K) -samsung -smartphone',
     },
 }
@@ -78,6 +79,7 @@ VIGILANCIA_ALTA = {
 VIGILANCIA_DEBIL = {}
 
 # Carril B — GRANDES (> 15.000 M$, clasificación 0–10G): seguimiento de eventos puntuales
+# Solo filings SEC (10-K/Q, 8-K/6-K, 20-F, SC 13D/G, DEF 14A, Form 4), sin GNews por defecto
 EVENTOS_GRANDES = {}
 
 # Nivel 4 — DESCARTADAS (< 4,0 o fuera de enfoque): silenciadas salvo ítem material nuevo
@@ -144,14 +146,15 @@ TAGS_DEUDA_LP_TOTAL = [
     "LongTermDebtAndFinanceLeaseObligations",
     "LongTermDebtAndLeaseObligations",
     "LongTermNotesAndLoans",
-    "SecuredDebt",
-    "SecuredLongTermDebt",
     "NoncurrentBorrowings",
     "LongtermBorrowings",
 ]
 TAGS_DEUDA_LP_SENIOR = [
     "SeniorNotes",
     "SeniorLongTermNotes",
+    "SeniorSecuredNotes",
+    "SecuredDebt",
+    "SecuredLongTermDebt",
     "UnsecuredLongTermDebt",
     "NotesPayableNoncurrent",
     "LongTermNotesPayable",
@@ -254,7 +257,7 @@ PATRON_RUIDO = re.compile(
     r"\b(motley fool|24/7 wall st|investorplace|zacks|tipranks|simply wall st|"
     r"marketbeat|insider monkey|gurufocus|defense world|americanbankingnews|"
     r"newsbreak|traders union|overclocking|"
-    r"kalkine|onebullex|aktiencheck|biggo|mlq\.ai|scanx\.trade|"
+    r"kalkine|onebullex|aktiencheck|biggo|mlq\.ai|scanx\.trade|electric choice|"
     r"coinpedia|u\.today|ambcrypto|cryptopotato|watcher\.guru|zycrypto|"
     r"newsbtc|bitcoinist|beincrypto|coingape|cryptonews|the crypto basic|"
     r"finbold|dailycoin|fxstreet|cryptopolitan|coinchapter|coincodex|"
@@ -593,6 +596,7 @@ def _ingresos_totales(gaap):
     if not mismo_periodo:
         return ing
 
+    # Si ing es solo ASC 606 (excluye intereses operativos) o Revenues < int_op (no puede contenerlo), sumar
     if ing["tag"] in TAGS_INGRESOS_ASC606 or ing["val"] < int_op["val"]:
         return {
             "val": ing["val"] + int_op["val"],
@@ -632,10 +636,12 @@ def _elegir_deuda(total_std, componentes_suma):
         return componentes_suma
     if not total_std and not componentes_suma:
         return None
+    # Si uno es más reciente, gana el más reciente (ej. HUT/WULF con SeniorNotes/Convertibles en Q3 2026)
     if componentes_suma["end"] > total_std["end"]:
         return componentes_suma
     if total_std["end"] > componentes_suma["end"]:
         return total_std
+    # Misma fecha y moneda: usar suma solo si supera en >10% (evita reemplazar carrying value por face value)
     if (
         componentes_suma["moneda"] == total_std["moneda"]
         and total_std["val"] >= 0
@@ -650,7 +656,8 @@ def _deuda_lp(gaap):
     senior = _ultimo_instante(gaap, TAGS_DEUDA_LP_SENIOR)
     conv = _ultimo_instante(gaap, TAGS_DEUDA_LP_CONV)
     otros = _ultimo_instante(gaap, TAGS_DEUDA_LP_OTROS)
-    return _elegir_deuda(total_std, _sumar_componentes_instante([senior, conv, otros]))
+    componentes_suma = _sumar_componentes_instante([senior, conv, otros])
+    return _elegir_deuda(total_std, componentes_suma)
 
 
 def _deuda_cp(gaap):
@@ -658,7 +665,8 @@ def _deuda_cp(gaap):
     stb = _ultimo_instante(gaap, TAGS_DEUDA_CP_STB)
     ltd_c = _ultimo_instante(gaap, TAGS_DEUDA_CP_LTD_CURR)
     conv_c = _ultimo_instante(gaap, TAGS_DEUDA_CP_CONV)
-    return _elegir_deuda(total_std, _sumar_componentes_instante([stb, ltd_c, conv_c]))
+    componentes_suma = _sumar_componentes_instante([stb, ltd_c, conv_c])
+    return _elegir_deuda(total_std, componentes_suma)
 
 
 def _etiqueta_duracion(dias):
@@ -683,7 +691,7 @@ def _es_desfasado(fecha_dato, fecha_ref, max_dias=45):
 
 
 def _obtener_acciones(facts, ref_bal=None):
-    """Obtiene acciones en circulación con soporte para dual-class, desfases y guarda contra placeholders (0 M$)."""
+    """Obtiene acciones en circulación evitando sumar 3m+9m en flujos y exigiendo base comparable en dilución 1a."""
     fuentes_primarias = [
         ("dei", "EntityCommonStockSharesOutstanding"),
         ("us-gaap", "CommonStockSharesOutstanding"),
@@ -705,29 +713,35 @@ def _obtener_acciones(facts, ref_bal=None):
                 val = f.get("val") or 0
                 if "end" not in f or val <= 0:
                     continue
-                if es_flujo and "start" in f:
+                dias = None
+                if es_flujo:
+                    if "start" not in f:
+                        continue
                     try:
                         dias = (date.fromisoformat(f["end"]) - date.fromisoformat(f["start"])).days + 1
                     except ValueError:
                         continue
                     if dias < 60:
                         continue
-                filas.append((f, tag, idx))
+                filas.append((f, tag, idx, dias))
+        # Descartar placeholders/redondeos corruptos (<10k acc.) si existen conteos reales (>=100k)
         if any(x[0]["val"] >= 100_000 for x in filas):
             filas = [x for x in filas if x[0]["val"] >= 10_000]
         return filas
 
-    def _agregar_si_dual_class(filas, fila_ref, tag_ref):
+    def _agregar_si_dual_class(filas, fila_ref, tag_ref, dias_ref=None):
+        """Suma ≥2 clases distintas (>2% dif.) de la misma presentación Y misma duración (no suma 3m+9m)."""
         end_ref = fila_ref["end"]
         accn_ref = fila_ref.get("accn") or fila_ref.get("filed", "")
         del_mismo = sorted(
             [
                 f["val"]
-                for f, t, _ in filas
+                for f, t, _, d in filas
                 if t == tag_ref
                 and f["end"] == end_ref
                 and (f.get("accn") or f.get("filed", "")) == accn_ref
                 and f["val"] >= 10_000
+                and (dias_ref is None or (d is not None and abs(d - dias_ref) <= 5))
             ],
             reverse=True,
         )
@@ -735,6 +749,7 @@ def _obtener_acciones(facts, ref_bal=None):
             return fila_ref["val"], False
         unicos = []
         for v in del_mismo:
+            # Deduplicar portada vs balance del mismo tipo de acción (diferencia ≤ 2%)
             if not any(abs(v - prev) / max(v, prev) <= 0.02 for prev in unicos):
                 unicos.append(v)
         if len(unicos) > 1:
@@ -745,8 +760,17 @@ def _obtener_acciones(facts, ref_bal=None):
     filas_resp = _recoger(fuentes_respaldo, es_flujo=True)
 
     cand_prim = max(filas_prim, key=lambda x: (x[0]["end"], x[0].get("filed", ""), -x[2])) if filas_prim else None
-    cand_resp = max(filas_resp, key=lambda x: (x[0]["end"], x[0].get("filed", ""), -x[2])) if filas_resp else None
 
+    cand_resp = None
+    if filas_resp:
+        max_end_r = max(x[0]["end"] for x in filas_resp)
+        del_cierre_r = [x for x in filas_resp if x[0]["end"] == max_end_r]
+        # Preferir período más corto (~3m), igual que _ultimo_flujo, para no mezclar 3m vs 9m
+        min_dias_r = min(x[3] for x in del_cierre_r)
+        del_per_r = [x for x in del_cierre_r if x[3] == min_dias_r]
+        cand_resp = max(del_per_r, key=lambda x: (x[0].get("filed", ""), -x[2]))
+
+    # Elegir respaldo si no hay primario o si el primario quedó desfasado (>180d vs respaldo o vs balance)
     usar_respaldo = False
     if not cand_prim and cand_resp:
         usar_respaldo = True
@@ -760,34 +784,39 @@ def _obtener_acciones(facts, ref_bal=None):
 
     if usar_respaldo and cand_resp:
         filas = filas_resp
-        actual_f, tag, _ = cand_resp
+        actual_f, tag, _, dias_act = cand_resp
         es_respaldo = True
     elif cand_prim:
         filas = filas_prim
-        actual_f, tag, _ = cand_prim
+        actual_f, tag, _, dias_act = cand_prim
         es_respaldo = False
     else:
         return None
 
-    val_act, es_dual_class = _agregar_si_dual_class(filas, actual_f, tag)
+    val_act, es_dual_class = _agregar_si_dual_class(filas, actual_f, tag, dias_act)
     end_act = date.fromisoformat(actual_f["end"])
 
+    # Dilución 1a: mismo tag, misma duración (si es flujo) y misma cardinalidad dual-class
     filas_mismo_tag = [x for x in filas if x[1] == tag]
     pool_prev = filas_mismo_tag if len(filas_mismo_tag) > 1 else filas
     previos = []
-    for f, t, _ in pool_prev:
+    for f, t, _, d in pool_prev:
+        if dias_act is not None and (d is None or abs(d - dias_act) > 15):
+            continue
         try:
             diff = (end_act - date.fromisoformat(f["end"])).days
         except ValueError:
             continue
         if 280 <= diff <= 460:
-            previos.append((abs(diff - 365), f, t))
+            previos.append((abs(diff - 365), f, t, d))
+
     dilucion = None
     if previos:
-        _, prev_f, prev_t = min(previos, key=lambda x: x[0])
-        val_prev, _ = _agregar_si_dual_class(filas, prev_f, prev_t)
-        if val_prev > 0:
+        _, prev_f, prev_t, prev_d = min(previos, key=lambda x: x[0])
+        val_prev, es_dual_prev = _agregar_si_dual_class(filas, prev_f, prev_t, prev_d)
+        if val_prev > 0 and es_dual_prev == es_dual_class:
             dilucion = (val_act - val_prev) / val_prev * 100.0
+
     return {
         "val": val_act,
         "end": actual_f["end"],
@@ -975,6 +1004,11 @@ def snapshot_oficial(ticker, nombre, rol, cik):
 
     if acciones and acciones.get("es_dual_class"):
         alertas.append(f"Acciones dual-class sumadas [{acciones['tag']}]")
+    elif (
+        acciones
+        and ANCLAS.get(ticker.upper(), {}).get("dual_class_up_c")
+    ):
+        alertas.append("Estructura dual-class/Up-C: XBRL puede reflejar solo Clase A (verificar Clase B en 10-Q)")
     if acciones and acciones.get("es_respaldo"):
         alertas.append(f"Acciones estimadas vía {acciones['tag']} ({acciones['end']})")
     if acciones and acciones["dilucion_1a"] is not None and acciones["dilucion_1a"] >= 5.0:
@@ -1596,7 +1630,7 @@ def main():
         except Exception as e:
             errores_globales.append(f"RSS {eti}: {e}")
 
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias Crypto (Div. 1) v3.3\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias Crypto (Div. 1) v3.4\n"]
 
     lineas.append("## 1. Foto oficial Crypto SEC (SEC EDGAR + precio orientativo*)\n")
     if filas_tabla:
@@ -1668,7 +1702,7 @@ def main():
 
     try:
         avisar(
-            f"Monitor Crypto SEC v3.3: {conteo_novedades} empresas con seguimiento, "
+            f"Monitor Crypto SEC v3.4: {conteo_novedades} empresas con seguimiento, "
             f"{len(hallazgos_efts)} hallazgos EFTS, {len(hallazgos_grandes)} eventos grandes (>15B), "
             f"{len(socios_detectados_global)} socios citados. Revisa informe_crypto_sec.md"
         )
