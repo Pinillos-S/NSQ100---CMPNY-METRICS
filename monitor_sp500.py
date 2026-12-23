@@ -38,7 +38,14 @@ ANCLAS = {
 }
 
 # Nivel 1 — CANDIDATAS (≥ 7,0): seguimiento completo
-CANDIDATAS = {}
+CANDIDATAS = {
+    "KRMN": {
+        "nombre": "Karman Holdings Inc.",
+        "nota": "7,0/10",
+        "gnews": '"Karman Holdings" OR "Karman Space" (contract OR defense OR backlog OR missile OR space OR acquisition OR 8-K)',
+        "rss": [],
+    },
+}
 
 # Nivel 2 — VIGILANCIA ALTA (6,0 – 6,5): seguimiento activo de catalizadores + Form 4 / 13D
 VIGILANCIA_ALTA = {}
@@ -1128,7 +1135,11 @@ def main():
         | set(VIGILANCIA_DEBIL.keys())
         | set(EVENTOS_GRANDES.keys())
     )
-    gnews_por_ticker = {t.upper(): cfg.get("gnews") for t, cfg in ANCLAS.items()}
+    gnews_por_ticker = {}
+    for grupo in (ANCLAS, CANDIDATAS, VIGILANCIA_ALTA):
+        for t, cfg in grupo.items():
+            if cfg.get("gnews"):
+                gnews_por_ticker[t.upper()] = cfg["gnews"]
 
     todas = []
     for t, cfg in ANCLAS.items():
@@ -1320,7 +1331,7 @@ def main():
 
         if nivel in ("candidata", "vig_alta") or (nivel == "ancla" and INCLUIR_GNEWS_ANCLAS):
             try:
-                q_custom = gnews_por_ticker.get(ticker) if nivel == "ancla" else None
+                q_custom = gnews_por_ticker.get(ticker) if nivel in ("ancla", "candidata", "vig_alta") else None
                 items = [n for n in noticias_gnews(q_custom or nombre, limite, ya_formateada=bool(q_custom)) if n["link"] not in vistos]
                 for n in items[:MAX_NOTICIAS]:
                     marca = " ⚠️ [posible no vinculante / estudio / preliminar]" if n["espec"] else ""
