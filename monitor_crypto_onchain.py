@@ -1066,7 +1066,7 @@ def main():
         seguidos.append((t.upper(), cfg, f"Candidata{nota}"))
     for t, cfg in VIGILANCIA_ALTA.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        seguidos.append((t.upper(), cfg, f"Vig. alta{nota}"))
+        seguidos.append((t.upper(), cfg, "⏳ Pendiente" if cfg.get("nota") == "pend. nota" else f"Vig. alta{nota}"))
     for t, cfg in VIGILANCIA_DEBIL.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
         seguidos.append((t.upper(), cfg, f"Vig. débil{nota}"))

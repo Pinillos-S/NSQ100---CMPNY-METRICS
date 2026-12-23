@@ -24,6 +24,8 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
+import portada
+
 # ─── CONFIGURACIÓN CRYPTO SEC (ANCLAS INFRAESTRUCTURA / CUSTODIA / STABLECOINS) ─
 ANCLAS = {
     "COIN": {
@@ -222,6 +224,7 @@ TAGS_FLUJO = {
     ],
     "capex": [
         "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets",
         "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
     ],
     "intereses": [
@@ -965,7 +968,8 @@ def snapshot_oficial(ticker, nombre, rol, cik):
     cob_txt = "s/d"
     if ebit and inter and (ebit["start"], ebit["end"]) == (inter["start"], inter["end"]):
         if inter["val"] >= 500_000:
-            cob_txt = f"{ebit['val'] / inter['val']:.1f}×"
+            ratio = ebit['val'] / inter['val']
+            cob_txt = ">500×" if ratio > 500 else "<-500×" if ratio < -500 else f"{ratio:.1f}×"
         elif inter["val"] > 0:
             cob_txt = "n/a (<0.5M)"
         else:
@@ -986,12 +990,25 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         deuda_tot = dcp["val"]
         deuda_nota = " (solo c/p)"
 
+    # "LongTermDebt" ya incluye la porción corriente: no sumarla dos veces
+    if dcp_ok and dlp_ok and deuda_tot is not None and dlp["tag"] == "LongTermDebt":
+        porcion = _ultimo_instante(
+            gaap, ["LongTermDebtCurrent", "CurrentPortionOfLongTermDebt", "CurrentPortionOfLongtermBorrowings"]
+        )
+        incluida = any(x in dcp["tag"] for x in ("DebtCurrent", "CurrentPortionOf"))
+        if porcion and porcion["end"] == dlp["end"] and incluida:
+            deuda_tot -= porcion["val"]
+
     if deuda_tot is not None and (caja_ok or uso_combo_liquidez):
         deuda_neta_txt = f"{(deuda_tot - liquidez_tot) / 1e6:,.0f} M${deuda_nota}"
     elif dlp and not dlp_ok:
         deuda_neta_txt = "s/d (deuda desfasada)"
     else:
         deuda_neta_txt = "s/d"
+
+    acciones, aviso_portada = portada.actualizar(acciones, cik, informes_recientes, _descargar_texto_sec)
+    if aviso_portada:
+        alertas.append(aviso_portada)
 
     precio = None
     moneda_px = ""
@@ -1507,7 +1524,7 @@ def main():
         todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Candidata{nota}", "candidata", cfg.get("rss", [])))
     for t, cfg in VIGILANCIA_ALTA.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. alta{nota}", "vig_alta", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], "⏳ Pendiente" if cfg.get("nota") == "pend. nota" else f"Vig. alta{nota}", "vig_alta", cfg.get("rss", [])))
     for t, cfg in VIGILANCIA_DEBIL.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
         todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. débil{nota}", "vig_debil", cfg.get("rss", [])))
