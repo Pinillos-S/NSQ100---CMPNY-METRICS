@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.2"
+VERSION = "1.3"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -819,8 +819,8 @@ def extraer_secciones_periodico(texto, es_10k=False):
 
 # ─── XBRL SUMMARY (US-GAAP + IFRS FALLBACK) ───────────────────────────────────
 TAGS_ING = [
-    "RevenueFromContractWithCustomerExcludingAssessedTax",
     "Revenues",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
     "SalesRevenueNet",
     "TotalRevenuesAndOtherIncome",
     "Revenue",
@@ -836,7 +836,14 @@ TAGS_CAPEX = [
     "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
 ]
 TAGS_SBC = ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"]
-TAGS_INT_EXP = ["InterestExpense", "InterestExpenseDebt", "FinanceCosts"]
+TAGS_INT_EXP = [
+    "InterestExpense",
+    "InterestExpenseDebt",
+    "InterestAndDebtExpense",
+    "InterestExpenseNonoperating",
+    "FinanceCosts",
+    "InterestExpenseBorrowings",
+]
 TAGS_CAJA = [
     "CashAndCashEquivalentsAtCarryingValue",
     "CashCashEquivalentsAndShortTermInvestments",
@@ -931,6 +938,55 @@ def _extraer_serie_flujo(gaap, tags, unidad="USD", n=4):
         prev = por_clave.get(k)
         if prev is None or filed >= prev[0]:
             por_clave[k] = (filed, form, val, tag, ini, fin, bucket(dias))
+    orden = sorted(por_clave.values(), key=lambda x: (x[5], x[6] == "12m", x[6] == "9m"), reverse=True)
+    return [{"start": v[4], "end": v[5], "dur": v[6], "form": v[1], "val": v[2], "tag": v[3]} for v in orden[:n]]
+
+
+def _extraer_serie_flujo_multi(
+    gaap, tags, unidad="USD", n=4, preferir_mayor=False, preferir_no_cero=False
+):
+    """Recolecta todos los tags candidatos sin detenerse en el primero, elige por (end, dur)
+    y permite preferir el mayor valor consolidado (ingresos) o no-cero (gastos financieros)."""
+    def bucket(d):
+        if d <= 110:
+            return "3m"
+        if d <= 200:
+            return "6m"
+        if d <= 295:
+            return "9m"
+        return "12m"
+
+    por_clave = {}
+    for tag in tags:
+        nodo = gaap.get(tag)
+        if not nodo:
+            continue
+        for item in (nodo.get("units") or {}).get(unidad, []):
+            ini, fin = item.get("start"), item.get("end")
+            val = _a_float(item.get("val"))
+            if not ini or not fin or val is None:
+                continue
+            d1, d2 = parsear_fecha_iso(ini), parsear_fecha_iso(fin)
+            if not d1 or not d2:
+                continue
+            dias = (d2 - d1).days
+            if dias < 70 or dias > 380:
+                continue
+            b = bucket(dias)
+            k = (fin, b)
+            filed = item.get("filed") or ""
+            form = item.get("form") or ""
+            cand = (filed, form, val, tag, ini, fin, b)
+            prev = por_clave.get(k)
+            if prev is None:
+                por_clave[k] = cand
+            elif preferir_mayor and abs(val) > abs(prev[2]) * 1.01:
+                por_clave[k] = cand
+            elif preferir_no_cero and prev[2] == 0 and val != 0:
+                por_clave[k] = cand
+            elif filed > prev[0] and not (preferir_no_cero and val == 0 and prev[2] != 0):
+                por_clave[k] = cand
+
     orden = sorted(por_clave.values(), key=lambda x: (x[5], x[6] == "12m", x[6] == "9m"), reverse=True)
     return [{"start": v[4], "end": v[5], "dur": v[6], "form": v[1], "val": v[2], "tag": v[3]} for v in orden[:n]]
 
@@ -1385,10 +1441,23 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
         val_txt = f"{d['val'] / 1e6:,.2f}M acc." if "Acciones" in nombre else fmt_usd(d["val"])
         lineas.append(f"| {nombre} | {val_txt} | {d['end']} | {d['form']} | `{d['tag']}` |")
 
-    # Nota de deuda neta rápida
+    # Nota de deuda neta rápida (v1.3: no mezclar fechas distintas)
+    def _d_ok(d):
+        if not d:
+            return False
+        if not ref_bal_end:
+            return True
+        d1, d2 = parsear_fecha_iso(d["end"]), parsear_fecha_iso(ref_bal_end)
+        return bool(d1 and d2 and abs((d2 - d1).days) <= 45)
+
     if caja and (d_lp_eleg or d_cp_eleg):
-        deuda_tot = (d_lp_eleg["val"] if d_lp_eleg else 0.0) + (d_cp_eleg["val"] if d_cp_eleg else 0.0)
-        lineas.append(f"\n_Nota rápida XBRL: Deuda bruta (sin leases) = **{fmt_usd(deuda_tot)}** · Caja libre = **{fmt_usd(caja['val'])}** · Deuda neta = **{fmt_usd(deuda_tot - caja['val'])}** (verificar notas de deuda post-cierre)._")
+        lp_ok = d_lp_eleg if _d_ok(d_lp_eleg) else None
+        cp_ok = d_cp_eleg if _d_ok(d_cp_eleg) else None
+        if lp_ok or cp_ok:
+            deuda_tot = (lp_ok["val"] if lp_ok else 0.0) + (cp_ok["val"] if cp_ok else 0.0)
+            lineas.append(f"\n_Nota rápida XBRL: Deuda bruta (sin leases) = **{fmt_usd(deuda_tot)}** · Caja libre = **{fmt_usd(caja['val'])}** · Deuda neta = **{fmt_usd(deuda_tot - caja['val'])}** (verificar notas de deuda post-cierre)._")
+        if (d_lp_eleg and not lp_ok) or (d_cp_eleg and not cp_ok):
+            lineas.append(f"\n_Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fecha de balance ({ref_bal_end}); no se ha sumado automáticamente._")
 
     # Flujos (últimos 4 cortes)
     lineas.append("\n#### Cuenta de resultados y flujos (últimos cortes XBRL)\n")
@@ -1408,6 +1477,10 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
     ]:
         if nombre.startswith("CapEx"):
             serie, avisos_capex = _resolver_series_capex(gaap, n=4)
+        elif nombre == "Ingresos":
+            serie = _extraer_serie_flujo_multi(gaap, tags, n=4, preferir_mayor=True)
+        elif nombre.startswith("Gasto financiero"):
+            serie = _extraer_serie_flujo_multi(gaap, tags, n=4, preferir_no_cero=True)
         else:
             serie = _extraer_serie_flujo(gaap, tags, n=4)
         for d in serie:
@@ -1452,7 +1525,7 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
                 break
 
     if notas:
-        lineas.append("\n**Notas de auditoría XBRL (v1.2):**")
+        lineas.append("\n**Notas de auditoría XBRL (v1.3):**")
         lineas.extend(f"- {n}" for n in notas)
     if lineas_hw:
         lineas.append("\n**Líneas hardware/GPUs detectadas en el informe:**")
@@ -1560,8 +1633,19 @@ def parsear_form4_xml(xml_bytes, fecha_filing=""):
         return res
 
     texto_completo = xml_bytes.decode("utf-8", errors="replace")
-    if re.search(r"10b5[- ]1", texto_completo, re.I):
+    aff = (root.findtext(".//aff10b5One") or "").strip().lower()
+    if aff in ("1", "true"):
         res["es_10b51"] = True
+    elif aff in ("0", "false"):
+        res["es_10b51"] = False
+    else:
+        res["es_10b51"] = bool(
+            re.search(
+                r"(?<!not\s)(?<!no\s)pursuant\s+to\s+(?:a\s+)?(?:rule\s+)?10b5[- ]1",
+                texto_completo,
+                re.I,
+            )
+        )
 
     owner_n = root.find(".//reportingOwnerId/rptOwnerName")
     if owner_n is not None and owner_n.text:
@@ -1996,12 +2080,19 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
     # Sección 5: Form 4 (Insiders)
     out.append("## 5. Insiders — Form 4 (últimos 180 días)\n")
     if txs_f4:
-        compras = [t for t in txs_f4 if t["code"] == "P"]
-        ventas = [t for t in txs_f4 if t["code"] == "S"]
+        txs_ventana, txs_tardias = [], []
+        for t in txs_f4:
+            d_tx = parsear_fecha_iso(t.get("tx_date"))
+            if d_tx is None or d_tx >= limite_f4:
+                txs_ventana.append(t)
+            else:
+                txs_tardias.append(t)
+        compras = [t for t in txs_ventana if t["code"] == "P"]
+        ventas = [t for t in txs_ventana if t["code"] == "S"]
         imp_p = sum(t["valor"] or 0 for t in compras)
         imp_s = sum(t["valor"] or 0 for t in ventas)
-        n_f = sum(1 for t in txs_f4 if t["code"] == "F")
-        n_g = sum(1 for t in txs_f4 if t["code"] == "G")
+        n_f = sum(1 for t in txs_ventana if t["code"] == "F")
+        n_g = sum(1 for t in txs_ventana if t["code"] == "G")
         out.append(
             f"- **Resumen:** {len(compras)} compras abiertas (**{fmt_usd(imp_p)}**) · "
             f"{len(ventas)} ventas abiertas (**{fmt_usd(imp_s)}**) · "
@@ -2010,13 +2101,18 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         )
         out.append("\n| Filing | Fecha tx | Insider | Rol | Tipo | Acciones | Precio | Valor | Post-tx | 10b5-1 |")
         out.append("|---|---|---|---|---|---:|---:|---:|---:|---|")
-        for t in sorted(txs_f4, key=lambda x: x["tx_date"], reverse=True)[:45]:
+        for t in sorted(txs_ventana, key=lambda x: x["tx_date"], reverse=True)[:45]:
             et_cod = f"{t['code']} ({_CODIGOS_F4.get(t['code'], '')})"
             sh_txt = f"{t['shares']:,.0f}" if t["shares"] is not None else "s/d"
             post_txt = f"{t['post']:,.0f}" if t["post"] is not None else "s/d"
             out.append(
                 f"| {t['filing_date']} | {t['tx_date']} | {limpiar_celda(t['owner'])} | {limpiar_celda(t['rol'])} | "
                 f"{et_cod} | {sh_txt} | {fmt_px(t['price'])} | {fmt_usd(t['valor'])} | {post_txt} | {'Sí' if t['es_10b51'] else 'No'} |"
+            )
+        if txs_tardias:
+            out.append(
+                f"\n_Nota Form 4: {len(txs_tardias)} transacciones reportadas en los últimos 180d "
+                "tienen fecha de ejecución (`tx_date`) anterior a la ventana y se excluyen del neto._"
             )
     else:
         out.append(f"_Sin transacciones no derivadas en los {len(f4_list)} Form 4 revisados._")
