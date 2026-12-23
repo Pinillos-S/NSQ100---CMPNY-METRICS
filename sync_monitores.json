@@ -1,0 +1,437 @@
+{
+  "generado": "2026-12-23",
+  "verticales": {
+    "SP500": {
+      "ANCLAS": [
+        {
+          "ticker": "LMT",
+          "nombre": "Lockheed Martin",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "RTX",
+          "nombre": "RTX Corp.",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "GE",
+          "nombre": "GE Aerospace",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "GEV",
+          "nombre": "GE Vernova",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "ETN",
+          "nombre": "Eaton",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "NEE",
+          "nombre": "NextEra Energy",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "XOM",
+          "nombre": "Exxon Mobil",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "LLY",
+          "nombre": "Eli Lilly",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        }
+      ],
+      "CANDIDATAS": [
+        {
+          "ticker": "KRMN",
+          "nombre": "Karman Holdings Inc.",
+          "cik_o_slug": "0002040127",
+          "nota": "7,0/10",
+          "nota_num": 7.0,
+          "rol": "ASOCIADA"
+        }
+      ],
+      "VIGILANCIA_ALTA": [],
+      "VIGILANCIA_DEBIL": [],
+      "PENDIENTE": [
+        {
+          "ticker": "ONDAS",
+          "nombre": "Ondas (cola S&P 500)",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "COLA"
+        },
+        {
+          "ticker": "AZAD",
+          "nombre": "Azad Engineering (cola S&P 500)",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "COLA"
+        },
+        {
+          "ticker": "PEPTIDREAM",
+          "nombre": "PeptiDream (cola S&P 500)",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "COLA"
+        }
+      ],
+      "DESCARTADAS": [
+        {
+          "ticker": "FHTX",
+          "nombre": "Foghorn Therapeutics",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ASOCIADA"
+        }
+      ]
+    },
+    "NASDAQ100": {
+      "ANCLAS": [
+        {
+          "ticker": "NVDA",
+          "nombre": "Nvidia",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "MSFT",
+          "nombre": "Microsoft",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "AMZN",
+          "nombre": "Amazon",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "AVGO",
+          "nombre": "Broadcom",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "MU",
+          "nombre": "Micron",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        }
+      ],
+      "CANDIDATAS": [],
+      "VIGILANCIA_ALTA": [
+        {
+          "ticker": "XE",
+          "nombre": "X-Energy",
+          "cik_o_slug": "",
+          "nota": "6,5/10",
+          "nota_num": 6.5,
+          "rol": "ASOCIADA"
+        },
+        {
+          "ticker": "WOLF",
+          "nombre": "Wolfspeed",
+          "cik_o_slug": "",
+          "nota": "6,0/10",
+          "nota_num": 6.0,
+          "rol": "ASOCIADA"
+        }
+      ],
+      "VIGILANCIA_DEBIL": [
+        {
+          "ticker": "ELVA",
+          "nombre": "Electrovaya",
+          "cik_o_slug": "",
+          "nota": "4,0/10",
+          "nota_num": 4.0,
+          "rol": "ASOCIADA"
+        }
+      ],
+      "PENDIENTE": [],
+      "DESCARTADAS": [
+        {
+          "ticker": "BXDC",
+          "nombre": "Blackstone Digital Infrastructure Trust",
+          "cik_o_slug": "",
+          "nota": "6,5/10",
+          "nota_num": 6.5,
+          "rol": "ASOCIADA"
+        },
+        {
+          "ticker": "CLNE",
+          "nombre": "Clean Energy Fuels",
+          "cik_o_slug": "",
+          "nota": "1,0/10",
+          "nota_num": 1.0,
+          "rol": "ASOCIADA"
+        },
+        {
+          "ticker": "TZIC",
+          "nombre": "Trinzic",
+          "cik_o_slug": "",
+          "nota": "0,0/10",
+          "nota_num": 0.0,
+          "rol": "ASOCIADA"
+        }
+      ]
+    },
+    "CRYPTO_SEC": {
+      "ANCLAS": [
+        {
+          "ticker": "COIN",
+          "nombre": "Coinbase Global",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "CRCL",
+          "nombre": "Circle Internet Group",
+          "cik_o_slug": "0001876042",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "GLXY",
+          "nombre": "Galaxy Digital",
+          "cik_o_slug": "0001859392",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        }
+      ],
+      "CANDIDATAS": [],
+      "VIGILANCIA_ALTA": [],
+      "VIGILANCIA_DEBIL": [
+        {
+          "ticker": "WULF",
+          "nombre": "TeraWulf Inc.",
+          "cik_o_slug": "0001083301",
+          "nota": "5,5/10",
+          "nota_num": 5.5,
+          "rol": "DIRECTA"
+        },
+        {
+          "ticker": "IREN",
+          "nombre": "IREN Ltd",
+          "cik_o_slug": "0001878848",
+          "nota": "5,5/10",
+          "nota_num": 5.5,
+          "rol": "DIRECTA"
+        }
+      ],
+      "PENDIENTE": [
+        {
+          "ticker": "HUT",
+          "nombre": "Hut 8 Corp.",
+          "cik_o_slug": "0001964789",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "DIRECTA"
+        },
+        {
+          "ticker": "RIOT",
+          "nombre": "Riot Platforms Inc.",
+          "cik_o_slug": "0001167419",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "DIRECTA"
+        }
+      ],
+      "DESCARTADAS": [
+        {
+          "ticker": "AVAT",
+          "nombre": "AVAT",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "RUIDO"
+        },
+        {
+          "ticker": "FWDI",
+          "nombre": "FWDI",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "RUIDO"
+        },
+        {
+          "ticker": "CABR",
+          "nombre": "CABR",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "RUIDO"
+        },
+        {
+          "ticker": "LGHL",
+          "nombre": "LGHL",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "RUIDO"
+        }
+      ]
+    },
+    "CRYPTO_ONCHAIN": {
+      "ANCLAS": [],
+      "CANDIDATAS": [
+        {
+          "ticker": "SKY",
+          "nombre": "Sky Protocol (ex-MakerDAO)",
+          "cik_o_slug": "sky",
+          "nota": "7,0/10",
+          "nota_num": 7.0,
+          "rol": "ANCLA"
+        }
+      ],
+      "VIGILANCIA_ALTA": [],
+      "VIGILANCIA_DEBIL": [
+        {
+          "ticker": "AERO",
+          "nombre": "Aero (ex-Aerodrome + Velodrome)",
+          "cik_o_slug": "aero",
+          "nota": "4,5/10",
+          "nota_num": 4.5,
+          "rol": "DIRECTA"
+        },
+        {
+          "ticker": "RUNE",
+          "nombre": "THORChain",
+          "cik_o_slug": "thorchain",
+          "nota": "4,5/10",
+          "nota_num": 4.5,
+          "rol": "DIRECTA"
+        }
+      ],
+      "PENDIENTE": [
+        {
+          "ticker": "AAVE",
+          "nombre": "Aave",
+          "cik_o_slug": "aave",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "HYPE",
+          "nombre": "Hyperliquid",
+          "cik_o_slug": "hyperliquid",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "UNI",
+          "nombre": "Uniswap",
+          "cik_o_slug": "uniswap",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "ANCLA"
+        },
+        {
+          "ticker": "PENDLE",
+          "nombre": "Pendle",
+          "cik_o_slug": "pendle",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "DIRECTA"
+        },
+        {
+          "ticker": "ENA",
+          "nombre": "Ethena",
+          "cik_o_slug": "ethena",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "DIRECTA"
+        },
+        {
+          "ticker": "JTO",
+          "nombre": "Jito",
+          "cik_o_slug": "jito",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "DIRECTA"
+        },
+        {
+          "ticker": "MORPHO",
+          "nombre": "Morpho",
+          "cik_o_slug": "morpho",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "DIRECTA"
+        },
+        {
+          "ticker": "RAY",
+          "nombre": "Raydium",
+          "cik_o_slug": "raydium",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "DIRECTA"
+        }
+      ],
+      "DESCARTADAS": [
+        {
+          "ticker": "CARDS",
+          "nombre": "Collector Crypt",
+          "cik_o_slug": "collector-crypt",
+          "nota": "2,5/10",
+          "nota_num": 2.5,
+          "rol": "RADAR"
+        },
+        {
+          "ticker": "CAP",
+          "nombre": "CAP (radar preliminar)",
+          "cik_o_slug": "",
+          "nota": "pend. nota",
+          "nota_num": null,
+          "rol": "RADAR"
+        }
+      ]
+    }
+  }
+}
