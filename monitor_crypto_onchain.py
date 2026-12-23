@@ -1,17 +1,15 @@
-"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.1).
+"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.2).
 Solo usa la librería estándar (Python 3.12). Coste 0 en GitHub Actions.
 Fuentes públicas sin API key: DeFiLlama, CoinGecko Free, Coinbase Exchange,
 Binance Market Data (data-api.binance.vision), Snapshot GraphQL, GitHub REST y GNews filtrado.
 
-Cambios v1.1 (2026-12-23):
-- cargar_defillama(): mapa slug→parentProtocol desde /protocols y agregación automática por parentProtocol
-  en TVL, Fees, Revenue y Holders Revenue (conservando metadatos del submódulo dominante y evitando doble conteo).
-- AERO: migrado al slug unificado `aero` (fusión Aerodrome + Velodrome del 21-oct-2026) con fallback a slugs legacy
-  y verificación dinámica si DeFiLlama publica un gecko_id actualizado.
-- Radar Pre-Listado: ampliado de 55 a 180 candidatos, agregando métricas canónicas por gecko_id y consultando
-  CoinGecko en 2 lotes (tam_bloque=100).
-- evaluar_overhang(): alerta explícita de migración / overhang extremo (<15% circulante: 🔴⚠️).
-- Radar prensa listados: consultas ampliadas con `when:{DIAS}d`, escaneo sobre título + descripción y filtro de ruido v1.1.
+Cambios v1.2 (2026-12-23):
+- cargar_defillama() y resolver_llama(): guardado de `k_can` por entrada y soporte `llama_sumar=True`
+  para sumar protocolos fusionados cuyos submódulos aún tengan `parentProtocol` separado en DeFiLlama
+  (sin doble conteo si ya comparten `k_can`).
+- AERO: añadidos slugs `aero-dex` y familia `velodrome*`, activado `llama_sumar=True` y `gecko_ids_alt`
+  (`aero`, `aero-finance`) para rescatar TVL, Fees, Revenue, Holders Revenue y circulante post-fusión.
+- Alerta transparente en Sección 4 cuando se agregan múltiples `parentProtocol` en DeFiLlama.
 """
 import gzip
 import json
@@ -91,8 +89,13 @@ VIGILANCIA_ALTA = {
     "AERO": {
         "nombre": "Aero (ex-Aerodrome + Velodrome)",
         "nota": "pend. nota",
-        "llama_keys": ["aero", "aerodrome", "aerodrome-slipstream", "aerodrome-v1"],
+        "llama_keys": [
+            "aero", "aero-dex", "aerodrome", "aerodrome-slipstream", "aerodrome-v1",
+            "velodrome", "velodrome-slipstream", "velodrome-v2", "velodrome-v1",
+        ],
+        "llama_sumar": True,
         "gecko_id": "aerodrome-finance",
+        "gecko_ids_alt": ["aero", "aero-finance"],
         "snapshot": "",
         "github": "aerodrome-finance/contracts",
     },
@@ -428,6 +431,7 @@ def cargar_defillama(errores):
                 if k not in prot_idx:
                     prot_idx[k] = {
                         "key": k,
+                        "k_can": k_can,
                         "canonica": (k == k_can),
                         "nombre": k_can.upper() if (k == k_can and es_grupo and nombre.lower().startswith(k_can + " ")) else nombre,
                         "symbol": sym,
@@ -496,6 +500,7 @@ def cargar_defillama(errores):
                 for k in ({k_can, slug} - {""}):
                     if k not in res:
                         res[k] = {
+                            "k_can": k_can,
                             "canonica": (k == k_can),
                             "nombre": nombre,
                             "category": cat,
@@ -537,7 +542,44 @@ def _elegir_entrada_llama(llama_keys, idx, campo_val):
     return primera if primera is not None else (None, None)
 
 
-def resolver_llama(llama_keys, prot_idx, fees_idx, rev_idx, hrev_idx):
+def _sumar_entradas_llama_distintas(llama_keys, idx, campos_sum):
+    """Suma entradas de DeFiLlama deduplicando por parentProtocol (`k_can`) para evitar doble conteo."""
+    elegidas = {}
+    for k in llama_keys:
+        kl = k.lower()
+        if kl not in idx:
+            continue
+        ent = idx[kl]
+        kc = ent.get("k_can") or kl
+        # Preferir siempre la entrada canónica del grupo si existe en idx
+        if kc in idx:
+            ent_use = idx[kc]
+        else:
+            ent_use = ent
+        if kc not in elegidas:
+            elegidas[kc] = ent_use
+    if not elegidas:
+        return [], None
+    claves = list(elegidas.keys())
+    comb = {c: 0.0 for c in campos_sum}
+    mejor_ent = None
+    mejor_val = -1.0
+    campo_ref = campos_sum[0]
+    for ent in elegidas.values():
+        for c in campos_sum:
+            comb[c] += _a_float(ent.get(c))
+        v = _a_float(ent.get(campo_ref))
+        if v > mejor_val:
+            mejor_val = v
+            mejor_ent = ent
+    if mejor_ent:
+        for meta in ("mcap_llama", "gecko_id", "category"):
+            if meta in mejor_ent:
+                comb[meta] = mejor_ent.get(meta)
+    return claves, comb
+
+
+def resolver_llama(llama_keys, prot_idx, fees_idx, rev_idx, hrev_idx, sumar_distintos=False):
     out = {
         "tvl": None,
         "fees_24h": None,
@@ -548,7 +590,37 @@ def resolver_llama(llama_keys, prot_idx, fees_idx, rev_idx, hrev_idx):
         "gecko_llama": "",
         "category": "",
         "key_tvl": "",
+        "padres_sumados": [],
     }
+    if sumar_distintos:
+        claves_p, ent_p = _sumar_entradas_llama_distintas(llama_keys, prot_idx, ["tvl"])
+        if ent_p:
+            out["tvl"] = ent_p["tvl"]
+            out["mcap_llama"] = ent_p.get("mcap_llama")
+            out["gecko_llama"] = ent_p.get("gecko_id") or ""
+            out["category"] = ent_p.get("category") or ""
+            out["key_tvl"] = "+".join(claves_p)
+            out["padres_sumados"] = claves_p
+
+        claves_f, ent_f = _sumar_entradas_llama_distintas(llama_keys, fees_idx, ["fees_30d", "fees_24h"])
+        if ent_f:
+            out["fees_24h"] = ent_f["fees_24h"]
+            out["fees_30d"] = ent_f["fees_30d"]
+            if not out["category"]:
+                out["category"] = ent_f.get("category") or ""
+            if len(claves_f) > len(out["padres_sumados"]):
+                out["padres_sumados"] = claves_f
+
+        _, ent_r = _sumar_entradas_llama_distintas(llama_keys, rev_idx, ["rev_30d"])
+        if ent_r:
+            out["rev_30d"] = ent_r["rev_30d"]
+
+        _, ent_h = _sumar_entradas_llama_distintas(llama_keys, hrev_idx, ["hrev_30d"])
+        if ent_h:
+            out["hrev_30d"] = ent_h["hrev_30d"]
+
+        return out
+
     k_p, ent_p = _elegir_entrada_llama(llama_keys, prot_idx, "tvl")
     if ent_p:
         out["tvl"] = ent_p["tvl"]
@@ -918,10 +990,20 @@ def main():
     gecko_ids_consulta = set()
     llama_por_ticker = {}
     for ticker, cfg, _ in seguidos:
-        ll = resolver_llama(cfg["llama_keys"], prot_idx, fees_idx, rev_idx, hrev_idx)
+        ll = resolver_llama(
+            cfg["llama_keys"],
+            prot_idx,
+            fees_idx,
+            rev_idx,
+            hrev_idx,
+            sumar_distintos=bool(cfg.get("llama_sumar")),
+        )
         llama_por_ticker[ticker] = ll
         if cfg.get("gecko_id"):
             gecko_ids_consulta.add(cfg["gecko_id"].strip().lower())
+        for gid_alt in cfg.get("gecko_ids_alt", []):
+            if gid_alt:
+                gecko_ids_consulta.add(gid_alt.strip().lower())
         if ll.get("gecko_llama"):
             gecko_ids_consulta.add(ll["gecko_llama"].strip().lower())
 
@@ -949,14 +1031,26 @@ def main():
         mkt = cg.get(gid_cfg, {})
         nota_gecko_alt = ""
 
-        # Respaldo dinámico si DeFiLlama migró a un gecko_id más limpio (ej. tras fusión/rebrand)
-        if gid_ll and gid_ll != gid_cfg and gid_ll in cg:
-            mkt_ll = cg[gid_ll]
-            ov_cfg, _ = evaluar_overhang(mkt.get("mcap"), mkt.get("fdv"))
-            ov_ll, _ = evaluar_overhang(mkt_ll.get("mcap"), mkt_ll.get("fdv"))
-            if not mkt or ((ov_cfg is not None and ov_cfg < OVERHANG_EXTREMO_PCT) and (ov_ll or 0) > ov_cfg):
-                mkt = mkt_ll
-                nota_gecko_alt = f"CoinGecko vía DeFiLlama (`{gid_ll}`)"
+        # Respaldo dinámico si DeFiLlama o gecko_ids_alt aporta un gecko_id más limpio tras fusión/rebrand
+        cands_gid = []
+        if gid_ll and gid_ll != gid_cfg:
+            cands_gid.append((gid_ll, f"CoinGecko vía DeFiLlama (`{gid_ll}`)"))
+        for gid_alt in cfg.get("gecko_ids_alt", []):
+            g_clean = gid_alt.strip().lower()
+            if g_clean and g_clean != gid_cfg and g_clean != gid_ll:
+                cands_gid.append((g_clean, f"CoinGecko alternativo (`{g_clean}`)"))
+        for gid_cand, nota_cand in cands_gid:
+            if gid_cand not in cg:
+                continue
+            mkt_cand = cg[gid_cand]
+            ov_cur, _ = evaluar_overhang(mkt.get("mcap"), mkt.get("fdv"))
+            ov_cand, _ = evaluar_overhang(mkt_cand.get("mcap"), mkt_cand.get("fdv"))
+            if not mkt or (
+                (ov_cur is not None and ov_cur < OVERHANG_EXTREMO_PCT)
+                and (ov_cand is not None and ov_cand > ov_cur)
+            ):
+                mkt = mkt_cand
+                nota_gecko_alt = nota_cand
 
         px = mkt.get("price")
         mcap = mkt.get("mcap") or ll["mcap_llama"]
@@ -1005,6 +1099,8 @@ def main():
             alertas_tok.append(f"⚠️ Overhang alto (MCap/FDV {ratio_ov:.0f}%)")
         if nota_gecko_alt:
             alertas_tok.append(nota_gecko_alt)
+        if len(ll.get("padres_sumados", [])) > 1:
+            alertas_tok.append("DeFiLlama agregado (" + " + ".join(ll["padres_sumados"]) + ")")
         if (f30 and f30 > 500_000) and not (hr30 and hr30 > 0):
             alertas_tok.append("⚠️ Sin captura directa para holders (Holders Rev = 0)")
         if mcap and vol and (vol / mcap) < 0.01:
@@ -1108,7 +1204,7 @@ def main():
             errores.append(f"GNews {eti}: {e}")
 
     # ─── CONSTRUCCIÓN DEL INFORME MARKDOWN ────────────────────────────────────
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.1\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.2\n"]
 
     lineas.append("## 0. Termómetro Macro On-Chain (Liquidez Stablecoins)\n")
     if macro:
