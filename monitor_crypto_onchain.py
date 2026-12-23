@@ -117,6 +117,9 @@ VIGILANCIA_ALTA = {
     },
 }
 
+# Nivel 3 — VIGILANCIA DÉBIL (4,0–5,5 en Rúbrica Carril C)
+VIGILANCIA_DEBIL = {}
+
 # Nivel 3 — DESCARTADOS (tokens excluidos del radar automático pre-listado)
 DESCARTADOS_SIMBOLOS = {
     "USDT", "USDC", "DAI", "USDS", "USDE", "FDUSD", "PYUSD", "TUSD", "FRAX",
@@ -945,8 +948,85 @@ def avisar(texto):
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", datos, timeout=30)
 
 
+SYNC_FILE = Path("sync_monitores.json")
+
+
+def sincronizar_desde_json(vertical="CRYPTO_ONCHAIN"):
+    """Sincroniza niveles On-Chain desde sync_monitores.json preservando slugs DeFiLlama/CoinGecko."""
+    if not SYNC_FILE.exists():
+        return None
+    try:
+        data = json.loads(SYNC_FILE.read_text(encoding="utf-8"))
+        v = data.get("verticales", {}).get(vertical)
+        if not v:
+            return None
+    except Exception as e:
+        print(f"Aviso sync_monitores.json ({vertical}): {e}")
+        return None
+
+    meta = {}
+    for grupo in (ANCLAS, CANDIDATAS, VIGILANCIA_ALTA, VIGILANCIA_DEBIL):
+        for t, cfg in grupo.items():
+            meta[t.upper()] = dict(cfg)
+
+    def _construir_cfg(item):
+        t = item["ticker"].upper()
+        base = dict(meta.get(t, {}))
+        slug = (item.get("cik_o_slug") or "").strip().lower()
+        base["nombre"] = item.get("nombre") or base.get("nombre") or t
+        if item.get("nota"):
+            base["nota"] = item["nota"]
+        if not base.get("llama_keys"):
+            base["llama_keys"] = [slug] if slug else [t.lower()]
+        if not base.get("gecko_id"):
+            base["gecko_id"] = slug or t.lower()
+        base.setdefault("snapshot", "")
+        base.setdefault("github", "")
+        return base
+
+    nuevas_anclas = {}
+    CANDIDATAS.clear()
+    VIGILANCIA_ALTA.clear()
+    VIGILANCIA_DEBIL.clear()
+
+    for item in v.get("ANCLAS", []):
+        nuevas_anclas[item["ticker"].upper()] = _construir_cfg(item)
+
+    for item in v.get("CANDIDATAS", []):
+        CANDIDATAS[item["ticker"].upper()] = _construir_cfg(item)
+
+    for item in v.get("VIGILANCIA_ALTA", []):
+        VIGILANCIA_ALTA[item["ticker"].upper()] = _construir_cfg(item)
+
+    for item in v.get("VIGILANCIA_DEBIL", []):
+        VIGILANCIA_DEBIL[item["ticker"].upper()] = _construir_cfg(item)
+
+    for item in v.get("PENDIENTE", []):
+        t = item["ticker"].upper()
+        rol = (item.get("rol") or "").upper()
+        if rol == "ANCLA":
+            nuevas_anclas[t] = _construir_cfg(item)
+        elif rol in ("DIRECTA", "ASOCIADA") or t in meta:
+            VIGILANCIA_ALTA[t] = _construir_cfg(item)
+
+    if nuevas_anclas:
+        ANCLAS.clear()
+        ANCLAS.update(nuevas_anclas)
+
+    for item in v.get("DESCARTADAS", []):
+        t = item["ticker"].upper()
+        DESCARTADOS_SIMBOLOS.add(t)
+        ANCLAS.pop(t, None)
+        CANDIDATAS.pop(t, None)
+        VIGILANCIA_ALTA.pop(t, None)
+        VIGILANCIA_DEBIL.pop(t, None)
+
+    return data.get("generado")
+
+
 # ─── FLUJO PRINCIPAL ──────────────────────────────────────────────────────────
 def main():
+    sync_fecha = sincronizar_desde_json("CRYPTO_ONCHAIN")
     estado_raw = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     vistos = set(estado_raw.get("vistos", []))
     prev_cb = set(estado_raw.get("coinbase_spot", []))
@@ -985,6 +1065,9 @@ def main():
     for t, cfg in VIGILANCIA_ALTA.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
         seguidos.append((t.upper(), cfg, f"Vig. alta{nota}"))
+    for t, cfg in VIGILANCIA_DEBIL.items():
+        nota = f" {cfg['nota']}" if cfg.get("nota") else ""
+        seguidos.append((t.upper(), cfg, f"Vig. débil{nota}"))
 
     simbolos_seguidos = {t for t, _, _ in seguidos}
     gecko_ids_consulta = set()
@@ -1205,6 +1288,8 @@ def main():
 
     # ─── CONSTRUCCIÓN DEL INFORME MARKDOWN ────────────────────────────────────
     lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.2\n"]
+    if sync_fecha:
+        lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
     lineas.append("## 0. Termómetro Macro On-Chain (Liquidez Stablecoins)\n")
     if macro:
