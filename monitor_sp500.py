@@ -1,6 +1,16 @@
-"""Monitor oficial SEC EDGAR S&P 500 (v3.2) + descubrimiento EFTS + Carril B grandes (G) + niveles + IFRS.
+"""Monitor oficial SEC EDGAR S&P 500 (v3.3) + descubrimiento EFTS + Carril B grandes (G) + niveles + IFRS.
 Solo usa la librería estándar (Python 3.9+, probado en 3.12).
 Diseñado para correr en paralelo al monitor Nasdaq-100 con estado e informe propios.
+
+Cambios v3.3 (2026-12-23):
+- _deuda_lp() / _deuda_cp() / _elegir_deuda(): agregación segura de deuda l/p y c/p por componentes
+  (Senior Notes, Secured, Convertibles, Commercial Paper) sin doble conteo ni desfases.
+- _ingresos_totales(): prioriza Revenues y suma intereses operativos solo si no están incluidos.
+- _obtener_acciones(): añade ref_bal, filtro anti-placeholders, respaldo ~3m sin mezclar duraciones,
+  agregación dual-class y simetría en dilución 1a.
+- descubrir_efts(): filtra DESCARTADAS (8-K y 6-K) sin ITEMS_REAPARICION antes de consumir MAX_EFTS_POR_ANCLA.
+- noticias_gnews(): añade `when:{DIAS}d` automáticamente y amplía PATRON_RUIDO.
+- sincronizar_desde_json(): soporte opcional para EVENTOS_GRANDES y limpieza al descartar.
 """
 import gzip
 import json
@@ -112,25 +122,85 @@ TAGS_INSTANT = {
         "CashAndMarketableSecurities",
         "CashEquivalentsAndShortTermInvestments",
     ],
-    "deuda_lp": [
-        "LongTermDebtNoncurrent",
-        "LongTermDebt",
-        "LongTermDebtAndCapitalLeaseObligations",
-        "LongTermDebtAndFinanceLeaseObligations",
-        "NoncurrentBorrowings",
-        "LongtermBorrowings",
-    ],
 }
 
+# Deuda l/p agregada (total estándar vs componentes desglosados sin doble conteo)
+TAGS_DEUDA_LP_TOTAL = [
+    "LongTermDebtNoncurrent",
+    "LongTermDebt",
+    "LongTermDebtAndCapitalLeaseObligations",
+    "LongTermDebtAndFinanceLeaseObligations",
+    "LongTermDebtAndLeaseObligations",
+    "LongTermNotesAndLoans",
+    "NoncurrentBorrowings",
+    "LongtermBorrowings",
+]
+TAGS_DEUDA_LP_SENIOR = [
+    "SeniorNotes",
+    "SeniorLongTermNotes",
+    "SeniorSecuredNotes",
+    "SecuredDebt",
+    "SecuredLongTermDebt",
+    "UnsecuredLongTermDebt",
+    "NotesPayableNoncurrent",
+    "LongTermNotesPayable",
+    "NotesAndLoansPayableNoncurrent",
+]
+TAGS_DEUDA_LP_CONV = [
+    "ConvertibleDebtNoncurrent",
+    "ConvertibleLongTermNotesPayable",
+    "ConvertibleNotesPayable",
+    "ConvertibleDebt",
+]
+TAGS_DEUDA_LP_OTROS = [
+    "OtherLongTermDebtNoncurrent",
+    "OtherLongTermDebt",
+]
+
+# Deuda c/p agregada (total estándar vs componentes desglosados sin doble conteo)
+TAGS_DEUDA_CP_TOTAL = [
+    "DebtCurrent",
+    "CurrentBorrowings",
+    "ShortTermDebt",
+]
+TAGS_DEUDA_CP_STB = [
+    "ShortTermBorrowings",
+    "ShorttermBorrowings",
+    "NotesPayableCurrent",
+    "CommercialPaper",
+]
+TAGS_DEUDA_CP_LTD_CURR = [
+    "LongTermDebtCurrent",
+    "CurrentPortionOfLongTermDebt",
+    "CurrentPortionOfLongtermBorrowings",
+    "SeniorNotesCurrent",
+]
+TAGS_DEUDA_CP_CONV = [
+    "ConvertibleDebtCurrent",
+    "CurrentPortionOfConvertibleDebt",
+    "ConvertibleNotesPayableCurrent",
+]
+
+TAGS_INGRESOS_PRINCIPALES = [
+    "Revenues",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "SalesRevenueNet",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenue",
+    "RevenueFromContractsWithCustomers",
+]
+TAGS_INGRESOS_ASC606 = {
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "RevenueFromContractsWithCustomers",
+}
+TAGS_INGRESOS_INTERES_OP = [
+    "InterestAndDividendIncomeOperating",
+    "InterestAndFeeIncomeLoansAndLeases",
+    "InterestIncomeOperating",
+]
+
 TAGS_FLUJO = {
-    "ingresos": [
-        "RevenueFromContractWithCustomerExcludingAssessedTax",
-        "Revenues",
-        "SalesRevenueNet",
-        "RevenueFromContractWithCustomerIncludingAssessedTax",
-        "Revenue",
-        "RevenueFromContractsWithCustomers",
-    ],
     "ebit": ["OperatingIncomeLoss", "ProfitLossFromOperatingActivities"],
     "cfo": [
         "NetCashProvidedByUsedInOperatingActivities",
@@ -173,6 +243,7 @@ PATRON_RUIDO = re.compile(
     r"\b(motley fool|24/7 wall st|investorplace|zacks|tipranks|simply wall st|"
     r"marketbeat|insider monkey|gurufocus|defense world|americanbankingnews|"
     r"newsbreak|traders union|overclocking|"
+    r"kalkine|onebullex|aktiencheck|biggo|mlq\.ai|scanx\.trade|"
     r"rtx\s*[2345]\d{3}|geforce|ventus|graphics card|gpu|"
     r"eaton fire|eaton wash|eaton vance|"
     r"could be worth|price prediction|favorite stocks|top stocks|"
@@ -486,25 +557,88 @@ def _ultimo_flujo(gaap, etiquetas, preferir_no_cero=False):
     }
 
 
-def _deuda_cp(gaap):
-    d = _ultimo_instante(gaap, ["DebtCurrent", "CurrentBorrowings"])
-    if d:
-        return d
-    stb = _ultimo_instante(gaap, ["ShortTermBorrowings", "ShorttermBorrowings"])
-    ltd_c = _ultimo_instante(
-        gaap,
-        ["LongTermDebtCurrent", "CurrentPortionOfLongTermDebt", "CurrentPortionOfLongtermBorrowings"],
-    )
-    if stb and ltd_c and stb["end"] == ltd_c["end"] and stb["moneda"] == ltd_c["moneda"]:
+def _ingresos_totales(gaap):
+    """Prioriza Revenues total; suma InterestAndDividendIncomeOperating de forma segura (sin doble conteo)."""
+    ing = _ultimo_flujo(gaap, TAGS_INGRESOS_PRINCIPALES)
+    int_op = _ultimo_flujo(gaap, TAGS_INGRESOS_INTERES_OP)
+
+    if not ing:
+        return int_op
+    if not int_op or (int_op["val"] or 0) <= 0:
+        return ing
+
+    mismo_periodo = (ing["start"], ing["end"]) == (int_op["start"], int_op["end"]) and ing["moneda"] == int_op["moneda"]
+    if not mismo_periodo:
+        return ing
+
+    if ing["tag"] in TAGS_INGRESOS_ASC606 or ing["val"] < int_op["val"]:
         return {
-            "val": stb["val"] + ltd_c["val"],
-            "end": stb["end"],
-            "filed": max(stb["filed"], ltd_c["filed"]),
-            "tag": f"{stb['tag']}+{ltd_c['tag']}",
-            "moneda": stb["moneda"],
+            "val": ing["val"] + int_op["val"],
+            "start": ing["start"],
+            "end": ing["end"],
+            "dias": ing["dias"],
+            "filed": max(ing["filed"], int_op["filed"]),
+            "tag": f"{ing['tag']}+{int_op['tag']}",
+            "moneda": ing["moneda"],
         }
-    disponibles = [x for x in (stb, ltd_c) if x]
-    return max(disponibles, key=lambda x: x["end"]) if disponibles else None
+    return ing
+
+
+def _sumar_componentes_instante(componentes):
+    """Suma componentes de deuda que compartan la fecha de cierre más reciente y la misma moneda."""
+    validos = [c for c in componentes if c is not None]
+    if not validos:
+        return None
+    max_end = max(c["end"] for c in validos)
+    del_cierre = [c for c in validos if c["end"] == max_end]
+    moneda_ref = "USD" if any(c["moneda"] == "USD" for c in del_cierre) else del_cierre[0]["moneda"]
+    del_cierre = [c for c in del_cierre if c["moneda"] == moneda_ref]
+    return {
+        "val": sum(c["val"] for c in del_cierre),
+        "end": max_end,
+        "filed": max(c["filed"] for c in del_cierre),
+        "tag": "+".join(c["tag"] for c in del_cierre),
+        "moneda": moneda_ref,
+    }
+
+
+def _elegir_deuda(total_std, componentes_suma):
+    """Elige entre etiqueta total estándar y suma segura de componentes evitando desfases y doble conteo."""
+    if total_std and not componentes_suma:
+        return total_std
+    if componentes_suma and not total_std:
+        return componentes_suma
+    if not total_std and not componentes_suma:
+        return None
+    if componentes_suma["end"] > total_std["end"]:
+        return componentes_suma
+    if total_std["end"] > componentes_suma["end"]:
+        return total_std
+    if (
+        componentes_suma["moneda"] == total_std["moneda"]
+        and total_std["val"] >= 0
+        and componentes_suma["val"] > total_std["val"] * 1.10
+    ):
+        return componentes_suma
+    return total_std
+
+
+def _deuda_lp(gaap):
+    total_std = _ultimo_instante(gaap, TAGS_DEUDA_LP_TOTAL)
+    senior = _ultimo_instante(gaap, TAGS_DEUDA_LP_SENIOR)
+    conv = _ultimo_instante(gaap, TAGS_DEUDA_LP_CONV)
+    otros = _ultimo_instante(gaap, TAGS_DEUDA_LP_OTROS)
+    componentes_suma = _sumar_componentes_instante([senior, conv, otros])
+    return _elegir_deuda(total_std, componentes_suma)
+
+
+def _deuda_cp(gaap):
+    total_std = _ultimo_instante(gaap, TAGS_DEUDA_CP_TOTAL)
+    stb = _ultimo_instante(gaap, TAGS_DEUDA_CP_STB)
+    ltd_c = _ultimo_instante(gaap, TAGS_DEUDA_CP_LTD_CURR)
+    conv_c = _ultimo_instante(gaap, TAGS_DEUDA_CP_CONV)
+    componentes_suma = _sumar_componentes_instante([stb, ltd_c, conv_c])
+    return _elegir_deuda(total_std, componentes_suma)
 
 
 def _etiqueta_duracion(dias):
@@ -528,12 +662,15 @@ def _es_desfasado(fecha_dato, fecha_ref, max_dias=45):
         return False
 
 
-def _obtener_acciones(facts):
+def _obtener_acciones(facts, ref_bal=None):
+    """Obtiene acciones en circulación evitando sumar 3m+9m en flujos y exigiendo base comparable en dilución 1a."""
     fuentes_primarias = [
         ("dei", "EntityCommonStockSharesOutstanding"),
         ("us-gaap", "CommonStockSharesOutstanding"),
+        ("us-gaap", "CommonStockSharesIssued"),
         ("us-gaap", "SharesOutstanding"),
         ("ifrs-full", "NumberOfSharesIssued"),
+        ("ifrs-full", "NumberOfSharesOutstanding"),
     ]
     fuentes_respaldo = [
         ("us-gaap", "WeightedAverageNumberOfSharesOutstandingBasic"),
@@ -541,43 +678,119 @@ def _obtener_acciones(facts):
         ("ifrs-full", "WeightedAverageShares"),
     ]
 
-    def _recoger(lista_fuentes):
+    def _recoger(lista_fuentes, es_flujo=False):
         filas = []
         for idx, (tax, tag) in enumerate(lista_fuentes):
             for f in facts.get(tax, {}).get(tag, {}).get("units", {}).get("shares", []):
-                if "end" in f and f.get("val", 0) > 0:
-                    filas.append((f, tag, idx))
+                val = f.get("val") or 0
+                if "end" not in f or val <= 0:
+                    continue
+                dias = None
+                if es_flujo:
+                    if "start" not in f:
+                        continue
+                    try:
+                        dias = (date.fromisoformat(f["end"]) - date.fromisoformat(f["start"])).days + 1
+                    except ValueError:
+                        continue
+                    if dias < 60:
+                        continue
+                filas.append((f, tag, idx, dias))
+        if any(x[0]["val"] >= 100_000 for x in filas):
+            filas = [x for x in filas if x[0]["val"] >= 10_000]
         return filas
 
-    filas = _recoger(fuentes_primarias)
-    es_respaldo = False
-    if not filas:
-        filas = _recoger(fuentes_respaldo)
+    def _agregar_si_dual_class(filas, fila_ref, tag_ref, dias_ref=None):
+        """Suma ≥2 clases distintas (>2% dif.) de la misma presentación Y misma duración (no suma 3m+9m)."""
+        end_ref = fila_ref["end"]
+        accn_ref = fila_ref.get("accn") or fila_ref.get("filed", "")
+        del_mismo = sorted(
+            [
+                f["val"]
+                for f, t, _, d in filas
+                if t == tag_ref
+                and f["end"] == end_ref
+                and (f.get("accn") or f.get("filed", "")) == accn_ref
+                and f["val"] >= 10_000
+                and (dias_ref is None or (d is not None and abs(d - dias_ref) <= 5))
+            ],
+            reverse=True,
+        )
+        if len(del_mismo) <= 1:
+            return fila_ref["val"], False
+        unicos = []
+        for v in del_mismo:
+            if not any(abs(v - prev) / max(v, prev) <= 0.02 for prev in unicos):
+                unicos.append(v)
+        if len(unicos) > 1:
+            return sum(unicos), True
+        return unicos[0], False
+
+    filas_prim = _recoger(fuentes_primarias, es_flujo=False)
+    filas_resp = _recoger(fuentes_respaldo, es_flujo=True)
+
+    cand_prim = max(filas_prim, key=lambda x: (x[0]["end"], x[0].get("filed", ""), -x[2])) if filas_prim else None
+
+    cand_resp = None
+    if filas_resp:
+        max_end_r = max(x[0]["end"] for x in filas_resp)
+        del_cierre_r = [x for x in filas_resp if x[0]["end"] == max_end_r]
+        min_dias_r = min(x[3] for x in del_cierre_r)
+        del_per_r = [x for x in del_cierre_r if x[3] == min_dias_r]
+        cand_resp = max(del_per_r, key=lambda x: (x[0].get("filed", ""), -x[2]))
+
+    usar_respaldo = False
+    if not cand_prim and cand_resp:
+        usar_respaldo = True
+    elif cand_prim and cand_resp:
+        if _es_desfasado(cand_prim[0]["end"], cand_resp[0]["end"], max_dias=180):
+            usar_respaldo = True
+        elif ref_bal and _es_desfasado(cand_prim[0]["end"], ref_bal, max_dias=180) and not _es_desfasado(
+            cand_resp[0]["end"], ref_bal, max_dias=90
+        ):
+            usar_respaldo = True
+
+    if usar_respaldo and cand_resp:
+        filas = filas_resp
+        actual_f, tag, _, dias_act = cand_resp
         es_respaldo = True
-    if not filas:
+    elif cand_prim:
+        filas = filas_prim
+        actual_f, tag, _, dias_act = cand_prim
+        es_respaldo = False
+    else:
         return None
 
-    actual_f, tag, _ = max(filas, key=lambda x: (x[0]["end"], x[0].get("filed", ""), -x[2]))
+    val_act, es_dual_class = _agregar_si_dual_class(filas, actual_f, tag, dias_act)
     end_act = date.fromisoformat(actual_f["end"])
+
+    filas_mismo_tag = [x for x in filas if x[1] == tag]
+    pool_prev = filas_mismo_tag if len(filas_mismo_tag) > 1 else filas
     previos = []
-    for f, _, _ in filas:
+    for f, t, _, d in pool_prev:
+        if dias_act is not None and (d is None or abs(d - dias_act) > 15):
+            continue
         try:
             diff = (end_act - date.fromisoformat(f["end"])).days
         except ValueError:
             continue
         if 280 <= diff <= 460:
-            previos.append((abs(diff - 365), f))
+            previos.append((abs(diff - 365), f, t, d))
+
     dilucion = None
     if previos:
-        prev_f = min(previos, key=lambda x: x[0])[1]
-        if prev_f["val"] > 0:
-            dilucion = (actual_f["val"] - prev_f["val"]) / prev_f["val"] * 100.0
+        _, prev_f, prev_t, prev_d = min(previos, key=lambda x: x[0])
+        val_prev, es_dual_prev = _agregar_si_dual_class(filas, prev_f, prev_t, prev_d)
+        if val_prev > 0 and es_dual_prev == es_dual_class:
+            dilucion = (val_act - val_prev) / val_prev * 100.0
+
     return {
-        "val": actual_f["val"],
+        "val": val_act,
         "end": actual_f["end"],
         "tag": tag,
         "dilucion_1a": dilucion,
         "es_respaldo": es_respaldo,
+        "es_dual_class": es_dual_class,
     }
 
 
@@ -589,7 +802,7 @@ def _fmt_m(d):
 
 
 def clasificar_mcap(mcap_m):
-    if mcap_m is None:
+    if mcap_m is None or mcap_m <= 0:
         return "s/d"
     if mcap_m < 1_000:
         return "Micro/Small (<1B: vigilar liquidez/dilución)"
@@ -614,9 +827,10 @@ def estimar_mcap_rapida(ticker, cik):
         px, cur = precio_orientativo(ticker)
         hh = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
         acc_info = _obtener_acciones(hh.get("facts", {}))
-        if acc_info and cur == "USD":
+        if acc_info and acc_info["val"] > 0 and px > 0 and cur == "USD":
             mcap_m = px * acc_info["val"] / 1e6
-            return mcap_m, f"{mcap_m:,.0f} M$ ({clasificar_mcap(mcap_m)})"
+            if mcap_m >= 0.5:
+                return mcap_m, f"{mcap_m:,.0f} M$ ({clasificar_mcap(mcap_m)})"
     except Exception:
         pass
     return None, "s/d"
@@ -653,21 +867,25 @@ def _calcular_liquidez(inst, ref_bal):
     return liquidez_tot, caja_txt, False, caja_ok
 
 
-def snapshot_oficial(ticker, nombre, rol, cik):
+def snapshot_oficial(ticker, nombre, rol, cik, dual_class_up_c=False):
     h = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     facts = h.get("facts", {})
     gaap = _combinar_taxonomias(facts)
 
     inst = {k: _ultimo_instante(gaap, tags) for k, tags in TAGS_INSTANT.items()}
+    inst["deuda_lp"] = _deuda_lp(gaap)
     inst["deuda_cp"] = _deuda_cp(gaap)
+
     flujo = {
         k: _ultimo_flujo(gaap, tags, preferir_no_cero=(k == "intereses"))
         for k, tags in TAGS_FLUJO.items()
     }
-    acciones = _obtener_acciones(facts)
+    flujo["ingresos"] = _ingresos_totales(gaap)
 
     fechas_bal = [x["end"] for x in inst.values() if x]
     ref_bal = max(fechas_bal) if fechas_bal else None
+    acciones = _obtener_acciones(facts, ref_bal=ref_bal)
+
     alertas = []
     if not facts.get("us-gaap") and facts.get("ifrs-full"):
         alertas.append("XBRL IFRS (emisor extranjero)")
@@ -680,6 +898,10 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         if inst[clave] and _es_desfasado(inst[clave]["end"], ref_bal):
             alertas.append(f"{eti} desfasada ({inst[clave]['end']} vs {ref_bal}) [{inst[clave]['tag']}]")
 
+    for clave, eti in (("deuda_lp", "Deuda l/p"), ("deuda_cp", "Deuda c/p")):
+        if inst[clave] and "+" in inst[clave]["tag"]:
+            alertas.append(f"{eti} agregada [{inst[clave]['tag']}]")
+
     ing, ebit, cfo, capex, inter = (
         flujo["ingresos"],
         flujo["ebit"],
@@ -687,6 +909,9 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         flujo["capex"],
         flujo["intereses"],
     )
+    if ing and "+" in ing["tag"]:
+        alertas.append(f"Ingresos combinados [{ing['tag']}]")
+
     margen_ebit = "s/d"
     if ing and ebit and (ing["start"], ing["end"]) == (ebit["start"], ebit["end"]) and ing["val"] > 0:
         margen_ebit = f"{ebit['val'] / ing['val'] * 100:.1f}%"
@@ -733,13 +958,23 @@ def snapshot_oficial(ticker, nombre, rol, cik):
     mcap_m = None
     try:
         precio, moneda_px = precio_orientativo(ticker)
-        if acciones and moneda_px == "USD":
-            mcap_m = (precio * acciones["val"]) / 1e6
+        if precio is not None and precio > 0 and acciones and acciones["val"] > 0 and moneda_px == "USD":
+            mcap_cand = (precio * acciones["val"]) / 1e6
+            if mcap_cand >= 0.5:
+                mcap_m = mcap_cand
+            else:
+                alertas.append(
+                    f"Cap. XBRL anómala ({mcap_cand:.3f} M$, {acciones['val']:,.0f} acc. [{acciones['tag']}]) — posible dual-class/desfase"
+                )
     except Exception:
         alertas.append("Precio Yahoo no disponible")
 
+    if acciones and acciones.get("es_dual_class"):
+        alertas.append(f"Acciones dual-class sumadas [{acciones['tag']}]")
+    elif acciones and dual_class_up_c:
+        alertas.append("Estructura dual-class/Up-C: XBRL puede reflejar solo Clase A (verificar Clase B en 10-Q)")
     if acciones and acciones.get("es_respaldo"):
-        alertas.append(f"Acciones estimadas vía {acciones['tag']}")
+        alertas.append(f"Acciones estimadas vía {acciones['tag']} ({acciones['end']})")
     if acciones and acciones["dilucion_1a"] is not None and acciones["dilucion_1a"] >= 5.0:
         alertas.append(f"Dilución 1a alta (+{acciones['dilucion_1a']:.1f}%)")
     if mcap_m is not None and mcap_m < 1_000:
@@ -1008,6 +1243,11 @@ def descubrir_efts(frase_exacta, anchor_cik, cik_a_ticker, limite, vistos):
         ticker = cik_a_ticker.get(cik_emp, "")
         if ticker and PATRON_SUFIJO_EXCLUIDO.search(ticker):
             continue
+        # No consumir cupo MAX_EFTS_POR_ANCLA con emisoras descartadas sin ítem de reaparición material
+        es_desc = (ticker in DESCARTADAS_TICKERS) or (cik_emp in DESCARTADAS_CIKS)
+        if es_desc and form in ("8-K", "6-K") and not (items & ITEMS_REAPARICION):
+            vistos.add(clave)
+            continue
         vistos_local.add(adsh)
         display = (src.get("display_names") or [""])[0]
         doc = h.get("_id", "").split(":", 1)[1] if ":" in h.get("_id", "") else ""
@@ -1101,6 +1341,8 @@ def noticias_gnews(consulta, limite, ya_formateada=False):
         if ya_formateada
         else f'"{consulta}" (agreement OR supplier OR contract OR partnership OR investment OR offering OR 8-K)'
     )
+    if "when:" not in raw_q.lower():
+        raw_q = f"{raw_q} when:{DIAS}d"
     q = urllib.parse.quote(raw_q)
     url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
     xml = descargar(url, "Mozilla/5.0 (compatible; monitor-personal/1.0)", pausa=5.0, reintentos=3)
@@ -1177,6 +1419,13 @@ def sincronizar_desde_json(vertical):
         if t not in ANCLAS:
             VIGILANCIA_DEBIL[t] = _construir_cfg(item)
 
+    if "EVENTOS_GRANDES" in v:
+        EVENTOS_GRANDES.clear()
+        for item in v.get("EVENTOS_GRANDES", []):
+            t = item["ticker"].upper()
+            if t not in ANCLAS:
+                EVENTOS_GRANDES[t] = _construir_cfg(item)
+
     for item in v.get("PENDIENTE", []):
         t = item["ticker"].upper()
         rol = (item.get("rol") or "").upper()
@@ -1194,6 +1443,7 @@ def sincronizar_desde_json(vertical):
         CANDIDATAS.pop(t, None)
         VIGILANCIA_ALTA.pop(t, None)
         VIGILANCIA_DEBIL.pop(t, None)
+        EVENTOS_GRANDES.pop(t, None)
 
     return data.get("generado")
 
@@ -1222,19 +1472,19 @@ def main():
 
     todas = []
     for t, cfg in ANCLAS.items():
-        todas.append((t.upper(), cfg["nombre"], cfg["efts"], "Ancla S&P", "ancla", []))
+        todas.append((t.upper(), cfg["nombre"], cfg["efts"], "Ancla S&P", "ancla", [], bool(cfg.get("dual_class_up_c"))))
     for t, cfg in CANDIDATAS.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Candidata{nota}", "candidata", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Candidata{nota}", "candidata", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
     for t, cfg in VIGILANCIA_ALTA.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. alta{nota}", "vig_alta", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. alta{nota}", "vig_alta", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
     for t, cfg in VIGILANCIA_DEBIL.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. débil{nota}", "vig_debil", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Vig. débil{nota}", "vig_debil", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
     for t, cfg in EVENTOS_GRANDES.items():
         nota = f" {cfg['nota']}" if cfg.get("nota") else ""
-        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Grande{nota}", "grande", cfg.get("rss", [])))
+        todas.append((t.upper(), cfg["nombre"], cfg["nombre"], f"Grande{nota}", "grande", cfg.get("rss", []), bool(cfg.get("dual_class_up_c"))))
 
     filas_tabla = []
     secciones_emp = []
@@ -1254,7 +1504,7 @@ def main():
             etiquetas.append(f"`{s_t}` ({socios_detectados_global[s_t][1]})")
         return etiquetas
 
-    for ticker, nombre, efts_frase, rol_eti, nivel, rss_lista in todas:
+    for ticker, nombre, efts_frase, rol_eti, nivel, rss_lista, dual_class_up_c in todas:
         bloque = []
         cik = ciks.get(ticker)
         if cik is None:
@@ -1264,7 +1514,7 @@ def main():
 
         precio_actual = None
         try:
-            snap = snapshot_oficial(ticker, nombre, rol_eti, cik)
+            snap = snapshot_oficial(ticker, nombre, rol_eti, cik, dual_class_up_c=dual_class_up_c)
             precio_actual = snap.get("precio")
             filas_tabla.append(snap)
             if snap["alertas"]:
@@ -1337,7 +1587,7 @@ def main():
                 for h in hits:
                     items_hit = set(h["items"])
                     es_descartada = (h["ticker"] in DESCARTADAS_TICKERS) or (h["cik"] in DESCARTADAS_CIKS)
-                    if es_descartada and h["form"] == "8-K" and not (items_hit & ITEMS_REAPARICION):
+                    if es_descartada and h["form"] in ("8-K", "6-K") and not (items_hit & ITEMS_REAPARICION):
                         vistos.add(h["clave"])
                         continue
 
@@ -1438,7 +1688,7 @@ def main():
         except Exception as e:
             errores_globales.append(f"RSS {eti}: {e}")
 
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias S&P 500 v3.2\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias S&P 500 v3.3\n"]
     if sync_fecha:
         lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
@@ -1512,7 +1762,7 @@ def main():
 
     try:
         avisar(
-            f"Monitor S&P 500 v3.2: {conteo_novedades} empresas con seguimiento, "
+            f"Monitor S&P 500 v3.3: {conteo_novedades} empresas con seguimiento, "
             f"{len(hallazgos_efts)} hallazgos EFTS, {len(hallazgos_grandes)} eventos grandes (>15B), "
             f"{len(socios_detectados_global)} socios citados. Revisa informe_sp500.md"
         )
