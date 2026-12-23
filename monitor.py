@@ -80,8 +80,8 @@ MAX_EFTS_POR_ANCLA = 5
 INCLUIR_GNEWS_ANCLAS = True
 BUSCAR_TERCEROS_EFTS = True
 
-ESTADO = Path("vistos.json")
-INFORME = Path("informe.md")
+ESTADO = Path("datos/vistos.json")
+INFORME = Path("informes/informe.md")
 
 # Etiquetas US-GAAP (prioritarias) y respaldo IFRS (emisores extranjeros como ELVA)
 TAGS_INSTANT = {
@@ -1146,7 +1146,7 @@ def avisar(texto):
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", datos, timeout=30)
 
 
-SYNC_FILE = Path("sync_monitores.json")
+SYNC_FILE = Path("datos/sync_monitores.json")
 
 
 def sincronizar_desde_json(vertical):
@@ -1544,7 +1544,7 @@ def main():
         avisar(
             f"Monitor v3.4: {conteo_novedades} empresas con seguimiento, "
             f"{len(hallazgos_efts)} hallazgos EFTS, {len(hallazgos_grandes)} eventos grandes (>15B), "
-            f"{len(socios_detectados_global)} socios citados. Revisa informe.md"
+            f"{len(socios_detectados_global)} socios citados. Revisa informes/informe.md"
         )
     except Exception as e:
         print("No se pudo avisar por Telegram:", e)

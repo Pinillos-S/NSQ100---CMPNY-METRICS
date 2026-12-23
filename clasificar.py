@@ -31,10 +31,10 @@ from pathlib import Path
 
 VERSION = "1.1"
 
-REGISTRO_PATH = Path(os.getenv("REGISTRO_PATH", "registro_clasificacion.json"))
-TABLERO_PATH = Path(os.getenv("TABLERO_PATH", "TABLERO_CLASIFICACION.md"))
-CSV_PATH = Path(os.getenv("CSV_PATH", "registro_clasificacion.csv"))
-SYNC_PATH = Path(os.getenv("SYNC_PATH", "sync_monitores.json"))
+REGISTRO_PATH = Path(os.getenv("REGISTRO_PATH", "datos/registro_clasificacion.json"))
+TABLERO_PATH = Path(os.getenv("TABLERO_PATH", "informes/TABLERO_CLASIFICACION.md"))
+CSV_PATH = Path(os.getenv("CSV_PATH", "datos/registro_clasificacion.csv"))
+SYNC_PATH = Path(os.getenv("SYNC_PATH", "datos/sync_monitores.json"))
 
 VERTICAL_CARRIL = {
     "NASDAQ100": "A",

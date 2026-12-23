@@ -1333,8 +1333,8 @@ def cargar_clasificacion_local(*objetivos):
     if not claves:
         return None
     rutas = [
-        Path(os.getenv("REGISTRO_CLASIFICACION_PATH") or "registro_clasificacion.json"),
-        Path(os.getenv("SYNC_MONITORES_PATH") or "sync_monitores.json"),
+        Path(os.getenv("REGISTRO_CLASIFICACION_PATH") or "datos/registro_clasificacion.json"),
+        Path(os.getenv("SYNC_MONITORES_PATH") or "datos/sync_monitores.json"),
     ]
     for ruta in rutas:
         if not ruta.is_file():

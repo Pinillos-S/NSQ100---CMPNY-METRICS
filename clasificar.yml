@@ -1,0 +1,174 @@
+name: Clasificar y Actualizar Tablero
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "Acción a ejecutar"
+        required: true
+        type: choice
+        default: TABLERO
+        options:
+          - TABLERO
+          - REGISTRAR
+          - ARCHIVAR
+          - EXPORTAR_MONITORES
+      vertical:
+        description: "Vertical (obligatorio en REGISTRAR / ARCHIVAR)"
+        required: false
+        type: choice
+        default: CRYPTO_SEC
+        options:
+          - SP500
+          - NASDAQ100
+          - CRYPTO_SEC
+          - CRYPTO_ONCHAIN
+      ticker:
+        description: "Ticker o símbolo (ej. HUT, RIOT, AAVE, RAY)"
+        required: false
+        type: string
+        default: ""
+      nombre:
+        description: "Nombre completo (opcional si ya existe)"
+        required: false
+        type: string
+        default: ""
+      estado_override:
+        description: "Nivel manual (AUTO = se calcula por la nota)"
+        required: false
+        type: choice
+        default: AUTO
+        options:
+          - AUTO
+          - ANCLA
+          - PENDIENTE
+          - ENFOQUE_EXCLUIDO
+          - DESCARTADA
+      c1:
+        description: "Bloque 1 (0–3): Compromiso caja / Ingresos reales"
+        required: false
+        type: string
+        default: ""
+      c2:
+        description: "Bloque 2 (0–3): Criticidad / Captura valor"
+        required: false
+        type: string
+        default: ""
+      c3:
+        description: "Bloque 3 (0–2): Alineación / Higiene oferta"
+        required: false
+        type: string
+        default: ""
+      c4:
+        description: "Bloque 4 (0–2): Gobernanza / Tracción y código"
+        required: false
+        type: string
+        default: ""
+      precio_ref:
+        description: "Precio de referencia (opcional)"
+        required: false
+        type: string
+        default: ""
+      mcap_m:
+        description: "Market Cap en M$ (opcional)"
+        required: false
+        type: string
+        default: ""
+      metricas_json:
+        description: 'Métricas extra en JSON (ej. {"deuda_neta_m": 120, "dilucion_1a_pct": 1.5})'
+        required: false
+        type: string
+        default: ""
+      resumen:
+        description: "Resumen corto / tesis"
+        required: false
+        type: string
+        default: ""
+      catalizador:
+        description: "Catalizador para subir nivel"
+        required: false
+        type: string
+        default: ""
+      invalidacion:
+        description: "Señal de salida / invalidación"
+        required: false
+        type: string
+        default: ""
+      motivo:
+        description: "Motivo del cambio (se guarda en historial)"
+        required: false
+        type: string
+        default: ""
+      enviar_telegram:
+        description: "Enviar confirmación por Telegram"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  clasificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar clasificar.py
+        env:
+          ACCION: ${{ inputs.accion }}
+          VERTICAL: ${{ inputs.vertical }}
+          TICKER: ${{ inputs.ticker }}
+          NOMBRE: ${{ inputs.nombre }}
+          ESTADO_OVERRIDE: ${{ inputs.estado_override }}
+          C1: ${{ inputs.c1 }}
+          C2: ${{ inputs.c2 }}
+          C3: ${{ inputs.c3 }}
+          C4: ${{ inputs.c4 }}
+          PRECIO_REF: ${{ inputs.precio_ref }}
+          MCAP_M: ${{ inputs.mcap_m }}
+          METRICAS_JSON: ${{ inputs.metricas_json }}
+          RESUMEN: ${{ inputs.resumen }}
+          CATALIZADOR: ${{ inputs.catalizador }}
+          INVALIDACION: ${{ inputs.invalidacion }}
+          MOTIVO: ${{ inputs.motivo }}
+          ENVIAR_TELEGRAM: ${{ inputs.enviar_telegram }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python herramientas/clasificar.py
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add datos/registro_clasificacion.json informes/TABLERO_CLASIFICACION.md datos/registro_clasificacion.csv
+          if [ -f datos/sync_monitores.json ]; then git add datos/sync_monitores.json; fi
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Clasificación (${ACCION}): ${TICKER:-tablero} $(date -u +'%Y-%m-%d')"
+          # Sube con reintentos: trae antes lo que otros workflows hayan publicado
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios tras 5 intentos"
+          exit 1
+        env:
+          ACCION: ${{ inputs.accion }}
+          TICKER: ${{ inputs.ticker }}
+
+      - name: Subir artefactos
+        uses: actions/upload-artifact@v4
+        with:
+          name: tablero-clasificacion
+          path: |
+            datos/registro_clasificacion.json
+            informes/TABLERO_CLASIFICACION.md
+            datos/registro_clasificacion.csv
+          retention-days: 30

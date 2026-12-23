@@ -159,8 +159,8 @@ CONSULTAS_LISTADOS = [
     ),
 ]
 
-ESTADO = Path("vistos_crypto_onchain.json")
-INFORME = Path("informe_crypto_onchain.md")
+ESTADO = Path("datos/vistos_crypto_onchain.json")
+INFORME = Path("informes/informe_crypto_onchain.md")
 
 # ─── PATRONES ANTI-RUIDO Y BANDERAS DE GOBERNANZA ─────────────────────────────
 PATRON_RUIDO = re.compile(
@@ -950,7 +950,7 @@ def avisar(texto):
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", datos, timeout=30)
 
 
-SYNC_FILE = Path("sync_monitores.json")
+SYNC_FILE = Path("datos/sync_monitores.json")
 
 
 def sincronizar_desde_json(vertical="CRYPTO_ONCHAIN"):
@@ -1410,7 +1410,7 @@ def main():
             f"Monitor Crypto On-Chain v1.3: {macro_txt}, {nuevos_tot} altas nuevas Tier-1, "
             f"{len(filas_radar)} en radar pre-listado (50–500M$, pool {len(pre_radar)}), "
             f"{conteo_alertas_gob} propuestas Snapshot, {len(noticias_listados)} avisos Roadmap/Alpha. "
-            "Revisa informe_crypto_onchain.md"
+            "Revisa informes/informe_crypto_onchain.md"
         )
     except Exception as e:
         print("No se pudo avisar por Telegram:", e)

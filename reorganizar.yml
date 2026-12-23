@@ -1,0 +1,31 @@
+name: Reorganizar carpetas
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mover archivos a sus carpetas
+        run: |
+          for f in monitores/monitor.py monitores/monitor_sp500.py monitores/monitor_crypto_sec.py monitores/monitor_crypto_onchain.py monitores/portada.py herramientas/clasificar.py herramientas/dossier_auditoria.py; do
+            if [ ! -f "$f" ]; then echo "::error::Falta $f: sube primero el ZIP completo"; exit 1; fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p datos informes
+          for f in *.json registro_clasificacion.csv; do
+            if [ -f "$f" ]; then git mv -f "$f" datos/; fi
+          done
+          for f in informe*.md TABLERO_CLASIFICACION.md; do
+            if [ -f "$f" ]; then git mv -f "$f" informes/; fi
+          done
+          for f in monitor.py monitor_sp500.py monitor_crypto_sec.py monitor_crypto_onchain.py portada.py clasificar.py dossier_auditoria.py; do
+            if [ -f "$f" ]; then git rm -q "$f"; fi
+          done
+          if git diff --staged --quiet; then echo "Nada que mover"; exit 0; fi
+          git commit -m "Organizar el repositorio en carpetas"
+          git pull --rebase
+          git push

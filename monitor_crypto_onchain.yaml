@@ -1,0 +1,44 @@
+name: Monitor Crypto On-Chain
+
+on:
+  schedule:
+    - cron: '15 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-monitor-crypto-onchain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run monitor_crypto_onchain.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitores/monitor_crypto_onchain.py
+
+      - name: Commit updated report and state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add informes/informe_crypto_onchain.md datos/vistos_crypto_onchain.json
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Actualización monitor Crypto On-Chain $(date -u +'%Y-%m-%d')"
+          # Sube con reintentos: trae antes lo que otros workflows hayan publicado
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios tras 5 intentos"
+          exit 1

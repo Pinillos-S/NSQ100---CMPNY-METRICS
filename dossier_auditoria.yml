@@ -1,0 +1,94 @@
+name: Generar Dossier de Auditoría
+
+on:
+  workflow_dispatch:
+    inputs:
+      carril:
+        description: "Carril de auditoría (SEC = Carril A cotizadas; ONCHAIN = Carril C crypto)"
+        required: true
+        default: "SEC"
+        type: choice
+        options:
+          - SEC
+          - ONCHAIN
+      objetivo:
+        description: "Ticker SEC (ej. IREN, HUT, RIOT) o ticker/slug On-Chain (ej. AAVE, RAY, pendle)"
+        required: true
+        type: string
+      dias:
+        description: "Ventana en días para 8-K/6-K, Snapshot y GitHub (por defecto: 90)"
+        required: false
+        default: "90"
+        type: string
+      incluir_10k:
+        description: "Solo SEC: añadir notas clave del último 10-K/20-F aunque ya haya 10-Q"
+        required: false
+        default: false
+        type: boolean
+      guardar_en_repo:
+        description: "Guardar copia del .md en dossiers/ dentro del repositorio"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  generar-dossier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar yfinance (solo carril SEC, opcional con respaldo Yahoo chart)
+        if: inputs.carril == 'SEC'
+        run: pip install --quiet yfinance || echo "yfinance no instalado; se usará respaldo Yahoo chart"
+
+      - name: Generar dossier de auditoría
+        id: gen
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CARRIL: ${{ inputs.carril }}
+          OBJETIVO: ${{ inputs.objetivo }}
+          DIAS: ${{ inputs.dias }}
+          INCLUIR_10K: ${{ inputs.incluir_10k }}
+          ENVIAR_TELEGRAM: "true"
+        run: python herramientas/dossier_auditoria.py
+
+      - name: Subir dossier como Artifact (30 días)
+        uses: actions/upload-artifact@v4
+        if: steps.gen.outputs.dossier_path != ''
+        with:
+          name: ${{ steps.gen.outputs.artifact_name }}
+          path: ${{ steps.gen.outputs.dossier_path }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Guardar dossier en el repositorio
+        if: inputs.guardar_en_repo == true && steps.gen.outputs.dossier_path != ''
+        env:
+          DOSSIER_PATH: ${{ steps.gen.outputs.dossier_path }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- "$DOSSIER_PATH"
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Dossier auditoría: $DOSSIER_PATH"
+          # Sube con reintentos: trae antes lo que otros workflows hayan publicado
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios tras 5 intentos"
+          exit 1
