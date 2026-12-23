@@ -1,4 +1,4 @@
-"""Monitor oficial SEC EDGAR v3.3 + descubrimiento EFTS + Carril B grandes (G) + niveles + IFRS.
+"""Monitor oficial SEC EDGAR v3.4 + descubrimiento EFTS + Carril B grandes (G) + niveles + IFRS.
 Solo usa la librería estándar (Python 3.9+, probado en 3.12).
 Compatible con monitor.yml sin cambios.
 """
@@ -102,10 +102,6 @@ TAGS_INSTANT = {
         "CashAndMarketableSecurities",
         "CashEquivalentsAndShortTermInvestments",
     ],
-    "caja_restringida": [
-        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
-        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations",
-    ],
     "deuda_lp": [
         "LongTermDebtNoncurrent",
         "LongTermDebt",
@@ -160,14 +156,16 @@ ITEMS_8K = {
     "9.01": "Estados/anexos (EX-99)",
 }
 
-# ─── PATRONES DE FILTRADO Y BANDERAS v3.3 ────────────────────────────────────
+# ─── PATRONES DE FILTRADO Y BANDERAS v3.4 ────────────────────────────────────
 PATRON_SUFIJO_EXCLUIDO = re.compile(r"-(WT|WS|U|UN|R)$", re.I)
 
 PATRON_RUIDO = re.compile(
-    r"\b(motley fool|24/7 wall st|investorplace|zacks|tipranks|simply wall st|"
+    r"\b(motley\s+fool|24/7 wall st|investorplace|zacks|tipranks|simply\s*wall\s*st|"
     r"marketbeat|insider monkey|gurufocus|defense world|americanbankingnews|"
-    r"newsbreak|traders union|overclocking|"
-    r"could be worth|price prediction|favorite stocks|top stocks|"
+    r"newsbreak|traders union|overclocking|kalkine|onebullex|aktiencheck|"
+    r"biggo|mlq\.ai|scanx\.trade|electric choice|the sun nigeria|"
+    r"could be worth|worth this much|price prediction|price target alert|"
+    r"prediction:|a \$\d[\d,]* investment|favorite stocks|top stocks|"
     r"stocks to buy|should you buy|if you invested|millionaire|"
     r"why .+ stock|here's why|better buy|wall street says)\b",
     re.I,
@@ -477,61 +475,32 @@ def _ultimo_flujo(gaap, etiquetas, preferir_no_cero=False):
     }
 
 
-def _flujo_en_periodo(gaap, etiquetas, start, end, preferir_no_cero=False):
-    """Busca el dato de flujo exactamente alineado con (start, end) para evitar mezclas de periodo."""
-    cands = [
-        (f, tag, idx, moneda)
-        for idx, tag in enumerate(etiquetas)
-        for f, _, _, moneda in _filas_unidad(gaap, [tag])
-        if f.get("start") == start and f.get("end") == end
-    ]
-    if not cands:
-        return None
-    f, tag, _, moneda = max(
-        cands,
-        key=lambda x: (
-            (abs(x[0]["val"]) > 0) if preferir_no_cero else True,
-            x[0].get("filed", ""),
-            -x[2],
-        ),
-    )
-    dias = (date.fromisoformat(end) - date.fromisoformat(start)).days + 1
-    return {
-        "val": f["val"],
-        "start": start,
-        "end": end,
-        "dias": dias,
-        "filed": f.get("filed", ""),
-        "tag": tag,
-        "moneda": moneda,
-    }
+def _normalizar_deuda_cp(d):
+    if d and -1_000_000 < d["val"] < 0:
+        d = dict(d)
+        d["val"] = 0.0
+    return d
 
 
 def _deuda_cp(gaap):
-    """Evalúa todos los tags de deuda c/p y devuelve el corte más reciente sin atascarse en DebtCurrent viejo."""
-    d_std = _ultimo_instante(gaap, ["DebtCurrent", "CurrentBorrowings", "ShortTermDebt"])
-    stb = _ultimo_instante(
-        gaap,
-        ["ShortTermBorrowings", "ShorttermBorrowings", "NotesPayableCurrent", "CommercialPaper"],
-    )
+    d = _ultimo_instante(gaap, ["DebtCurrent", "CurrentBorrowings"])
+    if d:
+        return _normalizar_deuda_cp(d)
+    stb = _ultimo_instante(gaap, ["ShortTermBorrowings", "ShorttermBorrowings"])
     ltd_c = _ultimo_instante(
         gaap,
         ["LongTermDebtCurrent", "CurrentPortionOfLongTermDebt", "CurrentPortionOfLongtermBorrowings"],
     )
-    comp = None
     if stb and ltd_c and stb["end"] == ltd_c["end"] and stb["moneda"] == ltd_c["moneda"]:
-        comp = {
+        return _normalizar_deuda_cp({
             "val": stb["val"] + ltd_c["val"],
             "end": stb["end"],
             "filed": max(stb["filed"], ltd_c["filed"]),
             "tag": f"{stb['tag']}+{ltd_c['tag']}",
             "moneda": stb["moneda"],
-        }
-    else:
-        disponibles = [x for x in (stb, ltd_c) if x]
-        comp = max(disponibles, key=lambda x: (x["end"], x["filed"])) if disponibles else None
-    cands = [x for x in (d_std, comp) if x]
-    return max(cands, key=lambda x: (x["end"], x["filed"])) if cands else None
+        })
+    disponibles = [x for x in (stb, ltd_c) if x]
+    return _normalizar_deuda_cp(max(disponibles, key=lambda x: x["end"])) if disponibles else None
 
 
 def _etiqueta_duracion(dias):
@@ -613,10 +582,7 @@ def _fmt_m(d):
     if not d:
         return "s/d"
     pref = "" if d["moneda"] == "USD" else f"{d['moneda']} "
-    vm = d["val"] / 1e6
-    if 0 < abs(vm) < 1.0:
-        return f"{pref}{vm:,.2f} M$"
-    return f"{pref}{vm:,.0f} M$"
+    return f"{pref}{d['val'] / 1e6:,.0f} M$"
 
 
 def clasificar_mcap(mcap_m):
@@ -654,16 +620,13 @@ def estimar_mcap_rapida(ticker, cik):
 
 
 def _calcular_liquidez(inst, ref_bal):
-    """Calcula liquidez total rescatando combo caja+inv. c/p y, como último recurso, caja con restringida."""
+    """Calcula liquidez total rescatando CashCashEquivalentsAndShortTermInvestments sin doble conteo."""
     caja = inst["caja"]
     inv_cp = inst["inv_cp"]
     caja_y_inv = inst["caja_y_inv_cp"]
-    caja_restr = inst.get("caja_restringida")
-
     caja_ok = bool(caja and not _es_desfasado(caja["end"], ref_bal))
     inv_ok = bool(inv_cp and not _es_desfasado(inv_cp["end"], ref_bal))
     combo_ok = bool(caja_y_inv and not _es_desfasado(caja_y_inv["end"], ref_bal))
-    restr_ok = bool(caja_restr and not _es_desfasado(caja_restr["end"], ref_bal))
 
     if combo_ok and (not inv_ok):
         liquidez_tot = caja_y_inv["val"]
@@ -676,21 +639,21 @@ def _calcular_liquidez(inst, ref_bal):
             caja_txt = f"{_fmt_m(caja)} + {_fmt_m(inv_derivada)} inv. (combo)"
         else:
             caja_txt = f"{_fmt_m(caja_y_inv)} (caja+inv. c/p)"
-        return liquidez_tot, caja_txt, True, caja_ok, False
-
-    if (not caja_ok) and (not combo_ok) and restr_ok:
-        liquidez_tot = caja_restr["val"] + (inv_cp["val"] if inv_ok else 0)
-        caja_txt = f"{_fmt_m(caja_restr)} (incl. restr.)" + (f" + {_fmt_m(inv_cp)} inv." if inv_ok else "")
-        return liquidez_tot, caja_txt, False, True, True
+        return liquidez_tot, caja_txt, True, caja_ok
 
     liquidez_tot = (caja["val"] if caja_ok else 0) + (inv_cp["val"] if inv_ok else 0)
+    caja_base = (
+        f"{_fmt_m(caja)} ({caja['end']})"
+        if caja and not caja_ok
+        else _fmt_m(caja)
+    )
     if inv_ok:
-        caja_txt = f"{_fmt_m(caja)} + {_fmt_m(inv_cp)} inv."
+        caja_txt = f"{caja_base} + {_fmt_m(inv_cp)} inv."
     elif inv_cp:
-        caja_txt = f"{_fmt_m(caja)} (+ {_fmt_m(inv_cp)} inv. {inv_cp['end']})"
+        caja_txt = f"{caja_base} (+ {_fmt_m(inv_cp)} inv. {inv_cp['end']})"
     else:
-        caja_txt = _fmt_m(caja)
-    return liquidez_tot, caja_txt, False, caja_ok, False
+        caja_txt = caja_base
+    return liquidez_tot, caja_txt, False, caja_ok
 
 
 def snapshot_oficial(ticker, nombre, rol, cik):
@@ -700,25 +663,10 @@ def snapshot_oficial(ticker, nombre, rol, cik):
 
     inst = {k: _ultimo_instante(gaap, tags) for k, tags in TAGS_INSTANT.items()}
     inst["deuda_cp"] = _deuda_cp(gaap)
-
-    ing = _ultimo_flujo(gaap, TAGS_FLUJO["ingresos"])
-    ebit = (
-        _flujo_en_periodo(gaap, TAGS_FLUJO["ebit"], ing["start"], ing["end"])
-        if ing
-        else None
-    ) or _ultimo_flujo(gaap, TAGS_FLUJO["ebit"])
-    cfo = _ultimo_flujo(gaap, TAGS_FLUJO["cfo"])
-    capex = (
-        _flujo_en_periodo(gaap, TAGS_FLUJO["capex"], cfo["start"], cfo["end"])
-        if cfo
-        else None
-    ) or _ultimo_flujo(gaap, TAGS_FLUJO["capex"])
-    inter = (
-        _flujo_en_periodo(gaap, TAGS_FLUJO["intereses"], ebit["start"], ebit["end"], preferir_no_cero=True)
-        if ebit
-        else None
-    ) or _ultimo_flujo(gaap, TAGS_FLUJO["intereses"], preferir_no_cero=True)
-
+    flujo = {
+        k: _ultimo_flujo(gaap, tags, preferir_no_cero=(k == "intereses"))
+        for k, tags in TAGS_FLUJO.items()
+    }
     acciones = _obtener_acciones(facts)
 
     fechas_bal = [x["end"] for x in inst.values() if x]
@@ -727,18 +675,21 @@ def snapshot_oficial(ticker, nombre, rol, cik):
     if not facts.get("us-gaap") and facts.get("ifrs-full"):
         alertas.append("XBRL IFRS (emisor extranjero)")
 
-    liquidez_tot, caja_txt, uso_combo_liquidez, caja_ok, uso_restringida = _calcular_liquidez(inst, ref_bal)
-    if uso_restringida:
-        alertas.append("Caja incluye restringida (respaldo XBRL)")
+    liquidez_tot, caja_txt, uso_combo_liquidez, caja_ok = _calcular_liquidez(inst, ref_bal)
 
     for clave, eti in (("caja", "Caja"), ("inv_cp", "Inv. c/p"), ("deuda_cp", "Deuda c/p"), ("deuda_lp", "Deuda l/p")):
         if clave == "inv_cp" and uso_combo_liquidez:
             continue
-        if clave == "caja" and uso_restringida:
-            continue
         if inst[clave] and _es_desfasado(inst[clave]["end"], ref_bal):
             alertas.append(f"{eti} desfasada ({inst[clave]['end']} vs {ref_bal}) [{inst[clave]['tag']}]")
 
+    ing, ebit, cfo, capex, inter = (
+        flujo["ingresos"],
+        flujo["ebit"],
+        flujo["cfo"],
+        flujo["capex"],
+        flujo["intereses"],
+    )
     margen_ebit = "s/d"
     if ing and ebit and (ing["start"], ing["end"]) == (ebit["start"], ebit["end"]) and ing["val"] > 0:
         margen_ebit = f"{ebit['val'] / ing['val'] * 100:.1f}%"
@@ -756,13 +707,12 @@ def snapshot_oficial(ticker, nombre, rol, cik):
 
     cob_txt = "s/d"
     if ebit and inter and (ebit["start"], ebit["end"]) == (inter["start"], inter["end"]):
-        if inter["val"] <= 0:
-            cob_txt = "n/a (0)"
-        elif inter["val"] < 500_000 and inter["moneda"] == "USD":
-            cob_txt = "n/a (<0.5M$)"
+        if inter["val"] >= 500_000:
+            cob_txt = f"{ebit['val'] / inter['val']:.1f}×"
+        elif inter["val"] > 0:
+            cob_txt = "n/a (<0.5M)"
         else:
-            ratio = ebit["val"] / inter["val"]
-            cob_txt = ">500×" if ratio > 500 else f"{ratio:.1f}×"
+            cob_txt = "n/a (0)"
 
     dcp, dlp = inst["deuda_cp"], inst["deuda_lp"]
     dcp_ok = dcp and not _es_desfasado(dcp["end"], ref_bal)
@@ -1314,7 +1264,7 @@ def main():
         cik = ciks.get(ticker)
         if cik is None:
             bloque.append(f"- ERROR: ticker `{ticker}` no encontrado en SEC EDGAR.")
-            secciones_emp.append(f"## {nombre} ({ticker} — {rol_eti})\n" + "\n".join(bloque))
+            secciones_emp.append(f"### {nombre} ({ticker} — {rol_eti})\n" + "\n".join(bloque))
             continue
 
         # 1) Foto oficial de la empresa
@@ -1484,7 +1434,7 @@ def main():
 
         if bloque:
             conteo_novedades += 1
-            secciones_emp.append(f"## {nombre} ({ticker} — {rol_eti})\n" + "\n".join(bloque))
+            secciones_emp.append(f"### {nombre} ({ticker} — {rol_eti})\n" + "\n".join(bloque))
 
     # 6) RSS extra sectoriales
     bloque_extra = []
@@ -1501,7 +1451,7 @@ def main():
             errores_globales.append(f"RSS {eti}: {e}")
 
     # ─── ENSAMBLAJE DEL INFORME MARKDOWN ──────────────────────────────────────
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias v3.3\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor SEC & Noticias v3.4\n"]
     if sync_fecha:
         lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
@@ -1575,7 +1525,7 @@ def main():
 
     try:
         avisar(
-            f"Monitor v3.3: {conteo_novedades} empresas con seguimiento, "
+            f"Monitor v3.4: {conteo_novedades} empresas con seguimiento, "
             f"{len(hallazgos_efts)} hallazgos EFTS, {len(hallazgos_grandes)} eventos grandes (>15B), "
             f"{len(socios_detectados_global)} socios citados. Revisa informe.md"
         )
