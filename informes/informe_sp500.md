@@ -26,14 +26,9 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 
 ### Lockheed Martin (LMT — Ancla S&P)
 - **Alertas oficiales:** Inv. c/p desfasada (2011-12-31 vs 2026-09-27) [ShortTermInvestments] · Deuda c/p desfasada (2022-03-27 vs 2026-09-27) [DebtCurrent]
-- Noticia [catalizador]: [Lockheed Martin (LMT) Lands $276 Million F 35 Contract Modification - Yahoo Finance](https://news.google.com/rss/articles/CBMimgFBVV95cUxPbTMwRzNrRE1PMmhwUWRidlY4eldQeTY5UUl2SFZ0M203NEN3Q0xoZ01QNDFhOElDS09QQVZyRkpwMERfdlp1VVBVdHNOVWhFUVBScHhqWjA2UTVfR1psT3VhQ21id2xLZmRnMkNKTkk4M3ZLeUZmYi1lT1I5c3FPUUtDNTk2dlNkNFlMN3ZEMWNNc3p4cVEtMnZ3?oc=5) — *Yahoo Finance*
-- Noticia [catalizador]: [Lockheed Martin receives $271m in F-35 and Aegis contract modifications - Naval Technology](https://news.google.com/rss/articles/CBMif0FVX3lxTE4tbThVTG4zUC1yYXNzRkxIb2g1WW4tbGtFbHpKbWJNX2Zwb3BQMWdIQV81aHFuTnZTN3ByMGhoTHRCZkNibUZ6ZlRwLTM0YVhqS2ZuejRFb0hUS0YxQ0EtcEt0NGhNbHhIZlo2NERaeVZiZFlfUHE2UXJXcUJhY2M?oc=5) — *Naval Technology*
-- Noticia [catalizador]: [US Orders $192.8M in F-35 Retrofit Work for Block 4, Life-Limit Upgrades - The Defense Post](https://news.google.com/rss/articles/CBMibEFVX3lxTE5IUFJzVjFOaFNwRmRFSnVCUks2SUcwOEs1RUxPQUV2SnI3aXE4UmlmYjJtdkNBX0ZLd1EtR011dW1DUlpIMWpKOW5ZdW5WM2c2d3RVMFJWNm9CQ1lLdGE4aUNqYkJjQWVGSjg4Vg?oc=5) — *The Defense Post*
 
 ### GE Aerospace (GE — Ancla S&P)
 - **Alertas oficiales:** Caja desfasada (2017-12-31 vs 2026-09-30) [CashAndCashEquivalentsAtCarryingValue] · Ingresos y EBIT con distinto periodo
-- Noticia: [GE Aerospace vs. SpaceX: Is the Space Industry's Biggest Growth Story Worth Its Sky-High Valuation? - Nasdaq](https://news.google.com/rss/articles/CBMivAFBVV95cUxQbk1PRkRaMVp1LTE3ckMyYVdKN1JUekk5V25uWEtjNjhfUEg0SG9lR0o2ajhmejd6dGVhNUgyWVMxZmNXUEx0eG1wQUFRNGZLdDB1ZGp1dXZTYWo2bnJkSWxwTzFaeEZjTlBDZjFjaFJtbHBZdm4wWnZSYXhDNTVzTFhaNy1JS3U3bXdSS3EtWWJRdXdoVElVX1NyaXUwWjdvMjhsWXEzTUZod0E5SFoxUjFLUld6WHFnY3ROMw?oc=5) — *Nasdaq*
-- Noticia: [A Nearly $45 Million Reason to Buy GE Aerospace Stock Today - Barchart.com](https://news.google.com/rss/articles/CBMipAFBVV95cUxQQTdIZVVUYVc5T3Q5TW5CMU0waGpzeXlTTUFiRWVEeHdQOTVPNzFZX3dOWHV1NGdYTUVMUFoteHp4UWRTeHhIaXEwZ3poSHVHTjhoMjdqZHh6TU5EbEtucF9iTjBfUXFzZ28zVXJxSWREX25MaUFoZGtNR0R1UGktTVhIcGZUZ0c2Y3Atc2hJRGVfVTJ4MjRFU0xENk5GNGQ5OEt5aw?oc=5) — *Barchart.com*
 
 ### GE Vernova (GEV — Ancla S&P)
 - **Alertas oficiales:** Deuda c/p desfasada (2025-12-31 vs 2026-09-30) [ShortTermBorrowings]
@@ -43,7 +38,6 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 
 ### NextEra Energy (NEE — Ancla S&P)
 - **Alertas oficiales:** Deuda c/p desfasada (2019-12-31 vs 2026-03-31) [DebtCurrent] · Sin CapEx XBRL para calcular FCF · Acciones tomadas de portada (2026-09-30)
-- Noticia [catalizador]: [NYS cleanup agreement for East Hampton battery plant sparks criticism - Newsday](https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTUp5Y3RfdF9Ib1k1VUZvVDRCc290SlB6NkE5U0NUM25rSE5fbWs0aWpoZ2V3cUdJYmhfcFlWNU52U3l5Q2xPRDlZN2wxNnk4MkNtMU5VSUl4eC1OMnAxQ2xSclpTcGMxdDhnZEVsRmQtOWVNUFUzdUVLSWhNbWQ1SEtkd01MRkFvNFI4?oc=5) — *Newsday*
 
 ### Eli Lilly (LLY — Ancla S&P)
 - **Alertas oficiales:** Inv. c/p desfasada (2025-09-30 vs 2026-09-30) [ShortTermInvestments] · CFO y CapEx con distinto periodo
