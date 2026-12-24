@@ -6,7 +6,7 @@ on:
       fecha_corte:
         description: "Fecha límite estricta anti-lookahead (YYYY-MM-DD)"
         required: true
-        default: "2026-06-30"
+        default: "2025-12-31"
       fecha_split:
         description: "Inicio bloque ciego OOS (YYYY-MM-DD)"
         required: true
@@ -32,6 +32,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Instalar yfinance (evita bloqueos 429 de Yahoo en GitHub Actions)
+        run: pip install --quiet yfinance
 
       - name: Ejecutar Walk-Forward Blind
         env:
