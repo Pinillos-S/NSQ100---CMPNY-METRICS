@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Walk-Forward Blind Backtester para Swing de Catalizadores + Precio/Volumen (v1.0).
+"""Walk-Forward Blind Backtester para Swing de Catalizadores + Precio/Volumen (v1.1).
 
-Solo librería estándar de Python (coste 0, sin dependencias externas).
 Blindaje estricto anti-lookahead:
-  1) Limita la consulta de Yahoo Finance (`period2`) y SEC EDGAR (`filingDate`)
-     a `--fecha-corte` (ningún dato posterior entra en memoria).
+  1) Limita las consultas de precios (`end` / `period2` / `d2` / `toTs`) y SEC EDGAR
+     (`filingDate`) a `--fecha-corte` y re-filtra en memoria <= fecha_corte.
   2) En cada barra `t`, todos los indicadores y filings SEC usan únicamente <= t.
   3) Entradas/salidas por señal ejecutadas al Open de `t+1` con slippage (0,15%/lado);
      stops iniciales comprobados intradía contra `low` respetando gaps.
-  4) Salida anonimizada (`CASO_01`..`CASO_18`) + archivo separado `clave_desvelar.json`.
+  4) Cascada de precios: yfinance (auto_adjust) -> Yahoo Chart (query2/query1+gzip) -> Stooq/CryptoCompare.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import gzip
+import io
 import json
 import os
 import random
@@ -23,15 +24,18 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.0"
+try:
+    import yfinance as yf  # type: ignore
+except Exception:
+    yf = None
+
+VERSION = "1.1"
 SLIPPAGE = 0.0015  # 0,15% por lado (entrada y salida)
 
-# Cesta mixta (12 booms + 6 trampas/dead money) en tus 3 verticales.
-# Nota: el campo "tipo" solo se usa en la evaluación post-mortem (nunca en la señal)
-# y permanece oculto en el informe ciego salvo con --revelar.
 UNIVERSO_DEFECTO = [
     # Vertical 1: IA / Semis / Infraestructura (Benchmark: QQQ)
     {"ticker": "SMCI", "vertical": "NASDAQ100", "bench": "QQQ", "tipo": "BOOM", "cik": "0001375365"},
@@ -68,12 +72,17 @@ FORMS_CATALIZADOR = {"10-Q", "10-K", "20-F", "6-K", "8-K", "8-K/A"}
 
 
 # ─── HTTP & DESCARGAS CON CORTE TEMPORAL ESTRICTO ────────────────────────────
-def _http_get_json(url: str, headers: dict[str, str], retries: int = 3, pause: float = 0.5):
+def _http_get_text(url: str, headers: dict[str, str], retries: int = 3, pause: float = 0.6) -> str | None:
+    hdrs = dict(headers)
+    hdrs.setdefault("Accept-Encoding", "gzip")
     for intento in range(1, retries + 1):
-        req = urllib.request.Request(url, headers=headers)
+        req = urllib.request.Request(url, headers=hdrs)
         try:
             with urllib.request.urlopen(req, timeout=25) as resp:
-                return json.loads(resp.read().decode("utf-8", errors="replace"))
+                raw = resp.read()
+                if (resp.headers.get("Content-Encoding") or "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return raw.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and intento < retries:
                 time.sleep(pause * (2 ** intento))
@@ -89,21 +98,71 @@ def _http_get_json(url: str, headers: dict[str, str], retries: int = 3, pause: f
     return None
 
 
-def descargar_velas_yahoo(ticker: str, fecha_ini: date, fecha_corte: date) -> list[dict]:
-    """Descarga velas diarias de Yahoo Finance estrictamente <= fecha_corte."""
+def _http_get_json(url: str, headers: dict[str, str], retries: int = 3, pause: float = 0.6):
+    txt = _http_get_text(url, headers, retries=retries, pause=pause)
+    if not txt:
+        return None
+    try:
+        return json.loads(txt)
+    except Exception as e:
+        print(f"[WARN] JSON inválido en {url}: {e}", file=sys.stderr)
+        return None
+
+
+def _descargar_yfinance(ticker: str, fecha_ini: date, fecha_corte: date) -> list[dict]:
+    if yf is None:
+        return []
+    try:
+        tk = yf.Ticker(ticker)
+        df = tk.history(
+            start=fecha_ini.isoformat(),
+            end=(fecha_corte + timedelta(days=1)).isoformat(),
+            interval="1d",
+            auto_adjust=True,
+            actions=False,
+        )
+        if df is None or df.empty:
+            return []
+        corte_iso = fecha_corte.isoformat()
+        ini_iso = fecha_ini.isoformat()
+        por_fecha: dict[str, dict] = {}
+        for idx, row in df.iterrows():
+            d_iso = idx.strftime("%Y-%m-%d")
+            if d_iso > corte_iso or d_iso < ini_iso:
+                continue  # Candado duro anti-lookahead
+            o, h, l, c = row.get("Open"), row.get("High"), row.get("Low"), row.get("Close")
+            v = row.get("Volume", 0.0)
+            if any(x is None or x != x for x in (o, h, l, c)):  # NaN check
+                continue
+            o, h, l, c = float(o), float(h), float(l), float(c)
+            v = 0.0 if (v is None or v != v) else float(v)
+            if min(o, h, l, c) <= 0:
+                continue
+            por_fecha[d_iso] = {"date": d_iso, "open": o, "high": h, "low": l, "close": c, "volume": v}
+        return [por_fecha[k] for k in sorted(por_fecha)]
+    except Exception as e:
+        print(f"[WARN] yfinance falló para {ticker}: {e}", file=sys.stderr)
+        return []
+
+
+def _descargar_yahoo_chart(ticker: str, fecha_ini: date, fecha_corte: date) -> list[dict]:
     p1 = int(datetime.combine(fecha_ini, datetime.min.time(), tzinfo=timezone.utc).timestamp())
-    # +1 día en period2 para incluir el cierre completo de fecha_corte, luego filtramos <= fecha_corte
     p2 = int(datetime.combine(fecha_corte + timedelta(days=1), datetime.min.time(), tzinfo=timezone.utc).timestamp())
-    url = (
-        f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}"
-        f"?period1={p1}&period2={p2}&interval=1d&includeAdjustedClose=true"
-    )
     headers = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36",
-        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+        "Accept": "application/json,text/plain,*/*",
+        "Accept-Language": "en-US,en;q=0.9",
     }
-    data = _http_get_json(url, headers)
-    time.sleep(0.35)
+    data = None
+    for host in ("query2.finance.yahoo.com", "query1.finance.yahoo.com"):
+        url = (
+            f"https://{host}/v8/finance/chart/{urllib.parse.quote(ticker)}"
+            f"?period1={p1}&period2={p2}&interval=1d&includeAdjustedClose=true"
+        )
+        data = _http_get_json(url, headers, retries=2, pause=0.8)
+        time.sleep(0.4)
+        if data and ((data.get("chart") or {}).get("result") or []):
+            break
     if not data:
         return []
     res = (data.get("chart") or {}).get("result") or []
@@ -119,13 +178,14 @@ def descargar_velas_yahoo(ticker: str, fecha_ini: date, fecha_corte: date) -> li
     vols = quote.get("volume") or []
 
     corte_iso = fecha_corte.isoformat()
+    ini_iso = fecha_ini.isoformat()
     por_fecha: dict[str, dict] = {}
     for idx, ts in enumerate(ts_list):
         if ts is None:
             continue
         d_iso = datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat()
-        if d_iso > corte_iso:
-            continue  # Candado duro anti-lookahead
+        if d_iso > corte_iso or d_iso < ini_iso:
+            continue
         o = opens[idx] if idx < len(opens) else None
         h = highs[idx] if idx < len(highs) else None
         l = lows[idx] if idx < len(lows) else None
@@ -134,20 +194,98 @@ def descargar_velas_yahoo(ticker: str, fecha_ini: date, fecha_corte: date) -> li
         if None in (o, h, l, c) or min(o, h, l, c) <= 0:
             continue
         por_fecha[d_iso] = {
-            "date": d_iso,
-            "open": float(o),
-            "high": float(h),
-            "low": float(l),
-            "close": float(c),
-            "volume": float(v or 0.0),
+            "date": d_iso, "open": float(o), "high": float(h),
+            "low": float(l), "close": float(c), "volume": float(v or 0.0),
         }
     return [por_fecha[k] for k in sorted(por_fecha)]
+
+
+def _descargar_stooq(ticker: str, fecha_ini: date, fecha_corte: date) -> list[dict]:
+    sym = "btc.v" if ticker.upper() == "BTC-USD" else f"{ticker.lower().replace('.', '-')}.us"
+    d1 = fecha_ini.strftime("%Y%m%d")
+    d2 = fecha_corte.strftime("%Y%m%d")
+    url = f"https://stooq.com/q/d/l/?s={urllib.parse.quote(sym)}&d1={d1}&d2={d2}&i=d"
+    headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/128.0 Safari/537.36"}
+    txt = _http_get_text(url, headers, retries=2, pause=0.6)
+    time.sleep(0.35)
+    if not txt or "Date,Open,High,Low,Close" not in txt[:80]:
+        return []
+    corte_iso = fecha_corte.isoformat()
+    ini_iso = fecha_ini.isoformat()
+    por_fecha: dict[str, dict] = {}
+    reader = csv.DictReader(io.StringIO(txt))
+    for row in reader:
+        d_iso = (row.get("Date") or "").strip()
+        if not d_iso or d_iso > corte_iso or d_iso < ini_iso:
+            continue
+        try:
+            o = float(row["Open"])
+            h = float(row["High"])
+            l = float(row["Low"])
+            c = float(row["Close"])
+            v = float(row.get("Volume") or 0.0)
+        except Exception:
+            continue
+        if min(o, h, l, c) <= 0:
+            continue
+        por_fecha[d_iso] = {"date": d_iso, "open": o, "high": h, "low": l, "close": c, "volume": v}
+    return [por_fecha[k] for k in sorted(por_fecha)]
+
+
+def _descargar_btc_cryptocompare(fecha_ini: date, fecha_corte: date) -> list[dict]:
+    to_ts = int(datetime.combine(fecha_corte, datetime.max.time().replace(microsecond=0), tzinfo=timezone.utc).timestamp())
+    dias = min(2000, max(100, (fecha_corte - fecha_ini).days + 5))
+    url = f"https://min-api.cryptocompare.com/data/v2/histoday?fsym=BTC&tsym=USD&limit={dias}&toTs={to_ts}"
+    data = _http_get_json(url, {"User-Agent": "WalkForwardBlind/1.1"}, retries=2, pause=0.6)
+    if not data or data.get("Response") != "Success":
+        return []
+    arr = ((data.get("Data") or {}).get("Data")) or []
+    corte_iso = fecha_corte.isoformat()
+    ini_iso = fecha_ini.isoformat()
+    por_fecha: dict[str, dict] = {}
+    for item in arr:
+        ts = item.get("time")
+        if ts is None:
+            continue
+        d_iso = datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat()
+        if d_iso > corte_iso or d_iso < ini_iso:
+            continue
+        o, h, l, c = float(item.get("open", 0)), float(item.get("high", 0)), float(item.get("low", 0)), float(item.get("close", 0))
+        v = float(item.get("volumefrom", 0))
+        if min(o, h, l, c) <= 0:
+            continue
+        por_fecha[d_iso] = {"date": d_iso, "open": o, "high": h, "low": l, "close": c, "volume": v}
+    return [por_fecha[k] for k in sorted(por_fecha)]
+
+
+def descargar_velas(ticker: str, fecha_ini: date, fecha_corte: date) -> tuple[list[dict], str]:
+    """Cascada robusta de precios diarios estrictamente <= fecha_corte."""
+    bars = _descargar_yfinance(ticker, fecha_ini, fecha_corte)
+    if len(bars) >= 80:
+        return bars, "yfinance"
+
+    bars_yc = _descargar_yahoo_chart(ticker, fecha_ini, fecha_corte)
+    if len(bars_yc) >= 80:
+        return bars_yc, "yahoo_chart"
+
+    bars_st = _descargar_stooq(ticker, fecha_ini, fecha_corte)
+    if len(bars_st) >= 80:
+        return bars_st, "stooq"
+
+    if ticker.upper() == "BTC-USD":
+        bars_cc = _descargar_btc_cryptocompare(fecha_ini, fecha_corte)
+        if len(bars_cc) >= 80:
+            return bars_cc, "cryptocompare"
+
+    # Si ninguno llegó a 80, devolver el mejor parcial para diagnóstico
+    mejor = max((bars, bars_yc, bars_st), key=len)
+    return mejor, "ninguna"
 
 
 def cargar_mapa_ciks_sec(sec_contact: str) -> dict[str, str]:
     if not sec_contact:
         return {}
-    headers = {"User-Agent": f"WalkForwardBlind/1.0 ({sec_contact})", "Accept": "application/json"}
+    headers = {"User-Agent": f"WalkForwardBlind/1.1 ({sec_contact})", "Accept": "application/json"}
     data = _http_get_json("https://www.sec.gov/files/company_tickers.json", headers)
     time.sleep(0.25)
     mapa = {}
@@ -190,7 +328,7 @@ def descargar_filings_sec(cik: str, fecha_ini: date, fecha_corte: date, sec_cont
     if not sec_contact or not cik:
         return []
     cik10 = str(cik).zfill(10)
-    headers = {"User-Agent": f"WalkForwardBlind/1.0 ({sec_contact})", "Accept": "application/json"}
+    headers = {"User-Agent": f"WalkForwardBlind/1.1 ({sec_contact})", "Accept": "application/json"}
     url = f"https://data.sec.gov/submissions/CIK{cik10}.json"
     data = _http_get_json(url, headers)
     time.sleep(0.20)
@@ -201,7 +339,6 @@ def descargar_filings_sec(cik: str, fecha_ini: date, fecha_corte: date, sec_cont
     recent = (data.get("filings") or {}).get("recent") or {}
     filings = _extraer_filings_bloque(recent, ini_iso, corte_iso)
 
-    # Si recent no llega hasta fecha_ini, consultar el primer archivo histórico de submissions
     rec_dates = recent.get("filingDate") or []
     if rec_dates and min(rec_dates) > ini_iso:
         files = (data.get("filings") or {}).get("files") or []
@@ -258,7 +395,6 @@ def preparar_indicadores(bars: list[dict], bench_bars: list[dict]) -> dict:
     b_closes = [b["close"] for b in bench_bars]
     b_sma50 = calc_sma(b_closes, 50)
 
-    # Alineación estrictamente causal con el benchmark (última fecha bench <= fecha activo)
     rs_line: list[float | None] = [None] * len(bars)
     bench_ok: list[bool] = [False] * len(bars)
     bi = -1
@@ -271,7 +407,6 @@ def preparar_indicadores(bars: list[dict], bench_bars: list[dict]) -> dict:
             if b_sma50[bi] is not None:
                 bench_ok[i] = b_closes[bi] > b_sma50[bi]
 
-    # SMA20 de Fuerza Relativa (causal)
     rs_sma20: list[float | None] = [None] * len(bars)
     ventana: list[float] = []
     for i, rv in enumerate(rs_line):
@@ -285,26 +420,17 @@ def preparar_indicadores(bars: list[dict], bench_bars: list[dict]) -> dict:
             rs_sma20[i] = sum(ventana) / 20.0
 
     return {
-        "ema10": ema10,
-        "ema20": ema20,
-        "sma50": sma50,
-        "rs_line": rs_line,
-        "rs_sma20": rs_sma20,
-        "bench_ok": bench_ok,
-        "closes": closes,
-        "highs": highs,
-        "lows": lows,
-        "vols": vols,
+        "ema10": ema10, "ema20": ema20, "sma50": sma50,
+        "rs_line": rs_line, "rs_sma20": rs_sma20, "bench_ok": bench_ok,
+        "closes": closes, "highs": highs, "lows": lows, "vols": vols,
     }
 
 
 def tiene_filing_reciente(fecha_iso: str, filing_dates: list[str], ventana_dias: int = 30) -> bool:
-    """True si existe al menos un filingDate oficial en [fecha_iso - ventana_dias, fecha_iso]."""
     if not filing_dates:
         return False
     d_act = date.fromisoformat(fecha_iso)
     d_min = (d_act - timedelta(days=ventana_dias)).isoformat()
-    # Búsqueda lineal corta (lista pequeña y ordenada); estrictamente <= fecha_iso
     for fd in filing_dates:
         if fd > fecha_iso:
             break
@@ -315,7 +441,6 @@ def tiene_filing_reciente(fecha_iso: str, filing_dates: list[str], ventana_dias:
 
 # ─── MOTOR DE SIMULACIÓN WALK-FORWARD (CONGELADO v1.0) ───────────────────────
 def evaluar_gatillo(i: int, bars: list[dict], ind: dict, filing_dates: list[str], variante: str) -> tuple[bool, bool]:
-    """Devuelve (entra, hubo_sec_30d) usando exclusivamente información <= barra i."""
     if i < 60 or i + 1 >= len(bars):
         return False, False
 
@@ -331,7 +456,6 @@ def evaluar_gatillo(i: int, bars: list[dict], ind: dict, filing_dates: list[str]
     if None in (ema20, sma50, sma50_10, rs, rs_m):
         return False, False
 
-    # Filtros comunes de tendencia, fuerza relativa, anti-extensión y régimen
     tendencia = (c > ema20) and (c > sma50) and (sma50 > sma50_10)
     rs_ok = rs > rs_m
     no_extendida = ((c / sma50) - 1.0) <= 0.18
@@ -352,7 +476,6 @@ def evaluar_gatillo(i: int, bars: list[dict], ind: dict, filing_dates: list[str]
             return (gatillo_precio and sec_ok), sec_ok
         return gatillo_precio, sec_ok
 
-    # POCKET_PIVOT / POCKET_CON_SEC
     dia_alcista = (c > ind["closes"][i - 1]) and (c > o)
     down_vols = [
         ind["vols"][k]
@@ -377,7 +500,6 @@ def simular_activo(
     fecha_fin_iso: str,
     bloque: str,
 ) -> list[dict]:
-    """Simula swing trades en [fecha_ini_iso, fecha_fin_iso] sin mirar al futuro."""
     idxs = [i for i, b in enumerate(bars) if fecha_ini_iso <= b["date"] <= fecha_fin_iso]
     if len(idxs) < 20:
         return []
@@ -390,48 +512,31 @@ def simular_activo(
     for i in range(start_i, end_i + 1):
         b = bars[i]
 
-        # 1) Ejecutar salida pendiente al Open de hoy
         if pos is not None and pending_exit_reason is not None:
             exit_px = b["open"] * (1.0 - SLIPPAGE)
             ret = (exit_px / pos["entry_px"]) - 1.0
             trades.append({
-                "caso_id": caso_id,
-                "variante": variante,
-                "bloque": bloque,
-                "entry_idx": pos["entry_idx"],
-                "exit_idx": i,
-                "entry_date": pos["entry_date"],
-                "exit_date": b["date"],
-                "entry_px": round(pos["entry_px"], 4),
-                "exit_px": round(exit_px, 4),
-                "ret_pct": round(ret * 100.0, 2),
-                "max_ret_pct": round(pos["max_ret"] * 100.0, 2),
-                "hold_days": i - pos["entry_idx"],
-                "reason": pending_exit_reason,
-                "sec_30d": pos["sec_30d"],
+                "caso_id": caso_id, "variante": variante, "bloque": bloque,
+                "entry_idx": pos["entry_idx"], "exit_idx": i,
+                "entry_date": pos["entry_date"], "exit_date": b["date"],
+                "entry_px": round(pos["entry_px"], 4), "exit_px": round(exit_px, 4),
+                "ret_pct": round(ret * 100.0, 2), "max_ret_pct": round(pos["max_ret"] * 100.0, 2),
+                "hold_days": i - pos["entry_idx"], "reason": pending_exit_reason, "sec_30d": pos["sec_30d"],
             })
             pos = None
             pending_exit_reason = None
 
-        # 2) Gestionar posición abierta
         if pos is not None:
-            # Stop duro intradía (respeta huecos bajistas)
             if b["low"] <= pos["stop_px"]:
                 raw_exit = min(b["open"], pos["stop_px"])
                 exit_px = raw_exit * (1.0 - SLIPPAGE)
                 ret = (exit_px / pos["entry_px"]) - 1.0
                 trades.append({
-                    "caso_id": caso_id,
-                    "variante": variante,
-                    "bloque": bloque,
-                    "entry_idx": pos["entry_idx"],
-                    "exit_idx": i,
-                    "entry_date": pos["entry_date"],
-                    "exit_date": b["date"],
-                    "entry_px": round(pos["entry_px"], 4),
-                    "exit_px": round(exit_px, 4),
-                    "ret_pct": round(ret * 100.0, 2),
-                    "max_ret_pct": round(pos["max_ret"] * 100.0, 2),
+                    "caso_id": caso_id, "variante": variante, "bloque": bloque,
+                    "entry_idx": pos["entry_idx"], "exit_idx": i,
+                    "entry_date": pos["entry_date"], "exit_date": b["date"],
+                    "entry_px": round(pos["entry_px"], 4), "exit_px": round(exit_px, 4),
+                    "ret_pct": round(ret * 100.0, 2), "max_ret_pct": round(pos["max_ret"] * 100.0, 2),
                     "hold_days": i - pos["entry_idx"],
                     "reason": "BREAKEVEN_STOP" if pos["be_active"] else "STOP_INICIAL",
                     "sec_30d": pos["sec_30d"],
@@ -443,7 +548,6 @@ def simular_activo(
             days_held = i - pos["entry_idx"]
             cur_ret = (b["close"] / pos["entry_px"]) - 1.0
 
-            # Mover stop a breakeven (+0,5%) si alcanza +15%
             if not pos["be_active"] and cur_ret >= 0.15:
                 pos["stop_px"] = max(pos["stop_px"], pos["entry_px"] * 1.005)
                 pos["be_active"] = True
@@ -452,35 +556,19 @@ def simular_activo(
             ema20 = ind["ema20"][i]
             sma50 = ind["sma50"][i]
 
-            if ema20 is not None and b["close"] < ema20:
-                pos["below_ema20"] += 1
-            else:
-                pos["below_ema20"] = 0
+            pos["below_ema20"] = (pos["below_ema20"] + 1) if (ema20 is not None and b["close"] < ema20) else 0
+            pos["below_sma50"] = (pos["below_sma50"] + 1) if (sma50 is not None and b["close"] < sma50) else 0
 
-            if sma50 is not None and b["close"] < sma50:
-                pos["below_sma50"] += 1
-            else:
-                pos["below_sma50"] = 0
-
-            # Decidir salida al cierre (ejecuta al Open de i+1)
             if i == end_i:
                 exit_px = b["close"] * (1.0 - SLIPPAGE)
                 ret = (exit_px / pos["entry_px"]) - 1.0
                 trades.append({
-                    "caso_id": caso_id,
-                    "variante": variante,
-                    "bloque": bloque,
-                    "entry_idx": pos["entry_idx"],
-                    "exit_idx": i,
-                    "entry_date": pos["entry_date"],
-                    "exit_date": b["date"],
-                    "entry_px": round(pos["entry_px"], 4),
-                    "exit_px": round(exit_px, 4),
-                    "ret_pct": round(ret * 100.0, 2),
-                    "max_ret_pct": round(pos["max_ret"] * 100.0, 2),
-                    "hold_days": days_held,
-                    "reason": "FIN_PERIODO",
-                    "sec_30d": pos["sec_30d"],
+                    "caso_id": caso_id, "variante": variante, "bloque": bloque,
+                    "entry_idx": pos["entry_idx"], "exit_idx": i,
+                    "entry_date": pos["entry_date"], "exit_date": b["date"],
+                    "entry_px": round(pos["entry_px"], 4), "exit_px": round(exit_px, 4),
+                    "ret_pct": round(ret * 100.0, 2), "max_ret_pct": round(pos["max_ret"] * 100.0, 2),
+                    "hold_days": days_held, "reason": "FIN_PERIODO", "sec_30d": pos["sec_30d"],
                 })
                 pos = None
                 continue
@@ -496,7 +584,6 @@ def simular_activo(
                 pending_exit_reason = "PERDIDA_SMA50_2D"
             continue
 
-        # 3) Sin posición: evaluar señal al cierre de i -> entrar al Open de i+1
         if i >= end_i:
             continue
         entra, sec_ok = evaluar_gatillo(i, bars, ind, filing_dates, variante)
@@ -504,18 +591,11 @@ def simular_activo(
             next_b = bars[i + 1]
             entry_px = next_b["open"] * (1.0 + SLIPPAGE)
             base_low = min(ind["lows"][max(0, i - 10) : i + 1]) * 0.995
-            # Stop acotado entre -4% (evita ruido) y -8% (tope de pérdida)
             stop_px = max(entry_px * 0.92, min(base_low, entry_px * 0.96))
             pos = {
-                "entry_idx": i + 1,
-                "entry_date": next_b["date"],
-                "entry_px": entry_px,
-                "stop_px": stop_px,
-                "max_ret": 0.0,
-                "be_active": False,
-                "below_ema20": 0,
-                "below_sma50": 0,
-                "sec_30d": sec_ok,
+                "entry_idx": i + 1, "entry_date": next_b["date"], "entry_px": entry_px,
+                "stop_px": stop_px, "max_ret": 0.0, "be_active": False,
+                "below_ema20": 0, "below_sma50": 0, "sec_30d": sec_ok,
             }
     return trades
 
@@ -524,7 +604,6 @@ def simular_activo(
 def detectar_booms_reales(
     bars: list[dict], fecha_ini_iso: str, fecha_fin_iso: str, min_gain: float = 0.50, max_sesiones: int = 90
 ) -> list[dict]:
-    """Identifica tramos alcistas reales >= +50% en <= 90 sesiones dentro del bloque."""
     idxs = [i for i, b in enumerate(bars) if fecha_ini_iso <= b["date"] <= fecha_fin_iso]
     if len(idxs) < 15:
         return []
@@ -537,36 +616,28 @@ def detectar_booms_reales(
         best_j = max(range(i + 5, ventana_fin + 1), key=lambda k: bars[k]["high"])
         gain = (bars[best_j]["high"] / base_c) - 1.0
         if gain >= min_gain:
-            # Afinar inicio real al mínimo previo dentro de [i, best_j - 3]
             low_i = min(range(i, max(i + 1, best_j - 2)), key=lambda k: bars[k]["low"])
             real_gain = (bars[best_j]["high"] / bars[low_i]["low"]) - 1.0
             booms.append({
-                "start_idx": low_i,
-                "peak_idx": best_j,
-                "start_date": bars[low_i]["date"],
-                "peak_date": bars[best_j]["date"],
-                "low_px": bars[low_i]["low"],
-                "peak_px": bars[best_j]["high"],
+                "start_idx": low_i, "peak_idx": best_j,
+                "start_date": bars[low_i]["date"], "peak_date": bars[best_j]["date"],
+                "low_px": bars[low_i]["low"], "peak_px": bars[best_j]["high"],
                 "gain_pct": round(real_gain * 100.0, 1),
             })
-            i = best_j + 10  # Saltar tras el pico para no duplicar el mismo tramo
+            i = best_j + 10
         else:
             i += 1
     return booms
 
 
 def evaluar_captura_booms(booms: list[dict], trades: list[dict]) -> tuple[int, list[float]]:
-    """Cuenta cuántos booms fueron capturados antes de recorrer el 45% del tramo."""
     capturados = 0
     retrasos = []
     for bm in booms:
         rango = bm["peak_px"] - bm["low_px"]
         if rango <= 0:
             continue
-        elegibles = [
-            t for t in trades
-            if (bm["start_idx"] - 5) <= t["entry_idx"] <= bm["peak_idx"]
-        ]
+        elegibles = [t for t in trades if (bm["start_idx"] - 5) <= t["entry_idx"] <= bm["peak_idx"]]
         if not elegibles:
             continue
         primero = min(elegibles, key=lambda x: x["entry_idx"])
@@ -606,7 +677,7 @@ def main():
     p = argparse.ArgumentParser(description="Walk-Forward Blind Backtester (anti-lookahead).")
     p.add_argument("--fecha-inicio-is", default="2022-01-01", help="Inicio bloque calibración IS (YYYY-MM-DD)")
     p.add_argument("--fecha-split", default="2024-07-01", help="Inicio bloque ciego OOS (YYYY-MM-DD)")
-    p.add_argument("--fecha-corte", default="2026-06-30", help="Límite duro anti-lookahead (YYYY-MM-DD)")
+    p.add_argument("--fecha-corte", default="2025-12-31", help="Límite duro anti-lookahead (YYYY-MM-DD)")
     p.add_argument("--seed", type=int, default=42, help="Semilla para anonimizar CASO_01..CASO_N")
     p.add_argument("--ocultar-fechas", action="store_true", help="Oculta fechas reales en el CSV ciego")
     p.add_argument("--revelar", action="store_true", help="Muestra tickers reales en el reporte Markdown")
@@ -630,7 +701,6 @@ def main():
 
     universo = json.loads(Path(args.universo_json).read_text(encoding="utf-8")) if args.universo_json else list(UNIVERSO_DEFECTO)
 
-    # Barajar y asignar IDs ciegos reproducibles
     rng = random.Random(args.seed)
     orden = list(range(len(universo)))
     rng.shuffle(orden)
@@ -641,57 +711,58 @@ def main():
         casos.append(item)
 
     d_warmup = d_ini_is - timedelta(days=140)
-    print(f"[INFO] Walk-Forward Blind v{VERSION} | Corte anti-lookahead: {d_corte.isoformat()} | Activos: {len(casos)}")
+    print(f"[INFO] Walk-Forward Blind v{VERSION} | yfinance={'OK' if yf else 'NO'} | SEC_CONTACT={'OK' if args.sec_contact else 'VACIO'} | Corte: {d_corte.isoformat()}")
 
     # 1) Descargar benchmarks
     benches_unicos = sorted({c["bench"] for c in casos})
     bench_data: dict[str, list[dict]] = {}
+    fuentes_usadas: Counter = Counter()
     max_fecha_vela = ""
+    omitidos: list[str] = []
+
     for bk in benches_unicos:
-        print(f"[INFO] Descargando benchmark {bk} (<= {d_corte.isoformat()})...")
-        b_bars = descargar_velas_yahoo(bk, d_warmup, d_corte)
+        b_bars, f_bk = descargar_velas(bk, d_warmup, d_corte)
         bench_data[bk] = b_bars
+        fuentes_usadas[f"bench:{f_bk}"] += 1
+        print(f"[INFO] Benchmark {bk}: {len(b_bars)} velas vía {f_bk}")
         if b_bars:
             max_fecha_vela = max(max_fecha_vela, b_bars[-1]["date"])
 
     # 2) Mapa CIK oficial SEC
     sec_ciks = cargar_mapa_ciks_sec(args.sec_contact) if args.sec_contact else {}
-    if not args.sec_contact:
-        print("[WARN] SEC_CONTACT no definido: las variantes *_CON_SEC quedarán sin filings.", file=sys.stderr)
 
     # 3) Descargar activos y simular
     all_trades: list[dict] = []
-    booms_por_caso_bloque: dict[tuple[str, str], list[dict]] = {}
     stats_caso: dict[str, dict] = {}
     max_fecha_sec = ""
+    total_filings_sec = 0
 
     for c in casos:
         tk = c["ticker"]
         cid = c["caso_id"]
-        bars = descargar_velas_yahoo(tk, d_warmup, d_corte)
+        bars, f_tk = descargar_velas(tk, d_warmup, d_corte)
+        fuentes_usadas[f_tk] += 1
         if len(bars) < 80:
-            print(f"[WARN] Datos insuficientes para {cid} (velas={len(bars)}); omitido.", file=sys.stderr)
+            omitidos.append(f"{cid} (velas={len(bars)}, fuente={f_tk})")
+            print(f"[WARN] Datos insuficientes para {cid} ({len(bars)} velas vía {f_tk}); omitido.", file=sys.stderr)
             continue
         max_fecha_vela = max(max_fecha_vela, bars[-1]["date"])
 
         cik = sec_ciks.get(tk.upper(), c.get("cik", ""))
         filings = descargar_filings_sec(cik, d_ini_is, d_corte, args.sec_contact)
         filing_dates = [fd for fd, _ in filings]
+        total_filings_sec += len(filing_dates)
         if filing_dates:
             max_fecha_sec = max(max_fecha_sec, filing_dates[-1])
 
         ind = preparar_indicadores(bars, bench_data.get(c["bench"], []))
         stats_caso[cid] = {
-            "meta": c,
-            "n_velas": len(bars),
-            "n_filings": len(filing_dates),
-            "booms": {},
-            "trades": {},
+            "meta": c, "n_velas": len(bars), "fuente": f_tk,
+            "n_filings": len(filing_dates), "booms": {}, "trades": {},
         }
 
         for b_nom, b_ini, b_fin in bloques:
             bms = detectar_booms_reales(bars, b_ini, b_fin)
-            booms_por_caso_bloque[(cid, b_nom)] = bms
             stats_caso[cid]["booms"][b_nom] = bms
             for var in VARIANTES:
                 trs = simular_activo(cid, bars, ind, filing_dates, var, b_ini, b_fin, b_nom)
@@ -701,27 +772,29 @@ def main():
                 all_trades.extend(trs)
                 stats_caso[cid]["trades"][(b_nom, var)] = trs
 
+    if not stats_caso:
+        raise SystemExit(
+            "ERROR CRÍTICO: No se pudo descargar ningún activo (>=80 velas). "
+            "Revisa conexión o asegúrate de instalar yfinance en el workflow."
+        )
+
     # 4) Guardar archivos de salida
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # 4a) Clave separada para desvelar solo al final
     clave = {
         "fecha_corte": d_corte.isoformat(),
         "seed": args.seed,
         "casos": {
             c["caso_id"]: {
-                "ticker": c["ticker"],
-                "vertical": c["vertical"],
-                "benchmark": c["bench"],
-                "tipo_esperado": c.get("tipo", "N/A"),
+                "ticker": c["ticker"], "vertical": c["vertical"],
+                "benchmark": c["bench"], "tipo_esperado": c.get("tipo", "N/A"),
             }
             for c in casos
         },
     }
     (out_dir / "clave_desvelar.json").write_text(json.dumps(clave, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 4b) CSV de operaciones (ciego)
     csv_path = out_dir / "trades_walkforward_blind.csv"
     campos = [
         "caso_id", "vertical", "bloque", "variante", "entry_date", "exit_date",
@@ -737,17 +810,27 @@ def main():
                 fila["exit_date"] = f"T+{t['exit_idx']}"
             w.writerow(fila)
 
-    # 4c) Reporte Markdown ciego
+    if not args.sec_contact:
+        sec_status = "No configurado (falta secret `SEC_CONTACT`)"
+    elif max_fecha_sec:
+        sec_status = f"`{max_fecha_sec}` ({total_filings_sec} filings cargados; verificado <= corte)"
+    else:
+        sec_status = "Configurado, pero 0 filings descargados"
+
+    fuentes_txt = ", ".join(f"{k}={v}" for k, v in sorted(fuentes_usadas.items()))
     lineas = [
         f"# Walk-Forward Blind — Veredicto de Timing Swing (v{VERSION})",
         "",
         "## Auditoría de Blindaje Anti-Lookahead",
         f"- **Fecha de corte solicitada (`--fecha-corte`):** `{d_corte.isoformat()}`",
-        f"- **Máxima fecha de vela descargada en memoria:** `{max_fecha_vela or 'N/A'}` *(verificado <= corte)*",
-        f"- **Máxima fecha `filingDate` SEC en memoria:** `{max_fecha_sec or 'Sin SEC_CONTACT'}` *(verificado <= corte)*",
+        f"- **Activos cargados:** `{len(stats_caso)}/{len(casos)}` · **Fuentes:** `{fuentes_txt}`",
+        f"- **Máxima fecha de vela descargada en memoria:** `{max_fecha_vela}` *(verificado <= corte)*",
+        f"- **Máxima fecha `filingDate` SEC en memoria:** {sec_status}",
         f"- **Slippage aplicado:** `{SLIPPAGE*100:.2f}%` por lado · **Ejecución:** Open `t+1` · **Modo:** `{'REVELADO' if args.revelar else 'CIEGO (CASO_01..CASO_N)'}`",
-        "",
     ]
+    if omitidos:
+        lineas.append(f"- **Casos omitidos (<80 velas):** {', '.join(omitidos)}")
+    lineas.append("")
 
     for b_nom, b_ini, b_fin in bloques:
         lineas += [
@@ -781,10 +864,9 @@ def main():
             )
         lineas.append("")
 
-    # Desglose por caso (bloque OOS o UNICO)
     b_eval = bloques[-1][0]
     lineas += [
-        f"## Desglose por activo — Bloque `{b_eval}` ({' tickers revelados' if args.revelar else 'anonimizado'})",
+        f"## Desglose por activo — Bloque `{b_eval}` ({'tickers revelados' if args.revelar else 'anonimizado'})",
         "",
         "| ID | Vertical | Filings SEC | Booms reales (≥50%) | `BREAKOUT_20D` (Cap / Sum%) | `POCKET_PIVOT` (Cap / Sum%) | `BREAKOUT_CON_SEC` (Cap / Sum%) | `POCKET_CON_SEC` (Cap / Sum%) |",
         "|---|---|---:|---:|---|---|---|---|",
@@ -815,13 +897,12 @@ def main():
     md_path = out_dir / "REPORTE_WALKFORWARD_BLIND.md"
     md_path.write_text(md_text, encoding="utf-8")
 
-    # Escribir en GitHub Actions Step Summary si aplica
     summary_file = os.getenv("GITHUB_STEP_SUMMARY")
     if summary_file:
         with open(summary_file, "a", encoding="utf-8") as sf:
             sf.write(md_text)
 
-    print(f"[OK] Generados: {md_path.name}, {csv_path.name} y clave_desvelar.json")
+    print(f"[OK] Cargados {len(stats_caso)}/{len(casos)} activos. Generados {md_path.name}, {csv_path.name} y clave_desvelar.json")
 
 
 if __name__ == "__main__":
