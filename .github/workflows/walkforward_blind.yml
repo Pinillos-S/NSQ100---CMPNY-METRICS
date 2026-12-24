@@ -1,0 +1,51 @@
+name: Walk-Forward Blind Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha_corte:
+        description: "Fecha límite estricta anti-lookahead (YYYY-MM-DD)"
+        required: true
+        default: "2026-06-30"
+      fecha_split:
+        description: "Inicio bloque ciego OOS (YYYY-MM-DD)"
+        required: true
+        default: "2024-07-01"
+      ocultar_fechas:
+        description: "Ocultar fechas reales en trades CSV (true/false)"
+        required: false
+        default: "true"
+      revelar:
+        description: "Revelar tickers en el Markdown (dejar false para revisión ciega)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  walkforward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ejecutar Walk-Forward Blind
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          ARGS="--fecha-corte ${{ inputs.fecha_corte }} --fecha-split ${{ inputs.fecha_split }}"
+          if [ "${{ inputs.ocultar_fechas }}" = "true" ]; then ARGS="$ARGS --ocultar-fechas"; fi
+          if [ "${{ inputs.revelar }}" = "true" ]; then ARGS="$ARGS --revelar"; fi
+          python walkforward_blind.py $ARGS
+
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add REPORTE_WALKFORWARD_BLIND.md trades_walkforward_blind.csv clave_desvelar.json
+          git diff --staged --quiet || git commit -m "Walk-forward blind (corte ${{ inputs.fecha_corte }})"
+          git push
