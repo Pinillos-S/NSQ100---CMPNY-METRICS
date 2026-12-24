@@ -1,0 +1,114 @@
+{
+  "fecha_corte": "2025-12-31",
+  "seed": 42,
+  "casos": {
+    "CASO_01": {
+      "ticker": "IREN",
+      "vertical": "CRYPTO_SEC",
+      "benchmark": "BTC-USD",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_02": {
+      "ticker": "COIN",
+      "vertical": "CRYPTO_SEC",
+      "benchmark": "BTC-USD",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_03": {
+      "ticker": "WOLF",
+      "vertical": "NASDAQ100",
+      "benchmark": "QQQ",
+      "tipo_esperado": "TRAMPA"
+    },
+    "CASO_04": {
+      "ticker": "RKLB",
+      "vertical": "SP500",
+      "benchmark": "SPY",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_05": {
+      "ticker": "AI",
+      "vertical": "NASDAQ100",
+      "benchmark": "QQQ",
+      "tipo_esperado": "TRAMPA"
+    },
+    "CASO_06": {
+      "ticker": "CEG",
+      "vertical": "SP500",
+      "benchmark": "SPY",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_07": {
+      "ticker": "MARA",
+      "vertical": "CRYPTO_SEC",
+      "benchmark": "BTC-USD",
+      "tipo_esperado": "TRAMPA"
+    },
+    "CASO_08": {
+      "ticker": "PLTR",
+      "vertical": "SP500",
+      "benchmark": "SPY",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_09": {
+      "ticker": "PLUG",
+      "vertical": "SP500",
+      "benchmark": "SPY",
+      "tipo_esperado": "TRAMPA"
+    },
+    "CASO_10": {
+      "ticker": "CLSK",
+      "vertical": "CRYPTO_SEC",
+      "benchmark": "BTC-USD",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_11": {
+      "ticker": "VRT",
+      "vertical": "NASDAQ100",
+      "benchmark": "QQQ",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_12": {
+      "ticker": "ENVX",
+      "vertical": "SP500",
+      "benchmark": "SPY",
+      "tipo_esperado": "TRAMPA"
+    },
+    "CASO_13": {
+      "ticker": "CLS",
+      "vertical": "NASDAQ100",
+      "benchmark": "QQQ",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_14": {
+      "ticker": "WULF",
+      "vertical": "CRYPTO_SEC",
+      "benchmark": "BTC-USD",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_15": {
+      "ticker": "BKKT",
+      "vertical": "CRYPTO_SEC",
+      "benchmark": "BTC-USD",
+      "tipo_esperado": "TRAMPA"
+    },
+    "CASO_16": {
+      "ticker": "KTOS",
+      "vertical": "SP500",
+      "benchmark": "SPY",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_17": {
+      "ticker": "SMCI",
+      "vertical": "NASDAQ100",
+      "benchmark": "QQQ",
+      "tipo_esperado": "BOOM"
+    },
+    "CASO_18": {
+      "ticker": "APP",
+      "vertical": "NASDAQ100",
+      "benchmark": "QQQ",
+      "tipo_esperado": "BOOM"
+    }
+  }
+}
