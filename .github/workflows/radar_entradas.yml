@@ -107,15 +107,19 @@ jobs:
             ARGS+=(--hito-fecha "$IN_HITO_FECHA" --hito-tipo "$IN_HITO_TIPO" --hito-estado "$IN_HITO_ESTADO" --hito-desc "$IN_HITO_DESC")
           fi
           if [ "$IN_FORZAR_TG" = "true" ]; then ARGS+=(--forzar-telegram); fi
-          python radar_entradas.py "${ARGS[@]}"
+          python herramientas/radar_entradas.py "${ARGS[@]}"
 
       - name: Commit y push de RADAR_ENTRADAS.md y estado
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add RADAR_ENTRADAS.md estado_radar_entradas.json
-          if ! git diff --staged --quiet; then
-            git commit -m "Radar Fase 2 ($(date -u +'%Y-%m-%d'))"
-            git pull --rebase origin main
-            git push
-          fi
+          git add informes/RADAR_ENTRADAS.md datos/estado_radar_entradas.json
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Radar Fase 2 ($(date -u +'%Y-%m-%d'))"
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios"
+          exit 1
