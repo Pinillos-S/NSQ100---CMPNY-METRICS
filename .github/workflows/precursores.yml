@@ -1,0 +1,45 @@
+name: Pistas antes de los grandes movimientos
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: "Primero descubrimiento; confirmacion solo después"
+        type: choice
+        options: [descubrimiento, confirmacion]
+        default: descubrimiento
+      extra:
+        description: "Tickers nuevos separados por espacios (opcional)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  pistas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet yfinance
+      - name: Ejecutar estudio
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          FASE: ${{ inputs.fase }}
+          EXTRA: ${{ inputs.extra }}
+        run: python herramientas/precursores.py --fase "$FASE" --extra "$EXTRA"
+      - name: Guardar resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Pistas previas (${{ inputs.fase }})"
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios"
+          exit 1
