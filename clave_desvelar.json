@@ -1,5 +1,6 @@
 {
-  "fecha_corte": "2025-12-31",
+  "version": "2.0",
+  "fecha_corte": "2026-12-23",
   "seed": 42,
   "casos": {
     "CASO_01": {
