@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-12-24",
+  "cartera": {},
+  "hitos": {
+    "RIOT": [
+      {
+        "id": "RIOT-2026-12-31",
+        "fecha_estimada": "2026-12-31",
+        "tipo": "CLEARING",
+        "estado": "PENDIENTE",
+        "descripcion": "Vencimiento puente Morgan Stanley (refinanciación sin dilución abusiva)"
+      },
+      {
+        "id": "RIOT-2027-01-05",
+        "fecha_estimada": "2027-01-05",
+        "tipo": "CLEARING",
+        "estado": "PENDIENTE",
+        "descripcion": "Inicio juicio GMO (despejar incertidumbre legal)"
+      }
+    ],
+    "KRMN": [
+      {
+        "id": "KRMN-2027-03-15",
+        "fecha_estimada": "2027-03-15",
+        "tipo": "RESULTADOS",
+        "estado": "PENDIENTE",
+        "descripcion": "10-K FY2026: remediación ICFR + confirmar FCF positivo y deuda controlada"
+      }
+    ],
+    "HUT": [
+      {
+        "id": "HUT-2027-03-31",
+        "fecha_estimada": "2027-03-31",
+        "tipo": "PERMISOS",
+        "estado": "PENDIENTE",
+        "descripcion": "Aprobación site plan River Bend fases 2-3 sin escalada de SBC"
+      }
+    ],
+    "SKY": [
+      {
+        "id": "SKY-2027-03-31",
+        "fecha_estimada": "2027-03-31",
+        "tipo": "GOBERNANZA",
+        "estado": "PENDIENTE",
+        "descripcion": "Mejora de cobertura ALM (>80-100%) y expansión sostenida de USDS"
+      }
+    ],
+    "AAVE": [
+      {
+        "id": "AAVE-2027-02-28",
+        "fecha_estimada": "2027-02-28",
+        "tipo": "GOBERNANZA",
+        "estado": "PENDIENTE",
+        "descripcion": "Cierre debate DAO $53M bad debt + reactivación real de holder revenue"
+      }
+    ],
+    "WOLF": [
+      {
+        "id": "WOLF-2027-03-31",
+        "fecha_estimada": "2027-03-31",
+        "tipo": "CONTRATO",
+        "estado": "PENDIENTE",
+        "descripcion": "Condiciones definitivas financiación DoW/OSC y digestión de convertibles ITM"
+      }
+    ],
+    "XE": [
+      {
+        "id": "XE-2027-03-31",
+        "fecha_estimada": "2027-03-31",
+        "tipo": "CONTRATO",
+        "estado": "PENDIENTE",
+        "descripcion": "Renovación ARDP y avance hacia FID con Vistra / Amazon"
+      }
+    ]
+  },
+  "ultimo_estado": {
+    "XE": "ESPERAR",
+    "WOLF": "ESPERAR",
+    "KRMN": "PRE_VENTANA",
+    "HUT": "ESPERAR",
+    "RIOT": "PRE_VENTANA",
+    "SKY": "PRE_VENTANA",
+    "AAVE": "ESPERAR"
+  },
+  "hitos_notificados_7d": [
+    "RIOT-2026-12-31"
+  ]
+}
