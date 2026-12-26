@@ -29,7 +29,7 @@
    "ticker": "RIOT",
    "estado": "por_auditar",
    "contraparte": "",
-   "que": "Inicio juicio GMO (despejar incertidumbre legal)",
+   "que": "Inicio bench trial de daños en GMO Gamecenter USA v. Whinstone US (S.D.N.Y. 1:2022cv05974): el 2026-09-30 el tribunal concedió sentencia sumaria parcial a GMO en responsabilidad (no daños, con limitaciones) y desestimó dos reclamaciones de GMO (invoice overcharge e installation environment)",
    "fecha_limite": "2027-01-05",
    "condiciones": [],
    "fuente": "",
@@ -131,8 +131,8 @@
    "id": "WOLF-2027-03-31",
    "ticker": "WOLF",
    "estado": "por_auditar",
-   "contraparte": "",
-   "que": "Condiciones definitivas financiación DoW/OSC y digestión de convertibles ITM",
+   "contraparte": "DoW / OSC",
+   "que": "Carta condicional préstamo DoW/OSC hasta 1.500 M$ (Tramo A original de 600 M$ ya no necesario tras paquete Micron; redistribuible entre tramos B, C y D) + digestión de convertibles ITM",
    "fecha_limite": "2027-03-31",
    "condiciones": [],
    "fuente": "",
@@ -145,11 +145,10 @@
      "fecha": "2026-12-17",
      "tipo": "8-K 1.01,3.02,8.01,9.01",
      "marcas": [
-      "posible dilución"
+      "colocación privada estratégica (comprobar prima y S-3)"
      ],
      "citas": [
-      "The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.",
-      "P URCHASE AND S ALE OF S ECURITIES 4 (a) Generally 4 (b) The Closing 4 Section 4."
+      "The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions."
      ],
      "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
     }
@@ -175,7 +174,6 @@
      "tipo": "8-K 5.02,7.01,9.01",
      "marcas": [],
      "citas": [
-      "Aguilar does not have a family relationship with any of our directors or executive officers and does not have a direct or indirect material interest in any transaction required to be disclosed pursuant to Item 404(a) of Regulation S-K under the Secur",
       "He is the former President and Chief Executive Officer of Texas Central Partners where he led the Texas Central high-speed rail project through permitting and contracting in preparation for execution."
      ],
      "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-20261130.htm"
@@ -185,9 +183,7 @@
      "fecha": "2026-12-04",
      "tipo": "8-K 5.02,5.03,9.01",
      "marcas": [],
-     "citas": [
-      "Item 5.03 Amendments to Articles of Incorporation or Bylaws;"
-     ],
+     "citas": [],
      "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000010/xe-20261203.htm"
     },
     {
@@ -204,7 +200,6 @@
      "tipo": "8-K 5.02,7.01,9.01",
      "marcas": [],
      "citas": [
-      "Ferland does not have a family relationship with any of our directors or executive officers and does not have a direct or indirect material interest in any transaction required to be disclosed pursuant to Item 404(a) of Regulation S-K under the Secur",
       "X-energy is doing that work today, with a construction permit for our first plant, a licensed fuel facility under construction, and a growing customer pipeline across the United States and the United Kingdom."
      ],
      "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm"
@@ -215,71 +210,15 @@
   {
    "id": "ELVA-056741",
    "ticker": "ELVA",
-   "estado": "por_auditar",
+   "estado": "descartado",
    "contraparte": "Amazon",
-   "que": "Warrants que se consolidan si las compras acumuladas llegan a 280 M US$. No obliga a comprar",
+   "que": "Descartado: warrants Amazon (13,88 M acc.) ligados a 280 M US$ de compras acumuladas sin obligación de compra ni pedido vinculante; reactivar solo si aparece 6-K con pedido firme",
    "fecha_limite": "",
    "condiciones": [],
    "fuente": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm",
    "fragmento": "The Company is in active discussions with Amazon for potential implementation of the Infinity technology across a broad range of applications. ● Under the associated warrant transaction, Amazon may acquire up to 13,880,345 common shares of Electrovaya, with full vesting tied to cumulative future purchases of US$280 million. A portion of the warrants vested upon execution of the agreement. ● Future purchases remain subject to Amazon’s normal commercial ordering processes.",
    "registrado": "2026-12-15",
-   "diario": [],
-   "seguimiento": [
-    {
-     "acc": "0001493152-26-054620",
-     "fecha": "2026-11-30",
-     "tipo": "6-K",
-     "marcas": [],
-     "citas": [
-      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat",
-      "The deployment extends Electrovaya beyond its established material handling and industrial battery markets into heavy-duty freight and port applications."
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226054620/form6-k.htm"
-    },
-    {
-     "acc": "0001493152-26-054907",
-     "fecha": "2026-12-02",
-     "tipo": "6-K",
-     "marcas": [],
-     "citas": [
-      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat"
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226054907/form6-k.htm"
-    },
-    {
-     "acc": "0001493152-26-055918",
-     "fecha": "2026-12-09",
-     "tipo": "6-K",
-     "marcas": [],
-     "citas": [
-      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat"
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226055918/form6-k.htm"
-    },
-    {
-     "acc": "0001493152-26-055969",
-     "fecha": "2026-12-09",
-     "tipo": "6-K",
-     "marcas": [],
-     "citas": [
-      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat",
-      "EX-99.1 2 ex99-1.htm EX-99.1 Exhibit 99.1 News for Immediate Release Electrovaya Signs MOU with Kinetics Drive Solutions to Co-Develop Hybrid Electric Drive Powerpacks for Defense Vehicles Collaboration targets hybrid electric drive solutions for 10–",
-      "“We are pleased to be working with Kinetics Drive Solutions to bring our battery technology to hybrid electric drive platforms, and we see this as a meaningful opportunity to extend Electrovaya’s reach into the defense sector.” “This collaboration br"
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226055969/form6-k.htm"
-    },
-    {
-     "acc": "0001493152-26-056780",
-     "fecha": "2026-12-15",
-     "tipo": "6-K",
-     "marcas": [],
-     "citas": [
-      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat"
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056780/form6-k.htm"
-    }
-   ],
-   "revisado": "2026-12-26"
+   "diario": []
   },
   {
    "id": "ELVA-007467",
@@ -362,47 +301,59 @@
   {
    "id": "WOLF-500457",
    "ticker": "WOLF",
-   "estado": "por_auditar",
+   "estado": "activo",
    "contraparte": "Micron",
-   "que": "Prepago de 275 M$ previsto el 18-12-2026, sujeto a condiciones. Comprobar si se cobró",
-   "fecha_limite": "",
-   "condiciones": [],
+   "que": "Paquete Micron 600 M$ (200 M$ equity a prima +20% VWAP, 125 M$ JDA 300 mm SiC/GaN, 275 M$ prepago renta Mohawk Valley) para amortizar Senior Secured Notes 2030 (~723,7 M$) y bajar intereses en ~100 M$/año",
+   "fecha_limite": "2026-12-18",
+   "condiciones": [
+    {
+     "texto": "Cierre equity ~200 M$ (5.721.299 acc. + 2.883.398 pre-funded warrants, tope 9,99%)",
+     "estado": "cumplida",
+     "prueba": "Schedule 13G de Micron (2026-12-23, CIK 723125, acc. 0001104659-26-140573): 9,6% pasivo emitido el 2026-12-18 con poder de voto y disposición exclusivo"
+    },
+    {
+     "texto": "Confirmar cobro efectivo de 275 M$ (Basic Rent Prepayment) y 125 M$ JDA",
+     "estado": "pendiente",
+     "prueba": "El 13G solo acredita acciones, no entrada de caja; Micron puede rescindir cualquiera de los subarrendamientos con 60 días de preaviso sin comisión"
+    },
+    {
+     "texto": "Confirmar amortización total de Senior Secured Notes 2030 (~723,7 M$, fecha prevista 2026-12-21)",
+     "estado": "pendiente",
+     "prueba": "Sin 8-K posterior al 2026-12-17 confirmado al 2026-12-26; revisar balance en próximos resultados"
+    },
+    {
+     "texto": "Registro de reventa SEC (resale registration statement) en <=30 días desde el cierre (~2027-01-17)",
+     "estado": "pendiente",
+     "prueba": "Obligación del Registration Rights Agreement (Ex. 10.2 del 8-K 2026-12-17); vigilar posible overhang técnico"
+    }
+   ],
    "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm",
    "fragmento": "In each Sublease, the parties grant each other certain options, licenses and other rights, including access rights to shared areas of the Mohawk Valley Fab and commitments regarding the allocation of utility capacity. Pursuant to the Subleases, Micron is expected to make a one-time payment for the real property interests of $275 million in total (the “Basic Rent Prepayment”) on December 18, 2026, subject to the satisfaction of certain payment conditions, to prepay the basic rent under the Subleases, which is expected to cover the common operating costs under the Facilities Sublease and the ground rent under both Subleases.",
    "registrado": "2026-12-17",
-   "diario": [],
+   "diario": [
+    {
+     "fecha": "2026-12-26",
+     "probabilidad": "",
+     "decision": "seguimiento",
+     "precio": null,
+     "nota": "Equity de ~200 M$ confirmado vía Schedule 13G (23-12-2026). Pendientes confirmación en 8-K/10-Q del cobro de 275 M$ + 125 M$, amortización de notas 2030 (~723,7 M$) y registro de reventa <=30d. Ahorro anual de intereses previsto: ~100 M$ (de 147 M$ a 46 M$)."
+    }
+   ],
    "seguimiento": [],
    "revisado": "2026-12-26"
   },
   {
    "id": "WOLF-416987",
    "ticker": "WOLF",
-   "estado": "por_auditar",
+   "estado": "descartado",
    "contraparte": "DoW / OSC",
-   "que": "Carta condicional de préstamo de hasta 1.500 M$ por tramos",
+   "que": "Fusionado en WOLF-2027-03-31 (Tramo A de 600 M$ ya no necesario tras paquete Micron; redistribuible entre tramos B, C y D hasta 1.500 M$ totales)",
    "fecha_limite": "",
    "condiciones": [],
    "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000119312526416987/d122407d8k.htm",
    "fragmento": "Other Events On October 7, 2026, the Company announced that it had entered into a conditional commitment letter (the “ Commitment Letter ”) with the U.S. Department of War (the “ DoW ”), acting by and through its Office of Strategic Capital (the “ OSC ”), contemplating a senior secured delayed draw term loan facility in an aggregate principal amount up to $1.5 billion (the “ Facility ”), consisting of up to four tranches in the amount of $600 million for the initial tranche and $900 million for the remaining tranches, ranging from $200 million to $400 million.",
    "registrado": "2026-10-07",
-   "diario": [],
-   "seguimiento": [
-    {
-     "acc": "0001193125-26-500457",
-     "fecha": "2026-12-17",
-     "tipo": "8-K 1.01,3.02,8.01,9.01",
-     "marcas": [
-      "posible dilución"
-     ],
-     "citas": [
-      "The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.",
-      "The Pre-Funded Warrants will have an initial exercise price of $0.01 per underlying share of Common Stock and will be exercisable at any time on or after issuance, subject to the receipt of any required regulatory approvals and the ownership limitati",
-      "P URCHASE AND S ALE OF S ECURITIES 4 (a) Generally 4 (b) The Closing 4 Section 4."
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
-    }
-   ],
-   "revisado": "2026-12-26"
+   "diario": []
   },
   {
    "id": "WOLF-393237",
@@ -433,30 +384,7 @@
    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm",
    "fragmento": "(“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately $130 million, subject to certain adjustments, on or before April 30, 2027.",
    "registrado": "2026-07-06",
-   "diario": [],
-   "seguimiento": [
-    {
-     "acc": "0001628280-26-078720",
-     "fecha": "2026-12-14",
-     "tipo": "8-K 7.01,8.01,9.01",
-     "marcas": [],
-     "citas": [
-      "(4) changes in applicable laws, regulations and/or permits affecting TeraWulf’s operations or the industries in which it operates;"
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm"
-    },
-    {
-     "acc": "0001628280-26-079803",
-     "fecha": "2026-12-16",
-     "tipo": "8-K 7.01,8.01,9.01",
-     "marcas": [],
-     "citas": [
-      "(4) changes in applicable laws, regulations and/or permits affecting TeraWulf’s operations or the industries in which it operates;"
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm"
-    }
-   ],
-   "revisado": "2026-12-26"
+   "diario": []
   },
   {
    "id": "XE-256369",
@@ -491,9 +419,7 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": [],
-   "seguimiento": [],
-   "revisado": "2026-12-26"
+   "diario": []
   }
  ],
  "vistos": [
