@@ -34,10 +34,40 @@ COMPROMISO = re.compile(r"will (?:invest|purchase|fund|pay|prepay|provide|acquir
                         r"investment|prepayment|offtake|purchase commitment|partnership|collaboration|supply agreement|lease agreement|"
                         r"award|warrant|tranche", re.I)
 DINERO = re.compile(r"\$\s?\d[\d,.]*\s*(?:million|billion)", re.I)
-FECHA = re.compile(rf"(?:on or before|no later than|not later than|prior to|before|by)\s+((?:{MESES})\s+\d{{1,2}},\s+20\d\d)", re.I)
-RUIDO = re.compile(r"forward-looking|indemnif|representations and warranties|customary closing|risks and uncertainties|"
-                   r"covenant|lock-?up|securities act|no assurance|emerging growth company|extended transition", re.I)
+FECHA = re.compile(
+    rf"(?:on or before|no later than|not later than|prior to|before|by|"
+    rf"(?:payable|due|prepayment|payment|closing|redemption|scheduled)[^.;]{{0,120}}?\bon|"
+    rf"expected to (?:close|occur|make|pay|redeem)[^.;]{{0,80}}?\bon|"
+    rf"scheduled for)\s+((?:{MESES})\s+\d{{1,2}},\s+20\d\d)",
+    re.I,
+)
+RUIDO = re.compile(
+    r"forward-looking|safe harbor|private securities litigation reform act|"
+    r"could cause actual results|changes in applicable laws|risk factors|"
+    r"indemnif|representations and warranties|customary closing|risks and uncertainties|"
+    r"covenant|lock-?up|securities act|no assurance|emerging growth company|extended transition|"
+    r"family relationship|item\s*404\(a\)|indicate by check mark|form\s*20-f|form\s*40-f|regulation\s*s-t",
+    re.I,
+)
+BOILERPLATE_CITA = re.compile(
+    r"^item\s+\d+\.\d{2}\s+[a-z0-9 ,/&()-]+;?$"
+    r"|^section\s+\d+\.?$"
+    r"|\b[A-Z]\s+[A-Z]{2,}(?:\s+[A-Z]+)*\s+\d+\s*\([a-z]\)"
+    r"|rule\s*101\(b\)\(\d+\)"
+    r"|^\(\d+\)\s*changes in applicable laws",
+    re.I,
+)
+TOC_MAYUS = re.compile(r"\b[A-Z]\s+[A-Z]{2,}(?:\s+[A-Z]+)*\s+\d+\s*\([a-z]\)")
 AVANCE = re.compile(r"milestone|tranche|closing|achiev|satisf|on track|delay|extend|amend|waiv|terminat|approv|permit", re.I)
+
+ATM_CONV = re.compile(
+    r"at[- ]the[- ]market|\batm\s+(?:offering|program|facility|sales)|"
+    r"equity distribution agreement|sales agreement.{0,60}at[- ]the[- ]market|"
+    r"convertible (?:senior )?notes?",
+    re.I,
+)
+ESTRATEGICA = re.compile(r"private placement|pre[- ]funded warrant|securities purchase agreement", re.I)
+PRIMA_ESTRAT = re.compile(r"premium|strategic|vwap", re.I)
 
 
 def _abrir(url, agente):
@@ -60,6 +90,51 @@ def texto(url):
 
 def frases(t):
     return re.split(r"(?<=[.;])\s+(?=[A-Z(“\"])", t)
+
+
+def _items_str(items):
+    if isinstance(items, list):
+        return ",".join(str(x).strip() for x in items if str(x).strip())
+    return str(items or "").strip()
+
+
+def _recortar(s, limite=260):
+    s = " ".join(s.split())
+    if len(s) <= limite:
+        return s
+    corte = s[:limite].rsplit(" ", 1)[0]
+    return (corte if len(corte) > limite // 2 else s[:limite]).rstrip(" ,;:-") + "…"
+
+
+def limpiar_citas(citas):
+    """Filtra restos boilerplate, encabezados vacíos e índices rotos."""
+    out = []
+    for raw in citas or []:
+        if not isinstance(raw, str):
+            continue
+        s = " ".join(raw.split())
+        if len(s) < 35:
+            continue
+        if RUIDO.search(s) or BOILERPLATE_CITA.search(s) or TOC_MAYUS.search(s):
+            continue
+        out.append(s)
+    return out
+
+
+def clasificar_emision(items_s, form, texto_completo):
+    """Diferencia ATM/convertible de una colocación privada estratégica."""
+    items_set = {x.strip() for x in items_s.split(",") if x.strip()}
+    marcas = []
+    if form == "424B5" or "3.02" in items_set:
+        if ATM_CONV.search(texto_completo):
+            marcas.append("dilución / ATM o convertible")
+        elif ESTRATEGICA.search(texto_completo) and PRIMA_ESTRAT.search(texto_completo):
+            marcas.append("colocación privada estratégica (comprobar prima y S-3)")
+        else:
+            marcas.append("posible dilución")
+    if "1.02" in items_set:
+        marcas.append("rescisión de un acuerdo")
+    return marcas
 
 
 def clausulas(t):
@@ -132,6 +207,7 @@ def empresas(extra):
 def buscar_nuevas(d, emp, hoy):
     nuevas, vistos = [], set(d["vistos"])
     desde = (hoy - timedelta(days=DIAS_INICIALES)).isoformat()
+    corte_vencido = (hoy - timedelta(days=14)).isoformat()
     for tk, cik in emp.items():
         halladas = 0
         try:
@@ -140,7 +216,9 @@ def buscar_nuevas(d, emp, hoy):
             print(f"[aviso] {tk}: {e}")
             continue
         for fecha, form, items, acc, doc in reversed(lista):
-            if acc in vistos or form not in ("8-K", "6-K") or (form == "8-K" and not set(items.split(",")) & ITEMS_CLAUSULA):
+            items_s = _items_str(items)
+            items_set = {x.strip() for x in items_s.split(",") if x.strip()}
+            if acc in vistos or form not in ("8-K", "6-K") or (form == "8-K" and not items_set & ITEMS_CLAUSULA):
                 continue
             vistos.add(acc)
             for url in documentos(cik, acc, doc):
@@ -154,8 +232,9 @@ def buscar_nuevas(d, emp, hoy):
                     continue
                 if encontradas:
                     frag, limite = encontradas[0]
-                    if limite and limite < hoy.isoformat():
-                        continue                 # plazo ya vencido
+                    # ignora fechas anteriores al propio filing o cierres vencidos hace >14 días
+                    if limite and (limite < fecha or limite < corte_vencido):
+                        continue
                     c = {"id": f"{tk}-{acc[-6:]}", "ticker": tk, "estado": "por_auditar", "contraparte": "",
                          "que": "", "fecha_limite": limite, "condiciones": [], "fuente": url, "fragmento": frag,
                          "registrado": fecha, "diario": []}
@@ -184,16 +263,21 @@ def seguir(d, mapa, hoy):
             for fecha, form, items, acc, doc in cache[(tk, desde)]:
                 if acc in conocidos or acc[-6:] == c["id"][-6:] or form not in ("8-K", "6-K", "10-Q", "10-K", "424B5"):
                     continue
+                items_s = _items_str(items)
                 url = documentos(mapa[tk], acc, doc)
-                marcas = []
-                if form == "424B5" or "3.02" in items:
-                    marcas.append("posible dilución")
-                if "1.02" in items:
-                    marcas.append("rescisión de un acuerdo")
-                citas = []
+                textos = []
                 for u in url[:2]:
-                    citas += [s[:250] for s in frases(texto(u)) if AVANCE.search(s) and not RUIDO.search(s)][:2]
-                h = {"acc": acc, "fecha": fecha, "tipo": f"{form} {items}".strip(), "marcas": marcas, "citas": citas[:3], "url": url[0]}
+                    try:
+                        textos.append(texto(u))
+                    except Exception as e:
+                        print(f"[aviso] {u}: {e}")
+                marcas = clasificar_emision(items_s, form, " ".join(textos))
+                citas = []
+                for t in textos:
+                    brutas = [s for s in frases(t) if AVANCE.search(s)]
+                    citas += [_recortar(s, 260) for s in limpiar_citas(brutas)[:2]]
+                h = {"acc": acc, "fecha": fecha, "tipo": f"{form} {items_s}".strip(),
+                     "marcas": marcas, "citas": citas[:3], "url": url[0]}
                 hechos.append(h)
                 novedades.append((c, h))
             c["revisado"] = hoy.isoformat()
@@ -233,12 +317,17 @@ def escribir_informe(d, hoy):
         L += [f"## {titulo}: {len(grupo)}", ""]
         for c in grupo:
             plazo = c.get("fecha_limite")
-            plazo = f"{plazo} ({(date.fromisoformat(plazo) - hoy).days} días)" if plazo else "sin fecha"
+            if plazo:
+                dr = (date.fromisoformat(plazo) - hoy).days
+                plazo = f"{plazo} (vencido hace {-dr} días)" if dr < 0 else f"{plazo} ({dr} días)"
+            else:
+                plazo = "sin fecha"
             L += [f"### {c['id']} · {c['ticker']}", "",
                   f"- **Plazo:** {plazo} · **Condiciones:** {avance(c)}"]
             if c.get("que") or c.get("contraparte"):
-                L.append(f"- **Qué:** {c.get('que')} {'· con ' + c['contraparte'] if c.get('contraparte') else ''}")
-            L += [f"- [{x['estado']}] {i}. {x['texto']} {x.get('prueba', '')}" for i, x in enumerate(c["condiciones"], 1)]
+                L.append(f"- **Qué:** {c.get('que')} {'· con ' + c['contraparte'] if c.get('contraparte') else ''}".strip())
+            L += [f"- [{x['estado']}] {i}. {x['texto']}" + (f" — {x['prueba']}" if x.get("prueba") else "")
+                  for i, x in enumerate(c["condiciones"], 1)]
             if c["diario"]:
                 u = c["diario"][-1]
                 L.append(f"- **Tu último apunte** ({u['fecha']}): probabilidad {u.get('probabilidad') or 's/d'}, "
@@ -247,9 +336,13 @@ def escribir_informe(d, hoy):
                 L.append(f"- **Cláusula:** {c['fragmento'][:600]}")
             if c.get("fuente"):
                 L.append(f"- [Documento]({c['fuente']})")
-            for h in c.get("seguimiento", [])[-4:]:
-                marca = f" ⚠️ {', '.join(h['marcas'])}" if h["marcas"] else ""
-                L.append(f"- {h['fecha']} [{h['tipo']}]({h['url']}){marca}: {' / '.join(h['citas'])[:400]}")
+            validos = [h for h in c.get("seguimiento", []) if limpiar_citas(h.get("citas", [])) or h.get("marcas")]
+            for h in validos[-4:]:
+                citas_limpias = limpiar_citas(h.get("citas", []))
+                marcas = h.get("marcas", [])
+                marca = f" ⚠️ {', '.join(marcas)}" if marcas else ""
+                resumen = f": {' / '.join(citas_limpias)[:400]}" if citas_limpias else ""
+                L.append(f"- {h['fecha']} [{h['tipo']}]({h['url']}){marca}{resumen}")
             L.append("")
     INFORME.parent.mkdir(exist_ok=True)
     INFORME.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -303,8 +396,11 @@ def main():
         avisos = [f"NUEVA cláusula {c['id']}: {c['fragmento'][:200]}" for c in nuevas[:10]]
         if len(nuevas) > 10:
             avisos.append(f"...y {len(nuevas) - 10} más en COMPROMISOS.md")
-        avisos += [f"{c['id']}: {h['tipo']} ({h['fecha']}) {', '.join(h['marcas'])}" for c, h in novedades
-                   if c["estado"] == "activo" or h["marcas"]]
+        avisos += [
+            f"{c['id']}: {h['tipo']} ({h['fecha']}) {', '.join(h['marcas'])}".strip()
+            for c, h in novedades
+            if (c["estado"] == "activo" and (h["citas"] or h["marcas"])) or h["marcas"]
+        ]
         avisos += [f"{c['id']}: quedan {dr} días ({c['fecha_limite']}), {avance(c)}" for c, dr in cuenta_atras(d, hoy)]
     DATOS.parent.mkdir(exist_ok=True)
     DATOS.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
