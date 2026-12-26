@@ -223,7 +223,63 @@
    "fuente": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm",
    "fragmento": "The Company is in active discussions with Amazon for potential implementation of the Infinity technology across a broad range of applications. ● Under the associated warrant transaction, Amazon may acquire up to 13,880,345 common shares of Electrovaya, with full vesting tied to cumulative future purchases of US$280 million. A portion of the warrants vested upon execution of the agreement. ● Future purchases remain subject to Amazon’s normal commercial ordering processes.",
    "registrado": "2026-12-15",
-   "diario": []
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0001493152-26-054620",
+     "fecha": "2026-11-30",
+     "tipo": "6-K",
+     "marcas": [],
+     "citas": [
+      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat",
+      "The deployment extends Electrovaya beyond its established material handling and industrial battery markets into heavy-duty freight and port applications."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226054620/form6-k.htm"
+    },
+    {
+     "acc": "0001493152-26-054907",
+     "fecha": "2026-12-02",
+     "tipo": "6-K",
+     "marcas": [],
+     "citas": [
+      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226054907/form6-k.htm"
+    },
+    {
+     "acc": "0001493152-26-055918",
+     "fecha": "2026-12-09",
+     "tipo": "6-K",
+     "marcas": [],
+     "citas": [
+      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226055918/form6-k.htm"
+    },
+    {
+     "acc": "0001493152-26-055969",
+     "fecha": "2026-12-09",
+     "tipo": "6-K",
+     "marcas": [],
+     "citas": [
+      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat",
+      "EX-99.1 2 ex99-1.htm EX-99.1 Exhibit 99.1 News for Immediate Release Electrovaya Signs MOU with Kinetics Drive Solutions to Co-Develop Hybrid Electric Drive Powerpacks for Defense Vehicles Collaboration targets hybrid electric drive solutions for 10–",
+      "“We are pleased to be working with Kinetics Drive Solutions to bring our battery technology to hybrid electric drive platforms, and we see this as a meaningful opportunity to extend Electrovaya’s reach into the defense sector.” “This collaboration br"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226055969/form6-k.htm"
+    },
+    {
+     "acc": "0001493152-26-056780",
+     "fecha": "2026-12-15",
+     "tipo": "6-K",
+     "marcas": [],
+     "citas": [
+      "Form 20-F ☐ Form 40-F ☒ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulation S-T Rule 101(b)(1): ☐ Indicate by check mark if the Registrant is submitting the Form 6-K in paper as permitted by Regulat"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056780/form6-k.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
   },
   {
    "id": "ELVA-007467",
@@ -314,7 +370,9 @@
    "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm",
    "fragmento": "In each Sublease, the parties grant each other certain options, licenses and other rights, including access rights to shared areas of the Mohawk Valley Fab and commitments regarding the allocation of utility capacity. Pursuant to the Subleases, Micron is expected to make a one-time payment for the real property interests of $275 million in total (the “Basic Rent Prepayment”) on December 18, 2026, subject to the satisfaction of certain payment conditions, to prepay the basic rent under the Subleases, which is expected to cover the common operating costs under the Facilities Sublease and the ground rent under both Subleases.",
    "registrado": "2026-12-17",
-   "diario": []
+   "diario": [],
+   "seguimiento": [],
+   "revisado": "2026-12-26"
   },
   {
    "id": "WOLF-416987",
@@ -327,7 +385,24 @@
    "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000119312526416987/d122407d8k.htm",
    "fragmento": "Other Events On October 7, 2026, the Company announced that it had entered into a conditional commitment letter (the “ Commitment Letter ”) with the U.S. Department of War (the “ DoW ”), acting by and through its Office of Strategic Capital (the “ OSC ”), contemplating a senior secured delayed draw term loan facility in an aggregate principal amount up to $1.5 billion (the “ Facility ”), consisting of up to four tranches in the amount of $600 million for the initial tranche and $900 million for the remaining tranches, ranging from $200 million to $400 million.",
    "registrado": "2026-10-07",
-   "diario": []
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0001193125-26-500457",
+     "fecha": "2026-12-17",
+     "tipo": "8-K 1.01,3.02,8.01,9.01",
+     "marcas": [
+      "posible dilución"
+     ],
+     "citas": [
+      "The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.",
+      "The Pre-Funded Warrants will have an initial exercise price of $0.01 per underlying share of Common Stock and will be exercisable at any time on or after issuance, subject to the receipt of any required regulatory approvals and the ownership limitati",
+      "P URCHASE AND S ALE OF S ECURITIES 4 (a) Generally 4 (b) The Closing 4 Section 4."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
   },
   {
    "id": "WOLF-393237",
@@ -358,7 +433,30 @@
    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm",
    "fragmento": "(“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately $130 million, subject to certain adjustments, on or before April 30, 2027.",
    "registrado": "2026-07-06",
-   "diario": []
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0001628280-26-078720",
+     "fecha": "2026-12-14",
+     "tipo": "8-K 7.01,8.01,9.01",
+     "marcas": [],
+     "citas": [
+      "(4) changes in applicable laws, regulations and/or permits affecting TeraWulf’s operations or the industries in which it operates;"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm"
+    },
+    {
+     "acc": "0001628280-26-079803",
+     "fecha": "2026-12-16",
+     "tipo": "8-K 7.01,8.01,9.01",
+     "marcas": [],
+     "citas": [
+      "(4) changes in applicable laws, regulations and/or permits affecting TeraWulf’s operations or the industries in which it operates;"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
   },
   {
    "id": "XE-256369",
@@ -393,7 +491,9 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [],
+   "seguimiento": [],
+   "revisado": "2026-12-26"
   }
  ],
  "vistos": [
