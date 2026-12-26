@@ -1,0 +1,112 @@
+{
+ "compromisos": [
+  {
+   "id": "RIOT-2026-12-31",
+   "ticker": "RIOT",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "Vencimiento puente Morgan Stanley (refinanciación sin dilución abusiva)",
+   "fecha_limite": "2026-12-31",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  },
+  {
+   "id": "RIOT-2027-01-05",
+   "ticker": "RIOT",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "Inicio juicio GMO (despejar incertidumbre legal)",
+   "fecha_limite": "2027-01-05",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  },
+  {
+   "id": "KRMN-2027-03-15",
+   "ticker": "KRMN",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "10-K FY2026: remediación ICFR + confirmar FCF positivo y deuda controlada",
+   "fecha_limite": "2027-03-15",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  },
+  {
+   "id": "HUT-2027-03-31",
+   "ticker": "HUT",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "Aprobación site plan River Bend fases 2-3 sin escalada de SBC",
+   "fecha_limite": "2027-03-31",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  },
+  {
+   "id": "SKY-2027-03-31",
+   "ticker": "SKY",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "Mejora de cobertura ALM (>80-100%) y expansión sostenida de USDS",
+   "fecha_limite": "2027-03-31",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  },
+  {
+   "id": "AAVE-2027-02-28",
+   "ticker": "AAVE",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "Cierre debate DAO $53M bad debt + reactivación real de holder revenue",
+   "fecha_limite": "2027-02-28",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  },
+  {
+   "id": "WOLF-2027-03-31",
+   "ticker": "WOLF",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "Condiciones definitivas financiación DoW/OSC y digestión de convertibles ITM",
+   "fecha_limite": "2027-03-31",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  },
+  {
+   "id": "XE-2027-03-31",
+   "ticker": "XE",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "Renovación ARDP y avance hacia FID con Vistra / Amazon",
+   "fecha_limite": "2027-03-31",
+   "condiciones": [],
+   "fuente": "",
+   "fragmento": "",
+   "registrado": "2026-12-26",
+   "diario": []
+  }
+ ],
+ "vistos": [],
+ "avisados": [
+  "RIOT-2026-12-31@7"
+ ]
+}
