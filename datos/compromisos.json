@@ -384,7 +384,26 @@
    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm",
    "fragmento": "(“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately $130 million, subject to certain adjustments, on or before April 30, 2027.",
    "registrado": "2026-07-06",
-   "diario": []
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0001628280-26-078720",
+     "fecha": "2026-12-14",
+     "tipo": "8-K 7.01,8.01,9.01",
+     "marcas": [],
+     "citas": [],
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm"
+    },
+    {
+     "acc": "0001628280-26-079803",
+     "fecha": "2026-12-16",
+     "tipo": "8-K 7.01,8.01,9.01",
+     "marcas": [],
+     "citas": [],
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
   },
   {
    "id": "XE-256369",
@@ -419,7 +438,9 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [],
+   "seguimiento": [],
+   "revisado": "2026-12-26"
   }
  ],
  "vistos": [
