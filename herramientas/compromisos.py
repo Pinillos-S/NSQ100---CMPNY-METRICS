@@ -36,7 +36,7 @@ COMPROMISO = re.compile(r"will (?:invest|purchase|fund|pay|prepay|provide|acquir
 DINERO = re.compile(r"\$\s?\d[\d,.]*\s*(?:million|billion)", re.I)
 FECHA = re.compile(rf"(?:on or before|no later than|not later than|prior to|before|by)\s+((?:{MESES})\s+\d{{1,2}},\s+20\d\d)", re.I)
 RUIDO = re.compile(r"forward-looking|indemnif|representations and warranties|customary closing|risks and uncertainties|"
-                   r"covenant|lock-?up|securities act|no assurance", re.I)
+                   r"covenant|lock-?up|securities act|no assurance|emerging growth company|extended transition", re.I)
 AVANCE = re.compile(r"milestone|tranche|closing|achiev|satisf|on track|delay|extend|amend|waiv|terminat|approv|permit", re.I)
 
 
