@@ -1057,6 +1057,9 @@ def main():
     nuevos_fut = sorted(bn_fut - prev_fut) if prev_fut and bn_fut else []
     primera_corrida_exch = not (prev_cb or prev_bn)
 
+    # si un exchange falla hoy, se usa el ultimo listado conocido
+    cb_spot, bn_spot = cb_spot or prev_cb, bn_spot or prev_bn
+
     # 4) Construir lista de seguidos + pre-candidatos automáticos para lote CoinGecko
     seguidos = []
     for t, cfg in ANCLAS.items():

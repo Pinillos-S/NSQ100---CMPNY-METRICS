@@ -487,8 +487,13 @@ def _normalizar_deuda_cp(d):
 
 def _deuda_cp(gaap):
     d = _ultimo_instante(gaap, ["DebtCurrent", "CurrentBorrowings"])
-    if d:
+    otra = _deuda_cp_componentes(gaap)
+    if d and not (otra and _es_desfasado(d["end"], otra["end"])):
         return _normalizar_deuda_cp(d)
+    return otra
+
+
+def _deuda_cp_componentes(gaap):
     stb = _ultimo_instante(gaap, ["ShortTermBorrowings", "ShorttermBorrowings"])
     ltd_c = _ultimo_instante(
         gaap,
@@ -645,15 +650,9 @@ def _calcular_liquidez(inst, ref_bal):
         return liquidez_tot, caja_txt, True, caja_ok
 
     liquidez_tot = (caja["val"] if caja_ok else 0) + (inv_cp["val"] if inv_ok else 0)
-    caja_base = (
-        f"{_fmt_m(caja)} ({caja['end']})"
-        if caja and not caja_ok
-        else _fmt_m(caja)
-    )
+    caja_base = f"s/d (último {caja['end']})" if caja and not caja_ok else _fmt_m(caja)
     if inv_ok:
         caja_txt = f"{caja_base} + {_fmt_m(inv_cp)} inv."
-    elif inv_cp:
-        caja_txt = f"{caja_base} (+ {_fmt_m(inv_cp)} inv. {inv_cp['end']})"
     else:
         caja_txt = caja_base
     return liquidez_tot, caja_txt, False, caja_ok
@@ -674,11 +673,19 @@ def snapshot_oficial(ticker, nombre, rol, cik):
 
     fechas_bal = [x["end"] for x in inst.values() if x]
     ref_bal = max(fechas_bal) if fechas_bal else None
+    caja_restringida = False
+    if not inst["caja"] or _es_desfasado(inst["caja"]["end"], ref_bal):
+        alt = _ultimo_instante(gaap, ["CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"])
+        if alt and not _es_desfasado(alt["end"], ref_bal):
+            inst["caja"], caja_restringida = alt, True
     alertas = []
     if not facts.get("us-gaap") and facts.get("ifrs-full"):
         alertas.append("XBRL IFRS (emisor extranjero)")
 
     liquidez_tot, caja_txt, uso_combo_liquidez, caja_ok = _calcular_liquidez(inst, ref_bal)
+
+    if caja_restringida:
+        alertas.append("Caja incluye efectivo restringido")
 
     for clave, eti in (("caja", "Caja"), ("inv_cp", "Inv. c/p"), ("deuda_cp", "Deuda c/p"), ("deuda_lp", "Deuda l/p")):
         if clave == "inv_cp" and uso_combo_liquidez:
@@ -698,6 +705,10 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         margen_ebit = f"{ebit['val'] / ing['val'] * 100:.1f}%"
     elif ing and ebit:
         alertas.append("Ingresos y EBIT con distinto periodo")
+
+    if ing and ebit and (ing["start"], ing["end"]) == (ebit["start"], ebit["end"]) and 0 < ing["val"] < ebit["val"]:
+        margen_ebit += " ⚠️ no operativo"
+        alertas.append("EBIT mayor que ingresos: incluye ganancias no recurrentes (p. ej., activos digitales)")
 
     fcf_txt = "s/d"
     if cfo and capex and (cfo["start"], cfo["end"]) == (capex["start"], capex["end"]) and cfo["moneda"] == capex["moneda"]:
@@ -785,11 +796,9 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         "cfo_txt": f"{_fmt_m(cfo)} ({_etiqueta_duracion(cfo['dias'])})" if cfo else "s/d",
         "fcf_txt": fcf_txt,
         "caja_txt": caja_txt,
-        "deuda_txt": (
-            f"l/p: {_fmt_m(dlp)}"
-            + (f" ({dlp['end']})" if dlp and _es_desfasado(dlp["end"], ref_bal) else "")
-            + f" / c/p: {_fmt_m(dcp)}"
-            + (f" ({dcp['end']})" if dcp and _es_desfasado(dcp["end"], ref_bal) else "")
+        "deuda_txt": " / ".join(
+            f"{eti}: s/d (último {d['end']})" if d and _es_desfasado(d["end"], ref_bal) else f"{eti}: {_fmt_m(d)}"
+            for eti, d in (("l/p", dlp), ("c/p", dcp))
         ),
         "deuda_neta_txt": deuda_neta_txt,
         "int_txt": f"{_fmt_m(inter)} (cob: {cob_txt})" if inter else "s/d",

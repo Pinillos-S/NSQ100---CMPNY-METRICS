@@ -13,6 +13,19 @@ FECHA = re.compile(r"\b(" + "|".join(MESES) + r")\s+(\d{1,2}),?\s+(20\d{2})", re
 NUMERO = re.compile(r"(?<![$\d.,])(\d{1,3}(?:,\d{3}){2,3}|\d{1,3}(?:\.\d+)?\s+billion)(?![\d,])", re.I)
 
 
+def fecha_de_la_cifra(antes, despues):
+    """Manda la fecha introducida por "as of"; si no hay, la más cercana a la cifra."""
+    previas, posteriores = list(FECHA.finditer(antes)), list(FECHA.finditer(despues))
+    cercanas = []
+    if previas:
+        m = previas[-1]
+        cercanas.append((not antes[:m.start()].rstrip().lower().endswith("as of"), len(antes) - m.end(), m))
+    if posteriores:
+        m = posteriores[0]
+        cercanas.append((not despues[:m.start()].rstrip().lower().endswith("as of"), m.start(), m))
+    return min(cercanas, key=lambda x: x[:2])[2] if cercanas else None
+
+
 def extraer(texto):
     """Devuelve (acciones, fecha_iso) o None si no hay una cifra clara."""
     inicio = texto.upper().find("SECURITIES AND EXCHANGE COMMISSION")
@@ -25,10 +38,10 @@ def extraer(texto):
             continue
         crudo = m.group(1).lower()
         val = float(crudo.split()[0]) * 1e9 if "billion" in crudo else float(crudo.replace(",", ""))
-        fechas = list(FECHA.finditer(antes)) or list(FECHA.finditer(despues))
-        if not fechas:
+        elegida = fecha_de_la_cifra(antes, despues)
+        if not elegida:
             continue
-        mes, dia, anio = (fechas[-1] if FECHA.search(antes) else fechas[0]).groups()
+        mes, dia, anio = elegida.groups()
         try:
             hallados[val] = date(int(anio), MESES.index(mes.lower()) + 1, int(dia)).isoformat()
         except ValueError:
