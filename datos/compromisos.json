@@ -11,7 +11,9 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [],
+   "seguimiento": [],
+   "revisado": "2026-12-26"
   },
   {
    "id": "RIOT-2027-01-05",
@@ -24,7 +26,9 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [],
+   "seguimiento": [],
+   "revisado": "2026-12-26"
   },
   {
    "id": "KRMN-2027-03-15",
@@ -37,7 +41,20 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0001193125-26-482208",
+     "fecha": "2026-11-30",
+     "tipo": "8-K 5.02",
+     "marcas": [],
+     "citas": [
+      "Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section "
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526482208/krmn-20261130.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
   },
   {
    "id": "HUT-2027-03-31",
@@ -50,7 +67,34 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0001104659-26-132818",
+     "fecha": "2026-11-30",
+     "tipo": "8-K 8.01,9.01",
+     "marcas": [],
+     "citas": [
+      "Emerging growth company ¨ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section ",
+      "On November 16, 2026, the United States District Court for the Southern District of Florida (the “Court”) entered an order (the “Preliminary Approval Order”) preliminarily approving the proposed settlement of the consolidated derivative action captio",
+      "IF THE COURT APPROVES THE SETTLEMENT OF THE DERIVATIVE Matters , HUT 8 STOCKHOLDERS WILL BE FOREVER BARRED FROM CONTESTING THE APPROVAL OF THE PROPOSED SETTLEMENT AND DISMISSAL WITH PREJUDICE, AND FROM PURSUING PLAINTIFFS’ RELEASED CLAIMS."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm"
+    },
+    {
+     "acc": "0001104659-26-133026",
+     "fecha": "2026-12-01",
+     "tipo": "8-K 1.01,8.01,9.01",
+     "marcas": [],
+     "citas": [
+      "Emerging growth company ¨ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section ",
+      "A portion of each Monthly Payment obligation will be satisfied through offsets against amounts owed by ABTC to certain of the Company’s subsidiaries, subject to an annual cap.",
+      "The Company does not expect to issue equity for this Transaction. - Relationship Profile: The Agreement contemplates additional AI deployments at other Hut 8 sites, subject to the satisfaction of site-specific conditions. 1 Contracted Portfolio Highl"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
   },
   {
    "id": "SKY-2027-03-31",
@@ -89,7 +133,24 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0001193125-26-500457",
+     "fecha": "2026-12-17",
+     "tipo": "8-K 1.01,3.02,8.01,9.01",
+     "marcas": [
+      "posible dilución"
+     ],
+     "citas": [
+      "Emerging growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section ",
+      "The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.",
+      "P URCHASE AND S ALE OF S ECURITIES 4 (a) Generally 4 (b) The Closing 4 Section 4."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
   },
   {
    "id": "XE-2027-03-31",
@@ -102,11 +163,316 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
+   "diario": [],
+   "seguimiento": [
+    {
+     "acc": "0002088896-26-000008",
+     "fecha": "2026-12-01",
+     "tipo": "8-K 5.02,7.01,9.01",
+     "marcas": [],
+     "citas": [
+      "Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section ",
+      "Aguilar does not have a family relationship with any of our directors or executive officers and does not have a direct or indirect material interest in any transaction required to be disclosed pursuant to Item 404(a) of Regulation S-K under the Secur",
+      "He is the former President and Chief Executive Officer of Texas Central Partners where he led the Texas Central high-speed rail project through permitting and contracting in preparation for execution."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-20261130.htm"
+    },
+    {
+     "acc": "0002088896-26-000010",
+     "fecha": "2026-12-04",
+     "tipo": "8-K 5.02,5.03,9.01",
+     "marcas": [],
+     "citas": [
+      "Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section ",
+      "Item 5.03 Amendments to Articles of Incorporation or Bylaws;"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000010/xe-20261203.htm"
+    },
+    {
+     "acc": "0002088896-26-000012",
+     "fecha": "2026-12-09",
+     "tipo": "8-K 5.02",
+     "marcas": [],
+     "citas": [
+      "Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section "
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000012/xe-20261208.htm"
+    },
+    {
+     "acc": "0002088896-26-000015",
+     "fecha": "2026-12-15",
+     "tipo": "8-K 5.02,7.01,9.01",
+     "marcas": [],
+     "citas": [
+      "Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section ",
+      "Ferland does not have a family relationship with any of our directors or executive officers and does not have a direct or indirect material interest in any transaction required to be disclosed pursuant to Item 404(a) of Regulation S-K under the Secur",
+      "X-energy is doing that work today, with a construction permit for our first plant, a licensed fuel facility under construction, and a growing customer pipeline across the United States and the United Kingdom."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm"
+    }
+   ],
+   "revisado": "2026-12-26"
+  },
+  {
+   "id": "ELVA-056741",
+   "ticker": "ELVA",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm",
+   "fragmento": "The Company is in active discussions with Amazon for potential implementation of the Infinity technology across a broad range of applications. ● Under the associated warrant transaction, Amazon may acquire up to 13,880,345 common shares of Electrovaya, with full vesting tied to cumulative future purchases of US$280 million. A portion of the warrants vested upon execution of the agreement. ● Future purchases remain subject to Amazon’s normal commercial ordering processes.",
+   "registrado": "2026-12-15",
+   "diario": []
+  },
+  {
+   "id": "ELVA-007467",
+   "ticker": "ELVA",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1844450/000165495426007467/elva_ex991.htm",
+   "fragmento": "The remaining 8,334,465 warrants vest proportionately based on future purchases by Amazon, with the warrants becoming fully vested upon Amazon achieving cumulative purchases of US$280 million. The warrants expire on July 14, 2036, and are subject to customary adjustments and applicable regulatory and stock-exchange approvals. 22 | Page",
+   "registrado": "2026-08-11",
+   "diario": []
+  },
+  {
+   "id": "ELVA-001171",
+   "ticker": "ELVA",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1844450/000175392626001171/g085809_6k.htm",
+   "fragmento": "(the “Parent”) and issued warrants (“Warrants”) to Amazon.com NV Investment Holdings LLC (the “Warrantholder”), a wholly-owned subsidiary of the Parent, exercisable to purchase up to 13,880,345 common shares in the capital of the Company (“Warrant Shares”) at a price of US$8.56 per Warrant Share for a period of ten years from the issuance date. The Company issued the Warrants in connection with its continued commercial relationship with the Parent. 5,545,880 Warrants vested immediately upon execution of the commercial agreement, with the remainder of the Warrants vesting in tranches upon meeting performance conditions of incremental purchases under the commercial arrangement, up to cumulative purchases of US$280 million.",
+   "registrado": "2026-07-15",
+   "diario": []
+  },
+  {
+   "id": "HUT-111154",
+   "ticker": "HUT",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926111154/tm2625691d1_ex99-1.htm",
+   "fragmento": "Facility Highlights · Provides immediate access to non-dilutive capital: The Facility provides committed capital at a drawn margin ranging from SOFR plus 150 to 200 basis points based on the Company’s consolidated total debt-to-market-capitalization ratio, with an initial margin of SOFR plus 175 basis points at closing. Subject to customary conditions, borrowings can be drawn as needed and repaid without prepayment penalties. · Preserves financing flexibility: Committed liquidity for interim working capital needs allows Hut 8 to optimize the timing and structure of long-term financing. · Improves capital efficiency across the project lifecycle: The Facility’s $1.07 billion letter-of-credit sublimit supports collateral requirements associated with site development, including interconnection deposits and obligations to utilities and equipment vendors, reducing the need to post cash collateral.",
+   "registrado": "2026-09-28",
+   "diario": []
+  },
+  {
+   "id": "IREN-023427",
+   "ticker": "IREN",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm",
+   "fragmento": "(ii) $2.1 billion aggregate principal amount of Hardware 3’s 5.96% senior notes due December 31, 2031 (the “Notes”) pursuant to a note purchase agreement (the “Note Purchase Agreement”) among Hardware 3, as issuer (in such capacity, the “Issuer”), CSC Delaware Trust Company, as intercreditor agent (in such capacity, the “Intercreditor Agent”), collateral agent (in such capacity, the “Collateral Agent”) and note agent, and the purchasers party thereto (the “Purchasers”); and (iii) a common terms agreement (the “Common Terms Agreement”) among Hardware 3, the Intercreditor Agent, the Administrative Agent, the Collateral Agent, the Lenders and Purchasers party thereto and each other person that may become party from time to time, which provides terms applicable to both the Credit Agreement and the Note Purchase Agreement. The Financing Agreements were entered into to partially fund the acquisition of the GPU infrastructure and other costs to support Hardware 3’s agreement dated November 2, 2025 (the “Microsoft Contract”) with Microsoft Corporation (“Microsoft”) to provide dedicated GPU services in tranches at data center facilities located in Childress, Texas.",
+   "registrado": "2026-06-01",
+   "diario": []
+  },
+  {
+   "id": "IREN-000030",
+   "ticker": "IREN",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000030/iren-20260519.htm",
+   "fragmento": "(“IE US Hardware”), a wholly owned subsidiary of IREN Limited (the “Company”), and Dell Marketing L.P. (“Dell”) entered into purchase documentation (the “Dell Purchase Agreement”) pursuant to which Dell will supply to IE US Hardware GPUs and ancillary products and services (“GPUs”) for an aggregate purchase price of approximately $1.6 billion payable in installments within 30 days of each tranche shipping.",
+   "registrado": "2026-05-26",
+   "diario": []
+  },
+  {
+   "id": "IREN-007905",
+   "ticker": "IREN",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126007905/ny20064909x3_8k.htm",
+   "fragmento": "(“IE CA Leasing”), a wholly owned subsidiary of IREN Limited (the “Company”), and Dell Canada Inc. (“Dell Canada”) entered into purchase documentation (the “Dell Canada Purchase Agreement”) pursuant to which Dell Canada will supply to IE CA Leasing GPUs and ancillary products and services, scheduled to be delivered in phases during the second half of 2026, for an aggregate purchase price of approximately $2.3 billion payable in installments within 30 days of each tranche shipping.",
+   "registrado": "2026-03-04",
+   "diario": []
+  },
+  {
+   "id": "WOLF-500457",
+   "ticker": "WOLF",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm",
+   "fragmento": "In each Sublease, the parties grant each other certain options, licenses and other rights, including access rights to shared areas of the Mohawk Valley Fab and commitments regarding the allocation of utility capacity. Pursuant to the Subleases, Micron is expected to make a one-time payment for the real property interests of $275 million in total (the “Basic Rent Prepayment”) on December 18, 2026, subject to the satisfaction of certain payment conditions, to prepay the basic rent under the Subleases, which is expected to cover the common operating costs under the Facilities Sublease and the ground rent under both Subleases.",
+   "registrado": "2026-12-17",
+   "diario": []
+  },
+  {
+   "id": "WOLF-416987",
+   "ticker": "WOLF",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000119312526416987/d122407d8k.htm",
+   "fragmento": "Other Events On October 7, 2026, the Company announced that it had entered into a conditional commitment letter (the “ Commitment Letter ”) with the U.S. Department of War (the “ DoW ”), acting by and through its Office of Strategic Capital (the “ OSC ”), contemplating a senior secured delayed draw term loan facility in an aggregate principal amount up to $1.5 billion (the “ Facility ”), consisting of up to four tranches in the amount of $600 million for the initial tranche and $900 million for the remaining tranches, ranging from $200 million to $400 million.",
+   "registrado": "2026-10-07",
+   "diario": []
+  },
+  {
+   "id": "WOLF-393237",
+   "ticker": "WOLF",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000119312526393237/d45459dex991.htm",
+   "fragmento": "The callable nonconvertible notes were valued under the income approach using Black Derman Toy (BDT) lattice to capture issuer call behavior. • Renesas Claims – Renesas Electronics America Inc. (“Renesas”) received on account of their claims: (a) a principal amount of approximately $203.6 million of new 2.5% Convertible Second-Lien Senior Secured Notes due 2031 (“New Renesas 2L Convertible Notes”), with a fair value of $216.3 million, (b) a warrant to purchase up to 4,943,555 shares of New Common Stock at an exercise price of $23.95 per share (“Renesas Warrants”), which became exercisable on January 29, 2026, upon receipt of Regulatory Approvals, and (c) 16,852,372 shares of New Common Stock from the Share Reserve (“Renesas Base Consideration Shares”), as defined in the Plan (“Forward Equity Contract”), the issuance of which was subject to Regulatory Approvals.",
+   "registrado": "2026-09-16",
+   "diario": []
+  },
+  {
+   "id": "WULF-080583",
+   "ticker": "WULF",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "2026-12-31",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm",
+   "fragmento": "(“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately $130 million, subject to certain adjustments, on or before April 30, 2027.",
+   "registrado": "2026-07-06",
+   "diario": []
+  },
+  {
+   "id": "XE-256369",
+   "ticker": "XE",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/2088896/000119312526256369/xe-ex99_1.htm",
+   "fragmento": "At the same time, we continued strengthening the commercial foundation of the business through strategic supply chain partnerships, preliminary agreements with domestic utilities, and continued construction of our TX-1 fuel facility in Tennessee.” Daniel Gross, CFO of X-energy added, “Our recent IPO enhanced X-energy’s liquidity profile, providing approximately $1.1 billion dollars in net proceeds of additional capital as we work on bringing advanced nuclear technologies to market. Supported by our industry-leading customer base, our IPO further bolsters our leadership in SMR deployment and commercialization.” Operational Highlights • Project Milestones : In May, the NRC completed its Environmental Assessment as part of Dow’s Construction Permit Application for the proposed advanced nuclear project in Seadrift, Texas.",
+   "registrado": "2026-06-04",
    "diario": []
   }
  ],
- "vistos": [],
+ "vistos": [
+  "0000895419-26-000042",
+  "0000895419-26-000070",
+  "0000950142-26-000720",
+  "0001083301-26-000023",
+  "0001083301-26-000026",
+  "0001083301-26-000083",
+  "0001083301-26-000109",
+  "0001083301-26-000162",
+  "0001104659-25-124839",
+  "0001104659-25-125324",
+  "0001104659-25-125613",
+  "0001104659-26-004551",
+  "0001104659-26-019443",
+  "0001104659-26-043279",
+  "0001104659-26-043402",
+  "0001104659-26-044387",
+  "0001104659-26-049090",
+  "0001104659-26-049432",
+  "0001104659-26-049810",
+  "0001104659-26-053247",
+  "0001104659-26-070393",
+  "0001104659-26-070744",
+  "0001104659-26-071952",
+  "0001104659-26-080583",
+  "0001104659-26-084862",
+  "0001104659-26-093406",
+  "0001104659-26-097330",
+  "0001104659-26-111154",
+  "0001104659-26-115855",
+  "0001104659-26-132818",
+  "0001104659-26-133026",
+  "0001140361-26-007905",
+  "0001140361-26-007919",
+  "0001140361-26-020370",
+  "0001140361-26-020669",
+  "0001140361-26-021285",
+  "0001140361-26-023427",
+  "0001140361-26-031053",
+  "0001140361-26-032638",
+  "0001193125-26-006581",
+  "0001193125-26-030582",
+  "0001193125-26-041284",
+  "0001193125-26-098608",
+  "0001193125-26-103152",
+  "0001193125-26-105004",
+  "0001193125-26-116036",
+  "0001193125-26-126483",
+  "0001193125-26-251791",
+  "0001193125-26-256369",
+  "0001193125-26-263792",
+  "0001193125-26-336486",
+  "0001193125-26-369561",
+  "0001193125-26-374378",
+  "0001193125-26-392480",
+  "0001193125-26-393237",
+  "0001193125-26-416987",
+  "0001193125-26-500457",
+  "0001493152-26-054620",
+  "0001493152-26-054907",
+  "0001493152-26-055918",
+  "0001493152-26-055969",
+  "0001493152-26-056741",
+  "0001493152-26-056780",
+  "0001628280-26-064757",
+  "0001628280-26-067100",
+  "0001628280-26-069810",
+  "0001628280-26-071306",
+  "0001628280-26-078720",
+  "0001628280-26-079803",
+  "0001654954-26-000517",
+  "0001654954-26-001163",
+  "0001654954-26-001206",
+  "0001654954-26-001449",
+  "0001654954-26-001451",
+  "0001654954-26-001496",
+  "0001654954-26-001587",
+  "0001654954-26-001803",
+  "0001654954-26-003525",
+  "0001654954-26-004397",
+  "0001654954-26-004916",
+  "0001654954-26-004927",
+  "0001654954-26-005378",
+  "0001654954-26-006991",
+  "0001654954-26-007285",
+  "0001654954-26-007331",
+  "0001654954-26-007467",
+  "0001654954-26-007811",
+  "0001654954-26-008942",
+  "0001654954-26-009178",
+  "0001654954-26-009338",
+  "0001654954-26-009672",
+  "0001753926-26-001171",
+  "0001753926-26-001897",
+  "0001753926-26-001919",
+  "0001878848-26-000030",
+  "0002088896-26-000005",
+  "0002088896-26-000008",
+  "0002088896-26-000015"
+ ],
  "avisados": [
-  "RIOT-2026-12-31@7"
+  "RIOT-2026-12-31@7",
+  "RIOT-2027-01-05@14",
+  "WULF-080583@7"
  ]
 }
