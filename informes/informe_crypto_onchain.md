@@ -1,27 +1,27 @@
-# 2026-12-25 — Monitor On-Chain & Listados Crypto (Div. 2) v1.3
+# 2026-12-26 — Monitor On-Chain & Listados Crypto (Div. 2) v1.3
 
 *Sincronizado con `sync_monitores.json` (2026-12-23).*
 
 ## 0. Termómetro Macro On-Chain (Liquidez Stablecoins)
 
-- **Capitalización total Stablecoins:** **$280.94B** (7d: **-0.1%** · 30d: **-0.6%**)
-- **Principales:** **USDT** $169.55B (-2.7% 30d) · **USDC** $69.26B (+0.3% 30d) · **USDe** $5.04B (+3.0% 30d) · **USDS** $4.53B (+43.3% 30d)
+- **Capitalización total Stablecoins:** **$281.02B** (7d: **+0.4%** · 30d: **-0.5%**)
+- **Principales:** **USDT** $169.31B (-2.6% 30d) · **USDC** $69.28B (-0.1% 30d) · **USDe** $5.05B (+2.7% 30d) · **USDS** $4.74B (+51.5% 30d)
 
 ## 1. Foto oficial On-Chain — Anclas y Vigilancia (Carril C)
 
 | Nivel / Rol | Token | Precio | MCap (Rango) | FDV (MCap/FDV) | TVL | Fees 30d (an.) | Rev. 30d | Captura token | P/Fees (MCap / FDV) | Listados Tier-1 |
 |---|---|---:|---|---|---|---|---|---|---:|---|
-| Ancla On-Chain | AAVE | $94.930 | $1.47B (Medio (0.5–2.5B)) | $1.52B (97% 🟢) | $14.48B | $83.6M ($1.00B/a) | $21.4M | Parcial (solo tesorería) | 1.5× / 1.5× | BN Spot + CB Spot |
-| Ancla On-Chain | HYPE | $68.950 | $16.21B (Ancla (>2.5B)) | $65.37B (25% 🔴) | $7.32B | $114.4M ($1.37B/a) | $86.6M | Sí ($86.6M) | 11.8× / 47.6× | BN Spot + CB Spot |
-| Ancla On-Chain | UNI | $4.450 | $2.70B (Ancla (>2.5B)) | $3.93B (69% 🟡) | $2.70B | $50.4M ($605.2M/a) | $6.2M | Sí ($6.2M) | 4.5× / 6.5× | BN Spot + CB Spot |
-| Candidata 7,0/10 | SKY | $0.0437 | $1.01B (Medio (0.5–2.5B)) | $1.02B (99% 🟢) | $4.52B | $27.2M ($326.4M/a) | $15.5M | Sí ($9.0M) | 3.1× / 3.1× | BN Spot + CB Spot |
-| ⏳ Pendiente | PENDLE | $0.9513 | $165.8M (Núcleo (50–500M)) | $267.8M (62% 🟡) | $468.5M | $454k ($5.4M/a) | $450k | Sí ($284k) | 30.4× / 49.2× | BN Spot + CB Spot |
-| ⏳ Pendiente | ENA | $0.1290 | $1.75B (Medio (0.5–2.5B)) | $1.93B (91% 🟢) | $5.44B | $23.8M ($286.1M/a) | $319k | Parcial (solo tesorería) | 6.1× / 6.8× | BN Spot + CB Spot |
-| ⏳ Pendiente | JTO | $0.1710 | $94.5M (Núcleo (50–500M)) | $171.0M (55% 🟡) | $610.7M | $5.5M ($65.6M/a) | $296k | Sí ($7k) | 1.4× / 2.6× | BN Spot + CB Spot |
-| ⏳ Pendiente | MORPHO | $1.560 | $1.11B (Medio (0.5–2.5B)) | $1.56B (71% 🟡) | $8.99B | $37.8M ($453.4M/a) | s/d | No / s/d | 2.4× / 3.4× | BN Spot + CB Spot |
-| ⏳ Pendiente | RAY | $1.360 | $368.1M (Núcleo (50–500M)) | $756.4M (49% 🔴) | $694.8M | $7.6M ($91.4M/a) | $1.2M | Sí ($754k) | 4.0× / 8.3× | BN Spot + CB Spot |
-| Vig. débil 4,5/10 | AERO | $0.4089 | $324.9M (Núcleo (50–500M)) | $873.3M (37% 🔴) | $277.5M | $10.2M ($122.5M/a) | $7.8M | Sí ($7.7M) | 2.7× / 7.1× | BN Spot + CB Spot |
-| Vig. débil 4,5/10 | RUNE | $0.4929 | $162.0M (Núcleo (50–500M)) | $174.4M (93% 🟢) | s/d | $22k ($258k/a) | $22k | Parcial (solo tesorería) | 626.6× / 674.6× | BN Spot |
+| Ancla On-Chain | AAVE | $94.110 | $1.45B (Medio (0.5–2.5B)) | $1.51B (97% 🟢) | $14.29B | $83.4M ($1.00B/a) | $21.4M | Parcial (solo tesorería) | 1.5× / 1.5× | BN Spot + CB Spot |
+| Ancla On-Chain | HYPE | $69.810 | $16.41B (Ancla (>2.5B)) | $66.18B (25% 🔴) | $7.33B | $112.9M ($1.35B/a) | $85.4M | Sí ($85.4M) | 12.1× / 48.9× | BN Spot + CB Spot |
+| Ancla On-Chain | UNI | $4.420 | $2.68B (Ancla (>2.5B)) | $3.91B (69% 🟡) | $2.67B | $50.3M ($604.1M/a) | $6.1M | Sí ($6.1M) | 4.4× / 6.5× | BN Spot + CB Spot |
+| Candidata 7,0/10 | SKY | $0.0436 | $1.01B (Medio (0.5–2.5B)) | $1.02B (99% 🟢) | $4.72B | $27.2M ($326.2M/a) | $15.5M | Sí ($8.3M) | 3.1× / 3.1× | BN Spot + CB Spot |
+| ⏳ Pendiente | PENDLE | $0.9509 | $165.7M (Núcleo (50–500M)) | $267.7M (62% 🟡) | $468.8M | $453k ($5.4M/a) | $449k | Sí ($284k) | 30.5× / 49.2× | BN Spot + CB Spot |
+| ⏳ Pendiente | ENA | $0.1282 | $1.74B (Medio (0.5–2.5B)) | $1.92B (91% 🟢) | $5.45B | $23.7M ($284.8M/a) | $304k | Parcial (solo tesorería) | 6.1× / 6.8× | BN Spot + CB Spot |
+| ⏳ Pendiente | JTO | $0.1698 | $93.8M (Núcleo (50–500M)) | $169.8M (55% 🟡) | $595.0M | $5.3M ($63.7M/a) | $288k | Sí ($7k) | 1.5× / 2.7× | BN Spot + CB Spot |
+| ⏳ Pendiente | MORPHO | $1.580 | $1.12B (Medio (0.5–2.5B)) | $1.58B (71% 🟡) | $8.96B | $38.0M ($455.7M/a) | s/d | No / s/d | 2.5× / 3.5× | BN Spot + CB Spot |
+| ⏳ Pendiente | RAY | $1.350 | $363.4M (Núcleo (50–500M)) | $746.8M (49% 🔴) | $673.2M | $7.4M ($89.0M/a) | $1.1M | Sí ($731k) | 4.1× / 8.4× | BN Spot + CB Spot |
+| Vig. débil 4,5/10 | AERO | $0.4121 | $327.6M (Núcleo (50–500M)) | $880.0M (37% 🔴) | $278.5M | $10.1M ($120.9M/a) | $7.7M | Sí ($7.6M) | 2.7× / 7.3× | BN Spot + CB Spot |
+| Vig. débil 4,5/10 | RUNE | $0.4832 | $158.8M (Núcleo (50–500M)) | $170.9M (93% 🟢) | s/d | $21k ($246k/a) | $21k | Parcial (solo tesorería) | 645.3× / 694.7× | BN Spot |
 
 *Fuentes: DeFiLlama (`TVL`, `Fees`, `Revenue`, `Holders Revenue` agregados por `parentProtocol`), CoinGecko (`MCap`, `FDV`, `Precio`) y APIs en vivo de Coinbase/Binance. MCap/FDV: 🟢 ≥75% (limpio) · 🟡 50–74% · 🔴 15–49% (overhang alto) · 🔴⚠️ <15% (overhang extremo o dato distorsionado por migración).*
 
@@ -29,9 +29,7 @@
 
 | Protocolo | Token | Categoría | MCap | MCap/FDV | Vol 24h | TVL | Fees 30d | Rev. 30d | Captura | P/Fees | Estado Tier-1 |
 |---|---|---|---:|---|---:|---:|---:|---:|---|---:|---|
-| Geodnet | GEOD | Oracle | $144.9M | 82% 🟢 | $1.8M | $0 | $835k | $835k | Sí 🟢 | 14.5× | Falta Binance |
-| deBridge | DBR | Bridge | $93.0M | 65% 🟡 | $3.1M | $1.2M | $328k | $328k | Sí 🟢 | 23.6× | Falta Binance |
-| SUNSwap V2 | SUN | Dexs | $251.2M | 97% 🟢 | $11.8M | $518.6M | $1.2M | $117k | Sí 🟢 | 16.9× | Falta Coinbase |
+| SUNSwap V2 | SUN | Dexs | $251.7M | 97% 🟢 | $8.3M | $518.3M | $1.2M | $116k | Sí 🟢 | 17.2× | Falta Coinbase |
 
 *Filtro anti-humo: Pool pre-filtrado hasta 180 protocolos agregados por `gecko_id` (Fees 30d ≥ $250k o Rev. ≥ $100k), Volumen 24h ≥ $1M y ausente en Binance Spot y/o Coinbase Spot. 🔴⚠️ <15%: overhang extremo o migración.*
 
@@ -41,10 +39,10 @@
 
 ### Anuncios Roadmap / Binance Alpha / Listados
 
-- **[Coinbase Roadmap / Listados]** [Technical Analysis of IREN / USDC PERPETUAL CONTRACT (COINBASE:IRENUSDC.P) - TradingView](https://news.google.com/rss/articles/CBMiakFVX3lxTFA3bWFjZXlQbDIzVDJXTVdCcC12SkstQkxVVWN4UzlYTkpZelBjSFRCSS1jWHpKMEFqVXlVREo1TFpYSHZBLS1Obl8zSzdOVFhhTHExZ2VhQVlqY1pONW5qRFFQaE5NRjlCcmc?oc=5) — *TradingView*
-- **[Coinbase Roadmap / Listados]** [Coinbase Just Launched Stock Perpetual Futures for US Customers. Here's What Investors Need to Know. - The Globe and Mail](https://news.google.com/rss/articles/CBMijwJBVV95cUxNNlVGOVlHSXRLSjJBZzNIbER3TE14cmZUYkJ2bmk4LTlTc1Jwb01FUmp6VW9sNGlpa1prT01BV2V0YV9acTJkQkI0MVF0TW1pNzhRRDlxWjd4cDhsV3Z0N3lDMV9xSWxTMTYyQm8tSWhyTFQyQk9TbTFiQXp2dldUVV9LdGktMGdGWnZBTEc4bHhBRFZEYndST1RtTXU2TkltRF8zMUZUNTkxYk5ST1E3Q2V0aUZoYVNMRkhwTGdtQ1ctUXg2bnlTQVlMYWhrQ043bkhrOWFBbXd1NlBkS3dzVllvanVNYnhwb3FhbGp4VjNBbHZKSmlTVjVzS01pWjBFUU05bEZPdUYyYnlUMC1F?oc=5) — *The Globe and Mail*
-- **[Binance Alpha / Futures / Listados]** [BABY and ARPA Fall More Than 20% in Binance Spot Trading - TOKENPOST](https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1U2xBVWJGc21lUnRPUkNMRTViN2JFVWlYaVp5QU5JdldxalZpYUtISnk5TXVUeDZINEpFSEN5WkFSN1dCRVN4VU5BUnBMbGRzblVpYnpyV1p2QQ?oc=5) — *TOKENPOST*
-- **[Binance Alpha / Futures / Listados]** [Important Updates on Dividend Adjustment Process of SAMSUNGUSDT TradFi Perpetual Contract (2026-12-29) - Binance](https://news.google.com/rss/articles/CBMikAFBVV95cUxNSmgweWs2ODd2aDZaX1FZQ3h0bUFhOWlEc1JmSktKWVlBcE5zLTUyZ0oxSXlaZ2RFdzcxRVk2bWhHQ181YkQyU2F5ZzJSVDFyQUdudHhUbjJZVTJ4VGg5ZkIzM0xZT2R5LVRTekl6eEJvcHQ3eGtIX0gza1NoWG1pQnd1eXJZSWt2a19lMUp0NGc?oc=5) — *Binance*
+- **[Coinbase Roadmap / Listados]** [Technical Analysis of AXTI / USDC PERPETUAL CONTRACT (COINBASE:AXTIUSDC.P) - TradingView](https://news.google.com/rss/articles/CBMiakFVX3lxTE1NRjFGbVFqcXExVUI0WHpCNW5FMEpHbjJiRDFWeTR4VzBEcVRkZjhMSWdxWWZkYXF6S1JYdF9ZMzNfcktVeFMxb09SM1o1aWxiYWJoZFVXOEwtMF9pdHBGMC1uQXg2STFLZWc?oc=5) — *TradingView*
+- **[Binance Alpha / Futures / Listados]** [BABY and ARPA fell more than 20% in 24 hours on Binance spot trading, while ALLO, FORM and USUAL posted gains. - Pluang](https://news.google.com/rss/articles/CBMigwFBVV95cUxPQi1BUWt5ZThldmlFYXIyWDlJUGtEN0VYTWQ0Y1ZSSmpPZXI1dkJzd3BvWmhReWdCek53dzAyeGF3OUV3RkpReXJKT0ViMFJhNXB0elZaU3pjdi1Ra3RzZjdHM2ljSkEwTmZSanpDZzZaU0NjSGNDN2lOVHNvYUVPbGowcw?oc=5) — *Pluang*
+- **[Binance Alpha / Futures / Listados]** [XRP Falls 19% as Spot Trading Slows on Binance - WEEX](https://news.google.com/rss/articles/CBMiqgFBVV95cUxQS2g5RmUxajFVNmNSUVpRN1FQWF93c3NURjBSakNWcWp0eVlEektkdnhaQzVqVE4tMlpGbmFnN1ZPM2RYaGx2WWJIVDg3ZmtYQVZ1Zlk0XzBrYmxRdG1ZTmR0OHp4cUhRbDhtVWlDejg4Y2tkSmV1ZnQ2eHh5MEZNd203U2ZGRUt5aGFFekJDTV8xdUk4TWtySzB3YUxaa3pKbzJrMHNpS240QQ?oc=5) — *WEEX*
+- **[Binance Alpha / Futures / Listados]** [Bitget and Binance Led Pre-IPO Perpetual Trading in Separate Months - TOKENPOST](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5oX2Uxc3ktdmVrYVF0bmZybEpqeUpaVjRWZmhjQ212ekNSWXdicnVIUHdERU9xbFhla2VkR2ZJandFWVhqV0ZMaktCZVR0S1VzQ1RNYUZaY3B0UQ?oc=5) — *TOKENPOST*
 
 ## 4. Novedades por protocolo (Gobernanza Snapshot, Código GitHub y Alertas)
 
@@ -54,11 +52,14 @@
 ### Hyperliquid (HYPE — Ancla On-Chain)
 - **Alertas tokenomics:** ⚠️ Overhang alto (MCap/FDV 25%)
 
+### Sky Protocol (ex-MakerDAO) (SKY — Candidata 7,0/10)
+- **Alertas tokenomics:** Liquidez baja (Vol/MCap < 1%)
+
 ### Ethena (ENA — ⏳ Pendiente)
 - **Alertas tokenomics:** ⚠️ Sin captura directa para holders (Holders Rev = 0)
 
 ### Morpho (MORPHO — ⏳ Pendiente)
-- **Alertas tokenomics:** ⚠️ Sin captura directa para holders (Holders Rev = 0)
+- **Alertas tokenomics:** ⚠️ Sin captura directa para holders (Holders Rev = 0) · Liquidez baja (Vol/MCap < 1%)
 
 ### Raydium (RAY — ⏳ Pendiente)
 - **Alertas tokenomics:** ⚠️ Overhang alto (MCap/FDV 49%)
