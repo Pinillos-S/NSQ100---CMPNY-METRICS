@@ -1,0 +1,74 @@
+name: Compromisos
+on:
+  schedule:
+    - cron: "45 7 * * *"
+  workflow_dispatch:
+    inputs:
+      accion:
+        type: choice
+        options: [revisar, anotar]
+        default: revisar
+      id:
+        description: "anotar: id del compromiso"
+      condicion:
+        description: "anotar: cambiar condición, p. ej. 1=cumplida"
+      nueva_condicion:
+        description: "anotar: añadir una condición (texto)"
+      estado:
+        description: "anotar: activo, cumplido, fallido, descartado"
+      probabilidad:
+        description: "anotar: tu probabilidad, p. ej. 70%"
+      decision:
+        description: "anotar: vigilar, dentro, fuera"
+      fecha_limite:
+        description: "anotar: AAAA-MM-DD"
+      nota:
+        description: "anotar: por qué"
+      tickers:
+        description: "revisar: tickers extra separados por espacios"
+permissions:
+  contents: write
+concurrency:
+  group: compromisos
+jobs:
+  compromisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Ejecutar
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ACCION: ${{ inputs.accion || 'revisar' }}
+          ID: ${{ inputs.id }}
+          CONDICION: ${{ inputs.condicion }}
+          NUEVA: ${{ inputs.nueva_condicion }}
+          ESTADO: ${{ inputs.estado }}
+          PROB: ${{ inputs.probabilidad }}
+          DECISION: ${{ inputs.decision }}
+          LIMITE: ${{ inputs.fecha_limite }}
+          NOTA: ${{ inputs.nota }}
+          TICKERS: ${{ inputs.tickers }}
+        run: >
+          python herramientas/compromisos.py "$ACCION" --id="$ID" --condicion="$CONDICION" --nueva-condicion="$NUEVA"
+          --estado="$ESTADO" --probabilidad="$PROB" --decision="$DECISION" --fecha-limite="$LIMITE"
+          --nota="$NOTA" --tickers="$TICKERS"
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/compromisos.json informes/COMPROMISOS.md
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Compromisos"
+          for intento in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudieron subir los cambios"
+          exit 1
