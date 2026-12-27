@@ -1,12 +1,12 @@
 # Compromisos en seguimiento
 
-Actualizado: 2026-12-26. No es una señal de compra ni de venta.
+Actualizado: 2026-12-27. No es una señal de compra ni de venta.
 
 ## En seguimiento (auditados): 4
 
 ### WOLF-500457 · WOLF
 
-- **Plazo:** 2026-12-18 (vencido hace 8 días) · **Condiciones:** 1/4 cumplidas
+- **Plazo:** 2026-12-18 (vencido hace 9 días) · **Condiciones:** 1/4 cumplidas
 - **Qué:** Paquete Micron 600 M$ (200 M$ equity a prima +20% VWAP, 125 M$ JDA 300 mm SiC/GaN, 275 M$ prepago renta Mohawk Valley) para amortizar Senior Secured Notes 2030 (~723,7 M$) y bajar intereses en ~100 M$/año · con Micron
 - [cumplida] 1. Cierre equity ~200 M$ (5.721.299 acc. + 2.883.398 pre-funded warrants, tope 9,99%) — Schedule 13G de Micron (2026-12-23, CIK 723125, acc. 0001104659-26-140573): 9,6% pasivo emitido el 2026-12-18 con poder de voto y disposición exclusivo
 - [pendiente] 2. Confirmar cobro efectivo de 275 M$ (Basic Rent Prepayment) y 125 M$ JDA — El 13G solo acredita acciones, no entrada de caja; Micron puede rescindir cualquiera de los subarrendamientos con 60 días de preaviso sin comisión
@@ -18,14 +18,14 @@ Actualizado: 2026-12-26. No es una señal de compra ni de venta.
 
 ### RIOT-2026-12-31 · RIOT
 
-- **Plazo:** 2026-12-31 (5 días) · **Condiciones:** 0/2 cumplidas
+- **Plazo:** 2026-12-31 (4 días) · **Condiciones:** 0/2 cumplidas
 - **Qué:** Vence el puente. Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz · con Morgan Stanley
 - [pendiente] 1. 8-K con pago, refinanciación o prórroga
 - [pendiente] 2. Sin emisión de acciones para cubrirlo
 
 ### WULF-080583 · WULF
 
-- **Plazo:** 2026-12-31 (5 días) · **Condiciones:** 0/1 cumplidas
+- **Plazo:** 2026-12-31 (4 días) · **Condiciones:** 0/1 cumplidas
 - **Qué:** Cobro de 150 M$ del segundo plazo de la venta de Abernathy (el 8-K no le pone condiciones) · con Fluidstack y otros
 - [pendiente] 1. Confirmación del cobro en un 8-K o en el 10-K
 - **Cláusula:** (“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately
@@ -42,40 +42,40 @@ Actualizado: 2026-12-26. No es una señal de compra ni de venta.
 
 ### RIOT-2027-01-05 · RIOT
 
-- **Plazo:** 2027-01-05 (10 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-01-05 (9 días) · **Condiciones:** sin desglosar
 - **Qué:** Inicio bench trial de daños en GMO Gamecenter USA v. Whinstone US (S.D.N.Y. 1:2022cv05974): el 2026-09-30 el tribunal concedió sentencia sumaria parcial a GMO en responsabilidad (no daños, con limitaciones) y desestimó dos reclamaciones de GMO (invoice overcharge e installation environment)
 
 ### AAVE-2027-02-28 · AAVE
 
-- **Plazo:** 2027-02-28 (64 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-02-28 (63 días) · **Condiciones:** sin desglosar
 - **Qué:** Cierre debate DAO $53M bad debt + reactivación real de holder revenue
 
 ### KRMN-2027-03-15 · KRMN
 
-- **Plazo:** 2027-03-15 (79 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-15 (78 días) · **Condiciones:** sin desglosar
 - **Qué:** 10-K FY2026: remediación ICFR + confirmar FCF positivo y deuda controlada
 
 ### HUT-2027-03-31 · HUT
 
-- **Plazo:** 2027-03-31 (95 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-31 (94 días) · **Condiciones:** sin desglosar
 - **Qué:** Aprobación site plan River Bend fases 2-3 sin escalada de SBC
 - 2026-11-30 [8-K 8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm): On November 16, 2026, the United States District Court for the Southern District of Florida (the “Court”) entered an order (the “Preliminary Approval Order”) preliminarily approving the proposed settlement of the consolidated derivative action captio / IF THE COURT APPROVES THE SETTLEMENT OF THE DERIVATIVE Matters , HUT 8 STOCKHOLDERS WILL BE FOREVER BARRED FROM CONTESTING THE APPROVAL OF THE PROP
 - 2026-12-01 [8-K 1.01,8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm): A portion of each Monthly Payment obligation will be satisfied through offsets against amounts owed by ABTC to certain of the Company’s subsidiaries, subject to an annual cap. / The Company does not expect to issue equity for this Transaction. - Relationship Profile: The Agreement contemplates additional AI deployments at other Hut 8 sites, subject to the satisfaction of site-specific conditions. 
 
 ### SKY-2027-03-31 · SKY
 
-- **Plazo:** 2027-03-31 (95 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-31 (94 días) · **Condiciones:** sin desglosar
 - **Qué:** Mejora de cobertura ALM (>80-100%) y expansión sostenida de USDS
 
 ### WOLF-2027-03-31 · WOLF
 
-- **Plazo:** 2027-03-31 (95 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-31 (94 días) · **Condiciones:** sin desglosar
 - **Qué:** Carta condicional préstamo DoW/OSC hasta 1.500 M$ (Tramo A original de 600 M$ ya no necesario tras paquete Micron; redistribuible entre tramos B, C y D) + digestión de convertibles ITM · con DoW / OSC
 - 2026-12-17 [8-K 1.01,3.02,8.01,9.01](https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm) ⚠️ colocación privada estratégica (comprobar prima y S-3): The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.
 
 ### XE-2027-03-31 · XE
 
-- **Plazo:** 2027-03-31 (95 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-31 (94 días) · **Condiciones:** sin desglosar
 - **Qué:** Renovación ARDP y avance hacia FID con Vistra / Amazon
 - 2026-12-01 [8-K 5.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-20261130.htm): He is the former President and Chief Executive Officer of Texas Central Partners where he led the Texas Central high-speed rail project through permitting and contracting in preparation for execution.
 - 2026-12-15 [8-K 5.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm): X-energy is doing that work today, with a construction permit for our first plant, a licensed fuel facility under construction, and a growing customer pipeline across the United States and the United Kingdom.
