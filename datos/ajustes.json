@@ -1,30 +1,25 @@
 [
  {
-  "id": "2026-12-27-a",
+  "id": "2026-12-27-riot",
   "cambios": [
    {
     "compromiso": "RIOT-2027-01-05",
-    "set": {
-     "estado": "activo",
-     "contraparte": "GMO",
-     "que": "Juicio sin jurado GMO contra Whinstone (filial). El 30-09-2026 el tribunal desestimó las reclamaciones contra Riot y falló responsabilidad (sin daños) en cuatro incumplimientos. Se juzgan los daños y, además, responsabilidad y daños de las dos reclamaciones mayores: rescisión indebida y reparto de venta de energía"
-    },
     "condiciones": [
-     "Cuantía de daños asumible frente a la caja",
-     "Sin responsabilidad en las dos reclamaciones reservadas"
+     "Daños muy por debajo de los más de 150 M$ que reclama GMO"
     ]
    },
    {
-    "compromiso": "WOLF-2027-03-31",
+    "compromiso": "RIOT-2026-12-31",
     "set": {
-     "estado": "activo",
-     "que": "Carta condicional de préstamo DoW/OSC hasta 1.500 M$ por tramos; el tramo inicial de 600 M$ podría redistribuirse. La fecha límite es una estimación. Vigilar convertibles"
-    },
-    "condiciones": [
-     "Contratos definitivos firmados",
-     "Due diligence superada",
-     "Primer desembolso"
-    ]
+     "que": "Vence el puente que financia equipos de Rockdale (191 MW). Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz"
+    }
+   },
+   {
+    "compromiso": "RIOT-backstop",
+    "set": {
+     "que": "Respaldo crediticio de alto grado de inversión para Rockdale, previo a la financiación definitiva. Inquilino: el mismo laboratorio de IA que en Corsicana",
+     "contraparte": "Sin identificar en los documentos"
+    }
    }
   ]
  }
