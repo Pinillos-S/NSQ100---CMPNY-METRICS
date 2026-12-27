@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-27. No es una señal de compra ni de venta.
 
-## En seguimiento (auditados): 4
+## En seguimiento (auditados): 6
 
 ### WOLF-500457 · WOLF
 
@@ -31,6 +31,22 @@ Actualizado: 2026-12-27. No es una señal de compra ni de venta.
 - **Cláusula:** (“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately
 - [Documento](https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm)
 
+### RIOT-2027-01-05 · RIOT
+
+- **Plazo:** 2027-01-05 (9 días) · **Condiciones:** 0/2 cumplidas
+- **Qué:** Juicio sin jurado GMO contra Whinstone (filial). El 30-09-2026 el tribunal desestimó las reclamaciones contra Riot y falló responsabilidad (sin daños) en cuatro incumplimientos. Se juzgan los daños y, además, responsabilidad y daños de las dos reclamaciones mayores: rescisión indebida y reparto de venta de energía · con GMO
+- [pendiente] 1. Cuantía de daños asumible frente a la caja
+- [pendiente] 2. Sin responsabilidad en las dos reclamaciones reservadas
+
+### WOLF-2027-03-31 · WOLF
+
+- **Plazo:** 2027-03-31 (94 días) · **Condiciones:** 0/3 cumplidas
+- **Qué:** Carta condicional de préstamo DoW/OSC hasta 1.500 M$ por tramos; el tramo inicial de 600 M$ podría redistribuirse. La fecha límite es una estimación. Vigilar convertibles · con DoW / OSC
+- [pendiente] 1. Contratos definitivos firmados
+- [pendiente] 2. Due diligence superada
+- [pendiente] 3. Primer desembolso
+- 2026-12-17 [8-K 1.01,3.02,8.01,9.01](https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm) ⚠️ colocación privada estratégica (comprobar prima y S-3): The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.
+
 ### RIOT-backstop · RIOT
 
 - **Plazo:** sin fecha · **Condiciones:** 0/2 cumplidas
@@ -38,12 +54,7 @@ Actualizado: 2026-12-27. No es una señal de compra ni de venta.
 - [pendiente] 1. Respaldo firmado y contraparte identificada
 - [pendiente] 2. Deuda definitiva de Rockdale cerrada
 
-## Por auditar: 7
-
-### RIOT-2027-01-05 · RIOT
-
-- **Plazo:** 2027-01-05 (9 días) · **Condiciones:** sin desglosar
-- **Qué:** Inicio bench trial de daños en GMO Gamecenter USA v. Whinstone US (S.D.N.Y. 1:2022cv05974): el 2026-09-30 el tribunal concedió sentencia sumaria parcial a GMO en responsabilidad (no daños, con limitaciones) y desestimó dos reclamaciones de GMO (invoice overcharge e installation environment)
+## Por auditar: 5
 
 ### AAVE-2027-02-28 · AAVE
 
@@ -66,12 +77,6 @@ Actualizado: 2026-12-27. No es una señal de compra ni de venta.
 
 - **Plazo:** 2027-03-31 (94 días) · **Condiciones:** sin desglosar
 - **Qué:** Mejora de cobertura ALM (>80-100%) y expansión sostenida de USDS
-
-### WOLF-2027-03-31 · WOLF
-
-- **Plazo:** 2027-03-31 (94 días) · **Condiciones:** sin desglosar
-- **Qué:** Carta condicional préstamo DoW/OSC hasta 1.500 M$ (Tramo A original de 600 M$ ya no necesario tras paquete Micron; redistribuible entre tramos B, C y D) + digestión de convertibles ITM · con DoW / OSC
-- 2026-12-17 [8-K 1.01,3.02,8.01,9.01](https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm) ⚠️ colocación privada estratégica (comprobar prima y S-3): The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.
 
 ### XE-2027-03-31 · XE
 

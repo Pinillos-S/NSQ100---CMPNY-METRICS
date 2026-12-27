@@ -27,11 +27,20 @@
   {
    "id": "RIOT-2027-01-05",
    "ticker": "RIOT",
-   "estado": "por_auditar",
-   "contraparte": "",
-   "que": "Inicio bench trial de daños en GMO Gamecenter USA v. Whinstone US (S.D.N.Y. 1:2022cv05974): el 2026-09-30 el tribunal concedió sentencia sumaria parcial a GMO en responsabilidad (no daños, con limitaciones) y desestimó dos reclamaciones de GMO (invoice overcharge e installation environment)",
+   "estado": "activo",
+   "contraparte": "GMO",
+   "que": "Juicio sin jurado GMO contra Whinstone (filial). El 30-09-2026 el tribunal desestimó las reclamaciones contra Riot y falló responsabilidad (sin daños) en cuatro incumplimientos. Se juzgan los daños y, además, responsabilidad y daños de las dos reclamaciones mayores: rescisión indebida y reparto de venta de energía",
    "fecha_limite": "2027-01-05",
-   "condiciones": [],
+   "condiciones": [
+    {
+     "texto": "Cuantía de daños asumible frente a la caja",
+     "estado": "pendiente"
+    },
+    {
+     "texto": "Sin responsabilidad en las dos reclamaciones reservadas",
+     "estado": "pendiente"
+    }
+   ],
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
@@ -130,11 +139,24 @@
   {
    "id": "WOLF-2027-03-31",
    "ticker": "WOLF",
-   "estado": "por_auditar",
+   "estado": "activo",
    "contraparte": "DoW / OSC",
-   "que": "Carta condicional préstamo DoW/OSC hasta 1.500 M$ (Tramo A original de 600 M$ ya no necesario tras paquete Micron; redistribuible entre tramos B, C y D) + digestión de convertibles ITM",
+   "que": "Carta condicional de préstamo DoW/OSC hasta 1.500 M$ por tramos; el tramo inicial de 600 M$ podría redistribuirse. La fecha límite es una estimación. Vigilar convertibles",
    "fecha_limite": "2027-03-31",
-   "condiciones": [],
+   "condiciones": [
+    {
+     "texto": "Contratos definitivos firmados",
+     "estado": "pendiente"
+    },
+    {
+     "texto": "Due diligence superada",
+     "estado": "pendiente"
+    },
+    {
+     "texto": "Primer desembolso",
+     "estado": "pendiente"
+    }
+   ],
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
@@ -547,5 +569,8 @@
   "RIOT-2026-12-31@7",
   "RIOT-2027-01-05@14",
   "WULF-080583@7"
+ ],
+ "ajustes_aplicados": [
+  "2026-12-27-a"
  ]
 }
