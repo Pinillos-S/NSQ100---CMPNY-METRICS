@@ -26,19 +26,12 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 
 ### Lockheed Martin (LMT — Ancla S&P)
 - **Alertas oficiales:** Inv. c/p desfasada (2011-12-31 vs 2026-09-27) [ShortTermInvestments]
-- Noticia [catalizador]: [Lockheed Martin Australia marks Aegis support milestone - Asia Pacific Defence Reporter](https://news.google.com/rss/articles/CBMiogFBVV95cUxOY3ZrQkNlTW5PcXBWMmM0dlBPZktodVlFSG5LbnFDbXNjbHA1X1V4SU5JeS1CSGx3U1F3SGR2UU9BVnRUMzFtUzZQQ2tPTzJDR1dYdHZMSnpxR29mcnBIY3ppdmQ5OEVXNHEyODJtTlBtamVjdGw2NXpEUDRwX2hfdXhoMmx3aTItd1ROOTJvUjJsQVU3M3RSRUJsQUpxdGlSWHc?oc=5) — *Asia Pacific Defence Reporter*
-- Noticia: [Lockheed Martin says Australia will host its first guided weapons factory outside the United States - Defence Industry Europe](https://news.google.com/rss/articles/CBMixwFBVV95cUxQZUkzM0tQMXJsenlQLTNoc3RHQmNyWG9TdWVrQ2xsb1JCS3B3NzRLODhaeXBobF9xZ3JRcDVNR0hNbS01WWdTR3gzUVJPdng2ZkItS2YyMTZtNHFOM2VqelBxUFdUQ0k3dk9HLVpJdXNnMDRMNTl1N1JPdkFhRWIycXVYZ2hqUFJEb044YlBuQW9tR0o3cDlEU09kSEF1UDdWM3dNTmtVaWxlTjV6bTJ3QTVBWmJFd0taTGVyM0xNMHVPZDcwOU1z?oc=5) — *Defence Industry Europe*
-- Noticia: [U.S. Navy says Trident II D5 nuclear ballistic missile tops 200 launches, showing deterrent is ready - Defence Industry Europe](https://news.google.com/rss/articles/CBMixgFBVV95cUxOa2pyOTNvVFJadG5LTWtNc3RPRmlXMVpKNFZSVENVdXRqSm5Rc3JHT1lXR2RjSkpkRVJqVDFJTDNHYjR0eVA3ZjJ6aTR5YnRnZ0RRS2xyZnV6Z1h4bnNxdDBSUm9pVlFpVXk3TEdtRjUyb2I0LVh2cG1zVm1YV0VDQ0NtMDBsbVZSVTlWUXpieU9MRjV1X0N5WTlKOU8xXzZRYUFLcVJlbjFVMDJiU3pFM2J4Y3RLZFJYZ1JGSVdXTmk5SFpWWkE?oc=5) — *Defence Industry Europe*
-
-### RTX (RTX — Ancla S&P)
-- Noticia [catalizador]: [Is RTX (RTX) Fully Valued After Its Latest Defense Contract Wins? - Webull](https://news.google.com/rss/articles/CBMiWEFVX3lxTE83cTk4Ulk1VDNVRzE1aWstZU5DTEt4S3BYdDVremI1SHFMa2dUR3ZXVEVraC1mX2pjRjdEalJ5b1pRVE56RzJLTnV2UnJEdTE0c3pYUnBvMHo?oc=5) — *Webull*
 
 ### GE Aerospace (GE — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Ingresos y EBIT con distinto periodo
 
 ### GE Vernova (GEV — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Deuda c/p desfasada (2025-12-31 vs 2026-09-30) [ShortTermBorrowings]
-- Noticia [catalizador]: [Power Equipment Deal Could Be A Game Changer For GE Vernova (GEV) - Webull](https://news.google.com/rss/articles/CBMiWEFVX3lxTE9vUXZBaWZoaHZ0YUFqLU9IT0g3NVp3dzVZa3VFRG05VV91bkFMMWpfcGRNc20zcFVudHV5WTZuVlljMGlIWXZUQkE4SzVjaU5SRmFKOGdxY3U?oc=5) — *Webull*
 
 ### Eaton (ETN — Ancla S&P)
 - **Alertas oficiales:** Ingresos y EBIT con distinto periodo
@@ -46,13 +39,5 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 ### NextEra Energy (NEE — Ancla S&P)
 - **Alertas oficiales:** Sin CapEx XBRL para calcular FCF · Acciones tomadas de portada (2026-09-30)
 
-### Exxon Mobil (XOM — Ancla S&P)
-- Noticia: [Market Chatter: Exxon Mobil to Sell 70% Southwest Crete Stake to Hellenic Energy - Moomoo](https://news.google.com/rss/articles/CBMipgFBVV95cUxNS2JVQmJTQ2lJMVR4ZVlkd2tJN0huT2cwYlpGUEI2XzZ1Q1VKeEZrTVpMOGpVbFBYVEFSME81R1NjeTlZeUp3N2M1ZWttNk1MTzBWaUxqU3VOa3I0aS1PSXZpeUN5OUpMLW1NQW1nR2FVb296S21Ld3NOVjdid2hrWDlSTmE4dzBxQUdBZ25tbTBKTG5OTmJjb25MTXMzV2Q0NW9hZnNn?oc=5) — *Moomoo*
-- Noticia: [Exxon Mobil Tokenized Stock (Robinhood) Price (XOM/USD) Today | Live Price, Market Cap & Chart - Binance](https://news.google.com/rss/articles/CBMiekFVX3lxTE1PTEM4c3Uzc1dfXzlqbFl2ZXBFMkd2YXI3aG8zOExBaXVPd1RhenkxaGtfNFA5SFpabUVmbW1GRzhCVGE4a1B3clFYRWZHMk1WdldfMUpyQjNQSXdOcTk2RDhsUFp0TURHV2E0NXpVRUF2eXktbndWNFJR?oc=5) — *Binance*
-
 ### Eli Lilly (LLY — Ancla S&P)
 - **Alertas oficiales:** Inv. c/p desfasada (2025-09-30 vs 2026-09-30) [ShortTermInvestments] · CFO y CapEx con distinto periodo
-
-### Karman Holdings Inc. (KRMN — Candidata 7,0/10)
-- Noticia [catalizador]: [Karman Space & Defense says $950 million in long-term deals set to grow as missile srders firm up - Defence Industry Europe](https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSUVjVGlCRHg5M1RlSGZBMmxrQk4wQ05aSm9UN0l4YWxMSFE1SFJOZG5EZzk2LU9CQmQ3TVZySS1QZWxSLTdlVU41UFJ2WlhmMkhXZW1zX095S2NKaU5KU1pFMHlaSlNTdFIwbHF2WEo2NEJLeVdEbDRXQlRjOTVCUGpVazg0S1NrYzBTTGR0TXoyYWVJeW5GdkZDMzFERVRQVF96bl9IU3NOMlBaQ3JpZ0FZLVNMZ2pwNFFRb2x0ZmY?oc=5) — *Defence Industry Europe*
-- Noticia [catalizador]: [Karman Space & Defense Secures Four Long-Term Agreements Valued at Approximately $950 Million in 2026 - www.marketscreener.com](https://news.google.com/rss/articles/CBMi5AFBVV95cUxOa1l0WWNvX3lEVnAyRS1oMHo3d3pvR0ZlZ3lUM2NKMXRVRWxCQjBEV3kwT09veW9CSWx5bGI5bWpyQmhVdlExSDlmV0ZUeHB6SWtqUUdiaW53Q09iVEllNGI2ZENuN2d6R0FqNExPSGhRYXNBMl9xS3ZlR3NYR3A5M1dpZmd6cDBIMUVpSlpzeDJyM3lHUGFqVlVaMGJ1eV9PUU13YWxuc1o2RU9ZcWpQOHhkTmdiOEtKQThSOXl5SUpURmxZVk9MYlZCZ2c5UW8wR0QyeGhHSFdHR256dGh6MTc3ck8?oc=5) — *www.marketscreener.com*
