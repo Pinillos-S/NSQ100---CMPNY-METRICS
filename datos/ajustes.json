@@ -1,0 +1,65 @@
+[
+ {
+  "id": "2026-12-26-auditoria",
+  "cambios": [
+   {
+    "compromiso": "RIOT-2027-01-05",
+    "set": {
+     "estado": "activo",
+     "contraparte": "GMO",
+     "que": "Juicio sin jurado GMO contra Whinstone (filial). El 30-09-2026 el tribunal desestimó las reclamaciones contra Riot y falló responsabilidad (sin daños) en cuatro incumplimientos. Se juzgan los daños y las dos reclamaciones mayores: rescisión indebida y reparto de venta de energía"
+    },
+    "condiciones": [
+     "Cuantía de daños asumible frente a la caja",
+     "Sin responsabilidad en las dos reclamaciones reservadas"
+    ]
+   },
+   {
+    "compromiso": "WOLF-500457",
+    "set": {
+     "estado": "activo",
+     "fecha_limite": "2026-12-18",
+     "contraparte": "Micron",
+     "que": "Prepago de 275 M$ y amortización de las notas 2030 (unos 723,7 M$, prevista el 21-12). Falta confirmación"
+    },
+    "condiciones": [
+     "8-K que confirme el cobro del prepago",
+     "8-K que confirme la amortización de las notas 2030"
+    ]
+   },
+   {
+    "compromiso": "WOLF-416987",
+    "set": {
+     "estado": "activo",
+     "fecha_limite": "2027-03-31",
+     "contraparte": "DoW / OSC",
+     "que": "Carta condicional de préstamo de hasta 1.500 M$ por tramos (la fecha límite es tu estimación). Vigilar también los convertibles"
+    },
+    "condiciones": [
+     "Contratos definitivos firmados",
+     "Due diligence superada",
+     "Primer desembolso"
+    ]
+   },
+   {
+    "compromiso": "WOLF-2027-03-31",
+    "set": {
+     "estado": "descartado",
+     "que": "Fusionado con WOLF-416987"
+    },
+    "condiciones": []
+   },
+   {
+    "compromiso": "ELVA-056741",
+    "set": {
+     "estado": "activo",
+     "que": "Warrants de Amazon que se consolidan al acumular 280 M US$ de compras. No obliga a comprar: se sigue el avance"
+    },
+    "condiciones": [
+     "Nuevos warrants consolidados (indica compras)",
+     "Pedido en firme anunciado"
+    ]
+   }
+  ]
+ }
+]
