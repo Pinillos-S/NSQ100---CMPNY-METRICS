@@ -20,6 +20,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 DATOS = Path("datos/compromisos.json")
+AJUSTES = Path("datos/ajustes.json")
 REGISTRO = Path("datos/registro_clasificacion.json")
 INFORME = Path("informes/COMPROMISOS.md")
 ABIERTOS = ("por_auditar", "activo")
@@ -188,6 +189,26 @@ def cargar():
     for k, v in (("compromisos", []), ("vistos", []), ("avisados", [])):
         d.setdefault(k, v)
     return d
+
+
+def aplicar_ajustes(d):
+    """Correcciones tras auditar (datos/ajustes.json). Cada tanda se aplica una sola vez y no borra tu diario."""
+    if not AJUSTES.exists():
+        return
+    hechos = d.setdefault("ajustes_aplicados", [])
+    por = {c["id"]: c for c in d["compromisos"]}
+    for tanda in json.loads(AJUSTES.read_text(encoding="utf-8")):
+        if tanda["id"] in hechos:
+            continue
+        for x in tanda["cambios"]:
+            c = por.get(x["compromiso"])
+            if not c:
+                print(f"[aviso] ajuste sin destino: {x['compromiso']}")
+                continue
+            c.update(x.get("set", {}))
+            ya = {k["texto"] for k in c["condiciones"]}
+            c["condiciones"] += [{"texto": s, "estado": "pendiente"} for s in x.get("condiciones", []) if s not in ya]
+        hechos.append(tanda["id"])
 
 
 def empresas(extra):
@@ -386,6 +407,7 @@ def main():
     ap.add_argument("--estado", default="", choices=["", "por_auditar", "activo", "cumplido", "fallido", "descartado"])
     a = ap.parse_args()
     d, hoy = cargar(), date.today()
+    aplicar_ajustes(d)
     avisos = []
     if a.accion == "anotar":
         anotar(d, a)
