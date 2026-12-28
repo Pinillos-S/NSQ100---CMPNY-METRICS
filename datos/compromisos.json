@@ -5,7 +5,7 @@
    "ticker": "RIOT",
    "estado": "activo",
    "contraparte": "Morgan Stanley",
-   "que": "Vence el puente. Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz",
+   "que": "Vence el puente que financia equipos de Rockdale (191 MW). Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz",
    "fecha_limite": "2026-12-31",
    "condiciones": [
     {
@@ -22,7 +22,7 @@
    "registrado": "2026-12-26",
    "diario": [],
    "seguimiento": [],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "RIOT-2027-01-05",
@@ -39,6 +39,10 @@
     {
      "texto": "Sin responsabilidad en las dos reclamaciones reservadas",
      "estado": "pendiente"
+    },
+    {
+     "texto": "Daños muy por debajo de los más de 150 M$ que reclama GMO",
+     "estado": "pendiente"
     }
    ],
    "fuente": "",
@@ -46,7 +50,7 @@
    "registrado": "2026-12-26",
    "diario": [],
    "seguimiento": [],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "KRMN-2027-03-15",
@@ -70,7 +74,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526482208/krmn-20261130.htm"
     }
    ],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "HUT-2027-03-31",
@@ -108,7 +112,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm"
     }
    ],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "SKY-2027-03-31",
@@ -175,7 +179,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
     }
    ],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "XE-2027-03-31",
@@ -227,7 +231,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm"
     }
    ],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "ELVA-056741",
@@ -362,7 +366,7 @@
     }
    ],
    "seguimiento": [],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "WOLF-416987",
@@ -425,7 +429,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm"
     }
    ],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   },
   {
    "id": "XE-256369",
@@ -444,8 +448,8 @@
    "id": "RIOT-backstop",
    "ticker": "RIOT",
    "estado": "activo",
-   "contraparte": "Sin identificar",
-   "que": "Respaldo crediticio con grado de inversión para Rockdale, en finalización según la empresa",
+   "contraparte": "Sin identificar en los documentos",
+   "que": "Respaldo crediticio de alto grado de inversión para Rockdale, previo a la financiación definitiva. Inquilino: el mismo laboratorio de IA que en Corsicana",
    "fecha_limite": "",
    "condiciones": [
     {
@@ -462,7 +466,7 @@
    "registrado": "2026-12-26",
    "diario": [],
    "seguimiento": [],
-   "revisado": "2026-12-27"
+   "revisado": "2026-12-28"
   }
  ],
  "vistos": [
@@ -571,6 +575,7 @@
   "WULF-080583@7"
  ],
  "ajustes_aplicados": [
-  "2026-12-27-a"
+  "2026-12-27-a",
+  "2026-12-27-riot"
  ]
 }
