@@ -22,7 +22,7 @@
    "registrado": "2026-12-26",
    "diario": [],
    "seguimiento": [],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "RIOT-2027-01-05",
@@ -50,7 +50,7 @@
    "registrado": "2026-12-26",
    "diario": [],
    "seguimiento": [],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "KRMN-2027-03-15",
@@ -74,7 +74,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526482208/krmn-20261130.htm"
     }
    ],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "HUT-2027-03-31",
@@ -112,7 +112,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm"
     }
    ],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "SKY-2027-03-31",
@@ -179,7 +179,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
     }
    ],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "XE-2027-03-31",
@@ -231,7 +231,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm"
     }
    ],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "ELVA-056741",
@@ -366,7 +366,7 @@
     }
    ],
    "seguimiento": [],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "WOLF-416987",
@@ -427,9 +427,20 @@
      "marcas": [],
      "citas": [],
      "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm"
+    },
+    {
+     "acc": "0001628280-26-081321",
+     "fecha": "2026-12-28",
+     "tipo": "8-K 1.01,2.03,9.01",
+     "marcas": [],
+     "citas": [
+      "The equity portion of the Data Center Development was funded at closing with TeraWulf’s existing capital, inclusive of amounts invested in the project to date.",
+      "Amortization of Principal The principal amount of the notes will amortize on a semi-annual basis on June 15 and December 15 of each year in amounts necessary to achieve the Target Project Debt Service Coverage Ratio (as such term is defined in the Indenture)."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
     }
    ],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   },
   {
    "id": "XE-256369",
@@ -466,7 +477,7 @@
    "registrado": "2026-12-26",
    "diario": [],
    "seguimiento": [],
-   "revisado": "2026-12-28"
+   "revisado": "2026-12-29"
   }
  ],
  "vistos": [
@@ -539,6 +550,7 @@
   "0001628280-26-071306",
   "0001628280-26-078720",
   "0001628280-26-079803",
+  "0001628280-26-081321",
   "0001654954-26-000517",
   "0001654954-26-001163",
   "0001654954-26-001206",
@@ -572,7 +584,8 @@
  "avisados": [
   "RIOT-2026-12-31@7",
   "RIOT-2027-01-05@14",
-  "WULF-080583@7"
+  "WULF-080583@7",
+  "RIOT-2027-01-05@7"
  ],
  "ajustes_aplicados": [
   "2026-12-27-a",
