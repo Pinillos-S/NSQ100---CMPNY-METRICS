@@ -22,6 +22,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - **Qué:** Vence el puente que financia equipos de Rockdale (191 MW). Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz · con Morgan Stanley
 - [pendiente] 1. 8-K con pago, refinanciación o prórroga
 - [pendiente] 2. Sin emisión de acciones para cubrirlo
+- **Tu último apunte** (2026-12-29): probabilidad 95%, decisión vigilar, precio 17.765. Est. Claude 29-12: paga o prorroga sin emitir acciones para ello
 
 ### WULF-080583 · WULF
 

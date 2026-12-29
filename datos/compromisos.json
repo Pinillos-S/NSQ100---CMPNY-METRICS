@@ -20,7 +20,15 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": [],
+   "diario": [
+    {
+     "fecha": "2026-12-29",
+     "probabilidad": "95%",
+     "decision": "vigilar",
+     "precio": 17.765,
+     "nota": "Est. Claude 29-12: paga o prorroga sin emitir acciones para ello"
+    }
+   ],
    "seguimiento": [],
    "revisado": "2026-12-29"
   },
