@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
-## En seguimiento (auditados): 6
+## En seguimiento (auditados): 8
 
 ### WOLF-500457 · WOLF
 
@@ -28,6 +28,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - **Plazo:** 2026-12-31 (2 días) · **Condiciones:** 0/1 cumplidas
 - **Qué:** Cobro de 150 M$ del segundo plazo de la venta de Abernathy (el 8-K no le pone condiciones) · con Fluidstack y otros
 - [pendiente] 1. Confirmación del cobro en un 8-K o en el 10-K
+- **Tu último apunte** (2026-12-29): probabilidad 90%, decisión vigilar, precio 10.59. Est. Claude 29-12: cobro de 150 M$ confirmado en 8-K o 10-K
 - **Cláusula:** (“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately
 - [Documento](https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm)
 - 2026-12-28 [8-K 1.01,2.03,9.01](https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm): The equity portion of the Data Center Development was funded at closing with TeraWulf’s existing capital, inclusive of amounts invested in the project to date. / Amortization of Principal The principal amount of the notes will amortize on a semi-annual basis on June 15 and December 15 of each year in amounts necessary to achieve the Target Project Debt Service Coverage Ratio (as such term is defin
@@ -40,6 +41,14 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - [pendiente] 2. Sin responsabilidad en las dos reclamaciones reservadas
 - [pendiente] 3. Daños muy por debajo de los más de 150 M$ que reclama GMO
 
+### AAVE-2027-02-28 · AAVE
+
+- **Plazo:** 2027-02-28 (61 días) · **Condiciones:** 0/3 cumplidas
+- **Qué:** Cierre del plan para la deuda mala de 53 M$ y vuelta de ingresos para el token
+- [pendiente] 1. Propuesta sobre los 53 M$ aprobada
+- [pendiente] 2. Holders revenue mayor que cero en DeFiLlama
+- [pendiente] 3. Ingresos del protocolo se mantienen tras el salto de diciembre
+
 ### WOLF-2027-03-31 · WOLF
 
 - **Plazo:** 2027-03-31 (92 días) · **Condiciones:** 0/3 cumplidas
@@ -49,6 +58,16 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - [pendiente] 3. Primer desembolso
 - 2026-12-17 [8-K 1.01,3.02,8.01,9.01](https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm) ⚠️ colocación privada estratégica (comprobar prima y S-3): The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.
 
+### HUT-2027-03-31 · HUT
+
+- **Plazo:** 2027-06-30 (183 días) · **Condiciones:** 0/3 cumplidas
+- **Qué:** Entrega del primer data hall de River Bend (245 MW IT en total), prevista para el segundo trimestre de 2027 · con Fluidstack
+- [pendiente] 1. Obra al ritmo previsto en el informe del Q4 y del Q1
+- [pendiente] 2. Primer data hall entregado sin retraso
+- [pendiente] 3. Sin ampliación de capital para pagar la obra
+- 2026-11-30 [8-K 8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm): On November 16, 2026, the United States District Court for the Southern District of Florida (the “Court”) entered an order (the “Preliminary Approval Order”) preliminarily approving the proposed settlement of the consolidated derivative action captio / IF THE COURT APPROVES THE SETTLEMENT OF THE DERIVATIVE Matters , HUT 8 STOCKHOLDERS WILL BE FOREVER BARRED FROM CONTESTING THE APPROVAL OF THE PROP
+- 2026-12-01 [8-K 1.01,8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm): A portion of each Monthly Payment obligation will be satisfied through offsets against amounts owed by ABTC to certain of the Company’s subsidiaries, subject to an annual cap. / The Company does not expect to issue equity for this Transaction. - Relationship Profile: The Agreement contemplates additional AI deployments at other Hut 8 sites, subject to the satisfaction of site-specific conditions. 
+
 ### RIOT-backstop · RIOT
 
 - **Plazo:** sin fecha · **Condiciones:** 0/2 cumplidas
@@ -56,24 +75,12 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - [pendiente] 1. Respaldo firmado y contraparte identificada
 - [pendiente] 2. Deuda definitiva de Rockdale cerrada
 
-## Por auditar: 5
-
-### AAVE-2027-02-28 · AAVE
-
-- **Plazo:** 2027-02-28 (61 días) · **Condiciones:** sin desglosar
-- **Qué:** Cierre debate DAO $53M bad debt + reactivación real de holder revenue
+## Por auditar: 3
 
 ### KRMN-2027-03-15 · KRMN
 
 - **Plazo:** 2027-03-15 (76 días) · **Condiciones:** sin desglosar
 - **Qué:** 10-K FY2026: remediación ICFR + confirmar FCF positivo y deuda controlada
-
-### HUT-2027-03-31 · HUT
-
-- **Plazo:** 2027-03-31 (92 días) · **Condiciones:** sin desglosar
-- **Qué:** Aprobación site plan River Bend fases 2-3 sin escalada de SBC
-- 2026-11-30 [8-K 8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm): On November 16, 2026, the United States District Court for the Southern District of Florida (the “Court”) entered an order (the “Preliminary Approval Order”) preliminarily approving the proposed settlement of the consolidated derivative action captio / IF THE COURT APPROVES THE SETTLEMENT OF THE DERIVATIVE Matters , HUT 8 STOCKHOLDERS WILL BE FOREVER BARRED FROM CONTESTING THE APPROVAL OF THE PROP
-- 2026-12-01 [8-K 1.01,8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm): A portion of each Monthly Payment obligation will be satisfied through offsets against amounts owed by ABTC to certain of the Company’s subsidiaries, subject to an annual cap. / The Company does not expect to issue equity for this Transaction. - Relationship Profile: The Agreement contemplates additional AI deployments at other Hut 8 sites, subject to the satisfaction of site-specific conditions. 
 
 ### SKY-2027-03-31 · SKY
 

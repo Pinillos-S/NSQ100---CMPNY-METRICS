@@ -79,11 +79,24 @@
   {
    "id": "HUT-2027-03-31",
    "ticker": "HUT",
-   "estado": "por_auditar",
-   "contraparte": "",
-   "que": "Aprobación site plan River Bend fases 2-3 sin escalada de SBC",
-   "fecha_limite": "2027-03-31",
-   "condiciones": [],
+   "estado": "activo",
+   "contraparte": "Fluidstack",
+   "que": "Entrega del primer data hall de River Bend (245 MW IT en total), prevista para el segundo trimestre de 2027",
+   "fecha_limite": "2027-06-30",
+   "condiciones": [
+    {
+     "texto": "Obra al ritmo previsto en el informe del Q4 y del Q1",
+     "estado": "pendiente"
+    },
+    {
+     "texto": "Primer data hall entregado sin retraso",
+     "estado": "pendiente"
+    },
+    {
+     "texto": "Sin ampliación de capital para pagar la obra",
+     "estado": "pendiente"
+    }
+   ],
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
@@ -130,11 +143,24 @@
   {
    "id": "AAVE-2027-02-28",
    "ticker": "AAVE",
-   "estado": "por_auditar",
+   "estado": "activo",
    "contraparte": "",
-   "que": "Cierre debate DAO $53M bad debt + reactivación real de holder revenue",
+   "que": "Cierre del plan para la deuda mala de 53 M$ y vuelta de ingresos para el token",
    "fecha_limite": "2027-02-28",
-   "condiciones": [],
+   "condiciones": [
+    {
+     "texto": "Propuesta sobre los 53 M$ aprobada",
+     "estado": "pendiente"
+    },
+    {
+     "texto": "Holders revenue mayor que cero en DeFiLlama",
+     "estado": "pendiente"
+    },
+    {
+     "texto": "Ingresos del protocolo se mantienen tras el salto de diciembre",
+     "estado": "pendiente"
+    }
+   ],
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
@@ -410,7 +436,15 @@
    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm",
    "fragmento": "(“Fluidstack”) and certain other purchasers (together with Fluidstack, the “Purchasers”), pursuant to which the TeraWulf Member agreed to sell to the Purchasers, and the Purchasers agreed to purchase from the TeraWulf Member, all of the TeraWulf Member’s equity interests in FS CS I LLC (the “Transaction”). The aggregate consideration payable to the TeraWulf Member in the Transaction is approximately $530 million, payable in three installments: (i) $250 million within 14 days following execution of the Purchase Agreement, (ii) $150 million on or before December 31, 2026, and (iii) approximately $130 million, subject to certain adjustments, on or before April 30, 2027.",
    "registrado": "2026-07-06",
-   "diario": [],
+   "diario": [
+    {
+     "fecha": "2026-12-29",
+     "probabilidad": "90%",
+     "decision": "vigilar",
+     "precio": 10.59,
+     "nota": "Est. Claude 29-12: cobro de 150 M$ confirmado en 8-K o 10-K"
+    }
+   ],
    "seguimiento": [
     {
      "acc": "0001628280-26-078720",
@@ -589,6 +623,7 @@
  ],
  "ajustes_aplicados": [
   "2026-12-27-a",
-  "2026-12-27-riot"
+  "2026-12-27-riot",
+  "2026-12-27-hut-aave"
  ]
 }
