@@ -22,5 +22,36 @@
     }
    }
   ]
+ },
+ {
+  "id": "2026-12-27-hut-aave",
+  "cambios": [
+   {
+    "compromiso": "HUT-2027-03-31",
+    "set": {
+     "estado": "activo",
+     "fecha_limite": "2027-06-30",
+     "contraparte": "Fluidstack",
+     "que": "Entrega del primer data hall de River Bend (245 MW IT en total), prevista para el segundo trimestre de 2027"
+    },
+    "condiciones": [
+     "Obra al ritmo previsto en el informe del Q4 y del Q1",
+     "Primer data hall entregado sin retraso",
+     "Sin ampliación de capital para pagar la obra"
+    ]
+   },
+   {
+    "compromiso": "AAVE-2027-02-28",
+    "set": {
+     "estado": "activo",
+     "que": "Cierre del plan para la deuda mala de 53 M$ y vuelta de ingresos para el token"
+    },
+    "condiciones": [
+     "Propuesta sobre los 53 M$ aprobada",
+     "Holders revenue mayor que cero en DeFiLlama",
+     "Ingresos del protocolo se mantienen tras el salto de diciembre"
+    ]
+   }
+  ]
  }
 ]
