@@ -180,7 +180,15 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": []
+   "diario": [
+    {
+     "fecha": "2026-12-29",
+     "probabilidad": "45%",
+     "decision": "vigilar",
+     "precio": null,
+     "nota": "Est. Claude 29-12: plan aprobado e ingresos al token antes del 28-02"
+    }
+   ]
   },
   {
    "id": "WOLF-2027-03-31",

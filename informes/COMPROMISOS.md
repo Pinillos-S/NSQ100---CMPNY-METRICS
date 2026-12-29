@@ -49,6 +49,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - [pendiente] 1. Propuesta sobre los 53 M$ aprobada
 - [pendiente] 2. Holders revenue mayor que cero en DeFiLlama
 - [pendiente] 3. Ingresos del protocolo se mantienen tras el salto de diciembre
+- **Tu último apunte** (2026-12-29): probabilidad 45%, decisión vigilar, precio s/d. Est. Claude 29-12: plan aprobado e ingresos al token antes del 28-02
 
 ### WOLF-2027-03-31 · WOLF
 
