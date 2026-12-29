@@ -108,7 +108,15 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": [],
+   "diario": [
+    {
+     "fecha": "2026-12-29",
+     "probabilidad": "65%",
+     "decision": "vigilar",
+     "precio": 56.97,
+     "nota": "Est. Claude 29-12: primer data hall antes del 30-06-2027"
+    }
+   ],
    "seguimiento": [
     {
      "acc": "0001104659-26-132818",

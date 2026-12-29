@@ -66,6 +66,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - [pendiente] 1. Obra al ritmo previsto en el informe del Q4 y del Q1
 - [pendiente] 2. Primer data hall entregado sin retraso
 - [pendiente] 3. Sin ampliación de capital para pagar la obra
+- **Tu último apunte** (2026-12-29): probabilidad 65%, decisión vigilar, precio 56.97. Est. Claude 29-12: primer data hall antes del 30-06-2027
 - 2026-11-30 [8-K 8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm): On November 16, 2026, the United States District Court for the Southern District of Florida (the “Court”) entered an order (the “Preliminary Approval Order”) preliminarily approving the proposed settlement of the consolidated derivative action captio / IF THE COURT APPROVES THE SETTLEMENT OF THE DERIVATIVE Matters , HUT 8 STOCKHOLDERS WILL BE FOREVER BARRED FROM CONTESTING THE APPROVAL OF THE PROP
 - 2026-12-01 [8-K 1.01,8.01,9.01](https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm): A portion of each Monthly Payment obligation will be satisfied through offsets against amounts owed by ABTC to certain of the Company’s subsidiaries, subject to an annual cap. / The Company does not expect to issue equity for this Transaction. - Relationship Profile: The Agreement contemplates additional AI deployments at other Hut 8 sites, subject to the satisfaction of site-specific conditions. 
 
