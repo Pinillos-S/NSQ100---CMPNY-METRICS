@@ -56,7 +56,15 @@
    "fuente": "",
    "fragmento": "",
    "registrado": "2026-12-26",
-   "diario": [],
+   "diario": [
+    {
+     "fecha": "2026-12-29",
+     "probabilidad": "",
+     "decision": "",
+     "precio": 17.765,
+     "nota": "asumible sería menos de 50 M$"
+    }
+   ],
    "seguimiento": [],
    "revisado": "2026-12-29"
   },

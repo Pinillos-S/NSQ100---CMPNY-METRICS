@@ -41,6 +41,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 - [pendiente] 1. Cuantía de daños asumible frente a la caja
 - [pendiente] 2. Sin responsabilidad en las dos reclamaciones reservadas
 - [pendiente] 3. Daños muy por debajo de los más de 150 M$ que reclama GMO
+- **Tu último apunte** (2026-12-29): probabilidad s/d, decisión s/d, precio 17.765. asumible sería menos de 50 M$
 
 ### AAVE-2027-02-28 · AAVE
 
