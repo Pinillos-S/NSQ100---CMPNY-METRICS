@@ -397,6 +397,13 @@
      "decision": "seguimiento",
      "precio": null,
      "nota": "Equity de ~200 M$ confirmado vía Schedule 13G (23-12-2026). Pendientes confirmación en 8-K/10-Q del cobro de 275 M$ + 125 M$, amortización de notas 2030 (~723,7 M$) y registro de reventa <=30d. Ahorro anual de intereses previsto: ~100 M$ (de 147 M$ a 46 M$)."
+    },
+    {
+     "fecha": "2026-12-29",
+     "probabilidad": "85%",
+     "decision": "vigilar",
+     "precio": 25.985,
+     "nota": "Est. Claude 29-12: cobro y amortización confirmados antes del 28-02"
     }
    ],
    "seguimiento": [],
