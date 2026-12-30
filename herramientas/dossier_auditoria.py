@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.3"
+VERSION = "1.4"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -62,48 +62,57 @@ ONCHAIN_ALIASES = {
         "gecko_id": "aave",
         "llama_sumar": False,
         "stable_syms": ["GHO"],
+        "snapshot": "aave.eth",
     },
     "UNI": {
         "nombre": "Uniswap",
         "llama_keys": ["uniswap", "uniswap-v3", "uniswap-v4", "uniswap-v2"],
         "gecko_id": "uniswap",
+        "snapshot": "uniswapgovernance.eth",
         "llama_sumar": False,
     },
     "HYPE": {
         "nombre": "Hyperliquid",
-        "llama_keys": ["hyperliquid", "hyperliquid-perps"],
+        "llama_keys": ["hyperliquid", "hyperliquid-perps", "hyperliquid-spot"],
         "gecko_id": "hyperliquid",
+        "snapshot": "",
+        "github": ["hyperliquid-dex/hyperliquid-python-sdk"],
         "llama_sumar": False,
     },
     "PENDLE": {
         "nombre": "Pendle",
         "llama_keys": ["pendle"],
         "gecko_id": "pendle",
+        "snapshot": "pendlefinance.eth",
         "llama_sumar": False,
     },
     "ENA": {
         "nombre": "Ethena",
         "llama_keys": ["ethena", "ethena-usde"],
         "gecko_id": "ethena",
+        "snapshot": "ethena.eth",
         "llama_sumar": False,
         "stable_syms": ["USDE"],
     },
     "JTO": {
         "nombre": "Jito",
-        "llama_keys": ["jito", "jito-liquid-staking"],
+        "llama_keys": ["jito", "jito-liquid-staking", "jito-mev-tips"],
         "gecko_id": "jito-governance-token",
+        "snapshot": "jito.eth",
         "llama_sumar": False,
     },
     "MORPHO": {
         "nombre": "Morpho",
         "llama_keys": ["morpho", "morpho-blue", "morpho-aavev3"],
         "gecko_id": "morpho",
+        "snapshot": "morpho.eth",
         "llama_sumar": False,
     },
     "RAY": {
         "nombre": "Raydium",
         "llama_keys": ["raydium", "raydium-amm", "raydium-clmm"],
         "gecko_id": "raydium",
+        "snapshot": "",
         "llama_sumar": False,
     },
     "RUNE": {
@@ -148,9 +157,13 @@ PATRON_BANDERAS_GOB = {
 }
 
 PATRON_RUIDO_NEWS = re.compile(
-    r"\b(?:simply\s*wall\s*st|kalkine|onebullex|aktiencheck|biggo|mlq\.ai|scanx\.trade|"
-    r"marketbeat|zacks|motley\s+fool|stock\s+price\s+prediction|price\s+target\s+alert|"
-    r"why\s+.{1,25}\s+stock\s+(?:is|jumped|dropped)|electric\s+choice)\b",
+    r"\b(?:coinpedia|u\.today|ambcrypto|cryptopotato|watcher\.guru|zycrypto|newsbtc|bitcoinist|beincrypto|coingape|"
+    r"cryptonews|the crypto basic|finbold|dailycoin|fxstreet|cryptopolitan|coinchapter|coincodex|kalkine|onebullex|"
+    r"aktiencheck|biggo|mlq\.ai|scanx\.trade|motley\s+fool|investorplace|analytics insight|blockonomi|nulltx|"
+    r"simply\s*wall\s*st|marketbeat|zacks|24/7\s+wall\s+st|price\s+prediction|price\s+target\s+alert|could surge|"
+    r"could hit|next 100x|millionaire|to the moon|why .+ is pumping|top \d+ altcoins|best crypto to buy|could be worth|"
+    r"worth this much|prediction:|a \$\d[\d,]* investment|why\s+.{1,25}\s+stock\s+(?:is|jumped|dropped)|"
+    r"the sun nigeria|electric\s+choice)\b",
     re.I,
 )
 
@@ -2282,6 +2295,66 @@ def _cargar_exchanges_tier1(errores):
     return cb_spot, bn_spot
 
 
+def _grupos_fees(alias_cfg, modulos, modulos_rep, obj_low):
+    """[(slug de la familia, [submódulos])]. El TVL puede vivir en un slug sin comisiones (p. ej. un puente)."""
+    claves = [k.lower() for k in (alias_cfg.get("llama_keys") or [])]
+    grupos = []
+    for m in (modulos_rep or [{}]):
+        padre_id = m.get("parentProtocol") or ""
+        padre = padre_id.split("#")[-1] if padre_id else (claves[0] if claves else m.get("slug") or obj_low)
+        familia = [x["slug"] for x in modulos if x.get("slug") and padre_id and x.get("parentProtocol") == padre_id]
+        if len(modulos_rep) <= 1:
+            familia += claves
+        familia += [m.get("slug")]
+        hijos = [s for s in dict.fromkeys(familia) if s and s != padre]
+        if padre not in [g[0] for g in grupos]:
+            grupos.append((padre, hijos))
+    return grupos
+
+
+def _consultar_fees(grupos, dtype, pedir):
+    """Primero la familia completa; si no existe, suma de submódulos. Sin doble conteo."""
+    series, usados, fallos = [], [], []
+
+    def intenta(sl):
+        try:
+            chart = (pedir(f"https://api.llama.fi/summary/fees/{sl}?dataType={dtype}") or {}).get("totalDataChart") or []
+        except urllib.error.HTTPError as e:
+            if e.code not in (400, 404):
+                fallos.append(f"Fees {sl} ({dtype}): HTTP {e.code}")
+            return False
+        except Exception as e:
+            fallos.append(f"Fees {sl} ({dtype}): {e}")
+            return False
+        if chart:
+            series.append(chart)
+            usados.append(sl)
+        return bool(chart)
+
+    for padre, hijos in grupos:
+        if not intenta(padre):
+            for h in hijos:
+                intenta(h)
+    return series, usados, fallos
+
+
+def _norm_nombre(s):
+    s = re.sub(r"\(.*?\)", "", (s or "").lower())
+    s = re.sub(r"\s+v\d+$", "", s.strip())
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def _es_del_protocolo(evento, modulos, alias_cfg, nombre):
+    """Coincidencia estricta: id de DeFiLlama o nombre exacto, nunca por subcadenas."""
+    ids = {str(x.get(k)) for x in modulos for k in ("id", "parentProtocol") if x.get(k)}
+    if any(str(evento.get(k)) in ids for k in ("defillamaId", "parentProtocolId") if evento.get(k)):
+        return True
+    nombres = [nombre, alias_cfg.get("nombre")] + list(alias_cfg.get("llama_keys") or [])
+    nombres += [x.get(k) for x in modulos for k in ("name", "slug")]
+    validos = {_norm_nombre(n) for n in nombres if n} - {""}
+    return _norm_nombre(evento.get("name")) in validos
+
+
 def _extraer_repos_github(urls_o_orgs):
     """Normaliza URLs de GitHub u orgs en `(orgs, repos)`."""
     orgs, repos = set(), set()
@@ -2303,7 +2376,13 @@ def _extraer_repos_github(urls_o_orgs):
     return sorted(orgs), sorted(repos)
 
 
-def _cargar_actividad_github(orgs, repos_extra, dias=90):
+def _anotar_limite_github(e, errores):
+    aviso = "GitHub: límite de API alcanzado"
+    if errores is not None and getattr(e, "code", None) in (403, 429) and aviso not in errores:
+        errores.append(aviso)
+
+
+def _cargar_actividad_github(orgs, repos_extra, dias=90, errores=None):
     token = (os.getenv("GITHUB_TOKEN") or "").strip()
     hdrs = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
     if token:
@@ -2327,7 +2406,8 @@ def _cargar_actividad_github(orgs, repos_extra, dias=90):
                     for r in data:
                         if not r.get("archived"):
                             repos_meta[r["full_name"]] = r
-            except Exception:
+            except Exception as e:
+                _anotar_limite_github(e, errores)
                 continue
 
     for fn in repos_extra[:4]:
@@ -2336,7 +2416,8 @@ def _cargar_actividad_github(orgs, repos_extra, dias=90):
                 r = get_json(f"https://api.github.com/repos/{fn}", pausa=0.2, headers=hdrs)
                 if isinstance(r, dict) and r.get("full_name"):
                     repos_meta[r["full_name"]] = r
-            except Exception:
+            except Exception as e:
+                _anotar_limite_github(e, errores)
                 continue
 
     ordenados = sorted(repos_meta.values(), key=lambda x: x.get("pushed_at") or "", reverse=True)[:6]
@@ -2375,35 +2456,26 @@ def _cargar_actividad_github(orgs, repos_extra, dias=90):
     return detalles
 
 
-def _cargar_snapshot(objetivo, nombre_proto, errores):
+def _cargar_snapshot(objetivo, nombre_proto, errores, semilla=None):
+    if semilla == "":
+        return [], [], {}
     url = "https://hub.snapshot.org/graphql"
-    busquedas = []
-    for q in [objetivo.lower(), (nombre_proto or "").lower().split()[0] if nombre_proto else ""]:
-        if q and len(q) >= 3 and q not in busquedas:
-            busquedas.append(q)
-
+    if semilla:
+        ids = [semilla]
+    else:
+        bases = [objetivo.lower(), (nombre_proto or "").lower().split()[0] if nombre_proto else ""]
+        ids = list(dict.fromkeys(b + s for b in bases if len(b) >= 3 for s in (".eth", "dao.eth", "governance.eth")))
     spaces_encontrados = []
-    for q in busquedas[:2]:
-        try:
-            res = post_json(
-                url,
-                {
-                    "query": """
-                    query($q: String!) {
-                      spaces(first: 5, where: {name_contains: $q}, orderBy: "followersCount", orderDirection: desc) {
-                        id name followersCount proposalsCount
-                      }
-                    }""",
-                    "variables": {"q": q},
-                },
-                pausa=0.25,
-            )
-            sp = ((res.get("data") or {}).get("spaces") or [])
-            if sp:
-                spaces_encontrados = sp
-                break
-        except Exception as e:
-            errores.append(f"Snapshot búsqueda ({q}): {e}")
+    try:
+        res = post_json(
+            url,
+            {"query": "query($ids: [String]) { spaces(first: 5, where: {id_in: $ids}) { id name followersCount proposalsCount } }",
+             "variables": {"ids": ids}},
+            pausa=0.25,
+        )
+        spaces_encontrados = sorted((res.get("data") or {}).get("spaces") or [], key=lambda x: -(x.get("followersCount") or 0))
+    except Exception as e:
+        errores.append(f"Snapshot: {e}")
 
     if not spaces_encontrados:
         return [], [], {}
@@ -2526,8 +2598,6 @@ def generar_dossier_onchain(objetivo, dias=90):
     mod_dom = modulos[0] if modulos else {}
     sumar_distintos = bool(alias_cfg.get("llama_sumar", False))
     modulos_rep = _seleccionar_slugs_sin_doble_conteo(modulos, sumar_distintos=sumar_distintos)
-    # Claves para consultar fees/revenue (si hay alias múltiples distintos o 1 principal)
-    slugs_fees = [m["slug"] for m in modulos_rep] if modulos_rep else (alias_cfg.get("llama_keys") or [obj_low])[:1]
 
     # 2. TVL histórico y desglose por cadenas
     tvl_det = {}
@@ -2561,25 +2631,18 @@ def generar_dossier_onchain(objetivo, dias=90):
 
     # 3. Fees / Revenue / HoldersRevenue / SupplySideRevenue / Bribes
     metricas_llama = {}
+    grupos_fees = _grupos_fees(alias_cfg, modulos, modulos_rep, obj_low)
     for dtype in ("dailyFees", "dailyRevenue", "dailyHoldersRevenue", "dailySupplySideRevenue", "dailyBribesRevenue"):
-        series_ok = []
-        usados = []
-        for sl in slugs_fees:
-            try:
-                j = get_json(f"https://api.llama.fi/summary/fees/{sl}?dataType={dtype}", pausa=0.25, timeout=30)
-                chart = j.get("totalDataChart") or []
-                if chart:
-                    series_ok.append(chart)
-                    usados.append(sl)
-            except urllib.error.HTTPError as e:
-                if e.code != 404:
-                    errores.append(f"Fees {sl} ({dtype}): HTTP {e.code}")
-            except Exception as e:
-                errores.append(f"Fees {sl} ({dtype}): {e}")
+        series_ok, usados, fallos = _consultar_fees(grupos_fees, dtype, lambda u: get_json(u, pausa=0.25, timeout=30))
+        if dtype != "dailyBribesRevenue":
+            errores.extend(fallos)
         agg = _agregar_serie_diaria(series_ok)
         if agg:
             agg["slugs"] = usados
             metricas_llama[dtype] = agg
+    slugs_usados_fees = metricas_llama.get("dailyFees", {}).get("slugs") or []
+    if not slugs_usados_fees:
+        errores.append(f"Sin serie de comisiones en DeFiLlama (probados: {', '.join(g[0] for g in grupos_fees)})")
 
     # 4. Tesorería
     treasury_info = []
@@ -2594,31 +2657,23 @@ def generar_dossier_onchain(objetivo, dias=90):
             pass
 
     # 5. Hacks y Raises en DeFiLlama
-    nombre_match = (alias_cfg.get("nombre") or mod_dom.get("name") or objetivo).lower()
-    claves_busq = {obj_low, nombre_match.split()[0]}
-    if mod_dom.get("slug"):
-        claves_busq.add(mod_dom["slug"].lower())
-    for k in (alias_cfg.get("llama_keys") or []):
-        claves_busq.add(k.lower())
-    claves_busq = {c for c in claves_busq if len(c) >= 3}
-
+    nombre_match = alias_cfg.get("nombre") or mod_dom.get("name") or objetivo
     hacks_match = []
     try:
         hacks = get_json("https://api.llama.fi/hacks", pausa=0.25)
-        for h in hacks:
-            hn = (h.get("name") or "").lower()
-            if any(c == hn or (len(c) >= 4 and c in hn) for c in claves_busq):
-                hacks_match.append(h)
+        hacks_match = [h for h in hacks if _es_del_protocolo(h, modulos, alias_cfg, nombre_match)]
     except Exception as e:
         errores.append(f"DeFiLlama /hacks: {e}")
 
-    raises_match = []
+    raises_match, raises_de_pago = [], False
     try:
         rj = get_json("https://api.llama.fi/raises", pausa=0.25)
-        for rv in (rj.get("raises") or []):
-            rn = (rv.get("name") or "").lower()
-            if any(c == rn or (len(c) >= 4 and c in rn) for c in claves_busq):
-                raises_match.append(rv)
+        raises_match = [rv for rv in (rj.get("raises") or []) if _es_del_protocolo(rv, modulos, alias_cfg, nombre_match)]
+    except urllib.error.HTTPError as e:
+        if e.code == 402:
+            raises_de_pago = True
+        else:
+            errores.append(f"DeFiLlama /raises: {e}")
     except Exception as e:
         errores.append(f"DeFiLlama /raises: {e}")
 
@@ -2706,10 +2761,12 @@ def generar_dossier_onchain(objetivo, dias=90):
     fuentes_gh = list(tvl_det.get("github") or []) + list(mod_dom.get("github") or [])
     fuentes_gh += list(((cg.get("links") or {}).get("repos_url") or {}).get("github") or [])
     orgs_gh, repos_gh = _extraer_repos_github(fuentes_gh)
-    gh_det = _cargar_actividad_github(orgs_gh, repos_gh, dias=dias) if (orgs_gh or repos_gh) else []
+    repos_semilla = list(alias_cfg.get("github") or [])
+    repos_gh = repos_semilla + [r for r in repos_gh if r not in repos_semilla]
+    gh_det = _cargar_actividad_github(orgs_gh, repos_gh, dias=dias, errores=errores) if (orgs_gh or repos_gh) else []
 
     # 10. Snapshot gobernanza
-    spaces_sn, props_sn, conc_sn = _cargar_snapshot(objetivo, cg.get("name") or mod_dom.get("name") or "", errores)
+    spaces_sn, props_sn, conc_sn = _cargar_snapshot(objetivo, cg.get("name") or mod_dom.get("name") or "", errores, alias_cfg.get("snapshot"))
 
     # 11. Noticias crypto filtradas
     nom_news = cg.get("name") or mod_dom.get("name") or objetivo
@@ -2723,7 +2780,7 @@ def generar_dossier_onchain(objetivo, dias=90):
     nombre_final = alias_cfg.get("nombre") or cg.get("name") or mod_dom.get("name") or obj_up
     out = [
         f"# Dossier de Auditoría On-Chain — {nombre_final} ({sym_cg})",
-        f"_Generado automáticamente el {hoy.isoformat()} · Carril C (Protocolos On-Chain) · Slug DeFiLlama: `{mod_dom.get('slug', 's/d')}` · CoinGecko: `{gecko_id or 's/d'}` · v{VERSION}_",
+        f"_Generado automáticamente el {hoy.isoformat()} · Carril C (Protocolos On-Chain) · TVL: `{mod_dom.get('slug', 's/d')}` · Comisiones/ingresos: `{', '.join(slugs_usados_fees) or 's/d'}` · CoinGecko: `{gecko_id or 's/d'}` · v{VERSION}_",
         f"- **Macro Stablecoins (DeFiLlama):** {macro_stables_txt}" + (f" · Stable(s) propia(s): {', '.join(stable_propias)}" if stable_propias else ""),
         f"- **Listados Tier-1 Spot en vivo:** Coinbase Spot: **{'SÍ' if en_cb else ('NO' if en_cb is False else 's/d')}** · Binance Spot: **{'SÍ' if en_bn else ('NO' if en_bn is False else 's/d')}**",
     ]
@@ -2853,7 +2910,7 @@ def generar_dossier_onchain(objetivo, dias=90):
             leads = ", ".join(rv.get("leadInvestors") or []) or "s/d"
             out.append(f"- {f_r} · {rv.get('round', 's/d')} · Importe: **{amt}** · Val.: {val} · Lead(s): {leads}")
     else:
-        out.append("- **Rondas VC en DeFiLlama:** ninguna coincidente.")
+        out.append("- **Rondas VC en DeFiLlama:** " + ("no disponible en endpoint gratuito." if raises_de_pago else "ninguna coincidente."))
     out.append("")
 
     # Sección 4: Código y desarrollo (GitHub)
@@ -2867,7 +2924,12 @@ def generar_dossier_onchain(objetivo, dias=90):
             if d["ult_msg"]:
                 out.append(f"  _Último commit `{d['repo']}`:_ {limpiar_celda(d['ult_msg'])}")
     else:
-        out.append("_No se encontraron repositorios públicos enlazados (o límite de API GitHub)._")
+        if "GitHub: límite de API alcanzado" in errores:
+            out.append("_No se pudo consultar GitHub: límite de API alcanzado._")
+        elif orgs_gh or repos_gh:
+            out.append("_Hay repositorios enlazados, pero GitHub no devolvió datos._")
+        else:
+            out.append("_El protocolo no tiene repositorios públicos enlazados._")
     out.append("")
 
     # Sección 5: Gobernanza (Snapshot)
@@ -2922,6 +2984,80 @@ def generar_dossier_onchain(objetivo, dias=90):
 
 
 # ─── ENVÍO TELEGRAM (MULTIPART SENDDOCUMENT 100% STDLIB) ─────────────────────
+# ─── CARRIL INTERNACIONAL (emisores fuera de SEC EDGAR) ───────────────────────
+SUFIJOS_INTL = re.compile(r"\.(NS|BO|T|L|DE|PA|HK|TO|AX|KS|KQ|SS|SZ|MI|MC|SW|ST|OL|CO|HE|SA|MX|TW|SI|AS|BR)$", re.I)
+ALIAS_INTL = {"AZAD": "AZAD.NS", "PEPTIDREAM": "4587.T"}
+
+
+def resolver_carril(carril, objetivo):
+    """(carril, objetivo). Los sufijos de bolsa de Yahoo y los alias conocidos van a INTL."""
+    obj = objetivo.strip()
+    if carril != "ONCHAIN" and (SUFIJOS_INTL.search(obj) or obj.upper() in ALIAS_INTL):
+        return "INTL", ALIAS_INTL.get(obj.upper(), obj.upper())
+    if carril == "INTL":
+        return "INTL", obj.upper()
+    return ("SEC" if carril == "AUTO" else carril), obj
+
+
+def _foto_yahoo(ticker):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?range=1y&interval=1d"
+    try:
+        meta = get_json(url, pausa=0.3)["chart"]["result"][0]["meta"]
+    except Exception:
+        return None
+    if not meta.get("regularMarketPrice"):
+        return None
+    info = {}
+    try:
+        import yfinance as yf  # opcional
+        info = yf.Ticker(ticker).info or {}
+    except Exception:
+        pass
+    return {"meta": meta, "info": info}
+
+
+def generar_dossier_intl(ticker, dias=90):
+    hoy = date.today()
+    foto = _foto_yahoo(ticker)
+    if not foto:
+        raise RuntimeError(f"'{ticker}' no está en SEC EDGAR ni se resuelve en Yahoo. "
+                           "Pasa el ticker con sufijo de bolsa, p. ej. AZAD.NS o 4587.T.")
+    meta, info = foto["meta"], foto["info"]
+    nombre = meta.get("longName") or info.get("longName") or meta.get("shortName") or ticker
+    moneda = meta.get("currency") or "s/d"
+
+    def num(v):
+        return f"{v:,.2f}" if isinstance(v, (int, float)) else "s/d"
+
+    base = ticker.split(".")[0]
+    nombre_alias = next((k for k, v in ALIAS_INTL.items() if v == ticker), base)
+    clasif = cargar_clasificacion_local(nombre_alias, ticker, base)
+    clasif_resumen, clasif_linea = _formatear_clasificacion_linea(clasif)
+    mcap = info.get("marketCap")
+    out = [f"# Dossier Internacional — {nombre} ({ticker})",
+           f"_Generado automáticamente el {hoy.isoformat()} · Carril INTL (fuera de SEC EDGAR) · v{VERSION}_", ""]
+    if clasif_linea:
+        out += [clasif_linea, ""]
+    out += ["## 1. Foto de mercado (Yahoo Finance, orientativa)", "",
+            "| Dato | Valor |", "|---|---:|",
+            f"| Bolsa | {meta.get('fullExchangeName') or meta.get('exchangeName') or 's/d'} |",
+            f"| Precio | {num(meta.get('regularMarketPrice'))} {moneda} |",
+            f"| Capitalización | {num(mcap / 1e6) + ' M ' + moneda if mcap else 's/d'} |",
+            f"| Rango 52 semanas | {num(meta.get('fiftyTwoWeekLow'))} – {num(meta.get('fiftyTwoWeekHigh'))} |",
+            f"| Volumen del día | {num(meta.get('regularMarketVolume'))} |",
+            f"| PER (últimos 12 meses) | {num(info.get('trailingPE'))} |",
+            f"| Precio / ventas | {num(info.get('priceToSalesTrailing12Months'))} |",
+            f"| Precio / valor contable | {num(info.get('priceToBook'))} |", ""]
+    out += ["## 2. Titulares recientes filtrados (45 días)", ""]
+    noticias = _cargar_noticias_gnews(f'"{nombre}" (contract OR agreement OR partnership OR results OR investment)', dias=45, limite=10)
+    out += [f"- {n['fecha']} · [{n['titulo']}]({n['link']}) *({n['source']})*" for n in noticias] or ["_Sin titulares relevantes._"]
+    out += ["", "## 3. Cobertura manual obligatoria", "",
+            "Emisor **fuera de SEC EDGAR**: este dossier no incluye estados financieros, deuda, dilución ni contratos.",
+            "Revisa las cuentas y comunicados oficiales en su bolsa local (NSE/BSE, TDnet/EDINET) y en su web de inversores."]
+    stats = {"nombre": nombre, "clasif": clasif_resumen, "precio": f"{num(meta.get('regularMarketPrice'))} {moneda}"}
+    return "\n".join(out) + "\n", f"dossier_INTL_{slug_seguro(ticker)}_{hoy.isoformat()}.md", stats
+
+
 def construir_multipart_telegram(chat_id, caption, filename, file_bytes, content_type="text/markdown; charset=utf-8"):
     boundary = f"----DossierBoundary{uuid.uuid4().hex}"
     partes = []
@@ -2985,7 +3121,7 @@ def enviar_telegram_documento(ruta_archivo, caption):
 # ─── PUNTO DE ENTRADA ─────────────────────────────────────────────────────────
 def parse_args():
     p = argparse.ArgumentParser(description="Generador de Dossier de Auditoría (SEC / ONCHAIN)")
-    p.add_argument("--carril", default=os.getenv("CARRIL", "SEC"), choices=["SEC", "ONCHAIN", "sec", "onchain"])
+    p.add_argument("--carril", default=os.getenv("CARRIL", "SEC"), choices=["SEC", "ONCHAIN", "INTL", "AUTO", "sec", "onchain", "intl", "auto"])
     p.add_argument("--objetivo", default=os.getenv("OBJETIVO", ""), help="Ticker SEC o ticker/slug On-Chain")
     p.add_argument("--dias", type=int, default=int(os.getenv("DIAS") or 90), help="Ventana de días")
     p.add_argument("--incluir-10k", action="store_true", default=es_booleano_true(os.getenv("INCLUIR_10K")))
@@ -3003,8 +3139,15 @@ def main():
     enviar_tg = (not args.no_telegram) and es_booleano_true(os.getenv("ENVIAR_TELEGRAM", "true"))
 
     t0 = time.time()
+    carril, objetivo = resolver_carril(carril, objetivo)
     if carril == "SEC":
-        contenido, nombre_arch, stats = generar_dossier_sec(objetivo, dias=dias, incluir_10k=args.incluir_10k)
+        try:
+            contenido, nombre_arch, stats = generar_dossier_sec(objetivo, dias=dias, incluir_10k=args.incluir_10k)
+        except RuntimeError as e:
+            if "no encontrado en SEC" not in str(e):
+                raise
+            carril = "INTL"
+    if carril == "SEC":
         linea_cl = f"Registro: {stats['clasif']}\n" if stats.get("clasif") else ""
         caption = (
             f"Dossier SEC — {stats['nombre']}\n"
@@ -3013,6 +3156,9 @@ def main():
             f"Periódico: {stats['periodico']} · 8-K/6-K: {stats['n_8k']} · Form 4: {stats['n_f4']}\n"
             f"Avisos: {stats['errores']} · Sube este .md para auditar."
         )
+    elif carril == "INTL":
+        contenido, nombre_arch, stats = generar_dossier_intl(objetivo, dias=dias)
+        caption = f"Dossier Internacional — {stats['nombre']}\nPrecio: {stats['precio']}\nSin estados financieros: revisar en su bolsa."
     elif carril == "ONCHAIN":
         contenido, nombre_arch, stats = generar_dossier_onchain(objetivo, dias=dias)
         linea_cl = f"Registro: {stats['clasif']}\n" if stats.get("clasif") else ""
@@ -3024,7 +3170,7 @@ def main():
             f"Avisos: {stats['errores']} · Sube este .md para auditar."
         )
     else:
-        raise SystemExit(f"ERROR: Carril inválido '{carril}' (usa SEC u ONCHAIN).")
+        raise SystemExit(f"ERROR: Carril inválido '{carril}' (usa SEC, ONCHAIN, INTL o AUTO).")
 
     DOSSIERS_DIR.mkdir(parents=True, exist_ok=True)
     ruta_salida = DOSSIERS_DIR / nombre_arch
