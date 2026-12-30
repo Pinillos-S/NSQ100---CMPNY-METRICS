@@ -1058,7 +1058,8 @@ def _extraer_acciones_portada(texto_filing):
         ),
     ]
     for idx, pat in enumerate(patrones):
-        m = pat.search(portada)
+        m = next((x for x in pat.finditer(portada)
+                  if not re.search(r"authori[sz]ed", portada[x.start():x.end() + 40], re.I)), None)
         if not m:
             continue
         if idx == 0:
@@ -1085,6 +1086,11 @@ def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
     acc_port_val, acc_port_fecha = _extraer_acciones_portada(texto_filing)
     aviso = ""
     detalle = ""
+
+    if acc_port_val and acc_xbrl and acc_xbrl["val"] > 0 and not 0.5 <= acc_port_val / acc_xbrl["val"] <= 2:
+        aviso = (f"La cifra leída en portada ({acc_port_val / 1e6:,.2f}M) difiere demasiado del XBRL "
+                 f"({acc_xbrl['val'] / 1e6:,.2f}M): se mantiene el XBRL; verificar en el documento.")
+        return None, "", aviso, ""
 
     if acc_port_val:
         f_txt = f" al {acc_port_fecha}" if acc_port_fecha else ""
@@ -2989,6 +2995,14 @@ SUFIJOS_INTL = re.compile(r"\.(NS|BO|T|L|DE|PA|HK|TO|AX|KS|KQ|SS|SZ|MI|MC|SW|ST|
 ALIAS_INTL = {"AZAD": "AZAD.NS", "PEPTIDREAM": "4587.T"}
 
 
+def _es_token_registrado(ticker):
+    try:
+        datos = json.loads(Path("datos/registro_clasificacion.json").read_text(encoding="utf-8"))
+        return any(a.get("carril") == "C" and str(a.get("ticker", "")).upper() == ticker for a in datos.get("activos", []))
+    except (OSError, ValueError):
+        return False
+
+
 def resolver_carril(carril, objetivo):
     """(carril, objetivo). Los sufijos de bolsa de Yahoo y los alias conocidos van a INTL."""
     obj = objetivo.strip()
@@ -2996,6 +3010,9 @@ def resolver_carril(carril, objetivo):
         return "INTL", ALIAS_INTL.get(obj.upper(), obj.upper())
     if carril == "INTL":
         return "INTL", obj.upper()
+    if carril in ("SEC", "AUTO") and _es_token_registrado(obj.upper()):
+        print(f"[AVISO] {obj.upper()} es un token en tu registro: se usa el carril ONCHAIN.")
+        return "ONCHAIN", obj
     return ("SEC" if carril == "AUTO" else carril), obj
 
 
