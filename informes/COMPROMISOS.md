@@ -1,12 +1,12 @@
 # Compromisos en seguimiento
 
-Actualizado: 2026-12-29. No es una señal de compra ni de venta.
+Actualizado: 2026-12-30. No es una señal de compra ni de venta.
 
 ## En seguimiento (auditados): 8
 
 ### WOLF-500457 · WOLF
 
-- **Plazo:** 2026-12-18 (vencido hace 11 días) · **Condiciones:** 1/4 cumplidas
+- **Plazo:** 2026-12-18 (vencido hace 12 días) · **Condiciones:** 1/4 cumplidas
 - **Qué:** Paquete Micron 600 M$ (200 M$ equity a prima +20% VWAP, 125 M$ JDA 300 mm SiC/GaN, 275 M$ prepago renta Mohawk Valley) para amortizar Senior Secured Notes 2030 (~723,7 M$) y bajar intereses en ~100 M$/año · con Micron
 - [cumplida] 1. Cierre equity ~200 M$ (5.721.299 acc. + 2.883.398 pre-funded warrants, tope 9,99%) — Schedule 13G de Micron (2026-12-23, CIK 723125, acc. 0001104659-26-140573): 9,6% pasivo emitido el 2026-12-18 con poder de voto y disposición exclusivo
 - [pendiente] 2. Confirmar cobro efectivo de 275 M$ (Basic Rent Prepayment) y 125 M$ JDA — El 13G solo acredita acciones, no entrada de caja; Micron puede rescindir cualquiera de los subarrendamientos con 60 días de preaviso sin comisión
@@ -18,7 +18,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
 ### RIOT-2026-12-31 · RIOT
 
-- **Plazo:** 2026-12-31 (2 días) · **Condiciones:** 0/2 cumplidas
+- **Plazo:** 2026-12-31 (1 días) · **Condiciones:** 0/2 cumplidas
 - **Qué:** Vence el puente que financia equipos de Rockdale (191 MW). Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz · con Morgan Stanley
 - [pendiente] 1. 8-K con pago, refinanciación o prórroga
 - [pendiente] 2. Sin emisión de acciones para cubrirlo
@@ -26,7 +26,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
 ### WULF-080583 · WULF
 
-- **Plazo:** 2026-12-31 (2 días) · **Condiciones:** 0/1 cumplidas
+- **Plazo:** 2026-12-31 (1 días) · **Condiciones:** 0/1 cumplidas
 - **Qué:** Cobro de 150 M$ del segundo plazo de la venta de Abernathy (el 8-K no le pone condiciones) · con Fluidstack y otros
 - [pendiente] 1. Confirmación del cobro en un 8-K o en el 10-K
 - **Tu último apunte** (2026-12-29): probabilidad 90%, decisión vigilar, precio 10.59. Est. Claude 29-12: cobro de 150 M$ confirmado en 8-K o 10-K
@@ -36,7 +36,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
 ### RIOT-2027-01-05 · RIOT
 
-- **Plazo:** 2027-01-05 (7 días) · **Condiciones:** 0/3 cumplidas
+- **Plazo:** 2027-01-05 (6 días) · **Condiciones:** 0/3 cumplidas
 - **Qué:** Juicio sin jurado GMO contra Whinstone (filial). El 30-09-2026 el tribunal desestimó las reclamaciones contra Riot y falló responsabilidad (sin daños) en cuatro incumplimientos. Se juzgan los daños y, además, responsabilidad y daños de las dos reclamaciones mayores: rescisión indebida y reparto de venta de energía · con GMO
 - [pendiente] 1. Cuantía de daños asumible frente a la caja
 - [pendiente] 2. Sin responsabilidad en las dos reclamaciones reservadas
@@ -45,7 +45,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
 ### AAVE-2027-02-28 · AAVE
 
-- **Plazo:** 2027-02-28 (61 días) · **Condiciones:** 0/3 cumplidas
+- **Plazo:** 2027-02-28 (60 días) · **Condiciones:** 0/3 cumplidas
 - **Qué:** Cierre del plan para la deuda mala de 53 M$ y vuelta de ingresos para el token
 - [pendiente] 1. Propuesta sobre los 53 M$ aprobada
 - [pendiente] 2. Holders revenue mayor que cero en DeFiLlama
@@ -54,7 +54,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
 ### WOLF-2027-03-31 · WOLF
 
-- **Plazo:** 2027-03-31 (92 días) · **Condiciones:** 0/3 cumplidas
+- **Plazo:** 2027-03-31 (91 días) · **Condiciones:** 0/3 cumplidas
 - **Qué:** Carta condicional de préstamo DoW/OSC hasta 1.500 M$ por tramos; el tramo inicial de 600 M$ podría redistribuirse. La fecha límite es una estimación. Vigilar convertibles · con DoW / OSC
 - [pendiente] 1. Contratos definitivos firmados
 - [pendiente] 2. Due diligence superada
@@ -63,7 +63,7 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
 ### HUT-2027-03-31 · HUT
 
-- **Plazo:** 2027-06-30 (183 días) · **Condiciones:** 0/3 cumplidas
+- **Plazo:** 2027-06-30 (182 días) · **Condiciones:** 0/3 cumplidas
 - **Qué:** Entrega del primer data hall de River Bend (245 MW IT en total), prevista para el segundo trimestre de 2027 · con Fluidstack
 - [pendiente] 1. Obra al ritmo previsto en el informe del Q4 y del Q1
 - [pendiente] 2. Primer data hall entregado sin retraso
@@ -83,17 +83,17 @@ Actualizado: 2026-12-29. No es una señal de compra ni de venta.
 
 ### KRMN-2027-03-15 · KRMN
 
-- **Plazo:** 2027-03-15 (76 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-15 (75 días) · **Condiciones:** sin desglosar
 - **Qué:** 10-K FY2026: remediación ICFR + confirmar FCF positivo y deuda controlada
 
 ### SKY-2027-03-31 · SKY
 
-- **Plazo:** 2027-03-31 (92 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-31 (91 días) · **Condiciones:** sin desglosar
 - **Qué:** Mejora de cobertura ALM (>80-100%) y expansión sostenida de USDS
 
 ### XE-2027-03-31 · XE
 
-- **Plazo:** 2027-03-31 (92 días) · **Condiciones:** sin desglosar
+- **Plazo:** 2027-03-31 (91 días) · **Condiciones:** sin desglosar
 - **Qué:** Renovación ARDP y avance hacia FID con Vistra / Amazon
 - 2026-12-01 [8-K 5.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-20261130.htm): He is the former President and Chief Executive Officer of Texas Central Partners where he led the Texas Central high-speed rail project through permitting and contracting in preparation for execution.
 - 2026-12-15 [8-K 5.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm): X-energy is doing that work today, with a construction permit for our first plant, a licensed fuel facility under construction, and a growing customer pipeline across the United States and the United Kingdom.
