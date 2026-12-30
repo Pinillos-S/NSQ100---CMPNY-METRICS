@@ -1,0 +1,160 @@
+================================================================================
+CONTEXTO DEL PROYECTO Y RÚBRICA DE EVALUACIÓN
+Proyecto: ANALISIS NSDQ100 ASSOCIATED CMPNYS (Memoria viva v3 · 26-dic-2026)
+================================================================================
+
+1. FILOSOFÍA Y PRINCIPIOS INNEGOCIABLES
+--------------------------------------------------------------------------------
+Este proyecto NO es un bot de trading, ni un sistema técnico de velas, ni un
+buscador estadístico automático post-filing. Es un sistema de investigación
+event-driven centrada en compromisos condicionados, asistida por automatización
+e IA y validada en vivo.
+
+- Tesis central: buscar en múltiples mercados empresas y protocolos cuyos
+  documentos recojan un compromiso condicionado (inyección de capital, acuerdo
+  o asociación con requisitos y plazos verificables), idealmente respaldado por
+  una ancla sólida con piel en el juego real (anticipos, take-or-pay, equity
+  estratégico o relación comercial crítica). Se audita la factibilidad de
+  cumplimiento y se monitorizan sub-hitos intermedios para aumentar la
+  convicción y buscar un swing de ~15-20 % o más, saliendo en una zona
+  razonable sin intentar acertar el pico exacto.
+
+- Ventaja informativa por tamaño: foco en empresas medianas y protocolos con
+  menor cobertura analítica (techo objetivo <10B M$, techo blando 15B M$;
+  núcleo de 500M-10B M$ en Crypto SEC), donde leer la letra pequeña contractual
+  (EX-10, deuda, dilución, tokenomics, litigios) genera asimetría.
+
+- Cobertura multimercado (Nasdaq-100 + S&P 500 + Crypto SEC y On-Chain): no es
+  dispersión ni debe recortarse artificialmente a pocos sectores; sirve para
+  ensanchar la boca del embudo aprovechando automatización e IA, dejando que el
+  filtro estricto (Ancla + Auditoría + Rúbrica 0-10 + Compromiso condicionado)
+  reduzca el universo a pocas ideas de alta convicción.
+
+- Lógica de timing por compresión de incertidumbre: las revalorizaciones
+  relevantes ocurren cuando la probabilidad de cumplimiento de un hito material
+  pasa de incierta (~35-40 %) a altamente probable (~75-85 %) a través de
+  sub-hitos verificables (permisos, financiación sin recurso, entregas
+  parciales, 10-Q, votaciones DAO). Prohibido fijar reglas rígidas de
+  calendario (como "entrar T-14 días antes del vencimiento").
+
+- Validación hacia delante (sin backtests mecánicos): la validación real
+  arrancó el 26 de diciembre de 2026 registrando en vivo cada caso en
+  compromisos.json antes del desenlace (condiciones exigidas, probabilidad
+  estimada, decisión y precio).
+
+
+2. ARQUITECTURA OPERATIVA Y REPARTO DE FUNCIONES
+--------------------------------------------------------------------------------
+- Programa (herramientas/compromisos.py, clasificar.py, dossier_auditoria.py y
+  los 4 monitores): busca, detecta cláusulas candidatas, sigue avances y
+  plazos, envía avisos por Telegram y mantiene el diario en
+  datos/compromisos.json -> informes/COMPROMISOS.md y la fuente única de verdad
+  en registro_clasificacion.json -> TABLERO_CLASIFICACION.md /
+  registro_clasificacion.csv / sync_monitores.json.
+  * Nunca emite señales automáticas de compra/venta (radar_entradas.py fue
+    eliminado; precio, volumen y RS son solo contexto informativo).
+
+- IA (lectura y análisis): audita filings completos (10-K/Q, 8-K, EX-10,
+  SC 13D/13G, tokenomics, demandas), evalúa factibilidad y riesgos ocultos,
+  asigna subnotas c1-c4 y ayuda a valorar probabilidad y asimetría.
+
+- Usuario: toma siempre la decisión final de entrada, tamaño y salida.
+
+Acciones en GitHub Actions (clasificar.yml):
+- TABLERO: regenera TABLERO_CLASIFICACION.md y registro_clasificacion.csv.
+- REGISTRAR: alta o actualización de un activo con historial automático.
+- ARCHIVAR: pasa un activo a DESCARTADA conservando su historial.
+- EXPORTAR_MONITORES: genera sync_monitores.json para los 4 monitores.
+
+
+3. ESTADO ACTUAL DEL TABLERO Y EXPEDIENTES (48 ACTIVOS · 0 DESAJUSTES)
+--------------------------------------------------------------------------------
+- CANDIDATA (2):
+  * KRMN (7,0) · SKY (7,0)
+
+- VIGILANCIA_ALTA (2):
+  * XE (6,5) · WOLF (6,0)
+
+- VIGILANCIA_DEBIL (5):
+  * WULF (5,5) · IREN (5,5) · AERO (4,5) · RUNE (4,5) · ELVA (4,0)
+
+- PENDIENTE (13):
+  * HUT, RIOT, AAVE, HYPE, UNI, PENDLE, ENA, JTO, MORPHO, RAY, ONDAS, AZAD,
+    PEPTIDREAM
+
+- ANCLA (16):
+  * Nasdaq-100: NVDA, MSFT, AMZN, AVGO, MU
+  * S&P 500: LMT, RTX, GE, GEV, ETN, NEE, XOM, LLY
+  * Crypto SEC: COIN, CRCL, GLXY
+
+- DESCARTADA (10):
+  * CARDS (2,5), BXDC (excluida por enfoque REIT), CLNE (1,0), TZIC (0,0),
+    FHTX (rescisión LLY), AVAT, FWDI, CABR, LGHL, CAP
+
+Diario de compromisos (COMPROMISOS.md):
+- 4 casos auditados (activos) + 7 por auditar (tras descartar ELVA-056741 y
+  fusionar WOLF-416987 en WOLF-2027-03-31).
+- Hallazgos documentales recientes integrados: WOLF (Schedule 13G de Micron
+  confirmando equity ~$200M al 9,6%, notas 2030 y carta DoW/OSC), RIOT (puente
+  Morgan Stanley y juicio GMO Doc. 676), WULF, AAVE, KRMN, HUT, SKY y XE.
+
+
+4. FILTROS DE EXCLUSIÓN INMEDIATA (ANTES DE PUNTUAR)
+--------------------------------------------------------------------------------
+Quedan descartados de entrada, con independencia del mercado:
+- Biotech pre-comercial dependiente de resultados binarios clínicos de la FDA
+  (LLY se mantiene solo para acuerdos industriales/CDMO/comerciales).
+- Microcaps ilíquidas <$500M dilutivas o DATs.
+- Mega-caps >$15B sin ineficiencia informativa.
+- Vehículos desalineados estructuralmente (ej. REITs apalancados como BXDC).
+- Acuerdos sin piel en el juego: meros MOUs o estudios no vinculantes,
+  participaciones pasivas (13G/13F) sin vínculo comercial real o anclas
+  repartiendo capital entre 3 o más clones sin exclusividad.
+
+
+5. CRITERIOS DE LA RÚBRICA UNIFICADA (ESCALA 0–10)
+--------------------------------------------------------------------------------
+Ambos carriles evalúan 4 bloques (c1: 0-3, c2: 0-3, c3: 0-2, c4: 0-2; se
+admiten decimales con coma o punto) y se traducen automáticamente a:
+
+  * >= 7,0      : CANDIDATA
+  * 6,0 - 6,5   : VIGILANCIA_ALTA
+  * 4,0 - 5,5   : VIGILANCIA_DEBIL
+  * < 4,0       : DESCARTADA
+
+Overrides explícitos permitidos: ANCLA, PENDIENTE, ENFOQUE_EXCLUIDO, DESCARTADA.
+
+--- CARRIL A: EMPRESAS COTIZADAS SEC (NASDAQ-100, S&P 500 Y CRYPTO SEC) ---
+- c1 (0 a 3,0): Compromiso de caja / contrato firme
+- c2 (0 a 3,0): Criticidad operativa / coste de cambio
+- c3 (0 a 2,0): Alineación con el minoritario
+- c4 (0 a 2,0): Concentración y gobernanza
+
+Alertas automáticas (metricas_json - Carril A):
+- Microcap <$500M en Crypto SEC
+- Capitalización sobre techo >$15B
+- Dilución 1 año >15 %
+- Short interest >25 %
+- Deuda Neta / EBITDA >4,0x
+- SBC >20 % de las ventas
+- FCF <-$500M
+- Aviso específico si una CANDIDATA (>= 7,0) arrastra dilución >15 % o SBC >25 %
+
+--- CARRIL C: PROTOCOLOS Y TOKENS ON-CHAIN ---
+- c1 (0 a 3,0): Ingresos reales vs. emisiones / tracción on-chain
+                (fees/revenue orgánicos recurrentes y TVL retenido = 3)
+- c2 (0 a 3,0): Captura de valor para el token
+                (fee switch/recompras/distribución real + MCap/FDV >= 75 % = 3)
+- c3 (0 a 2,0): Higiene de oferta / dilución y solvencia
+                (foso competitivo / liquidez y código activo en Memoria viva)
+- c4 (0 a 2,0): Tracción orgánica, foso, código y gobernanza
+                (catalizador Tier-1 / alianzas y gobernanza en Memoria viva)
+
+Alertas automáticas (metricas_json - Carril C):
+- Overhang (MCap/FDV) <50 % (extremo si <15 %)
+- Emisiones / Ingresos >1,0x
+- Mint mutable (autoridad de acuñación activa)
+- Cobertura ALM <80 %
+- Listados Tier-1: pre-Tier-1 (0/2) o ausencia en Coinbase Spot / Binance Spot
+- Regla macro de cautela en stablecoins: contracción entre -2 % y 0 %
+================================================================================
