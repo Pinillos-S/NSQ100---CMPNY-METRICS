@@ -268,44 +268,118 @@ def buscar_nuevas(d, emp, hoy):
     return nuevas
 
 
+def _seguimiento_legacy_incompleto(h):
+    """Identifica revisiones antiguas sin prueba de lectura verificable."""
+    return (
+        not h.get("documentos_leidos")
+        and not limpiar_citas(h.get("citas", []))
+        and not h.get("marcas")
+    )
+
+
 def seguir(d, mapa, hoy):
-    """Filings posteriores de cada compromiso abierto, con las frases que hablan de avances."""
+    """Filings posteriores; no marca como revisado aquello que no pudo leer por completo."""
     novedades, cache = [], {}
     for c in d["compromisos"]:
         tk = c["ticker"]
         if c["estado"] not in ABIERTOS or tk not in mapa:
             continue
-        desde = c.get("revisado") or (hoy - timedelta(days=30)).isoformat()
+
+        hechos = c.setdefault("seguimiento", [])
+        legacy = {
+            h.get("acc"): h for h in hechos
+            if h.get("acc") and _seguimiento_legacy_incompleto(h)
+        }
+        conocidos = {
+            h["acc"] for h in hechos
+            if h.get("acc") and h["acc"] not in legacy
+        }
+
+        desde_base = c.get("revisado") or (hoy - timedelta(days=30)).isoformat()
+        # Los registros antiguos sin evidencia de lectura se vuelven a comprobar,
+        # aunque su fecha sea anterior al último "revisado".
+        fechas_legacy = [
+            h.get("fecha") for h in legacy.values()
+            if isinstance(h.get("fecha"), str) and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", h["fecha"])
+        ]
+        desde = min([desde_base, *fechas_legacy]) if fechas_legacy else desde_base
+
+        hubo_fallo_descarga = False
         try:
             if (tk, desde) not in cache:
                 cache[(tk, desde)] = filings(mapa[tk], desde)
-            hechos = c.setdefault("seguimiento", [])
-            conocidos = {h["acc"] for h in hechos}
+
             for fecha, form, items, acc, doc in cache[(tk, desde)]:
                 if acc in conocidos or acc[-6:] == c["id"][-6:] or form not in ("8-K", "6-K", "10-Q", "10-K", "424B5"):
                     continue
+
                 items_s = _items_str(items)
-                url = documentos(mapa[tk], acc, doc)
-                textos = []
-                for u in url[:2]:
+                try:
+                    urls = documentos(mapa[tk], acc, doc)[:2]
+                except Exception as e:
+                    print(f"[aviso] índice/documentos {tk} {acc}: {e}")
+                    hubo_fallo_descarga = True
+                    continue
+
+                if not urls:
+                    print(f"[aviso] {tk} {acc}: no se obtuvo ninguna URL de documento.")
+                    hubo_fallo_descarga = True
+                    continue
+
+                textos, fallo_documento = [], False
+                for u in urls:
                     try:
-                        textos.append(texto(u))
+                        contenido = texto(u)
+                        if not contenido.strip():
+                            raise ValueError("el documento descargado no contiene texto legible")
+                        textos.append(contenido)
                     except Exception as e:
                         print(f"[aviso] {u}: {e}")
+                        fallo_documento = True
+
+                # Si falla cualquiera de los documentos seleccionados, no se registra
+                # el accession como conocido: se reintentará en la siguiente ejecución.
+                if fallo_documento or len(textos) != len(urls):
+                    hubo_fallo_descarga = True
+                    continue
+
                 marcas = clasificar_emision(items_s, form, " ".join(textos))
                 citas = []
                 for t in textos:
                     brutas = [s for s in frases(t) if AVANCE.search(s)]
                     citas += [_recortar(s, 260) for s in limpiar_citas(brutas)[:2]]
-                h = {"acc": acc, "fecha": fecha, "tipo": f"{form} {items_s}".strip(),
-                     "marcas": marcas, "citas": citas[:3], "url": url[0]}
-                hechos.append(h)
+
+                h = {
+                    "acc": acc,
+                    "fecha": fecha,
+                    "tipo": f"{form} {items_s}".strip(),
+                    "marcas": marcas,
+                    "citas": citas[:3],
+                    "url": urls[0],
+                    "documentos_leidos": urls,
+                    "revision_completa": True,
+                }
+
+                # Reemplaza una entrada antigua ambigua en lugar de duplicarla.
+                indice_legacy = next(
+                    (i for i, anterior in enumerate(hechos) if anterior.get("acc") == acc),
+                    None,
+                )
+                if indice_legacy is None:
+                    hechos.append(h)
+                else:
+                    hechos[indice_legacy] = h
+                conocidos.add(acc)
                 novedades.append((c, h))
-            c["revisado"] = hoy.isoformat()
+
+            # No avanzar la fecha de revisión si quedó al menos un filing pendiente
+            # por fallo de descarga/parsing. Los accession ya completos se omiten
+            # mediante "conocidos" en el siguiente intento.
+            if not hubo_fallo_descarga:
+                c["revisado"] = hoy.isoformat()
         except Exception as e:
             print(f"[aviso] seguimiento {tk}: {e}")
     return novedades
-
 
 def cuenta_atras(d, hoy):
     avisos = []
