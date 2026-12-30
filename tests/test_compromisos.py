@@ -69,7 +69,10 @@ class SeguirCompromisosTests(unittest.TestCase):
         ):
             novedades = compromisos.seguir(datos, {"TEST": "1"}, self.hoy)
 
-        self.assertEqual(novedades, [])
+        # La revisión completa se devuelve para trazabilidad, aunque no genere avisos.
+        self.assertEqual(len(novedades), 1)
+        self.assertEqual(novedades[0][1]["citas"], [])
+        self.assertEqual(novedades[0][1]["marcas"], [])
         self.assertEqual(self.compromiso["revisado"], "2026-12-31")
         self.assertEqual(len(self.compromiso["seguimiento"]), 1)
         self.assertTrue(self.compromiso["seguimiento"][0]["revision_completa"])
