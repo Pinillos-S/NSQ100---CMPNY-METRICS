@@ -4,13 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       carril:
-        description: "Carril de auditoría (SEC = Carril A cotizadas; ONCHAIN = Carril C crypto)"
+        description: "Carril de auditoría (SEC; ONCHAIN; INTL = fuera de la SEC, p. ej. AZAD.NS; AUTO)"
         required: true
         default: "SEC"
         type: choice
         options:
           - SEC
           - ONCHAIN
+          - INTL
+          - AUTO
       objetivo:
         description: "Ticker SEC (ej. IREN, HUT, RIOT) o ticker/slug On-Chain (ej. AAVE, RAY, pendle)"
         required: true
@@ -48,7 +50,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar yfinance (solo carril SEC, opcional con respaldo Yahoo chart)
-        if: inputs.carril == 'SEC'
+        if: inputs.carril != 'ONCHAIN'
         run: pip install --quiet yfinance || echo "yfinance no instalado; se usará respaldo Yahoo chart"
 
       - name: Generar dossier de auditoría
