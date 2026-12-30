@@ -1553,6 +1553,71 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
     return "\n".join(lineas)
 
 
+# ─── VALIDACIÓN DEL SNAPSHOT DE MERCADO ───────────────────────────────────────
+def validar_snapshot_mercado(datos, tolerancia_mcap_pct=10.0, tolerancia_ev_pct=15.0):
+    """Contrasta MCap=precio×acciones y EV=MCap+deuda−caja; nunca rellena datos ausentes."""
+    resultado = dict(datos or {})
+    precio = _a_float(resultado.get("precio"))
+    acciones = _a_float(resultado.get("acciones"))
+    mcap = _a_float(resultado.get("mcap"))
+    ev = _a_float(resultado.get("ev"))
+    deuda = _a_float(resultado.get("deuda_total"))
+    caja = _a_float(resultado.get("caja_total"))
+
+    mcap_calculada = None
+    diff_mcap = None
+    if precio is not None and acciones is not None and mcap is not None and precio > 0 and acciones > 0 and mcap > 0:
+        mcap_calculada = precio * acciones
+        diff_mcap = abs(mcap_calculada - mcap) / mcap * 100
+        estado_mcap = "OK" if diff_mcap <= tolerancia_mcap_pct else "DATO INCONSISTENTE"
+        detalle_mcap = (
+            f"{estado_mcap}: precio × acciones = {fmt_usd(mcap_calculada)}; "
+            f"proveedor = {fmt_usd(mcap)}; diferencia {diff_mcap:.1f}% "
+            f"(tolerancia {tolerancia_mcap_pct:.0f}%)."
+        )
+    else:
+        estado_mcap = "NO VERIFICABLE"
+        detalle_mcap = "NO VERIFICABLE: faltan precio, acciones en circulación o capitalización."
+
+    ev_calculado = None
+    diff_ev = None
+    if estado_mcap != "OK":
+        estado_ev = "NO USAR"
+        detalle_ev = "NO USAR: la capitalización no ha superado su validación."
+    elif ev is None or deuda is None or caja is None:
+        estado_ev = "NO VERIFICABLE"
+        detalle_ev = "NO VERIFICABLE: faltan EV, deuda total o caja total para reconciliar."
+    else:
+        ev_calculado = mcap + deuda - caja
+        if ev <= 0 or ev_calculado <= 0:
+            estado_ev = "NO USAR"
+            detalle_ev = (
+                f"NO USAR: EV no positivo (proveedor {fmt_usd(ev)}; "
+                f"cálculo aproximado {fmt_usd(ev_calculado)})."
+            )
+        else:
+            diff_ev = abs(ev - ev_calculado) / max(abs(ev), abs(ev_calculado)) * 100
+            estado_ev = "OK" if diff_ev <= tolerancia_ev_pct else "DATO INCONSISTENTE"
+            detalle_ev = (
+                f"{estado_ev}: MCap + deuda − caja = {fmt_usd(ev_calculado)}; "
+                f"EV proveedor = {fmt_usd(ev)}; diferencia {diff_ev:.1f}% "
+                f"(tolerancia {tolerancia_ev_pct:.0f}%)."
+            )
+
+    resultado.update({
+        "mcap_calculada": mcap_calculada,
+        "mcap_diferencia_pct": diff_mcap,
+        "estado_mcap": estado_mcap,
+        "detalle_mcap": detalle_mcap,
+        "ev_calculado": ev_calculado,
+        "ev_diferencia_pct": diff_ev,
+        "estado_ev": estado_ev,
+        "detalle_ev": detalle_ev,
+        "multiples_ev_validos": estado_mcap == "OK" and estado_ev == "OK",
+    })
+    return resultado
+
+
 # ─── DATOS DE MERCADO (YFINANCE OPCIONAL + YAHOO CHART FALLBACK) ─────────────
 def obtener_mercado_sec(ticker):
     datos = {"fuente": "ninguna"}
@@ -1572,6 +1637,8 @@ def obtener_mercado_sec(ticker):
                 "ev": info.get("enterpriseValue"),
                 "acciones": info.get("sharesOutstanding"),
                 "float_acc": info.get("floatShares"),
+                "caja_total": info.get("totalCash"),
+                "deuda_total": info.get("totalDebt"),
                 "max_52s": info.get("fiftyTwoWeekHigh"),
                 "min_52s": info.get("fiftyTwoWeekLow"),
                 "ma_50": info.get("fiftyDayAverage"),
@@ -1595,7 +1662,7 @@ def obtener_mercado_sec(ticker):
                 "web": info.get("website"),
                 "ir_web": info.get("irWebsite"),
             }
-            return datos
+            return validar_snapshot_mercado(datos)
     except Exception:
         pass
 
@@ -2067,8 +2134,12 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         out.append(f"| Rango 52s | {fmt_px(mkt.get('min_52s'))} – {fmt_px(mkt.get('max_52s'))} | Media 50d / 200d | {fmt_px(mkt.get('ma_50'))} / {fmt_px(mkt.get('ma_200'))} |")
         out.append(f"| Short % Float | {fmt_pct(mkt.get('short_pct_float'), signo=False)} | Short Ratio / Beta | {mkt.get('short_ratio') or 's/d'} / {mkt.get('beta') or 's/d'} |")
         out.append(f"| Consenso | {mkt.get('rating') or 's/d'} ({mkt.get('n_analistas') or 0} an.) | Target medio (rango) | {fmt_px(mkt.get('target_mean'))} ({fmt_px(mkt.get('target_low'))}–{fmt_px(mkt.get('target_high'))}) |")
-        out.append(f"| EV/Ventas · EV/EBITDA | {mkt.get('ev_rev') or 's/d'}× · {mkt.get('ev_ebitda') or 's/d'}× | P/B · PER fwd | {mkt.get('pb') or 's/d'}× · {mkt.get('pe_fwd') or 's/d'}× |")
+        ev_rev_txt = f"{mkt.get('ev_rev') or 's/d'}×" if mkt.get("multiples_ev_validos") else "NO USAR"
+        ev_ebitda_txt = f"{mkt.get('ev_ebitda') or 's/d'}×" if mkt.get("multiples_ev_validos") else "NO USAR"
+        out.append(f"| EV/Ventas · EV/EBITDA | {ev_rev_txt} · {ev_ebitda_txt} | P/B · PER fwd | {mkt.get('pb') or 's/d'}× · {mkt.get('pe_fwd') or 's/d'}× |")
         out.append(f"| Empleados | {mkt.get('empleados') or 's/d'} | Web / IR | {mkt.get('web') or 's/d'} · {mkt.get('ir_web') or 's/d'} |")
+        out.append(f"- **Control de Market Cap (precio × acciones):** {mkt.get('detalle_mcap', 'NO VERIFICABLE')}")
+        out.append(f"- **Control de EV (MCap + deuda − caja):** {mkt.get('detalle_ev', 'NO VERIFICABLE')}")
     elif mkt.get("fuente") == "yahoo_chart_v8":
         out.append(f"- **Precio (respaldo Yahoo v8):** {fmt_px(mkt.get('precio'))} {mkt.get('moneda', '')} · Rango 52s: {fmt_px(mkt.get('min_52s'))}–{fmt_px(mkt.get('max_52s'))} · Media 200d: {fmt_px(mkt.get('ma_200'))} · Var. 1a: {fmt_pct(mkt.get('chg_1y'))}")
     else:
