@@ -27,7 +27,7 @@
 
 | Nivel | Ticker | Nombre | Nota | Desglose (c1/c2/c3/c4) | MCap | Alertas | Trazabilidad métricas | Fecha aud. | Resumen |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 🟢 CANDIDATA | **KRMN** | Karman Holdings Inc. | **7,0/10** | 2,5 / 2,5 / 1,0 / 1,0 | $5,11B | — | 4/8 verificadas · 4 pendientes · 0 inconsistentes | 2026-12-23 | Backlog 1.669,7 M$ (+120% YoY), ~480 M$ incrementales post-Q3 (L3Harris + MAC), margen bruto 42,7%, dilución mínima (+0,16%). P… |
+| 🟢 CANDIDATA | **KRMN** | Karman Holdings Inc. | **7,0/10** | 2,5 / 2,5 / 1,0 / 1,0 | $5,11B | — | 8/8 verificadas · 0 pendientes · 0 inconsistentes | 2026-12-23 | Backlog 1.669,7 M$ (+120% YoY), ~480 M$ incrementales post-Q3 (L3Harris + MAC), margen bruto 42,7%, dilución mínima (+0,16%). P… |
 | ⏳ PENDIENTE | **AZAD** | Azad Engineering (cola S&P 500) | — | — | — | — | — | — | En cola S&P 500 (verificar si cotiza en SEC/ADR o bolsa local). |
 | ⏳ PENDIENTE | **ONDS** | Ondas Inc. | — | — | — | — | — | — | En cola de verificación. Identidad confirmada en la portada del 10-Q del 30 de septiembre de 2026. |
 | ⏳ PENDIENTE | **PEPTIDREAM** | PeptiDream (cola S&P 500) | — | — | — | — | — | — | En cola S&P 500 (verificar cobertura SEC/ADR). |
@@ -45,8 +45,8 @@
 
 | Nivel | Ticker | Nombre | Nota | Desglose (c1/c2/c3/c4) | MCap | Alertas | Trazabilidad métricas | Fecha aud. | Resumen |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 🟡 VIGILANCIA_ALTA | **XE** | X-Energy | **6,5/10** | — | — | — | 2/3 verificadas · 0 pendientes · 1 inconsistentes | 2026-12-18 | 1.805,5 M$ caja, 0 deuda, licencia TX-1 y CPA Dow; precomercial hasta 2030, 88,3% ingresos Gobierno, ARDP vence mar-2027 y debi… |
-| 🟡 VIGILANCIA_ALTA | **WOLF** | Wolfspeed | **6,0/10** | — | — | — | 0/1 verificadas · 1 pendientes · 0 inconsistentes | 2026-12-22 | Paquete Micron 600 M$ (+20% prima) y desapalancamiento; 50,9 M convertibles ITM, excepción Renesas >50% voto, 32,9% ventas Chin… |
+| 🟡 VIGILANCIA_ALTA | **XE** | X-Energy | **6,5/10** | — | — | — | 3/3 verificadas · 0 pendientes · 0 inconsistentes | 2026-12-18 | 1.805,5 M$ de liquidez total (1.044,054 M$ de efectivo y equivalentes), 0 deuda, licencia TX-1 y CPA Dow; precomercial hasta 20… |
+| 🟡 VIGILANCIA_ALTA | **WOLF** | Wolfspeed | **6,0/10** | — | — | — | 1/1 verificadas · 0 pendientes · 0 inconsistentes | 2026-12-22 | Paquete Micron 600 M$ (+20% prima) y desapalancamiento; 50,9 M convertibles ITM, excepción Renesas >50% voto, 32,9% ventas Chin… |
 | 🟠 VIGILANCIA_DEBIL | **ELVA** | Electrovaya | **4,0/10** | — | — | — | 3/3 verificadas · 0 pendientes · 0 inconsistentes | 2026-12-22 | FY26 sólido (70,5 M$ ventas, 33% MB, 8,8 M$ EBITDA aj.), pero warrants AMZN por 13,88 M acc. sin mínimos y 0 POs vinculantes en… |
 | ⚓ ANCLA | **AMZN** | Amazon | — | — | — | — | — | — | Ancla Nasdaq-100 (EFTS / seguimiento de socios <10B). |
 | ⚓ ANCLA | **AVGO** | Broadcom | — | — | — | — | — | — | Ancla Nasdaq-100 (EFTS / seguimiento de socios <10B). |
@@ -61,9 +61,9 @@
 
 | Nivel | Ticker | Nombre | Nota | Desglose (c1/c2/c3/c4) | MCap | Alertas | Trazabilidad métricas | Fecha aud. | Resumen |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 🟠 VIGILANCIA_DEBIL | **IREN** | IREN Ltd | **5,5/10** | 2,5 / 2,0 / 0,0 / 1,0 | $5,20B | dilución +43.8%, short 31.7%, SBC 46.5% ventas, FCF -4295M$ | 4/9 verificadas · 5 pendientes · 0 inconsistentes | 2026-12-23 | Backlog 20,3B$, RPO 6,35B$, diferidos 2,54B$ y Horizon 1 MSFT aceptado; CapEx real Q1 4,82B$ (FCF -4,30B$), brecha 6B$ FY27, de… |
-| 🟠 VIGILANCIA_DEBIL | **WULF** | TeraWulf Inc. | **5,5/10** | 3,0 / 2,0 / 0,0 / 0,5 | $4,90B | short 36.4%, FCF -2410M$ | 2/5 verificadas · 3 pendientes · 0 inconsistentes | 2026-12-23 | CB-4 entregado (270 MW, respaldo Google ~1,8B$); deuda bruta pro-forma ~10,975B$ tras bono Raylan 5,25B$ al 10,25%, SBC 215,4M$… |
-| ⏳ PENDIENTE | **HUT** | Hut 8 Corp. | — | — | $6,85B | — | 1/2 verificadas · 0 pendientes · 1 inconsistentes | — | Pendiente de auditoría formal. 949 MW IT bajo 3 leases NNN 15a (26,6B$ valor base); retiró site plan fases 2 y 3 River Bend en … |
+| 🟠 VIGILANCIA_DEBIL | **IREN** | IREN Ltd | **5,5/10** | 2,5 / 2,0 / 0,0 / 1,0 | $5,20B | dilución +43.8%, short 31.7%, SBC 46.5% ventas, FCF -4295M$ | 8/9 verificadas · 1 pendientes · 0 inconsistentes | 2026-12-23 | Backlog 20,3B$, RPO 6,35B$, diferidos 2,54B$ y Horizon 1 MSFT aceptado; CapEx real Q1 4,82B$ (FCF -4,30B$), financiación objeti… |
+| 🟠 VIGILANCIA_DEBIL | **WULF** | TeraWulf Inc. | **5,5/10** | 3,0 / 2,0 / 0,0 / 0,5 | $4,90B | short 36.4%, FCF -2410M$ | 3/5 verificadas · 2 pendientes · 0 inconsistentes | 2026-12-23 | CB-4 entregado (270 MW, respaldo Google ~1,8B$); deuda bruta pro-forma ~10,975B$ tras bono Raylan 5,25B$ al 10,25%, SBC 215,4M$… |
+| ⏳ PENDIENTE | **HUT** | Hut 8 Corp. | — | — | $6,85B | — | 2/2 verificadas · 0 pendientes · 0 inconsistentes | — | Pendiente de auditoría formal. 949 MW IT bajo 3 leases NNN 15a (26,6B$ valor base); retiró site plan fases 2 y 3 River Bend en … |
 | ⏳ PENDIENTE | **RIOT** | Riot Platforms Inc. | — | — | $6,47B | — | 3/3 verificadas · 0 pendientes · 0 inconsistentes | — | Pendiente de auditoría formal. Casi sin deuda neta (-12 M$), dilución +0,9%, Corsicana 910 MW NNN 15a (~28B$ valor base; prensa… |
 | ⚓ ANCLA | **COIN** | Coinbase Global | — | — | $25,70B | — | 2/2 verificadas · 0 pendientes · 0 inconsistentes | — | Ancla Crypto SEC (2.124 M$ caja neta, dilución -1,5%, explora stablecoin KRW sobre Base con Kakao Pay). |
 | ⚓ ANCLA | **CRCL** | Circle Internet Group | — | — | $11,58B | — | 2/2 verificadas · 0 pendientes · 0 inconsistentes | — | Ancla Crypto SEC (8-K 22-dic compromiso 300 M$ hacia Arc; paga 62,2% distribución, 50,4% a COIN). |

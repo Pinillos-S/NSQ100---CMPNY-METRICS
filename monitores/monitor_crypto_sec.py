@@ -933,7 +933,7 @@ def _fcf_conciliado(cik, cfo, capex, alertas):
     except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError) as exc:
         alertas.append(f"FCF no disponible. Revisar PP&E y hardware de IREN ({type(exc).__name__})")
         return None
-    alertas.append(f"FCF incluye PP&E y hardware del [estado de flujos]({url})")
+    alertas.append(f"FCF al {capex['end']} incluye PP&E y hardware del [estado de flujos]({url})")
     return cfo["val"] - ppe - hardware
 
 

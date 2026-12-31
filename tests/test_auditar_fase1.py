@@ -27,3 +27,23 @@ class AuditoriaTests(unittest.TestCase):
                 (carpeta/f"dossier_SEC_XE_2026-12-{dia}.md").write_text("datos")
             (carpeta/"dossier_SEC_XE_2026-12-31.md").touch()
             self.assertEqual(ultimo_dossier(carpeta, "SEC", "XE").stem, "dossier_SEC_XE_2026-12-30")
+
+    def test_fcf_solo_compara_mismo_corte(self):
+        from herramientas.auditar_fase1 import revisar_iren
+        ficha = {"metricas": {"fcf_q_m": -4295}, "fuentes_metricas": {
+            "fcf_q_m": {"estado": "verificado", "fecha_dato": "2026-09-30"}}}
+        fila = "| nivel | IREN | p | cap | ventas | ebit | cfo | -1,602 M$ (~3m) |"
+        self.assertIn("hardware", revisar_iren(fila, ficha))
+        doc = fila + "\nFCF al 2026-09-30 incluye PP&E y hardware"
+        self.assertIn("difiere", revisar_iren(doc, ficha))
+        self.assertIsNone(revisar_iren(doc.replace("1,602", "4,295"), ficha))
+        self.assertIsNone(revisar_iren(doc.replace("09-30", "12-31"), ficha))
+        self.assertIn("no disponible", revisar_iren(fila.replace("-1,602 M$ (~3m)", "s/d"), ficha))
+
+    def test_mismo_modulo_de_rune(self):
+        from herramientas.auditar_fase1 import revisar_rune
+        monitor = "RUNE usa el módulo `thorchain-dex`"
+        titulo = "TVL: `thorchain-dex` · Comisiones/ingresos: `thorchain-dex`"
+        self.assertIsNone(revisar_rune(monitor, titulo))
+        self.assertTrue(revisar_rune("", titulo))
+        self.assertTrue(revisar_rune(monitor, titulo + "\n| Fees | x | `thorchain` |"))
