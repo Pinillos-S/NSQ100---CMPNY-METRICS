@@ -47,3 +47,21 @@ class AuditoriaTests(unittest.TestCase):
         self.assertIsNone(revisar_rune(monitor, titulo))
         self.assertTrue(revisar_rune("", titulo))
         self.assertTrue(revisar_rune(monitor, titulo + "\n| Fees | x | `thorchain` |"))
+
+    def test_fuente_de_noticias_no_disponible(self):
+        from herramientas.auditar_fase1 import incidencias_rss
+        fallo = "- ERROR en Google News RSS: HTTP Error 503: Service Unavailable"
+        doc = f"### Coinbase (COIN — Ancla)\n{fallo}\n### Riot (RIOT — Alta)\n{fallo}"
+        self.assertEqual(len(incidencias_rss(doc)), 1)
+        self.assertIn("HTTP 503", incidencias_rss(doc)[0])
+        self.assertIn("COIN, RIOT", incidencias_rss(doc)[0])
+        self.assertFalse(incidencias_rss("- Noticia: un proveedor informa de HTTP 503"))
+
+    def test_separa_fuentes_y_reinicia_ticker(self):
+        from herramientas.auditar_fase1 import incidencias_rss
+        doc = ("### A (AAA — Alta)\n- ERROR en RSS directo: timeout\n"
+               "## Otras fuentes\n- ERROR en Google News RSS: HTTP 429")
+        a, b = incidencias_rss(doc)
+        self.assertIn("AAA", a)
+        self.assertNotIn("AAA", b)
+        self.assertIn("HTTP 429", b)

@@ -52,8 +52,7 @@ Sin diferencias en identificadores, niveles, exportaciones, composición de moni
 
 ## Seguimiento
 
-- IREN · el informe no acredita la inclusión de hardware. Regenerar Crypto SEC.
-- RUNE · el monitor no identifica el módulo DEX. Regenerar On-Chain.
+- CRYPTO_SEC · Google News RSS (HTTP 503) · 5 consultas sin cobertura (COIN, CRCL, GLXY, HUT, RIOT). No inferir ausencia de noticias.
 - CRYPTO_ONCHAIN · revisar la fuente con HTTP 451. Su ausencia no equivale a cero
 - Revisar las métricas por activo y periodo antes de usarlas para comparar empresas. Registrar fuente, URL, fecha del dato, fecha de consulta, tipo y estado sin reemplazar valores históricos con cifras actuales.
 
