@@ -37,7 +37,7 @@ COMPROMISO = re.compile(r"will (?:invest|purchase|fund|pay|prepay|provide|acquir
 DINERO = re.compile(r"\$\s?\d[\d,.]*\s*(?:million|billion)", re.I)
 FECHA = re.compile(
     rf"(?:on or before|no later than|not later than|prior to|before|by|"
-    rf"(?:payable|due|prepayment|payment|closing|redemption|scheduled)[^.;]{{0,120}}?\bon|"
+    rf"(?:payable|due|prepayment|payment|closing(?!\s+prices?\b)|redemption|scheduled)[^.;]{{0,120}}?\bon|"
     rf"expected to (?:close|occur|make|pay|redeem)[^.;]{{0,80}}?\bon|"
     rf"scheduled for)\s+((?:{MESES})\s+\d{{1,2}},\s+20\d\d)",
     re.I,
@@ -138,6 +138,28 @@ def clasificar_emision(items_s, form, texto_completo):
     if "1.02" in items_set:
         marcas.append("rescisión de un acuerdo")
     return marcas
+
+
+PRORROGA = re.compile(
+    r"\bextend(?:s|ed|ing)?\b.{0,80}?\bmaturity date\b.{0,180}?\bto\s+"
+    rf"(?:{MESES})\s+\d{{1,2}},\s+20\d\d", re.I)
+
+
+def citas_avance(textos):
+    """Prioriza la nueva fecha sobre el preámbulo, incluso si figura en un anexo."""
+    plazos, otras = [], []
+    for t in textos:
+        candidatas = limpiar_citas([s for s in frases(t) if AVANCE.search(s)])
+        normales = []
+        for frase in candidatas:
+            cambio = PRORROGA.search(frase)
+            if cambio:
+                inicio = max(0, cambio.end() - 230)
+                plazos.append(_recortar(frase[inicio:], 260))
+            else:
+                normales.append(_recortar(frase, 260))
+        otras.extend(normales[:2])
+    return list(dict.fromkeys(plazos + otras))[:3]
 
 
 def clausulas(t):
@@ -373,10 +395,7 @@ def seguir(d, mapa, hoy):
                     continue
 
                 marcas = clasificar_emision(items_s, form, " ".join(textos))
-                citas = []
-                for t in textos:
-                    brutas = [s for s in frases(t) if AVANCE.search(s)]
-                    citas += [_recortar(s, 260) for s in limpiar_citas(brutas)[:2]]
+                citas = citas_avance(textos)
 
                 h = {
                     "acc": acc,
