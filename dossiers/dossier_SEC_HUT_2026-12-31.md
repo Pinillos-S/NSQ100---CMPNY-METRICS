@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Hut 8 Corp. (HUT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v1.9_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v2.0_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001964789
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm
@@ -12,7 +12,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 |---|---:|---|---:|
 | Precio | $53.35 USD | Cap. bursátil | $6.40B |
 | EV | $14.28B | Acciones / Float | 120.0M / 98.3M |
-| Rango 52s | $42.06 – $140.80 | Media 50d / 200d | $58.661 / $82.999 |
+| Rango 52s | $42.06 – $140.80 | Media 50d / 200d | $58.365 / $83.009 |
 | Short % Float | 16.6% | Short Ratio / Beta | 3.19 / 5.934 |
 | Consenso | strong_buy (26 an.) | Target medio (rango) | $121.19 ($77–$191.00) |
 | EV/Ventas · EV/EBITDA | 46.734× · NO USAR | P/B · PER fwd | 4.184642× · -11.15775× |
@@ -61,6 +61,33 @@ EV indicativo de **$14.248B** con capitalización de $6.404B más deuda, minorit
 
 EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
 - EV/EBITDA bloqueado · ratio del proveedor no positivo (-26.235×).
+
+### Dilución potencial al cierre
+
+[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
+El saldo del 2026-11-02 de la sección de mercado es posterior o de otra fecha. No se combina con los instrumentos del cierre.
+
+| Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
+|---|---:|---:|---:|---|
+| RSU de servicio | 3,744,381 | — | 0 | s/d |
+| Unidades diferidas | 73,954 | — | 0 | s/d |
+| PSU | 5,338,334 | — | 0 | s/d |
+
+Precio constante de 53.35 USD. Importes en millones de USD.
+
+| Escenario | Acciones totales | Aumento | Dilución | Caja nueva | Deuda cancelada | Capitalización | EV |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Básico | 122,387,956 | 0.00% | 0.00% | 0.000 | 0.000 | 6,529.397 | 14,373.875 |
+| Al precio actual | s/d | — | — | — | — | — | — |
+| Máximo identificado | 131,544,625 | 7.48% | 6.96% | 0.000 | 0.000 | 7,017.906 | 14,862.384 |
+
+**Riesgo de dilución** · 9,156,669 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 6.96%.
+Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone entrega íntegra y ejercicio incluso fuera de dinero. No es un límite contractual ni una previsión de EPS.
+
+**ATM opcional** · Capacidad bruta estimada al cierre de 695.700 M USD. A precio constante equivaldría a 13,040,299 acciones antes de gastos. Verificar ventas posteriores antes de usar este saldo.
+
+- Opciones con varios saldos incompatibles. Se excluyen del cálculo.
+- Sin volumen ejercitable confirmado al precio actual.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
