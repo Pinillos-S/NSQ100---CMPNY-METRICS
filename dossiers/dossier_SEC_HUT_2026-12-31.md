@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Hut 8 Corp. (HUT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v1.8_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v1.9_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001964789
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm
@@ -11,11 +11,11 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
 | Precio | $53.35 USD | Cap. bursátil | $6.40B |
-| EV | $14.28B (NO USAR) | Acciones / Float | 120.0M / 98.3M |
+| EV | $14.28B | Acciones / Float | 120.0M / 98.3M |
 | Rango 52s | $42.06 – $140.80 | Media 50d / 200d | $58.661 / $82.999 |
 | Short % Float | 16.6% | Short Ratio / Beta | 3.19 / 5.934 |
 | Consenso | strong_buy (26 an.) | Target medio (rango) | $121.19 ($77–$191.00) |
-| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 4.184642× · -11.15775× |
+| EV/Ventas · EV/EBITDA | 46.734× · NO USAR | P/B · PER fwd | 4.184642× · -11.15775× |
 | Empleados | 248 | Web / IR | https://www.hut8.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** COHERENTE (APROX.): precio × acciones = $6.40B; capitalización del proveedor = $6.40B; diferencia 0.0% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** COHERENTE (APROX.): MCap + deuda total − caja total = $13.91B; EV del proveedor = $14.28B; diferencia 2.6% (tolerancia orientativa 15%).
@@ -43,16 +43,24 @@ Diferencia respecto al proveedor (120,037,556 acciones) de +0.000 %.
 | Patrimonio | $1.5604B |
 | Caja disponible | $156.865M |
 | Caja restringida excluida | $3.6000B |
-| Deuda financiera | s/d |
+| Inversiones a corto plazo | s/d |
+| Nominal convertible informativo, sin suma adicional | s/d |
+| Deuda financiera | $7.6315B |
 | Convertibles dentro de la deuda | s/d |
 | Arrendamientos financieros incluidos | $0.000 |
 | Arrendamientos separados del EV | $29.495M |
 | Minoritarios | $369.843M |
 | Preferentes | s/d |
 
-Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, FinanceLeaseLiability, OperatingLeaseLiability, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, StockholdersEquity, RestrictedCashAndCashEquivalents
+Préstamos y otros pasivos financieros contrastados con la nota de deuda.
 
-**Múltiplos de EV bloqueados** · tramos de deuda sin confirmar, EV independiente sin verificar.
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, FinanceLeaseLiability, OperatingLeaseLiability, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, RestrictedCashAndCashEquivalents
+
+EV indicativo de **$14.248B** con capitalización de $6.404B más deuda, minoritarios y preferentes menos caja disponible. Las partidas opcionales sin dato no se suman.
+ Diferencia frente al EV del proveedor de -0.21 %.
+
+EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
+- EV/EBITDA bloqueado · ratio del proveedor no positivo (-26.235×).
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
