@@ -40,3 +40,26 @@ class PilotoTests(unittest.TestCase):
         salida = informe(seleccionar(self.proyectos, self.activos, self.corte), self.corte)
         self.assertEqual(self.proyectos, previo)
         self.assertEqual(salida + "\n", (self.raiz/"informes/RELACIONES_ANCLA.md").read_text(encoding="utf-8"))
+
+    def test_amazon_dos_proyectos_un_par(self):
+        from herramientas.radar_anclas import pares
+        proyectos = seleccionar(self.proyectos, self.activos, self.corte, "Amazon")
+        xe = [p for p in proyectos if p["ticker"] == "XE"]
+        self.assertEqual({p["id"] for p in xe}, {"XE-WASHINGTON", "XE-INDIANA"})
+        self.assertTrue(all(p["partes"][0]["rol"] == "financiacion_desarrollo" for p in xe))
+        relaciones = list(pares(self.activos, xe))
+        self.assertEqual(sum(t == "XE" and n == "Amazon" for t, n, *_ in relaciones), 1)
+        self.assertIn("Pares empresa y contraparte: 1.", informe(xe, self.corte))
+
+    def test_hut_separa_arrendamiento_y_respaldo(self):
+        p = next(p for p in self.proyectos if p["id"] == "HUT-RIVER-BEND")
+        self.assertEqual({x["nombre"]: x["rol"] for x in p["partes"]},
+                         {"Google": "respaldo_crediticio", "Fluidstack": "arrendatario"})
+
+    def test_radar_cubre_las_partes_documentadas(self):
+        from herramientas.radar_anclas import pares
+        radar = {(t, n) for t, n, origen, *_ in pares(self.activos, self.proyectos)
+                 if origen == "proyecto documentado"}
+        self.assertEqual(radar, {(p["ticker"], x["nombre"]) for p in self.proyectos for x in p["partes"]})
+        self.assertTrue({("RIOT", "Anthropic"), ("RIOT", "AMD"), ("KRMN", "Lockheed Martin"),
+                         ("WOLF", "Micron")}.issubset(radar))

@@ -2,7 +2,9 @@
 
 ¿Qué hecho de una empresa ancla puede traducirse en pedidos, facturación o cobros para un proveedor, y qué evidencia permitiría descartarlo?
 
-Proyectos distintos: 3. Relaciones documentadas: 4.
+Empresas con proyecto: 8. Proyectos distintos: 10. Relaciones por proyecto: 12. Pares empresa y contraparte: 11.
+
+Una misma empresa puede trabajar con la misma contraparte en varios proyectos. El radar agrupa esas menciones por pareja y fuente. Antes de registrar una hipótesis hay que identificar el proyecto afectado.
 
 Cada proyecto aparece una sola vez. La consulta por ancla conserva las demás partes para distinguir sus funciones. La fecha de publicación identifica el documento citado y puede ser posterior al anuncio original. El corte utiliza la fecha de alta de la ficha en el piloto. Estas fichas retrospectivas no demuestran anticipación ni rentabilidad.
 
@@ -11,6 +13,13 @@ Cada proyecto aparece una sola vez. La consulta por ancla conserva las demás pa
 | IREN | Horizon 1–4, infraestructura de IA | Microsoft (cliente) | 2026-12-31 | [2026-11-05](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm) |
 | WULF | Justified Data Campus | Anthropic (arrendatario), Google (respaldo crediticio) | 2026-12-31 | [2026-11-06](https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/a_wulfearningsreleaseq32026.htm) |
 | ELVA | Baterías Infinity para manipulación de materiales | Amazon (acuerdo marco) | 2026-12-31 | [2026-12-14](https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm) |
+| WOLF | Desarrollo conjunto de materiales de 300 mm | Micron (socio de desarrollo) | 2026-12-31 | [2026-12-17](https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm) |
+| KRMN | Suministro para el programa THAAD | Lockheed Martin (cliente) | 2026-12-31 | [2026-11-05](https://www.sec.gov/Archives/edgar/data/2040127/000119312526449899/krmn-ex99_1.htm) |
+| HUT | River Bend, capacidad informática inicial | Fluidstack (arrendatario), Google (respaldo crediticio) | 2026-12-31 | [2025-12-17](https://www.sec.gov/Archives/edgar/data/1964789/000110465925122052/hut-20251217xex99d1.htm) |
+| XE | Xe-100 con Energy Northwest en Washington | Amazon (financiación del desarrollo) | 2026-12-31 | [2026-11-12](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm) |
+| XE | Estudio de viabilidad con AEP en Sullivan County | Amazon (financiación del desarrollo) | 2026-12-31 | [2026-11-12](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm) |
+| RIOT | Corsicana, terrenos e infraestructura eléctrica | Anthropic (arrendatario) | 2026-12-31 | [2026-11-04](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm) |
+| RIOT | Rockdale, arrendamiento de AMD | AMD (arrendatario) | 2026-12-31 | [2026-11-04](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm) |
 
 ## IREN · Horizon 1–4, infraestructura de IA
 
@@ -41,3 +50,73 @@ Los 280 M USD en compras acumuladas son el umbral para consolidar todos los warr
 - **Qué comprobar.** Pedido vinculante o ventas identificadas a Amazon, con importe y periodo.
 - **Qué puede fallar.** Sin pedidos incrementales no se puede atribuir crecimiento al acuerdo. Los warrants pueden reducir el ingreso neto reconocido.
 - [Fuente del emisor · Amazon Commercial Agreement](https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm)
+
+## WOLF · Desarrollo conjunto de materiales de 300 mm
+
+Micron y Wolfspeed acordaron cinco años de desarrollo. El acuerdo contempla anticipos de ingeniería por 125 M USD, distribuidos a razón de 25 M USD por año contractual para trabajos acordados.
+
+Los anticipos son distintos de la inversión en valores y de los subarrendamientos. El calendario de cobro no determina el reconocimiento contable de ingresos.
+
+- **Qué comprobar.** Conciliar trabajos aprobados, anticipos cobrados e ingresos de ingeniería reconocidos para Micron.
+- **Qué puede fallar.** La demora de los trabajos o la terminación del acuerdo podría alterar los cobros previstos.
+- [Fuente del emisor · Joint Development Agreement with Micron](https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm)
+
+## KRMN · Suministro para el programa THAAD
+
+Karman informó de un contrato de siete años con Lockheed Martin para el programa THAAD.
+
+Los cerca de 465 M USD de contratación trimestral abarcan todos los mercados de Karman. El comunicado no asigna esa cifra a THAAD.
+
+- **Qué comprobar.** Identificar órdenes, entregas o ventas de THAAD con importe y periodo separados.
+- **Qué puede fallar.** Reprogramaciones o cambios de volumen pueden retrasar la conversión de pedidos en ventas.
+- [Fuente del emisor · Resultados del tercer trimestre, nuevos contratos](https://www.sec.gov/Archives/edgar/data/2040127/000119312526449899/krmn-ex99_1.htm)
+
+## HUT · River Bend, capacidad informática inicial
+
+Hut 8 anunció un arrendamiento de 245 MW de capacidad informática con Fluidstack por 15 años. Google respalda pagos del contrato y obligaciones asociadas.
+
+El valor base anunciado de 7.000 M USD corresponde al plazo completo. No se suman renovaciones, ampliaciones ni un segundo ingreso por el respaldo.
+
+- **Qué comprobar.** Comprobar capacidad entregada, aceptación del arrendatario y fecha efectiva de las primeras rentas.
+- **Qué puede fallar.** Los retrasos de construcción pueden aplazar la facturación aunque exista respaldo crediticio.
+- [Fuente del emisor · River Bend, condiciones del arrendamiento y respaldo](https://www.sec.gov/Archives/edgar/data/1964789/000110465925122052/hut-20251217xex99d1.htm)
+
+## XE · Xe-100 con Energy Northwest en Washington
+
+Amazon y Energy Northwest acordaron financiar el desarrollo de una primera configuración de cuatro reactores Xe-100 con 320 MWe previstos.
+
+El desarrollo es preliminar. La posible ampliación a 960 MWe no constituye un pedido a X-energy.
+
+- **Qué comprobar.** Verificar un contrato definitivo con alcance, importe y pagos atribuibles a X-energy en Washington.
+- **Qué puede fallar.** Los desembolsos condicionados y los permisos pueden limitar el avance del proyecto.
+- [Fuente del emisor · 10-Q, proyectos y riesgos de financiación del desarrollo](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm)
+
+## XE · Estudio de viabilidad con AEP en Sullivan County
+
+X-energy y AEP acordaron estudiar doce unidades Xe-100 en Indiana. Amazon y AEP suscribieron un acuerdo de financiación y desarrollo relacionado.
+
+Los 960 MWe son una propuesta de capacidad. El acuerdo de financiación entre terceros no garantiza ventas a X-energy.
+
+- **Qué comprobar.** Comprobar el alcance del contrato definitivo en Indiana y los pagos a X-energy por hitos concretos.
+- **Qué puede fallar.** Un cambio en la financiación de Amazon puede afectar simultáneamente a Indiana y Washington.
+- [Fuente del emisor · 10-Q, proyecto con AEP y riesgos de financiación](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm)
+
+## RIOT · Corsicana, terrenos e infraestructura eléctrica
+
+Riot identifica a Anthropic PBC como arrendataria de Corsicana. El contrato entró en vigor el 4 de noviembre de 2026 y contempla 910 MW de capacidad informática en tres fases.
+
+La capacidad prevista para 40 bloques no equivale a capacidad entregada ni a rentas devengadas.
+
+- **Qué comprobar.** Comprobar aceptación de los primeros bloques, MW efectivos y renta de Corsicana por periodo.
+- **Qué puede fallar.** Un retraso en la entrega de bloques puede desplazar el inicio de los cobros.
+- [Fuente del emisor · 10-Q, identificación de Anthropic y nota 3, Corsicana Lease](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm)
+
+## RIOT · Rockdale, arrendamiento de AMD
+
+Al cierre de septiembre Riot había entregado 25 MW a AMD y documentado el ejercicio de una ampliación por otros 25 MW.
+
+La capacidad potencial de 200 MW incluye derechos condicionados. Separar este contrato de los demás arrendamientos de Rockdale.
+
+- **Qué comprobar.** Verificar la entrega efectiva de los tramos adicionales de 10 y 15 MW y sus correspondientes rentas.
+- **Qué puede fallar.** El aplazamiento de entregas o la falta de ejercicio de opciones limita los ingresos adicionales.
+- [Fuente del emisor · 10-Q, nota 3, AMD Lease y AMD Lease Amendment](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm)
