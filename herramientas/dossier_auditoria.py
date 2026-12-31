@@ -122,7 +122,8 @@ ONCHAIN_ALIASES = {
     },
     "RUNE": {
         "nombre": "THORChain",
-        "llama_keys": ["thorchain", "thorchain-dex", "thorchain-lending"],
+        "llama_keys": ["thorchain", "thorchain-dex"],
+        "modulo_exacto": "thorchain-dex",
         "gecko_id": "thorchain",
         "llama_sumar": False,
     },
@@ -3202,6 +3203,9 @@ def _resolver_slugs_llama(objetivo, protocolos, alias_cfg):
         claves.add(obj_low)
 
     por_slug = {(p.get("slug") or "").lower(): p for p in protocolos if p.get("slug")}
+    if alias_cfg.get("modulo_exacto"):
+        clave = alias_cfg["modulo_exacto"]
+        return [por_slug[clave]] if clave in por_slug else []
     candidatos = []
     # 1. Por alias exactos / slug exacto
     for k in claves:
@@ -3278,6 +3282,8 @@ def _cargar_exchanges_tier1(errores):
 def _grupos_fees(alias_cfg, modulos, modulos_rep, obj_low):
     """[(slug de la familia, [submódulos])]. El TVL puede vivir en un slug sin comisiones (p. ej. un puente)."""
     claves = [k.lower() for k in (alias_cfg.get("llama_keys") or [])]
+    if alias_cfg.get("modulo_exacto"):
+        return [(alias_cfg["modulo_exacto"], [])]
     if alias_cfg.get("gecko_id") == "sky":
         return [("sky", ["sky-lending", "sky-money", "makerdao"])]
     grupos = []
