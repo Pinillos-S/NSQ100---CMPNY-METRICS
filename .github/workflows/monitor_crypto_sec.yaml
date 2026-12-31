@@ -27,11 +27,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python monitores/monitor_crypto_sec.py
 
+      - name: Detectar indicios de relaciones
+        continue-on-error: true
+        run: python -m herramientas.radar_anclas crypto_sec
+
       - name: Commit updated report and state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add informes/informe_crypto_sec.md datos/vistos_crypto_sec.json
+          if [ -f datos/indicios_crypto_sec.json ]; then git add datos/indicios_crypto_sec.json; fi
           if git diff --staged --quiet; then exit 0; fi
           git commit -m "Actualización monitor Crypto SEC $(date -u +'%Y-%m-%d')"
           # Sube con reintentos: trae antes lo que otros workflows hayan publicado

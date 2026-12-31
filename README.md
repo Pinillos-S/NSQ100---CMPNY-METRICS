@@ -32,3 +32,20 @@ Se anota desde **Actions → Compromisos → Run workflow → anotar** (o editan
 Las reglas automáticas de entrada y salida probadas no demostraron ventaja. La idea central no está
 confirmada ni descartada: el diario de `compromisos.json` es la prueba hacia delante.
 La búsqueda de cláusulas es por patrones: se salta algunas y trae ruido. Los tokens se anotan a mano.
+
+## Fase 2 · De la noticia a la hipótesis
+
+Los flujos Nasdaq, S&P 500 y Crypto SEC revisan cada informe recién generado. Buscan menciones conjuntas de las dos partes dentro del mismo titular o bloque documental, usando las relaciones del piloto y las referencias a anclas del registro. Las coincidencias se acumulan en `datos/indicios_<monitor>.json`. El proceso solo lee las noticias disponibles, así que una interrupción de RSS puede dejar huecos.
+
+El primer barrido del 31/12/2026 encontró una mención conjunta de Micron y Wolfspeed en prensa. La relación figuraba en el registro, pero el titular no acredita un contrato nuevo. Las menciones de Amazon sin Electrovaya se excluyeron. La hora de captura corresponde al barrido. No indica cuándo se conoció públicamente la información.
+
+Cada monitor evita repetir la misma combinación de fuente y partes. Los anexos del mismo acceso SEC cuentan como una sola fuente. Distintos enlaces, especialmente los de agregadores, pueden describir el mismo hecho. Antes de registrar una hipótesis hay que revisar el documento original, contrastarlo con los antecedentes y comprobar que el resultado sigue abierto.
+
+### Registro prospectivo
+
+1. Comprobar el proyecto, la contraparte y su papel en `datos/relaciones_ancla.json`. Si falta una relación, documentarla para futuros anuncios. El alta debe ser anterior al día UTC de publicación.
+2. En **Actions → Registrar hipótesis de ancla → Run workflow**, seleccionar `main`. Proporcionar el enlace directo, la hora pública con zona horaria y el hecho. Si se desconoce la hora, mantener el caso fuera de la muestra prospectiva.
+3. Definir el efecto esperado, una métrica con umbral, periodo, fuente de comprobación, condición de refutación y vencimiento futuro. El formulario comprueba los campos y las fechas. La calidad de la fuente y el criterio económico requieren revisión humana.
+4. La ejecución guarda en `datos/hipotesis_ancla/<id>.json` la hora UTC del servidor, la revisión de Git y una copia de la relación. Una segunda ejecución para la misma fuente, ancla y proyecto se rechaza. Si la rama avanza durante el guardado, revisar el fallo y relanzar sin retrotraer la fecha.
+
+El registro mantiene las hipótesis separadas del diario y de los ejemplos retrospectivos. El plazo de evaluación empieza al registrar la hipótesis, nunca en la fecha anterior del anuncio. Todavía no se calculan resultados ni rentabilidades. No se debe cambiar una ficha para adaptarla a información posterior.
