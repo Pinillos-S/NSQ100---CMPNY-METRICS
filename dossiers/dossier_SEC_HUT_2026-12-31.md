@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Hut 8 Corp. (HUT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v1.8_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001964789
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm
@@ -11,11 +11,11 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
 | Precio | $53.35 USD | Cap. bursátil | $6.40B |
-| EV | $14.28B | Acciones / Float | 120.0M / 98.3M |
+| EV | $14.28B (NO USAR) | Acciones / Float | 120.0M / 98.3M |
 | Rango 52s | $42.06 – $140.80 | Media 50d / 200d | $58.661 / $82.999 |
 | Short % Float | 16.6% | Short Ratio / Beta | 3.19 / 5.934 |
 | Consenso | strong_buy (26 an.) | Target medio (rango) | $121.19 ($77–$191.00) |
-| EV/Ventas · EV/EBITDA | 46.734× · -26.235× | P/B · PER fwd | 4.184642× · -11.15775× |
+| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 4.184642× · -11.15775× |
 | Empleados | 248 | Web / IR | https://www.hut8.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** COHERENTE (APROX.): precio × acciones = $6.40B; capitalización del proveedor = $6.40B; diferencia 0.0% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** COHERENTE (APROX.): MCap + deuda total − caja total = $13.91B; EV del proveedor = $14.28B; diferencia 2.6% (tolerancia orientativa 15%).
@@ -33,6 +33,27 @@ Control orientativo de saldos fechados y emisiones identificadas. Puede haber ot
 
 Diferencia respecto al proveedor (120,037,556 acciones) de +0.000 %.
 
+### Contraste del EV con la SEC
+
+[Balance del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm) · USD · Acciones al 2026-11-02
+
+| Partida | Valor |
+|---|---:|
+| Activos | $10.3341B |
+| Patrimonio | $1.5604B |
+| Caja disponible | $156.865M |
+| Caja restringida excluida | $3.6000B |
+| Deuda financiera | s/d |
+| Convertibles dentro de la deuda | s/d |
+| Arrendamientos financieros incluidos | $0.000 |
+| Arrendamientos separados del EV | $29.495M |
+| Minoritarios | $369.843M |
+| Preferentes | s/d |
+
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, FinanceLeaseLiability, OperatingLeaseLiability, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, StockholdersEquity, RestrictedCashAndCashEquivalents
+
+**Múltiplos de EV bloqueados** · tramos de deuda sin confirmar, EV independiente sin verificar.
+
 ## 2. Resumen oficial XBRL (verificación rápida)
 
 #### Balance e hitos de instante (XBRL oficial)
@@ -41,8 +62,8 @@ Diferencia respecto al proveedor (120,037,556 acciones) de +0.000 %.
 |---|---:|---|---|---|
 | Caja e inv. c/p | $156.9M | 2026-09-30 | 10-Q | `CashAndCashEquivalentsAtCarryingValue` |
 | Caja restringida | $3.60B | 2026-09-30 | 10-Q | `RestrictedCashAndCashEquivalents` |
-| Deuda l/p (elegida) | $235.6M | 2024-12-31 | 10-K | `LongTermDebtNoncurrent` |
-| Deuda c/p (elegida) | $65.0M | 2024-12-31 | 10-K | `LongTermDebtCurrent` |
+| Deuda l/p según etiqueta | $235.6M | 2024-12-31 | 10-K | `LongTermDebtNoncurrent` |
+| Deuda c/p según etiqueta | $65.0M | 2024-12-31 | 10-K | `LongTermDebtCurrent` |
 | Pasivo por leases operativos | $29.5M | 2026-09-30 | 10-Q | `OperatingLeaseLiability` |
 | Pasivo por warrants / derivados | $1.1M | 2026-09-30 | 10-Q | `DerivativeLiabilities` |
 | Fondo de comercio (Goodwill) | $208.2M | 2026-09-30 | 10-Q | `Goodwill` |
@@ -53,8 +74,6 @@ Diferencia respecto al proveedor (120,037,556 acciones) de +0.000 %.
 | Patrimonio neto | $1.56B | 2026-09-30 | 10-Q | `StockholdersEquity` |
 | Acciones en portada del filing | 120.04M acc. | 2026-11-02 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 120.04M acc. | 2026-11-02 | 10-Q | `EntityCommonStockSharesOutstanding` |
-
-_Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fecha de balance (2026-09-30); no se ha sumado automáticamente._
 
 #### Cuenta de resultados y flujos (últimos cortes XBRL)
 
