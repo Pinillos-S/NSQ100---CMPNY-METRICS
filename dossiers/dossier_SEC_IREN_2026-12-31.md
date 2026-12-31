@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — IREN Ltd (IREN)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v2.1_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v2.1.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001878848
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: C3 · Cierre fiscal: 0630
 - **Último informe periódico incluido:** 10-Q (2026-11-05) — https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm
@@ -157,7 +157,7 @@ Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone
 - Deferred revenue total sumado al 2026-09-30: c/p $127.0M + l/p $321.0M = **$448.0M**.
 - Portada del último informe: **424.36M acc.** al 2026-10-30.
 - Portada explícita más reciente (424.36M al 2026-10-30) frente a XBRL (357.38M al 2026-04-30); se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada.
-- Pagos de inversión del estado de flujos (3m al 2026-09-30). PP&E sin hardware por 2,131.000 M USD y hardware por 2,693.000 M USD. Compras conjuntas de 4,824.000 M USD. Sin CapEx XBRL comparable. Se conserva la fuente del estado de flujos.
+- Pagos de inversión del estado de flujos (3m al 2026-09-30). PP&E sin hardware por 2,131.000 M USD y hardware por 2,693.000 M USD. Compras conjuntas de 4,824.000 M USD. El CapEx XBRL mostrado solo recoge la primera partida.
 - CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
 - Ingresos 2026-09-30 (3m): `Revenues`=$228.0M vs. `RevenueFromContractWithCustomerExcludingAssessedTax`=$200.0M; usar el total consolidado del P&G.
 
@@ -1268,5 +1268,5 @@ This Proxy Statement contains forward-looking statements within the meaning of S
 ## Avisos técnicos
 
 - Portada explícita más reciente (424.36M al 2026-10-30) frente a XBRL (357.38M al 2026-04-30); se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada.
-- Pagos de inversión del estado de flujos (3m al 2026-09-30). PP&E sin hardware por 2,131.000 M USD y hardware por 2,693.000 M USD. Compras conjuntas de 4,824.000 M USD. Sin CapEx XBRL comparable. Se conserva la fuente del estado de flujos.
+- Pagos de inversión del estado de flujos (3m al 2026-09-30). PP&E sin hardware por 2,131.000 M USD y hardware por 2,693.000 M USD. Compras conjuntas de 4,824.000 M USD. El CapEx XBRL mostrado solo recoge la primera partida.
 - CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
