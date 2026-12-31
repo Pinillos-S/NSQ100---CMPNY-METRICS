@@ -104,6 +104,19 @@ class JustificacionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "decimales"):
             clasificar.registrar_activo(registro_vacio(), datos)
 
+    def test_anclas_enteras_no_exigen_justificacion(self):
+        datos = {
+            "vertical": "NASDAQ100",
+            "ticker": "TEST",
+            "estado_override": "AUTO",
+            "subnotas": {"c1": 3, "c2": 2, "c3": 1, "c4": 1},
+        }
+        nuevo, _ = clasificar.registrar_activo(registro_vacio(), datos)
+
+        self.assertEqual(nuevo["metodo_nota"], "rubrica")
+        self.assertEqual(nuevo["nota_total"], 7.0)
+        self.assertEqual(nuevo["nivel"], "CANDIDATA")
+
     def test_subnotas_decimales_justificadas_se_aceptan(self):
         datos = {
             "vertical": "CRYPTO_ONCHAIN",
@@ -178,6 +191,13 @@ class TrazabilidadMetricasTests(unittest.TestCase):
         evidencia["url"] = "file:///tmp/evidencia"
         with self.assertRaisesRegex(ValueError, "HTTP/HTTPS"):
             clasificar.validar_fuentes_metricas({"caja_m": 100}, {"caja_m": evidencia})
+
+    def test_evidencia_para_metrica_desconocida_se_rechaza(self):
+        with self.assertRaisesRegex(ValueError, "no corresponde"):
+            clasificar.validar_fuentes_metricas(
+                {"caja_m": 100},
+                {"deuda_m": self.evidencia_verificada()},
+            )
 
     def test_inconsistente_exige_observacion(self):
         evidencia = self.evidencia_verificada()
