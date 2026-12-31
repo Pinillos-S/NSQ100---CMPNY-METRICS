@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Electrovaya Inc. (ELVA)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v2.1.1_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v2.2_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001844450
 - **SIC / Sector:** 3690 — Miscellaneous Electrical Machinery, Equipment & Supplies · Estado incorp.: A6 · Cierre fiscal: 0930
 - **Último informe periódico incluido:** 40-F (2026-12-22) — https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm
@@ -61,8 +61,9 @@ El balance del anexo anterior prevalece sobre las partidas históricas de Compan
 
 ### Dilución potencial al cierre
 
-[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
+[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/ex99-2.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
 
+- Amazon · Concesión original de 13,880,345 warrants a 8.565 USD, vencimiento july 14, 2036. 5,545,880 adquiridos al firmar y 8,334,465 sujetos a compras. Excluidos de los escenarios por falta de saldo conciliado al cierre.
 - Cobertura insuficiente para cuantificar dilución. No equivale a dilución cero.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
