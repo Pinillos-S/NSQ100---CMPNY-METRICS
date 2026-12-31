@@ -20,6 +20,10 @@ def referencia(url):
     if u.scheme not in ("http", "https") or not u.hostname:
         raise ValueError("Enlace no válido")
     if u.hostname in ("www.sec.gov", "sec.gov"):
+        if u.path.rstrip("/") in ("/ix", "/ixviewer/doc/action"):
+            doc = dict(parse_qsl(u.query)).get("doc", "")
+            if doc.lower().startswith("/archives/edgar/data/"):
+                return referencia("https://www.sec.gov" + doc)
         acc = re.search(r"/edgar/data/\d+/(\d{18})/", u.path, re.I)
         if acc:
             return "sec:" + acc[1]
@@ -74,9 +78,9 @@ def detectar(texto, relaciones, historial, conocidas, captura):
     relaciones = list(relaciones)
     for url, contexto in documentos(texto):
         ref = referencia(url)
-        if ref in conocidas:
-            continue
         for tk, nombre, origen, anclas, proveedores in relaciones:
+            if (tk, nombre, ref) in conocidas:
+                continue
             if not (menciona(contexto, anclas) and menciona(contexto, proveedores)):
                 continue
             clave = hashlib.sha256(f"{tk}|{nombre}|{ref}".encode()).hexdigest()
@@ -87,12 +91,22 @@ def detectar(texto, relaciones, historial, conocidas, captura):
     return nuevos
 
 
+def fuentes_conocidas(proyectos, eventos, fichas):
+    emisores = {p["id"]: p["ticker"] for p in proyectos}
+    fuentes = {(p["ticker"], parte["nombre"], referencia(p["fuente"]))
+               for p in proyectos for parte in p["partes"]}
+    fuentes.update((emisores[i["proyecto"]], e["ancla"], referencia(e["fuente"]))
+                   for e in eventos for i in e["impactos"])
+    fuentes.update((f["ticker"], f["ancla"], referencia(f["fuente"])) for f in fichas)
+    return fuentes
+
+
 def ejecutar(raiz, monitor, captura):
     datos = raiz / "datos"
     proyectos = leer(datos/"relaciones_ancla.json")
     eventos = leer(datos/"eventos_ancla.json")
-    conocidas = {referencia(e["fuente"]) for e in proyectos + eventos}
-    conocidas.update(referencia(leer(p)["fuente"]) for p in (datos/"hipotesis_ancla").glob("*.json"))
+    fichas = (leer(p) for p in (datos/"hipotesis_ancla").glob("*.json"))
+    conocidas = fuentes_conocidas(proyectos, eventos, fichas)
     archivo = datos/f"indicios_{monitor}.json"
     historial = leer(archivo) if archivo.exists() else []
     texto = (raiz/"informes"/INFORMES[monitor]).read_text(encoding="utf-8")
@@ -102,7 +116,8 @@ def ejecutar(raiz, monitor, captura):
         tmp = archivo.with_suffix(".tmp")
         tmp.write_text(json.dumps(historial + nuevos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(archivo)
-    print(f"{monitor} · {len(nuevos)} coincidencias nuevas para revisión. Ninguna hipótesis automática.")
+    total = sum(1 for _ in documentos(texto))
+    print(f"{monitor} · {total} entradas procesadas · {len(nuevos)} coincidencias nuevas para revisión. Ninguna hipótesis automática.")
     return nuevos
 
 

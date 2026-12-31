@@ -22,8 +22,11 @@ def validar(ficha, datos, ahora):
         if (u.scheme != "https" or not u.hostname or u.username is not None
                 or u.hostname == "news.google.com" or any(c.isspace() for c in d["fuente"])):
             raise ValueError("Indica la URL HTTPS directa del documento")
-        if referencia(d["fuente"]) == referencia(ficha["fuente"]):
-            raise ValueError("El anuncio inicial no acredita el resultado")
+        originales = {referencia(ficha["fuente"])}
+        if "relacion" in ficha:
+            originales.add(referencia(ficha["relacion"]["fuente"]))
+        if referencia(d["fuente"]) in originales:
+            raise ValueError("La fuente del anuncio o de la relación no acredita el resultado")
         t = instante(d["publicado"])
         if not instante(ficha["registro_utc"]) < t <= instante(ficha["vence"]):
             raise ValueError("Evidencia fuera del plazo prospectivo")
