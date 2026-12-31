@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Riot Platforms, Inc. (RIOT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v1.9_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v2.0_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001167419
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm
@@ -12,7 +12,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 |---|---:|---|---:|
 | Precio | $17 USD | Cap. bursátil | $6.38B |
 | EV | $6.40B | Acciones / Float | 375.2M / 349.2M |
-| Rango 52s | $11.5 – $30.32 | Media 50d / 200d | $16.562 / $19.726 |
+| Rango 52s | $11.5 – $30.32 | Media 50d / 200d | $16.623 / $19.739 |
 | Short % Float | 15.1% | Short Ratio / Beta | 2.62 / 3.775 |
 | Consenso | strong_buy (23 an.) | Target medio (rango) | $32.334 ($18.19–$50) |
 | EV/Ventas · EV/EBITDA | 9.47× · NO USAR | P/B · PER fwd | 2.9876976× · -19.821142× |
@@ -65,6 +65,36 @@ Sin ajuste automático. El límite de una línea de crédito no equivale al sald
 
 EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
 - EV/EBITDA bloqueado · ratio del proveedor no positivo (-7.208×).
+
+### Dilución potencial al cierre
+
+[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
+Condiciones complementarias del [informe anual](https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm).
+El saldo del 2026-11-02 de la sección de mercado es posterior o de otra fecha. No se combina con los instrumentos del cierre.
+
+| Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
+|---|---:|---:|---:|---|
+| RSU de rendimiento | 538,396 | — | 0 | s/d |
+| RSU de servicio | 262,650 | — | 0 | s/d |
+| Bono 2030 notes | 39,988,127 | 39988127 | 14.864412 | 2030 |
+
+Precio constante de 17 USD. Importes en millones de USD.
+
+| Escenario | Acciones totales | Aumento | Dilución | Caja nueva | Deuda cancelada | Capitalización | EV |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Básico | 375,112,427 | 0.00% | 0.00% | 0.000 | 0.000 | 6,376.911 | 6,364.504 |
+| Al precio actual | 415,100,554 | 10.66% | 9.63% | 0.000 | 584.500 | 7,056.709 | 6,459.802 |
+| Máximo identificado | 415,901,600 | 10.87% | 9.81% | 0.000 | 584.500 | 7,070.327 | 6,473.420 |
+
+**Riesgo de dilución** · 40,789,173 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 9.81%.
+Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone entrega íntegra y ejercicio incluso fuera de dinero. No es un límite contractual ni una previsión de EPS.
+
+**ATM opcional** · Capacidad bruta estimada al cierre de 500.000 M USD. A precio constante equivaldría a 29,411,764 acciones antes de gastos. Verificar ventas posteriores antes de usar este saldo.
+
+- 2030 notes usa las acciones potenciales de la nota de EPS como aproximación.
+- Bonos en el máximo bajo conversión íntegra en acciones. Precios iniciales o implícitos. Al precio actual se exige una ventana de conversión vigente e intención de entrega en acciones. No se descuentan coberturas capped call.
+- Revisar posibles compromisos de emisión sin cantidad fija confirmada.
+- Las RSA ya emitidas están incluidas en la base y se excluyen del incremento.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
