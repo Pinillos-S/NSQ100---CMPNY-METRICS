@@ -1,4 +1,4 @@
-"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.4).
+"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.4.1).
 Solo usa la librería estándar (Python 3.12). Coste 0 en GitHub Actions.
 Fuentes públicas sin API key: DeFiLlama, CoinGecko Free, Coinbase Exchange,
 Binance Market Data (data-api.binance.vision), Snapshot GraphQL, GitHub REST y GNews filtrado.
@@ -721,10 +721,10 @@ def estado_tier1(sym, cb_spot, bn_spot, bn_fut):
         partes.append("BN Perps⚡")
     if en_cb:
         partes.append("CB Spot")
-    if not bn_spot or not cb_spot or not bn_fut:
+    if not bn_spot or not cb_spot:
         partes.append("cobertura parcial")
     if not partes:
-        return "Sin BN ni CB"
+        return "Sin BN ni CB en spot"
     return " + ".join(partes)
 
 
@@ -1073,7 +1073,7 @@ def main():
                                                      ("Binance Futures", bn_fut)) if not datos]
     if fuentes_previas:
         errores.append("Catálogos sin actualizar, se conserva la referencia previa si existe · " + ", ".join(fuentes_previas))
-    bn_fut = bn_fut or prev_fut
+    # La caché de futuros solo se usa como referencia para detectar nuevas altas.
     # si un exchange falla hoy, se usa el ultimo listado conocido
     cb_spot, bn_spot = cb_spot or prev_cb, bn_spot or prev_bn
 
@@ -1174,7 +1174,7 @@ def main():
         p_fees_fdv = f"{fdv / f_an:.1f}×" if (fdv and f_an) else "s/d"
         captura_txt = fmt_usd(hr30)
         tier1_txt = estado_tier1(ticker, cb_spot, bn_spot, bn_fut)
-        if fuentes_previas:
+        if sin_spot:
             tier1_txt += " (datos parciales o anteriores)"
 
         filas_cartera.append(
@@ -1309,7 +1309,7 @@ def main():
             errores.append(f"GNews {eti}: {e}")
 
     # ─── CONSTRUCCIÓN DEL INFORME MARKDOWN ────────────────────────────────────
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.4\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.4.1\n"]
     if sync_fecha:
         lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
@@ -1430,7 +1430,7 @@ def main():
         macro_txt = f"Stablecoins {fmt_usd(macro['total'])} ({fmt_pct(macro['chg_30d'])} 30d)" if macro else "Macro s/d"
         nuevos_tot = len(nuevos_cb) + len(nuevos_bn) + len(nuevos_fut)
         avisar(
-            f"Monitor Crypto On-Chain v1.4: {macro_txt}, {nuevos_tot} altas nuevas Tier-1, "
+            f"Monitor Crypto On-Chain v1.4.1: {macro_txt}, {nuevos_tot} altas nuevas Tier-1, "
             f"{len(filas_radar)} en radar pre-listado (50–500M$, pool {len(pre_radar)}), "
             f"{conteo_alertas_gob} propuestas Snapshot, {len(noticias_listados)} avisos Roadmap/Alpha. "
             "Revisa informes/informe_crypto_onchain.md"
