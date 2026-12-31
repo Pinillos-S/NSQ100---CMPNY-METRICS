@@ -791,6 +791,8 @@ def main():
         msg_tg = f"🔁 Exportado {SYNC_PATH.name} con {len(sync['verticales'])} verticales."
         print(msg_tg)
 
+    if accion in ("REGISTRAR", "ARCHIVAR"):
+        generar_sync_monitores(reg)
     # Siempre regenerar TABLERO y CSV
     md = generar_tablero_md(reg)
     TABLERO_PATH.write_text(md, encoding="utf-8")

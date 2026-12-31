@@ -1,4 +1,4 @@
-"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.3).
+"""Monitor On-Chain Verificable & Radar Listados Tier-1 — Crypto División 2 (v1.4).
 Solo usa la librería estándar (Python 3.12). Coste 0 en GitHub Actions.
 Fuentes públicas sin API key: DeFiLlama, CoinGecko Free, Coinbase Exchange,
 Binance Market Data (data-api.binance.vision), Snapshot GraphQL, GitHub REST y GNews filtrado.
@@ -320,9 +320,9 @@ def clasificar_mcap_token(mcap):
 
 
 def evaluar_overhang(mcap, fdv):
-    if not mcap or not fdv or fdv <= 0:
+    if not mcap or not fdv or mcap <= 0 or fdv <= 0 or mcap > fdv:
         return None, "s/d"
-    ratio = min(100.0, (mcap / fdv) * 100.0)
+    ratio = (mcap / fdv) * 100.0
     if ratio >= 75.0:
         eti = f"{ratio:.0f}% 🟢"
     elif ratio >= 50.0:
@@ -397,6 +397,53 @@ def _clave_canonica(item, slug_a_padre=None):
     if slug_a_padre and slug in slug_a_padre:
         return slug_a_padre[slug]
     return slug or (item.get("name") or "").strip().lower()
+
+
+def _importe_observado(valor):
+    if valor is None or isinstance(valor, bool):
+        return None
+    try:
+        numero = float(valor)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    return numero if abs(numero) < float("inf") else None
+
+
+def _sumar_importes(a, b):
+    return None if a is None or b is None else a + b
+
+
+def _indice_flujos(filas, padres, prefijo):
+    """Prioriza el total de la familia y conserva los módulos sin sumarlos dos veces."""
+    familias, res = {}, {}
+    campos = ("24h", "7d", "30d")
+    for p in filas:
+        slug = (p.get("slug") or "").strip().lower()
+        padre = _clave_canonica(p, padres)
+        if not padre:
+            continue
+        clave = slug or (p.get("name") or padre).strip().lower()
+        grupo = familias.setdefault(padre, {})
+        importes = {f"{prefijo}_{d}": _importe_observado(p.get("total" + d)) for d in campos}
+        if clave in grupo:
+            for k, valor in importes.items():
+                if grupo[clave][k] != valor:
+                    grupo[clave][k] = None
+            continue
+        grupo[clave] = dict(k_can=padre, canonica=clave == padre,
+                            nombre=p.get("displayName") or p.get("name") or padre,
+                            category=p.get("category") or "", **importes)
+    for padre, grupo in familias.items():
+        res.update(grupo)
+        if padre in grupo:
+            continue
+        total = dict(next(iter(grupo.values())), canonica=True)
+        for d in campos:
+            k = f"{prefijo}_{d}"
+            cifras = [x[k] for x in grupo.values()]
+            total[k] = sum(cifras) if None not in cifras else None
+        res[padre] = total
+    return res
 
 
 def cargar_defillama(errores):
@@ -486,44 +533,7 @@ def cargar_defillama(errores):
         res = {}
         try:
             datos = get_json(url, pausa=0.5)
-            vistos_hijo = set()
-            for p in datos.get("protocols", []):
-                slug = (p.get("slug") or "").strip().lower()
-                k_can = _clave_canonica(p, slug_a_padre)
-                if not k_can:
-                    continue
-                clave_dup = (k_can, slug or (p.get("name") or "").strip().lower())
-                if clave_dup in vistos_hijo:
-                    continue
-                vistos_hijo.add(clave_dup)
-
-                v24 = _a_float(p.get("total24h"))
-                v7 = _a_float(p.get("total7d"))
-                v30 = _a_float(p.get("total30d"))
-                nombre = p.get("displayName") or p.get("name") or k_can
-                cat = p.get("category") or ""
-                for k in ({k_can, slug} - {""}):
-                    if k not in res:
-                        res[k] = {
-                            "k_can": k_can,
-                            "canonica": (k == k_can),
-                            "nombre": nombre,
-                            "category": cat,
-                            f"{campo_pref}_24h": 0.0,
-                            f"{campo_pref}_7d": 0.0,
-                            f"{campo_pref}_30d": 0.0,
-                        }
-                    if k == k_can:
-                        res[k]["canonica"] = True
-                        res[k][f"{campo_pref}_24h"] += v24
-                        res[k][f"{campo_pref}_7d"] += v7
-                        res[k][f"{campo_pref}_30d"] += v30
-                    else:
-                        res[k][f"{campo_pref}_24h"] = max(res[k][f"{campo_pref}_24h"], v24)
-                        res[k][f"{campo_pref}_7d"] = max(res[k][f"{campo_pref}_7d"], v7)
-                        res[k][f"{campo_pref}_30d"] = max(res[k][f"{campo_pref}_30d"], v30)
-                    if not res[k]["category"] and cat:
-                        res[k]["category"] = cat
+            res = _indice_flujos(datos.get("protocols", []), slug_a_padre, campo_pref)
         except Exception as e:
             errores.append(f"DeFiLlama {data_type}: {e}")
         return res
@@ -542,7 +552,7 @@ def _elegir_entrada_llama(llama_keys, idx, campo_val):
             ent = idx[kl]
             if primera is None:
                 primera = (kl, ent)
-            if _a_float(ent.get(campo_val)) > 0:
+            if ent.get(campo_val) is not None:
                 return kl, ent
     return primera if primera is not None else (None, None)
 
@@ -572,7 +582,7 @@ def _sumar_entradas_llama_distintas(llama_keys, idx, campos_sum):
     campo_ref = campos_sum[0]
     for ent in elegidas.values():
         for c in campos_sum:
-            comb[c] += _a_float(ent.get(c))
+            comb[c] = _sumar_importes(comb[c], ent.get(c))
         v = _a_float(ent.get(campo_ref))
         if v > mejor_val:
             mejor_val = v
@@ -711,6 +721,8 @@ def estado_tier1(sym, cb_spot, bn_spot, bn_fut):
         partes.append("BN Perps⚡")
     if en_cb:
         partes.append("CB Spot")
+    if not bn_spot or not cb_spot or not bn_fut:
+        partes.append("cobertura parcial")
     if not partes:
         return "Sin BN ni CB"
     return " + ".join(partes)
@@ -902,9 +914,9 @@ def construir_pre_radar(prot_idx, fees_idx, rev_idx, hrev_idx, simbolos_seguidos
         if mcap_est is not None and mcap_est > 0 and (mcap_est < 20e6 or mcap_est > 1_500e6):
             continue
 
-        f30 = _a_float(f_info.get("fees_30d"))
-        r30 = _a_float((rev_idx.get(k) or {}).get("rev_30d"))
-        hr30 = _a_float((hrev_idx.get(k) or {}).get("hrev_30d"))
+        f30 = f_info.get("fees_30d")
+        r30 = (rev_idx.get(k) or {}).get("rev_30d")
+        hr30 = (hrev_idx.get(k) or {}).get("hrev_30d")
         tvl = _a_float(p_info.get("tvl")) if k not in prot_sumados else 0.0
         prot_sumados.add(k)
 
@@ -923,9 +935,9 @@ def construir_pre_radar(prot_idx, fees_idx, rev_idx, hrev_idx, simbolos_seguidos
             }
         ent = por_gid[gid]
         ent["tvl"] += tvl
-        ent["fees_30d"] += f30
-        ent["rev_30d"] += r30
-        ent["hrev_30d"] += hr30
+        ent["fees_30d"] = _sumar_importes(ent["fees_30d"], f30)
+        ent["rev_30d"] = _sumar_importes(ent["rev_30d"], r30)
+        ent["hrev_30d"] = _sumar_importes(ent["hrev_30d"], hr30)
         if tvl > ent["max_tvl"]:
             ent["max_tvl"] = tvl
             ent["nombre"] = p_info["nombre"]
@@ -936,9 +948,9 @@ def construir_pre_radar(prot_idx, fees_idx, rev_idx, hrev_idx, simbolos_seguidos
     pre_radar = [
         it
         for it in por_gid.values()
-        if it["fees_30d"] >= RADAR_FEES_30D_MIN or it["rev_30d"] >= RADAR_REV_30D_MIN
+        if (it["fees_30d"] or 0) >= RADAR_FEES_30D_MIN or (it["rev_30d"] or 0) >= RADAR_REV_30D_MIN
     ]
-    pre_radar.sort(key=lambda x: (x["rev_30d"], x["fees_30d"]), reverse=True)
+    pre_radar.sort(key=lambda x: (x["rev_30d"] or 0, x["fees_30d"] or 0), reverse=True)
     return pre_radar[:MAX_PRE_RADAR]
 
 
@@ -1057,6 +1069,11 @@ def main():
     nuevos_fut = sorted(bn_fut - prev_fut) if prev_fut and bn_fut else []
     primera_corrida_exch = not (prev_cb or prev_bn)
 
+    fuentes_previas = [nombre for nombre, datos in (("Binance Spot", bn_spot), ("Coinbase Spot", cb_spot),
+                                                     ("Binance Futures", bn_fut)) if not datos]
+    if fuentes_previas:
+        errores.append("Catálogos sin actualizar, se conserva la referencia previa si existe · " + ", ".join(fuentes_previas))
+    bn_fut = bn_fut or prev_fut
     # si un exchange falla hoy, se usa el ultimo listado conocido
     cb_spot, bn_spot = cb_spot or prev_cb, bn_spot or prev_bn
 
@@ -1096,7 +1113,9 @@ def main():
             gecko_ids_consulta.add(ll["gecko_llama"].strip().lower())
 
     # Pre-filtro automático del Radar Pre-Listado Tier-1 (agregado por gecko_id, hasta 180 candidatos)
-    pre_radar = construir_pre_radar(prot_idx, fees_idx, rev_idx, hrev_idx, simbolos_seguidos, cb_spot, bn_spot)
+    sin_spot = any(x in fuentes_previas for x in ("Binance Spot", "Coinbase Spot"))
+    pre_radar = [] if sin_spot else construir_pre_radar(
+        prot_idx, fees_idx, rev_idx, hrev_idx, simbolos_seguidos, cb_spot, bn_spot)
     for item in pre_radar:
         gecko_ids_consulta.add(item["gecko_id"])
 
@@ -1149,16 +1168,14 @@ def main():
         f30 = ll["fees_30d"]
         r30 = ll["rev_30d"]
         hr30 = ll["hrev_30d"]
-        f_an = (f30 * 12.0) if (f30 and f30 > 0) else None
+        f_an = (f30 * 12.0) if f30 is not None and f30 >= 0 else None
 
         p_fees_mcap = f"{mcap / f_an:.1f}×" if (mcap and f_an) else "s/d"
         p_fees_fdv = f"{fdv / f_an:.1f}×" if (fdv and f_an) else "s/d"
-        captura_txt = (
-            f"Sí ({fmt_usd(hr30)})"
-            if (hr30 and hr30 > 0)
-            else ("Parcial (solo tesorería)" if (r30 and r30 > 0) else "No / s/d")
-        )
+        captura_txt = fmt_usd(hr30)
         tier1_txt = estado_tier1(ticker, cb_spot, bn_spot, bn_fut)
+        if fuentes_previas:
+            tier1_txt += " (datos parciales o anteriores)"
 
         filas_cartera.append(
             {
@@ -1168,8 +1185,8 @@ def main():
                 "mcap": f"{fmt_usd(mcap)} ({clasificar_mcap_token(mcap)})" if mcap else "s/d",
                 "fdv": f"{fmt_usd(fdv)} ({ov_txt})" if fdv else "s/d",
                 "tvl": fmt_usd(ll["tvl"]),
-                "fees": f"{fmt_usd(f30)} ({fmt_usd(f_an)}/a)" if f30 else "s/d",
-                "rev": fmt_usd(r30) if r30 else "s/d",
+                "fees": f"{fmt_usd(f30)} ({fmt_usd(f_an)}/a)" if f30 is not None else "s/d",
+                "rev": fmt_usd(r30),
                 "captura": captura_txt,
                 "pfees": f"{p_fees_mcap} / {p_fees_fdv}",
                 "tier1": tier1_txt,
@@ -1189,8 +1206,8 @@ def main():
             alertas_tok.append(nota_gecko_alt)
         if len(ll.get("padres_sumados", [])) > 1:
             alertas_tok.append("DeFiLlama agregado (" + " + ".join(ll["padres_sumados"]) + ")")
-        if (f30 and f30 > 500_000) and not (hr30 and hr30 > 0):
-            alertas_tok.append("⚠️ Sin captura directa para holders (Holders Rev = 0)")
+        if (f30 and f30 > 500_000) and hr30 == 0:
+            alertas_tok.append("Holders Revenue reportado de cero en 30 días")
         if mcap and vol and (vol / mcap) < 0.01:
             alertas_tok.append("Liquidez baja (Vol/MCap < 1%)")
         if alertas_tok:
@@ -1254,14 +1271,14 @@ def main():
         f30 = item["fees_30d"]
         r30 = item["rev_30d"]
         hr30 = item["hrev_30d"]
-        f_an = f30 * 12.0 if f30 > 0 else None
+        f_an = f30 * 12.0 if f30 and f30 > 0 else None
         p_fees = f"{mcap / f_an:.1f}×" if f_an else "s/d"
-        captura = "Sí 🟢" if hr30 > 0 else ("Tesorería 🟡" if r30 > 0 else "No")
+        captura = fmt_usd(hr30)
         prioridad_ambos = 1 if faltante.startswith("Falta BN + CB") else 0
         prioridad_ov = 1 if (ratio_ov or 0) >= 50.0 else (0 if (ratio_ov or 0) >= OVERHANG_EXTREMO_PCT else -1)
         filas_radar.append(
             {
-                "prio": (prioridad_ambos, prioridad_ov, r30, f30),
+                "prio": (prioridad_ambos, prioridad_ov, r30 or 0, f30 or 0),
                 "nombre": item["nombre"],
                 "sym": sym,
                 "cat": item["category"] or "DeFi",
@@ -1270,7 +1287,7 @@ def main():
                 "vol": fmt_usd(vol),
                 "tvl": fmt_usd(item["tvl"]),
                 "fees": fmt_usd(f30),
-                "rev": fmt_usd(r30) if r30 > 0 else "s/d",
+                "rev": fmt_usd(r30),
                 "captura": captura,
                 "pfees": p_fees,
                 "faltante": faltante,
@@ -1292,7 +1309,7 @@ def main():
             errores.append(f"GNews {eti}: {e}")
 
     # ─── CONSTRUCCIÓN DEL INFORME MARKDOWN ────────────────────────────────────
-    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.3\n"]
+    lineas = [f"# {datetime.now():%Y-%m-%d} — Monitor On-Chain & Listados Crypto (Div. 2) v1.4\n"]
     if sync_fecha:
         lineas.append(f"*Sincronizado con `sync_monitores.json` ({sync_fecha}).*\n")
 
@@ -1312,7 +1329,7 @@ def main():
     lineas.append("## 1. Foto oficial On-Chain — Anclas y Vigilancia (Carril C)\n")
     if filas_cartera:
         lineas.append(
-            "| Nivel / Rol | Token | Precio | MCap (Rango) | FDV (MCap/FDV) | TVL | Fees 30d (an.) | Rev. 30d | Captura token | P/Fees (MCap / FDV) | Listados Tier-1 |"
+            "| Nivel / Rol | Token | Precio | MCap (Rango) | FDV (MCap/FDV) | TVL | Fees 30d (an.) | Rev. 30d | Holders Revenue 30d | P/Fees (MCap / FDV) | Listados Tier-1 |"
         )
         lineas.append("|---|---|---:|---|---|---|---|---|---|---:|---|")
         for r in filas_cartera:
@@ -1329,7 +1346,7 @@ def main():
             )
         lineas.append(
             "\n*Fuentes: DeFiLlama (`TVL`, `Fees`, `Revenue`, `Holders Revenue` agregados por `parentProtocol`), CoinGecko (`MCap`, `FDV`, `Precio`) y APIs en vivo de Coinbase/Binance. "
-            "MCap/FDV: 🟢 ≥75% (limpio) · 🟡 50–74% · 🔴 15–49% (overhang alto) · 🔴⚠️ <15% (overhang extremo o dato distorsionado por migración).*\n"
+            "MCap/FDV: 🟢 ≥75% · 🟡 50–74% · 🔴 15–49% (overhang alto) · 🔴⚠️ <15% (overhang extremo o dato distorsionado por migración).*\n"
         )
     else:
         lineas.append("Sin datos en esta ejecución.\n")
@@ -1339,7 +1356,7 @@ def main():
     )
     if filas_radar:
         lineas.append(
-            "| Protocolo | Token | Categoría | MCap | MCap/FDV | Vol 24h | TVL | Fees 30d | Rev. 30d | Captura | P/Fees | Estado Tier-1 |"
+            "| Protocolo | Token | Categoría | MCap | MCap/FDV | Vol 24h | TVL | Fees 30d | Rev. 30d | Holders Revenue 30d | P/Fees | Estado Tier-1 |"
         )
         lineas.append("|---|---|---|---:|---|---:|---:|---:|---:|---|---:|---|")
         for r in filas_radar:
@@ -1360,10 +1377,13 @@ def main():
             "🔴⚠️ <15%: overhang extremo o migración.*\n"
         )
     else:
-        lineas.append("Sin candidatos nuevos dentro del rango 50M$–500M$ en esta ejecución.\n")
+        lineas.append("Filtro suspendido por falta de un catálogo spot actualizado.\n" if sin_spot else
+                      "Sin candidatos nuevos dentro del rango 50M$–500M$ en esta ejecución.\n")
 
     lineas.append("## 3. Detector de Listados Tier-1 (APIs en vivo + Roadmap / Alpha)\n")
-    if primera_corrida_exch:
+    if fuentes_previas:
+        lineas.append("- Cobertura parcial de listados. Fuentes sin actualizar · " + ", ".join(fuentes_previas))
+    if primera_corrida_exch and not fuentes_previas:
         lineas.append(
             f"- **Línea base inicializada:** Coinbase Spot ({len(cb_spot)} activos) · "
             f"Binance Spot ({len(bn_spot)} activos) · Binance Futures ({len(bn_fut)} activos). "
@@ -1376,7 +1396,7 @@ def main():
             lineas.append("- 🚨 **Nuevos en Binance Spot:** " + ", ".join(f"`{t}`" for t in nuevos_bn))
         if nuevos_fut:
             lineas.append("- ⚡ **Nuevos en Binance Futures (posible antesala Spot):** " + ", ".join(f"`{t}`" for t in nuevos_fut))
-        if not (nuevos_cb or nuevos_bn or nuevos_fut):
+        if not (nuevos_cb or nuevos_bn or nuevos_fut or fuentes_previas):
             lineas.append("- Sin nuevas altas detectadas hoy en Coinbase Spot ni Binance Spot.")
 
     if noticias_listados:
@@ -1410,7 +1430,7 @@ def main():
         macro_txt = f"Stablecoins {fmt_usd(macro['total'])} ({fmt_pct(macro['chg_30d'])} 30d)" if macro else "Macro s/d"
         nuevos_tot = len(nuevos_cb) + len(nuevos_bn) + len(nuevos_fut)
         avisar(
-            f"Monitor Crypto On-Chain v1.3: {macro_txt}, {nuevos_tot} altas nuevas Tier-1, "
+            f"Monitor Crypto On-Chain v1.4: {macro_txt}, {nuevos_tot} altas nuevas Tier-1, "
             f"{len(filas_radar)} en radar pre-listado (50–500M$, pool {len(pre_radar)}), "
             f"{conteo_alertas_gob} propuestas Snapshot, {len(noticias_listados)} avisos Roadmap/Alpha. "
             "Revisa informes/informe_crypto_onchain.md"
