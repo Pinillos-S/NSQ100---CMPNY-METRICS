@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — X-Energy, Inc. (XE)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v1.8_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v1.9_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0002088896
 - **SIC / Sector:** 3443 — Fabricated Plate Work (Boiler Shops) · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm
@@ -15,7 +15,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Rango 52s | $6.91 – $37.1 | Media 50d / 200d | $9.798 / $17.104 |
 | Short % Float | 15.3% | Short Ratio / Beta | 4.54 / s/d |
 | Consenso | buy (11 an.) | Target medio (rango) | $19.535 ($9–$42) |
-| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 2.091346× · -13.318874× |
+| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 2.091346× · -13.323804× |
 | Empleados | 889 | Web / IR | https://www.x-energy.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** RECONCILIADO POR ESTRUCTURA ACCIONARIAL · $4.24B con unidades canjeables. El recuento del proveedor tiene otra base.
 - **Control de EV (snapshot del proveedor):** NO USAR · Revisar el solapamiento entre minoritarios y unidades canjeables.
@@ -37,16 +37,29 @@ Con el canje 1:1 de las unidades asociadas a B se obtienen **406,206,066 equival
 | Patrimonio | $1.4853B |
 | Caja disponible | $1.0441B |
 | Caja restringida excluida | s/d |
-| Deuda financiera | s/d |
+| Inversiones a corto plazo | $514.348M |
+| Nominal convertible informativo, sin suma adicional | s/d |
+| Deuda financiera | $0.000 |
 | Convertibles dentro de la deuda | s/d |
 | Arrendamientos financieros incluidos | s/d |
 | Arrendamientos separados del EV | $26.756M |
 | Minoritarios | $552.559M |
 | Preferentes | $0.000 |
 
-Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebt, OperatingLeaseLiabilityCurrent, OperatingLeaseLiabilityNoncurrent, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, PreferredStockValue, StockholdersEquity
+Ausencia de deuda declarada expresamente al cierre.
 
-**Múltiplos de EV bloqueados** · posible solapamiento entre unidades canjeables y minoritarios, tramos de deuda sin confirmar, EV independiente sin verificar, control del proveedor pendiente.
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebt, OperatingLeaseLiabilityCurrent, OperatingLeaseLiabilityNoncurrent, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, PreferredStockValue
+
+Escenario Up-C de canje total · **$3.197B**. Supone que todos los minoritarios corresponden a las unidades ya incluidas. Verificar si existen otros socios externos antes de usarlo.
+
+#### Sensibilidad a inversiones a corto plazo
+Desglose de liquidez sin confirmar.
+- EV descontando toda la cartera · $2.6824B
+Los escenarios suponen disponibilidad al valor contable. No sustituyen al EV base ni habilitan múltiplos. Se excluyen inversiones restringidas.
+
+**Múltiplos de EV bloqueados** · posible solapamiento entre unidades canjeables y minoritarios, EV independiente sin verificar, control del proveedor pendiente.
+- EV/Ventas bloqueado · EV pendiente de verificación.
+- EV/EBITDA bloqueado · EV pendiente de verificación.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
