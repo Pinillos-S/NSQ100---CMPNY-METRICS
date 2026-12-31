@@ -1,0 +1,28 @@
+name: Revisión histórica SEC
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Revisar ELVA, IREN y WOLF
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python -m herramientas.revision_historica
+      - name: Publicar informe de la ejecución
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-historica-sec
+          path: informes/REVISION_HISTORICA_SEC.md
+          if-no-files-found: error
