@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.4"
+VERSION = "1.6"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -879,7 +879,7 @@ TAGS_CONTRACT_ASSET = ["ContractWithCustomerAssetNet", "ContractWithCustomerAsse
 TAGS_DEF_REV_CUR = ["ContractWithCustomerLiabilityCurrent", "DeferredRevenueCurrent"]
 TAGS_DEF_REV_NC = ["ContractWithCustomerLiabilityNoncurrent", "DeferredRevenueNoncurrent"]
 TAGS_DEF_REV = ["ContractWithCustomerLiability", "DeferredRevenue", "DeferredRevenueCurrent"]
-TAGS_ACCIONES = ["EntityCommonStockSharesOutstanding", "CommonStockSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"]
+TAGS_ACCIONES = ["EntityCommonStockSharesOutstanding", "CommonStockSharesOutstanding"]
 
 
 def _combinar_taxonomias(facts):
@@ -1034,89 +1034,275 @@ def _parsear_fecha_en(texto_fecha):
 
 
 def _extraer_acciones_portada(texto_filing):
-    """Extrae el recuento de acciones en circulación y fecha de la portada del 10-Q/10-K/20-F."""
+    """Extrae acciones comunes/ordinarias en circulación solo desde frases inequívocas."""
     if not texto_filing:
         return None, ""
+
+    # La portada está al principio del documento. Nunca se infiere el dato desde
+    # cifras de acciones autorizadas, reservas de planes o acciones preferentes.
     portada = texto_filing[:14_000]
+    fecha = rf"({_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}})"
+    numero = r"(\d{1,3}(?:,\d{3}){2,3})"
+    clase = r"(?:(?:the\s+)?(?:registrant|issuer|company)(?:'s|’s)\s+)?(?:common\s+stock|ordinary\s+shares)"
+
     patrones = [
-        # "As of October 30, 2026, there were 424,357,381 Ordinary Shares outstanding"
+        # Formato literal habitual de la portada SEC:
+        # "As of DATE, there were N shares of common stock outstanding."
         re.compile(
-            rf"(?:as\s+of|at)\s+({_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}})[^.\n]{{0,120}}?"
-            r"(\d{1,3}(?:,\d{3}){2,3})\s+(?:shares\s+of\s+)?(?:[\w\s\-]{0,45}?)?(?:common\s+stock|ordinary\s+shares|class\s+[a-z]\s+common|shares)[^.\n]{0,60}?outstanding",
-            re.I | re.S,
+            rf"\bas\s+of\s+{fecha},?\s+there\s+(?:were|are)\s+{numero}\s+shares\s+of\s+"
+            rf"(?:the\s+)?(?:common\s+stock|ordinary\s+shares)"
+            rf"(?![^\n.;]*\b(?:authori[sz]ed|preferred|reserved)\b)[^\n.;]{{0,40}}?\boutstanding",
+            re.I,
         ),
-        # "424,357,381 shares of common stock ... outstanding as of October 30, 2026"
+        # "The number of shares of common stock outstanding as of DATE was N."
         re.compile(
-            r"(\d{1,3}(?:,\d{3}){2,3})\s+(?:shares\s+of\s+)?(?:[\w\s\-]{0,45}?)?(?:common\s+stock|ordinary\s+shares|class\s+[a-z]\s+common|shares)[^.\n]{0,90}?"
-            rf"outstanding[^.\n]{{0,60}}?(?:as\s+of|at)\s+({_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}})",
-            re.I | re.S,
+            rf"\b(?:the\s+)?(?:total\s+)?number\s+of\s+shares\s+of\s+{clase}\s+"
+            rf"outstanding\s+as\s+of\s+{fecha}[^\n.;]{{0,35}}?\b(?:was|were|is|are)\s+{numero}",
+            re.I,
         ),
-        # "Indicate the number of shares outstanding ... 375,183,965 shares ... as of November 2, 2026"
+        # "The number of shares outstanding of the issuer's common stock as of DATE was N."
         re.compile(
-            r"number\s+of\s+shares\s+outstanding[^.\n]{0,180}?(\d{1,3}(?:,\d{3}){2,3})",
-            re.I | re.S,
+            rf"\b(?:the\s+)?(?:total\s+)?number\s+of\s+shares\s+outstanding\s+of\s+{clase}\s+"
+            rf"as\s+of\s+{fecha}[^\n.;]{{0,35}}?\b(?:was|were|is|are)\s+{numero}",
+            re.I,
+        ),
+        # "As of DATE, the registrant had N shares of its common stock ... outstanding."
+        # Se excluyen expresamente frases que contengan authorized/preferred/reserved.
+        re.compile(
+            rf"\bas\s+of\s+{fecha},?\s+(?:the\s+)?(?:registrant|issuer|company)\s+"
+            rf"(?:had|has)\s+{numero}\s+shares\s+of\s+(?:its\s+|our\s+|the\s+)?"
+            rf"(?:common\s+stock|ordinary\s+shares)"
+            rf"(?![^.;\n]*\b(?:authori[sz]ed|preferred|reserved)\b)[^.;\n]{{0,55}}?\boutstanding",
+            re.I,
+        ),
+        # "As of DATE, the total number of Ordinary shares outstanding was N."
+        re.compile(
+            rf"\bas\s+of\s+{fecha},?\s+(?:the\s+)?total\s+number\s+of\s+"
+            rf"(?:ordinary|common)\s+shares\s+outstanding"
+            rf"[^\n.;]{{0,35}}?\b(?:was|were|is|are)\s+{numero}",
+            re.I,
         ),
     ]
-    for idx, pat in enumerate(patrones):
-        m = next((x for x in pat.finditer(portada)
-                  if not re.search(r"authori[sz]ed", portada[x.start():x.end() + 40], re.I)), None)
+
+    for patron in patrones:
+        m = patron.search(portada)
         if not m:
             continue
-        if idx == 0:
-            fecha_iso = _parsear_fecha_en(m.group(1))
-            num_str = m.group(2)
-        elif idx == 1:
-            num_str = m.group(1)
-            fecha_iso = _parsear_fecha_en(m.group(2))
-        else:
-            num_str = m.group(1)
-            ventana = portada[max(0, m.start() - 120):min(len(portada), m.end() + 140)]
-            fecha_iso = _parsear_fecha_en(ventana)
+        fecha_txt, num_str = m.group(1), m.group(2)
         try:
             val = float(num_str.replace(",", ""))
-        except ValueError:
+        except (TypeError, ValueError):
             continue
-        if val >= 1_000_000:
+        fecha_iso = _parsear_fecha_en(fecha_txt)
+        if val >= 1_000_000 and fecha_iso:
             return val, fecha_iso
     return None, ""
 
 
 def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
-    """Contrasta EntityCommonStockSharesOutstanding (XBRL) con la fecha del filing y la portada."""
+    """Valida portada frente a XBRL; solo prevalece una cifra explícita y más reciente."""
     acc_port_val, acc_port_fecha = _extraer_acciones_portada(texto_filing)
     aviso = ""
     detalle = ""
 
-    if acc_port_val and acc_xbrl and acc_xbrl["val"] > 0 and not 0.5 <= acc_port_val / acc_xbrl["val"] <= 2:
-        aviso = (f"La cifra leída en portada ({acc_port_val / 1e6:,.2f}M) difiere demasiado del XBRL "
-                 f"({acc_xbrl['val'] / 1e6:,.2f}M): se mantiene el XBRL; verificar en el documento.")
-        return None, "", aviso, ""
+    if acc_port_val and filing_date_iso:
+        fecha_filing = parsear_fecha_iso(filing_date_iso)
+        if fecha_filing and parsear_fecha_iso(acc_port_fecha) > fecha_filing:
+            return None, "", "DATO INCONSISTENTE: fecha de portada posterior al filing.", ""
+
+    if acc_port_val and acc_xbrl and _a_float(acc_xbrl.get("val")):
+        xbrl_val = float(acc_xbrl["val"])
+        if xbrl_val > 0:
+            d_port = parsear_fecha_iso(acc_port_fecha)
+            d_xbrl = parsear_fecha_iso(acc_xbrl.get("end"))
+            diff_pct = (acc_port_val - xbrl_val) / xbrl_val * 100.0
+            diferencia_material = abs(diff_pct) >= 1.0
+
+            if not d_port or not d_xbrl:
+                if acc_port_val != xbrl_val:
+                    aviso = (
+                        f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M) y XBRL "
+                        f"({xbrl_val / 1e6:,.2f}M) difieren {diff_pct:+.1f}% y no se pueden "
+                        "comparar sus fechas; no usar la cifra de portada para MCap sin revisión manual."
+                    )
+                    return None, "", aviso, ""
+            elif d_port < d_xbrl:
+                if diferencia_material:
+                    aviso = (
+                        f"Portada anterior ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) frente "
+                        f"a XBRL más reciente ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
+                        "se mantiene XBRL y no se usa la portada."
+                    )
+                return None, "", aviso, ""
+            elif d_port == d_xbrl and acc_port_val != xbrl_val:
+                aviso = (
+                    f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M) y XBRL "
+                    f"({xbrl_val / 1e6:,.2f}M) no concuerdan para la misma fecha "
+                    f"({acc_port_fecha}); no usar la cifra de portada para MCap sin revisión manual."
+                )
+                return None, "", aviso, ""
+            elif d_port > d_xbrl:
+                if abs(diff_pct) > 25.0:
+                    aviso = (
+                        f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) "
+                        f"frente a XBRL ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
+                        "la diferencia supera ±25% y exige reconciliación manual."
+                    )
+                    return None, "", aviso, ""
+                if diferencia_material:
+                    aviso = (
+                        f"Portada explícita más reciente ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) "
+                        f"frente a XBRL ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
+                        "se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada."
+                    )
 
     if acc_port_val:
         f_txt = f" al {acc_port_fecha}" if acc_port_fecha else ""
         detalle = f"Portada del último informe: **{acc_port_val / 1e6:,.2f}M acc.**{f_txt}."
 
-    if acc_xbrl and filing_date_iso:
+    if acc_xbrl and filing_date_iso and not acc_port_val:
         d_x = parsear_fecha_iso(acc_xbrl.get("end"))
         d_f = parsear_fecha_iso(filing_date_iso)
         desfase_dias = (d_f - d_x).days if (d_x and d_f) else 0
-        if acc_port_val and acc_xbrl["val"] > 0:
-            diff_pct = (acc_port_val - acc_xbrl["val"]) / acc_xbrl["val"] * 100.0
-            if abs(diff_pct) >= 1.0 or desfase_dias > 45:
-                aviso = (
-                    f"Acciones XBRL desfasadas (`{acc_xbrl['tag']}` = {acc_xbrl['val'] / 1e6:,.2f}M al {acc_xbrl['end']}) "
-                    f"vs. portada ({acc_port_val / 1e6:,.2f}M{(' al ' + acc_port_fecha) if acc_port_fecha else ''}, "
-                    f"{diff_pct:+.1f}%); usar dato de portada para dilución y MCap."
-                )
-        elif desfase_dias > 45:
+        if desfase_dias > 45:
             aviso = (
-                f"Acciones XBRL (`{acc_xbrl['tag']}` al {acc_xbrl['end']}) con desfase de {desfase_dias} días "
-                f"respecto al último filing ({filing_date_iso}); verificar portada del 10-Q/10-K."
+                f"Acciones XBRL ({acc_xbrl.get('tag', 'tag desconocido')} al {acc_xbrl.get('end')}) "
+                f"con desfase de {desfase_dias} días respecto al último filing ({filing_date_iso}); "
+                "no se encontró una cifra inequívoca en portada: revisión manual necesaria."
             )
     elif not acc_xbrl and acc_port_val:
-        aviso = f"Sin tag XBRL de acciones; recuperado desde portada ({acc_port_val / 1e6:,.2f}M acc.)."
+        aviso = f"Sin tag XBRL de acciones; recuperado desde frase explícita de portada ({acc_port_val / 1e6:,.2f}M acc.)."
 
     return acc_port_val, (acc_port_fecha or filing_date_iso or "portada"), aviso, detalle
+
+# Los saldos sustituyen al cálculo anterior. Las emisiones solo se suman
+# después del último saldo, nunca por el mero registro de una reventa.
+_FECHA_EVENTO = rf"{_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}}"
+_CANT_EVENTO = r"(?:\d{1,3}(?:,\d{3})+|\d+)"
+_SALDO_SEC = re.compile(
+    rf"\bbased on ({_CANT_EVENTO}) shares of (?:our |the company's )?common stock "
+    rf"outstanding as of ({_FECHA_EVENTO})", re.I)
+_ADICION_SEC = re.compile(
+    rf",? plus ({_CANT_EVENTO}) shares issued to [^.;]{{1,100}}? "
+    rf"on (?:the Closing Date|({_FECHA_EVENTO}))\b", re.I)
+_CIERRE_SEC = re.compile(
+    rf"\bon ({_FECHA_EVENTO}) \((?:the )?[\"“]Closing Date[\"”]\)", re.I)
+_EMISION_SEC = re.compile(
+    rf"(?:^|[.;] )On ({_FECHA_EVENTO}), (?:we|the company|the registrant) issued "
+    rf"(?:an aggregate of )?({_CANT_EVENTO}) shares of (?:its |our )?common stock\b", re.I)
+
+
+def _eventos_acciones_sec(texto, presentado):
+    """Devuelve (fecha efectiva, tipo, cantidad) solo para hechos ya realizados."""
+    texto = " ".join(texto.replace("’", "'").split())
+    cierres = {_parsear_fecha_en(f) for f in _CIERRE_SEC.findall(texto)}
+    cierre = next(iter(cierres)) if len(cierres) == 1 else ""
+    saldo, fecha_saldo = _extraer_acciones_portada(texto)
+    if saldo and fecha_saldo <= presentado:
+        yield fecha_saldo, "saldo", int(saldo)
+    for m in _SALDO_SEC.finditer(texto):
+        contexto = texto[max(0, m.start() - 150):m.start()].split(". ")[-1]
+        if re.search(r"pro forma|assuming|hypothetical|would be|fully diluted", contexto, re.I):
+            continue
+        fecha = _parsear_fecha_en(m[2])
+        if not fecha or fecha > presentado:
+            continue
+        yield fecha, "saldo", int(m[1].replace(",", ""))
+        extra = _ADICION_SEC.match(texto, m.end())
+        if extra:
+            dia = _parsear_fecha_en(extra[2]) if extra[2] else cierre
+            if fecha < dia <= presentado:
+                yield dia, "emisión", int(extra[1].replace(",", ""))
+            else:
+                yield fecha, "revisar", 0
+        elif re.match(r",? plus\b", texto[m.end():], re.I):
+            yield fecha, "revisar", 0
+    for m in _EMISION_SEC.finditer(texto):
+        dia = _parsear_fecha_en(m[1])
+        if dia and dia <= presentado:
+            yield dia, "emisión", int(m[2].replace(",", ""))
+
+
+def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, mercado, hoy):
+    titulo = "### Conciliación de acciones tras el informe periódico\n"
+    if not ultimo:
+        return titulo + "\nSin informe periódico de referencia."
+    serie = _extraer_serie_instante(_combinar_taxonomias(facts), TAGS_ACCIONES, "shares", 1)
+    xbrl = serie[0] if serie else None
+    base, fecha, aviso, _ = _validar_acciones_xbrl(xbrl, ultimo["date"], portada)
+    if "DATO INCONSISTENTE" in aviso:
+        return titulo + "\n" + aviso
+    fuente = ultimo["form"]
+    if not base and xbrl:
+        base, fecha, fuente = xbrl["val"], xbrl["end"], xbrl["tag"]
+    if not base or base <= 0 or not parsear_fecha_iso(fecha) or fecha > hoy.isoformat():
+        return titulo + "\nSin saldo inicial verificable."
+    total = int(base)
+    filas = [titulo, "| Fecha | Acciones | Variación neta | Fuente |",
+             "|---|---:|---:|---|", f"| {fecha} | {total:,} | — | {fuente} |"]
+    eventos = defaultdict(lambda: defaultdict(set))
+    pendientes = [aviso] if "desfase de" in aviso else []
+    vistos = set()
+    for r in registros:
+        if r["form"] not in ("8-K", "8-K/A", "424B7") or not fecha < r["date"] <= hoy.isoformat():
+            continue
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{r['acc_nodash']}/{r['doc']}"
+        if url in vistos:
+            continue
+        vistos.add(url)
+        enlace = f"[{r['form']} del {r['date']}]({url})"
+        try:
+            texto = cache.get(url)
+            if texto is None:
+                texto = html_a_texto_limpio(sec_bytes(url, pausa=0.2, max_bytes=MAX_BYTES_FILING))
+            if not texto.strip():
+                raise ValueError("documento vacío")
+        except Exception as exc:
+            pendientes.append(f"{enlace} sin leer ({exc})")
+            continue
+        hechos = list(_eventos_acciones_sec(texto, r["date"]))
+        for dia, tipo, cantidad in hechos:
+            if dia > fecha:
+                eventos[dia][tipo, cantidad].add(enlace)
+        if not hechos and (r["form"] == "424B7" or "3.02" in r.get("items", "") or
+                           re.search(r"\bissued\b[^.;]{0,80}\bshares\b", texto, re.I)):
+            pendientes.append(f"{enlace} sin movimiento inequívoco, excluido del cálculo")
+
+    for dia, datos in sorted(eventos.items()):
+        saldos = [n for tipo, n in datos if tipo == "saldo"]
+        emisiones = [n for tipo, n in datos if tipo == "emisión"]
+        fuentes = ", ".join(sorted(set().union(*datos.values())))
+        if ("revisar", 0) in datos:
+            pendientes.append(f"Emisión sin fecha inequívoca en {fuentes}")
+        if len(saldos) > 1 or (not saldos and len(emisiones) > 1):
+            pendientes.append(f"Movimientos ambiguos el {dia} en {fuentes}. Se detiene el cálculo.")
+            break
+        if not saldos and not emisiones:
+            continue
+        # Un saldo fechado prevalece sobre cualquier emisión del mismo día.
+        nuevo = saldos[0] if saldos else total + emisiones[0]
+        if nuevo <= 0:
+            pendientes.append(f"Saldo inválido en {fuentes}")
+            break
+        tipo = "saldo publicado" if saldos else "estimación tras emisión"
+        filas.append(f"| {dia} | {nuevo:,} | {nuevo - total:+,} | {tipo} · {fuentes} |")
+        total = nuevo
+    if not eventos:
+        filas.append("\nSin actualizaciones verificables en los documentos revisados.")
+    proveedor = _a_float(mercado.get("acciones"))
+    precio = _a_float(mercado.get("precio"))
+    filas.append("\nControl orientativo de saldos fechados y emisiones identificadas. "
+                 "Puede haber otros movimientos. Se conservan las métricas del proveedor.")
+    if pendientes:
+        filas.append("\n**Revisión manual necesaria.**")
+        filas.extend(f"- {p}" for p in pendientes)
+    if proveedor and proveedor > 0:
+        filas.append(f"\nDiferencia respecto al proveedor ({proveedor:,.0f} acciones) "
+                     f"de {(total / proveedor - 1) * 100:+.3f} %.")
+    if eventos and precio and precio > 0 and mercado.get("moneda") == "USD" and not pendientes:
+        filas.append(f"\nCapitalización indicativa al precio mostrado de {fmt_px(precio)} USD "
+                     f"con el último saldo de la tabla ≈ {fmt_usd(precio * total)}.")
+    return "\n".join(filas)
 
 
 def _resolver_deferred_revenue(gaap, ref_bal_end=""):
@@ -1956,6 +2142,7 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
 
     # 6. 8-K / 8-K/A / 6-K de los últimos `dias` (máx 15)
     ocho_ks = [r for r in registros if r["form"] in ("8-K", "8-K/A", "6-K") and r["date_obj"] >= limite_8k][:15]
+    cache_acciones = {}
     bloques_8k = []
     for r in ocho_ks:
         base_dir = f"https://www.sec.gov/Archives/edgar/data/{cik}/{r['acc_nodash']}"
@@ -1986,7 +2173,10 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         # Cuerpo principal 8-K/6-K
         try:
             raw_8 = sec_bytes(url_doc, pausa=0.15, max_bytes=2_000_000)
-            txt_8 = recortar_safe_harbor(recortar_portada_8k(html_a_texto_limpio(raw_8)))
+            cuerpo = html_a_texto_limpio(raw_8)
+            if r["form"] in ("8-K", "8-K/A"):
+                cache_acciones[url_doc] = cuerpo
+            txt_8 = recortar_safe_harbor(recortar_portada_8k(cuerpo))
             if len(txt_8) < 40 and len(raw_8) > 1000:
                 errores.append(f"Parser {r['form']} ({r['date']}) devolvió solo {len(txt_8)} chars.")
             flags_8 = escanear_banderas(txt_8, PATRON_BANDERAS_SEC)
@@ -2154,6 +2344,11 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         out.append(f"- **Precio (respaldo Yahoo v8):** {fmt_px(mkt.get('precio'))} {mkt.get('moneda', '')} · Rango 52s: {fmt_px(mkt.get('min_52s'))}–{fmt_px(mkt.get('max_52s'))} · Media 200d: {fmt_px(mkt.get('ma_200'))} · Var. 1a: {fmt_pct(mkt.get('chg_1y'))}")
     else:
         out.append(f"_Sin datos de mercado ({mkt.get('error', 'sin conexión')})._")
+    out.append("")
+
+    out.append(_conciliar_acciones_sec(
+        cik, registros, ultimo_per, txt_p, facts, cache_acciones, mkt, hoy
+    ))
     out.append("")
 
     # Sección 2: XBRL

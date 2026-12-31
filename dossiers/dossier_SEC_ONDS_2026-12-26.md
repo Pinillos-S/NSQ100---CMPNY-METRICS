@@ -17,6 +17,19 @@ _Generado automáticamente el 2026-12-26 · Carril A (Empresas cotizadas SEC) ·
 | EV/Ventas · EV/EBITDA | 7.044× · -8.027× | P/B · PER fwd | 1.2889553× · -33.35484× |
 | Empleados | 459 | Web / IR | https://www.ondas.com · s/d |
 
+### Conciliación de acciones con la SEC
+
+| Fecha de referencia | Acciones en circulación | Variación neta | Fuente |
+|---|---:|---:|---|
+| 10 nov 2026 | 591.442.459 | — | [Portada del 10-Q](https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm) |
+| 17 nov 2026 | 591.522.397 | +79.938 | [424B7 de World View, pág. S-8](https://www.sec.gov/Archives/edgar/data/1646188/000121390026121845/ea0312644-424b7_ondas.htm) |
+| 8 dic 2026 | 593.241.629 | +1.719.232 | [424B7 de Aran, pág. S-7](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127886/ea0314774-424b7_ondas.htm) |
+| 9 dic 2026 | **598.261.162** | **+5.019.533** | Total calculado al cierre de Aran según el mismo 424B7, págs. S-6 y S-7 |
+
+Las 6.292 acciones de World View ya estaban incluidas el 17 de noviembre. Las variaciones hasta el 8 de diciembre suman 1.799.170 acciones y se deducen de los saldos publicados. Los documentos citados no desglosan todas sus causas. El 9 de diciembre, Ondas emitió 4.530.385 acciones para el vendedor y 489.148 en garantía. Ambas partidas se cuentan una sola vez.
+
+El total calculado al cierre coincide por redondeo con los 598.3M de la foto de mercado. Al precio mostrado de 5,17 USD, la capitalización aproximada es **3.093,01 millones de USD**. Este control conserva las fechas originales y no acredita que el saldo permaneciera idéntico hasta el 26 de diciembre.
+
 ## 2. Resumen oficial XBRL (verificación rápida)
 
 #### Balance e hitos de instante (XBRL oficial)
@@ -39,7 +52,7 @@ _Generado automáticamente el 2026-12-26 · Carril A (Empresas cotizadas SEC) ·
 |   ↳ Pasivo contractual l/p | $3.3M | 2026-09-30 | 10-Q | `ContractWithCustomerLiabilityNoncurrent` |
 | Activos totales | $4.03B | 2026-09-30 | 10-Q | `Assets` |
 | Patrimonio neto | $2.37B | 2026-09-30 | 10-Q | `StockholdersEquity` |
-| Acciones en portada del filing | 5.00M acc. | 2026-09-30 | portada | `cover_page` |
+| Acciones en portada del filing | 591.44M acc. | 2026-11-10 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 570.55M acc. | 2026-08-11 | 10-Q | `EntityCommonStockSharesOutstanding` |
 
 _Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fecha de balance (2026-09-30); no se ha sumado automáticamente._
@@ -83,8 +96,8 @@ _Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fech
 
 **Notas de auditoría XBRL (v1.3):**
 - Deferred revenue total sumado al 2026-09-30: c/p $37.8M + l/p $3.3M = **$41.1M**.
-- Portada del último informe: **5.00M acc.** al 2026-09-30.
-- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 570.55M al 2026-08-11) vs. portada (5.00M al 2026-09-30, -99.1%); usar dato de portada para dilución y MCap.
+- Portada del último informe: **591.44M acc.** al 2026-11-10.
+- El balance del 30 de septiembre recoge 590.159.870 acciones comunes. La portada del 10 de noviembre actualiza el XBRL de agosto. Los 5 millones de preferentes autorizadas quedan excluidos. Para la capitalización de diciembre, véase la conciliación de la sección 1.
 
 ## 3. Eventos materiales recientes — 8-K / 6-K (5 en 90 días)
 
@@ -1408,4 +1421,4 @@ On February 26, 2024, Networks completed a private placement with certain purcha
 
 ## Avisos técnicos
 
-- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 570.55M al 2026-08-11) vs. portada (5.00M al 2026-09-30, -99.1%); usar dato de portada para dilución y MCap.
+- La sección 1 concilia las acciones del proveedor con los prospectos posteriores al 10-Q.
