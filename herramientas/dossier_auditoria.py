@@ -1690,7 +1690,7 @@ def obtener_mercado_sec(ticker):
             }
     except Exception as e:
         datos["error"] = str(e)
-    return datos
+    return validar_snapshot_mercado(datos)
 
 
 # ─── FORM 4 XML PARSER ────────────────────────────────────────────────────────
