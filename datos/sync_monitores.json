@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23",
+  "generado": "2026-12-31",
   "verticales": {
     "SP500": {
       "ANCLAS": [
@@ -74,7 +74,7 @@
           "nombre": "Karman Holdings Inc.",
           "cik_o_slug": "0002040127",
           "nota": "7,0/10",
-          "nota_num": 7.0,
+          "nota_num": 7,
           "rol": "ASOCIADA"
         }
       ],
@@ -82,9 +82,9 @@
       "VIGILANCIA_DEBIL": [],
       "PENDIENTE": [
         {
-          "ticker": "ONDAS",
-          "nombre": "Ondas (cola S&P 500)",
-          "cik_o_slug": "",
+          "ticker": "ONDS",
+          "nombre": "Ondas Inc.",
+          "cik_o_slug": "0001646188",
           "nota": "pend. nota",
           "nota_num": null,
           "rol": "COLA"
@@ -165,7 +165,7 @@
         {
           "ticker": "XE",
           "nombre": "X-Energy",
-          "cik_o_slug": "",
+          "cik_o_slug": "0002088896",
           "nota": "6,5/10",
           "nota_num": 6.5,
           "rol": "ASOCIADA"
@@ -173,9 +173,9 @@
         {
           "ticker": "WOLF",
           "nombre": "Wolfspeed",
-          "cik_o_slug": "",
+          "cik_o_slug": "0000895419",
           "nota": "6,0/10",
-          "nota_num": 6.0,
+          "nota_num": 6,
           "rol": "ASOCIADA"
         }
       ],
@@ -183,9 +183,9 @@
         {
           "ticker": "ELVA",
           "nombre": "Electrovaya",
-          "cik_o_slug": "",
+          "cik_o_slug": "0001844450",
           "nota": "4,0/10",
-          "nota_num": 4.0,
+          "nota_num": 4,
           "rol": "ASOCIADA"
         }
       ],
@@ -204,7 +204,7 @@
           "nombre": "Clean Energy Fuels",
           "cik_o_slug": "",
           "nota": "1,0/10",
-          "nota_num": 1.0,
+          "nota_num": 1,
           "rol": "ASOCIADA"
         },
         {
@@ -212,7 +212,7 @@
           "nombre": "Trinzic",
           "cik_o_slug": "",
           "nota": "0,0/10",
-          "nota_num": 0.0,
+          "nota_num": 0,
           "rol": "ASOCIADA"
         }
       ]
@@ -325,7 +325,7 @@
           "nombre": "Sky Protocol (ex-MakerDAO)",
           "cik_o_slug": "sky",
           "nota": "7,0/10",
-          "nota_num": 7.0,
+          "nota_num": 7,
           "rol": "ANCLA"
         }
       ],

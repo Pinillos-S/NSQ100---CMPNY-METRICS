@@ -37,7 +37,7 @@ if __package__:
 else:
     from dilucion_sec import informe_dilucion
 
-VERSION = "2.1"
+VERSION = "2.1.1"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -1778,9 +1778,9 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
     d_assets = _val_inst(TAGS_ASSETS)
 
     ref_bal_end = caja["end"] if caja else (d_assets["end"] if d_assets else "")
-    corte, presentado = parsear_fecha_iso(ref_bal_end), parsear_fecha_iso(filing_date_iso)
-    if corte and presentado and (presentado - corte).days > 365:
-        lineas.append(f"**Balance XBRL desactualizado** · Último corte de referencia {corte}. "
+    fecha_balance, presentado = parsear_fecha_iso(ref_bal_end), parsear_fecha_iso(filing_date_iso)
+    if fecha_balance and presentado and (presentado - fecha_balance).days > 365:
+        lineas.append(f"**Balance XBRL desactualizado** · Último corte de referencia {fecha_balance}. "
                       "Verificar el balance del informe antes de usar deuda o caja.\n")
     def_rev_tot, def_rev_c, def_rev_nc, nota_def_rev = _resolver_deferred_revenue(gaap, ref_bal_end)
     acc_xbrl = _val_inst(TAGS_ACCIONES, unidad="shares")
