@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — IREN Ltd (IREN)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v1.7_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001878848
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: C3 · Cierre fiscal: 0630
 - **Último informe periódico incluido:** 10-Q (2026-11-05) — https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm
@@ -15,7 +15,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Rango 52s | $11.07 – $70.707 | Media 50d / 200d | $17.75 / $38.227 |
 | Short % Float | 32.4% | Short Ratio / Beta | 1.58 / 4.426 |
 | Consenso | buy (21 an.) | Target medio (rango) | $48.146 ($20–$80) |
-| EV/Ventas · EV/EBITDA | 17.592× · -398.872× | P/B · PER fwd | 1.0370606× · 48.296295× |
+| EV/Ventas · EV/EBITDA | 17.592× · -398.872× | P/B · PER fwd | 1.0370606× · 28.97778× |
 | Empleados | 685 | Web / IR | https://iren.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** COHERENTE (APROX.): precio × acciones = $5.53B; capitalización del proveedor = $5.53B; diferencia 0.0% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** COHERENTE (APROX.): MCap + deuda total − caja total = $12.23B; EV del proveedor = $12.23B; diferencia 0.0% (tolerancia orientativa 15%).
@@ -25,18 +25,13 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 
 | Fecha | Acciones | Variación neta | Fuente |
 |---|---:|---:|---|
-| 2026-04-30 | 357,378,674 | — | EntityCommonStockSharesOutstanding |
+| 2026-10-30 | 424,357,381 | — | 10-Q |
 
 Sin actualizaciones verificables en los documentos revisados.
 
 Control orientativo de saldos fechados y emisiones identificadas. Puede haber otros movimientos. Se conservan las métricas del proveedor.
 
-**Revisión manual necesaria.**
-- Acciones XBRL (EntityCommonStockSharesOutstanding al 2026-04-30) con desfase de 189 días respecto al último filing (2026-11-05); no se encontró una cifra inequívoca en portada: revisión manual necesaria.
-- [424B7 del 2026-08-04](https://www.sec.gov/Archives/edgar/data/1878848/000114036126031055/ny20079234x1_424b7.htm) sin movimiento inequívoco, excluido del cálculo
-- [8-K del 2026-05-14](https://www.sec.gov/Archives/edgar/data/1878848/000114036126021285/ef20073507_8k.htm) sin movimiento inequívoco, excluido del cálculo
-
-Diferencia respecto al proveedor (424,357,381 acciones) de -15.784 %.
+Diferencia respecto al proveedor (424,357,381 acciones) de +0.000 %.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
@@ -59,6 +54,7 @@ Diferencia respecto al proveedor (424,357,381 acciones) de -15.784 %.
 | RPO (obligaciones pendientes) | $6.35B | 2026-09-30 | 10-Q | `RevenueRemainingPerformanceObligation` |
 | Activos totales | $20.61B | 2026-09-30 | 10-Q | `Assets` |
 | Patrimonio neto | $5.12B | 2026-09-30 | 10-Q | `StockholdersEquity` |
+| Acciones en portada del filing | 424.36M acc. | 2026-10-30 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 357.38M acc. | 2026-04-30 | 10-Q | `EntityCommonStockSharesOutstanding` |
 
 _Nota rápida XBRL: Deuda bruta (sin leases) = **$9.90B** · Caja libre = **$3.52B** · Deuda neta = **$6.38B** (verificar notas de deuda post-cierre)._
@@ -98,7 +94,8 @@ _Nota rápida XBRL: Deuda bruta (sin leases) = **$9.90B** · Caja libre = **$3.5
 
 **Notas de auditoría XBRL (v1.3):**
 - Deferred revenue total sumado al 2026-09-30: c/p $127.0M + l/p $321.0M = **$448.0M**.
-- Acciones XBRL (EntityCommonStockSharesOutstanding al 2026-04-30) con desfase de 189 días respecto al último filing (2026-11-05); no se encontró una cifra inequívoca en portada: revisión manual necesaria.
+- Portada del último informe: **424.36M acc.** al 2026-10-30.
+- Portada explícita más reciente (424.36M al 2026-10-30) frente a XBRL (357.38M al 2026-04-30); se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada.
 - CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
 - Ingresos 2026-09-30 (3m): `Revenues`=$228.0M vs. `RevenueFromContractWithCustomerExcludingAssessedTax`=$200.0M; usar el total consolidado del P&G.
 
@@ -1208,5 +1205,5 @@ This Proxy Statement contains forward-looking statements within the meaning of S
 
 ## Avisos técnicos
 
-- Acciones XBRL (EntityCommonStockSharesOutstanding al 2026-04-30) con desfase de 189 días respecto al último filing (2026-11-05); no se encontró una cifra inequívoca en portada: revisión manual necesaria.
+- Portada explícita más reciente (424.36M al 2026-10-30) frente a XBRL (357.38M al 2026-04-30); se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada.
 - CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
