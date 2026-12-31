@@ -37,7 +37,7 @@ if __package__:
 else:
     from dilucion_sec import informe_dilucion
 
-VERSION = "2.2"
+VERSION = "2.3"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -3130,50 +3130,68 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
 
 
 # ─── CARRIL C (ON-CHAIN: DEFILLAMA + COINGECKO + GITHUB + SNAPSHOT) ──────────
-def _agregar_serie_diaria(total_data_chart_lista):
-    """Recibe una o varias listas `[[ts, val], ...]` ya filtradas por parentProtocol distinto
-    y suma por día UTC. Devuelve dict de ventanas y tabla mensual."""
-    por_dia = defaultdict(float)
+def _agregar_serie_diaria(total_data_chart_lista, corte=None):
+    """Ventanas de días UTC cerrados. Un hueco no equivale a cero."""
+    corte = corte or (datetime.now(timezone.utc).date() - timedelta(days=1))
+    series = []
+    conflictos = 0
     for serie in total_data_chart_lista:
-        if not serie:
-            continue
-        for par in serie:
+        datos = {}
+        for par in serie or []:
             if not isinstance(par, (list, tuple)) or len(par) < 2:
                 continue
             dt = dt_utc_desde_ts(par[0])
             val = _a_float(par[1])
-            if dt and val is not None:
-                por_dia[dt.date().isoformat()] += val
-    if not por_dia:
+            if not dt or dt.date() > corte or val is None:
+                continue
+            dia = dt.date()
+            if dia in datos and datos[dia] != val:
+                datos[dia] = None
+                conflictos += 1
+            else:
+                datos[dia] = val
+        if not datos:
+            return None
+        series.append(datos)
+    if not series:
         return None
-    dias_ord = sorted(por_dia.keys())
-    hoy_d = date.fromisoformat(dias_ord[-1])
+    comunes = set.intersection(*(set(s) for s in series))
+    valores = {d: sum(s[d] for s in series) for d in comunes if all(s[d] is not None for s in series)}
+    if not valores:
+        return None
 
-    def _suma_rango(desde_dias, hasta_dias=0):
-        ini = (hoy_d - timedelta(days=desde_dias - 1)).isoformat()
-        fin = (hoy_d - timedelta(days=hasta_dias)).isoformat()
-        return sum(v for k, v in por_dia.items() if ini <= k <= fin)
+    def suma(n, inicio=0):
+        tramo = [valores.get(corte - timedelta(days=i)) for i in range(inicio, inicio+n)]
+        return sum(tramo) if None not in tramo else None
 
-    d30 = _suma_rango(30, 0)
-    d30_prev = _suma_rango(60, 30)
-    d90 = _suma_rango(90, 0)
-    d365 = _suma_rango(365, 0)
-    mom = ((d30 / d30_prev) - 1) * 100 if d30_prev > 0 else None
+    d30, prev = suma(30), suma(30, 30)
+    mensual = []
+    fin = corte
+    for _ in range(12):
+        ini = fin.replace(day=1)
+        mensual.append((ini.isoformat()[:7], suma(fin.day, (corte-fin).days)))
+        fin = ini - timedelta(days=1)
+    return dict(ultimo_dia=max(valores).isoformat(), corte=corte.isoformat(),
+                dias30=sum(corte-timedelta(days=i) in valores for i in range(30)),
+                conflictos=conflictos, d30=d30, d30_prev=prev, d90=suma(90), d365=suma(365),
+                mom_pct=(d30/prev-1)*100 if d30 is not None and prev and prev > 0 else None,
+                anual_30d=d30*12 if d30 is not None else None, mensual=mensual)
 
-    mensual = defaultdict(float)
-    for k, v in por_dia.items():
-        mensual[k[:7]] += v
-    meses_ord = sorted(mensual.items(), reverse=True)[:12]
-    return {
-        "ultimo_dia": dias_ord[-1],
-        "d30": d30,
-        "d30_prev": d30_prev,
-        "mom_pct": mom,
-        "d90": d90,
-        "d365": d365,
-        "anual_30d": d30 * 12,
-        "mensual": meses_ord,
-    }
+
+def _ratio_series(numerador, denominador):
+    if not numerador or not denominador or numerador["corte"] != denominador["corte"]:
+        return None
+    if set(numerador["slugs"]) != set(denominador["slugs"]):
+        return None
+    n, d = numerador["d30"], denominador["d30"]
+    return n / d * 100 if n is not None and d and d > 0 else None
+
+
+def _historico_tvl(valores, corte, dias):
+    objetivo = corte - timedelta(days=dias)
+    puntos = {v for v, ts in valores if v is not None and (dt := dt_utc_desde_ts(ts))
+              and dt.date() == objetivo}
+    return puntos.pop() if len(puntos) == 1 else None
 
 
 def _resolver_slugs_llama(objetivo, protocolos, alias_cfg):
@@ -3260,6 +3278,8 @@ def _cargar_exchanges_tier1(errores):
 def _grupos_fees(alias_cfg, modulos, modulos_rep, obj_low):
     """[(slug de la familia, [submódulos])]. El TVL puede vivir en un slug sin comisiones (p. ej. un puente)."""
     claves = [k.lower() for k in (alias_cfg.get("llama_keys") or [])]
+    if alias_cfg.get("gecko_id") == "sky":
+        return [("sky", ["sky-lending", "sky-money", "makerdao"])]
     grupos = []
     for m in (modulos_rep or [{}]):
         padre_id = m.get("parentProtocol") or ""
@@ -3275,7 +3295,7 @@ def _grupos_fees(alias_cfg, modulos, modulos_rep, obj_low):
 
 
 def _consultar_fees(grupos, dtype, pedir):
-    """Primero la familia completa; si no existe, suma de submódulos. Sin doble conteo."""
+    """Una serie por familia. Los alias alternativos pueden representar la misma actividad."""
     series, usados, fallos = [], [], []
 
     def intenta(sl):
@@ -3288,15 +3308,22 @@ def _consultar_fees(grupos, dtype, pedir):
         except Exception as e:
             fallos.append(f"Fees {sl} ({dtype}): {e}")
             return False
-        if chart:
+        if chart and isinstance(chart, list):
             series.append(chart)
             usados.append(sl)
-        return bool(chart)
+        return isinstance(chart, list) and bool(chart)
 
     for padre, hijos in grupos:
-        if not intenta(padre):
-            for h in hijos:
-                intenta(h)
+        for slug in dict.fromkeys([padre] + hijos):
+            if slug in usados:
+                break
+            if intenta(slug):
+                if slug != padre:
+                    fallos.append(f"{dtype} · Cobertura parcial de {padre} con {slug}. Sin sumar alias.")
+                break
+        else:
+            if len(grupos) > 1:
+                return [], [], fallos + [f"{dtype} · Familia sin datos ({padre}). Total suspendido."]
     return series, usados, fallos
 
 
@@ -3522,7 +3549,7 @@ def _cargar_noticias_gnews(consulta, dias=45, limite=10):
 
 
 def _evaluar_overhang(mcap, fdv):
-    if not mcap or not fdv or fdv <= 0:
+    if not mcap or not fdv or mcap <= 0 or fdv <= 0 or mcap > fdv:
         return None, "s/d"
     ratio = (mcap / fdv) * 100
     if ratio < 15:
@@ -3531,7 +3558,7 @@ def _evaluar_overhang(mcap, fdv):
         return ratio, "🔴 Dilución elevada (<50%)"
     if ratio < 75:
         return ratio, "🟡 Circulante moderado (50–74%)"
-    return ratio, "🟢 Limpio (≥75%)"
+    return ratio, "🟢 MCap/FDV ≥75%"
 
 
 def generar_dossier_onchain(objetivo, dias=90):
@@ -3569,12 +3596,12 @@ def generar_dossier_onchain(objetivo, dias=90):
             pdet = get_json(f"https://api.llama.fi/protocol/{mod_dom['slug']}", pausa=0.25, max_bytes=12_000_000)
             serie_tvl = pdet.get("tvl") or []
             if serie_tvl:
-                tvl_vals = [(_a_float(x.get("totalLiquidityUSD")) or 0, x.get("date")) for x in serie_tvl if isinstance(x, dict)]
-                peak_val, peak_ts = max(tvl_vals, key=lambda x: x[0]) if tvl_vals else (0, None)
+                tvl_vals = [(_a_float(x.get("totalLiquidityUSD")), x.get("date")) for x in serie_tvl if isinstance(x, dict) and _a_float(x.get("totalLiquidityUSD")) is not None and dt_utc_desde_ts(x.get("date"))]
+                peak_val, peak_ts = max(tvl_vals, key=lambda x: x[0]) if tvl_vals else (None, None)
                 def _tvl_hace(d_atras):
-                    target_ts = time.time() - d_atras * 86400
-                    cand = min(tvl_vals, key=lambda x: abs((x[1] or 0) - target_ts))
-                    return cand[0]
+                    if len(modulos_rep) > 1:
+                        return None
+                    return _historico_tvl(tvl_vals, datetime.now(timezone.utc).date(), d_atras)
                 tvl_det = {
                     "peak": peak_val,
                     "peak_date": dt_utc_desde_ts(peak_ts).strftime("%Y-%m-%d") if peak_ts else "s/d",
@@ -3592,14 +3619,19 @@ def generar_dossier_onchain(objetivo, dias=90):
             errores.append(f"DeFiLlama /protocol/{mod_dom['slug']}: {e}")
 
     # 3. Fees / Revenue / HoldersRevenue / SupplySideRevenue / Bribes
+    corte_utc = datetime.now(timezone.utc).date() - timedelta(days=1)
     metricas_llama = {}
     grupos_fees = _grupos_fees(alias_cfg, modulos, modulos_rep, obj_low)
     for dtype in ("dailyFees", "dailyRevenue", "dailyHoldersRevenue", "dailySupplySideRevenue", "dailyBribesRevenue"):
         series_ok, usados, fallos = _consultar_fees(grupos_fees, dtype, lambda u: get_json(u, pausa=0.25, timeout=30))
         if dtype != "dailyBribesRevenue":
             errores.extend(fallos)
-        agg = _agregar_serie_diaria(series_ok)
+        agg = _agregar_serie_diaria(series_ok, corte_utc)
         if agg:
+            if agg["conflictos"]:
+                errores.append(f"{dtype} · Hay valores diarios contradictorios. Se excluyen esos días.")
+            if agg["dias30"] < 30:
+                errores.append(f"{dtype} · {agg['dias30']}/30 días. Último dato común {agg['ultimo_dia']}.")
             agg["slugs"] = usados
             metricas_llama[dtype] = agg
     slugs_usados_fees = metricas_llama.get("dailyFees", {}).get("slugs") or []
@@ -3645,15 +3677,16 @@ def generar_dossier_onchain(objetivo, dias=90):
     try:
         sj = get_json("https://stablecoins.llama.fi/stablecoins?includePrices=true", pausa=0.25, max_bytes=12_000_000)
         pegs = sj.get("peggedAssets") or []
-        tot_s = sum(_a_float((p.get("circulating") or {}).get("peggedUSD")) or 0 for p in pegs)
-        macro_stables_txt = fmt_usd(tot_s)
+        importes = [_a_float((p.get("circulating") or {}).get("peggedUSD")) for p in pegs]
+        validos = [valor for valor in importes if valor is not None]
+        macro_stables_txt = fmt_usd(sum(validos) if validos else None)
         ssyms = {x.upper() for x in (alias_cfg.get("stable_syms") or [])}
         if ssyms:
             for p in pegs:
                 if (p.get("symbol") or "").upper() in ssyms:
-                    circ = _a_float((p.get("circulating") or {}).get("peggedUSD")) or 0
+                    circ = _a_float((p.get("circulating") or {}).get("peggedUSD"))
                     c_m = _a_float((p.get("circulatingPrevMonth") or {}).get("peggedUSD")) or 0
-                    chg_m = ((circ / c_m) - 1) * 100 if c_m > 0 else None
+                    chg_m = ((circ / c_m) - 1) * 100 if circ is not None and c_m > 0 else None
                     stable_propias.append(f"{p.get('symbol')}: {fmt_usd(circ)} ({fmt_pct(chg_m)} 30d)")
     except Exception as e:
         errores.append(f"DeFiLlama stablecoins: {e}")
@@ -3680,8 +3713,12 @@ def generar_dossier_onchain(objetivo, dias=90):
             coins = sr.get("coins") or []
             if coins:
                 # Preferir coincidencia exacta en símbolo o id
-                exact = next((c for c in coins if (c.get("symbol") or "").lower() == obj_low or (c.get("id") or "").lower() == obj_low), coins[0])
-                gecko_id = exact.get("id")
+                matches = [c for c in coins if (c.get("id") or "").lower() == obj_low]
+                matches = matches or [c for c in coins if (c.get("symbol") or "").lower() == obj_low]
+                if len(matches) == 1:
+                    gecko_id = matches[0].get("id")
+                else:
+                    errores.append("CoinGecko sin identidad inequívoca. Cotización omitida.")
         except Exception as e:
             errores.append(f"CoinGecko search: {e}")
 
@@ -3734,9 +3771,12 @@ def generar_dossier_onchain(objetivo, dias=90):
     nom_news = cg.get("name") or mod_dom.get("name") or objetivo
     noticias = _cargar_noticias_gnews(
         f'"{nom_news}" (crypto OR DeFi OR protocol OR token OR governance OR hack OR unlock OR Binance OR Coinbase OR listing)',
-        dias=45,
+        dias=dias,
         limite=8,
     )
+
+    noticias = [n for n in noticias if parsear_fecha_iso(n["fecha"])
+                and hoy - timedelta(days=dias) <= parsear_fecha_iso(n["fecha"]) <= hoy]
 
     # ─── ENSAMBLAJE MARKDOWN ON-CHAIN ─────────────────────────────────────────
     nombre_final = alias_cfg.get("nombre") or cg.get("name") or mod_dom.get("name") or obj_up
@@ -3763,7 +3803,7 @@ def generar_dossier_onchain(objetivo, dias=90):
     hrev_an = metricas_llama.get("dailyHoldersRevenue", {}).get("anual_30d")
 
     def _mult(num, den):
-        if num and den and den > 0:
+        if num and num > 0 and den and den > 0:
             return f"{num / den:.1f}×"
         return "s/d"
 
@@ -3780,17 +3820,19 @@ def generar_dossier_onchain(objetivo, dias=90):
         if plats:
             out.append(f"\n- **Contratos principales:** {', '.join(plats)}")
     if top_ex:
-        out.append("\n**Profundidad de mercado (top venues por volumen reportado CoinGecko):**")
+        out.append("\n**Volumen por mercado según CoinGecko (sin medir profundidad del libro)**")
         out.append(" · ".join(f"{ex} ({fmt_usd(v)})" for ex, v in top_ex))
+        if vol24 is not None and any(v > vol24 for _, v in top_ex):
+            out.append("**Volumen sin conciliar.** Un mercado supera el volumen global de 24 h. Verificar cobertura y filtros.")
     out.append("")
 
     # Sección 2: Tracción On-Chain (TVL, Fees, Revenue, Yields)
-    out.append("## 2. Tracción orgánica e ingresos reales on-chain (DeFiLlama)\n")
-    if tvl_total_actual > 0 or tvl_det:
+    out.append("## 2. TVL e ingresos reportados (DeFiLlama)\n")
+    if tvl_total_actual > 0:
         def _chg_tvl(base):
             return fmt_pct(((tvl_total_actual / base) - 1) * 100) if (base and base > 0 and tvl_total_actual > 0) else "s/d"
         out.append(
-            f"- **TVL actual:** **{fmt_usd(tvl_total_actual)}** · Pico histórico: {fmt_usd(tvl_det.get('peak'))} ({tvl_det.get('peak_date', 's/d')}) · "
+            f"- **TVL del módulo seleccionado:** **{fmt_usd(tvl_total_actual)}** · Pico histórico: {fmt_usd(tvl_det.get('peak'))} ({tvl_det.get('peak_date', 's/d')}) · "
             f"Var.: 7d {_chg_tvl(tvl_det.get('t7'))} · 30d {_chg_tvl(tvl_det.get('t30'))} · 90d {_chg_tvl(tvl_det.get('t90'))} · 1a {_chg_tvl(tvl_det.get('t365'))}"
         )
         chains = [(k, _a_float(v) or 0) for k, v in (tvl_det.get("chains") or {}).items() if (_a_float(v) or 0) > 10_000 and "-" not in k and k.lower() not in ("staking", "borrowed", "pool2", "vesting")]
@@ -3798,9 +3840,13 @@ def generar_dossier_onchain(objetivo, dias=90):
             chains.sort(key=lambda x: -x[1])
             out.append("- **Cadenas principales:** " + " · ".join(f"{k}: {fmt_usd(v)}" for k, v in chains[:8]))
     else:
-        out.append("- **TVL:** $0 o no aplicable / no indexado en DeFiLlama.")
+        out.append("- **TVL:** s/d o no aplicable.")
 
+    if mod_dom.get("slug") == "hyperliquid-bridge":
+        out.append("El TVL corresponde al puente. Las comisiones pueden cubrir todo el protocolo.")
     if metricas_llama:
+        out.append(f"\nCorte UTC del {corte_utc}. Ventanas completas hasta ese día. Un hueco se muestra como s/d. "
+                   "Los múltiplos usan 30 días × 12, una estimación distinta del acumulado de 365 días.")
         out.append("\n| Métrica | 30d | 30d prev. (MoM) | 90d | 365d | Run-rate (30d×12) | Slugs |")
         out.append("|---|---:|---:|---:|---:|---:|---|")
         for dtype, eti in [
@@ -3817,8 +3863,13 @@ def generar_dossier_onchain(objetivo, dias=90):
                 f"| {eti} | {fmt_usd(m['d30'])} | {fmt_usd(m['d30_prev'])} ({fmt_pct(m['mom_pct'])}) | "
                 f"{fmt_usd(m['d90'])} | {fmt_usd(m['d365'])} | {fmt_usd(m['anual_30d'])} | `{','.join(m['slugs'])}` |"
             )
-        if fees_an and rev_an:
-            out.append(f"\n- **Take Rate (Rev/Fees 30d):** {fmt_pct((rev_an / fees_an) * 100, signo=False)} · **Captura token (HoldersRev/Rev 30d):** {fmt_pct((hrev_an / rev_an) * 100, signo=False) if hrev_an is not None else '0.0% / no indexada'}")
+        rev = metricas_llama.get("dailyRevenue")
+        tasa = _ratio_series(rev, metricas_llama.get("dailyFees"))
+        captura = _ratio_series(metricas_llama.get("dailyHoldersRevenue"), rev)
+        out.append(f"\n- **Rev/Fees 30d** {fmt_pct(tasa, signo=False)} · "
+                   f"**HoldersRev/Rev 30d** {fmt_pct(captura, signo=False)}")
+        out.append("Solo se comparan las mismas fuentes con denominador positivo. "
+                   "Holders Revenue puede incluir recompras. No implica distribución directa.")
 
         # Histórico mensual últimos 12 meses (Fees vs Revenue vs HoldersRev)
         meses_set = set()
@@ -3826,7 +3877,7 @@ def generar_dossier_onchain(objetivo, dias=90):
             if dt in metricas_llama:
                 meses_set.update(k for k, _ in metricas_llama[dt]["mensual"])
         if meses_set:
-            out.append("\n**Serie mensual (últimos 12 meses):**\n")
+            out.append("\n**Serie mensual (el último mes llega hasta el corte UTC)**\n")
             out.append("| Mes | Fees | Revenue | Holders Rev. |")
             out.append("|---|---:|---:|---:|")
             map_f = dict(metricas_llama.get("dailyFees", {}).get("mensual", []))
@@ -3915,7 +3966,7 @@ def generar_dossier_onchain(objetivo, dias=90):
     out.append("")
 
     # Sección 6: Noticias filtradas
-    out.append("## 6. Titulares recientes filtrados (45 días)\n")
+    out.append(f"## 6. Titulares recientes filtrados ({dias} días)\n")
     if noticias:
         for n in noticias:
             out.append(f"- {n['fecha']} · [{n['titulo']}]({n['link']}) *({n['source']})*")
@@ -3925,7 +3976,7 @@ def generar_dossier_onchain(objetivo, dias=90):
 
     # Sección 7: Qué queda fuera
     out.append("## 7. Nota de cobertura manual\n")
-    out.append("- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; revisar solo si MCap/FDV < 75% o si hubo rondas VC recientes.")
+    out.append("- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; verificar el calendario por separado. MCap/FDV no mide el calendario de emisiones.")
 
     if errores:
         out.append("\n## Avisos técnicos\n")
@@ -3938,7 +3989,7 @@ def generar_dossier_onchain(objetivo, dias=90):
         "mcap": fmt_usd(mcap),
         "fdv_ratio": fmt_pct(ratio_ov, signo=False),
         "fees_an": fmt_usd(fees_an),
-        "tier1": f"BN:{'Sí' if en_bn else 'No'} / CB:{'Sí' if en_cb else 'No'}",
+        "tier1": f"BN:{'Sí' if en_bn else ('No' if en_bn is False else 's/d')} / CB:{'Sí' if en_cb else ('No' if en_cb is False else 's/d')}",
         "clasif": clasif_resumen,
         "errores": len(errores),
     }
@@ -3984,7 +4035,7 @@ def _anuales_intl(emisor):
     """No combinar ejercicios distintos ni inferir la moneda contable de la cotización."""
     series = {}
     for tabla, campos in (
-        ("income_stmt", ("Total Revenue", "Operating Income", "Net Income")),
+        ("income_stmt", ("Total Revenue", "Operating Revenue", "Operating Income", "Net Income")),
         ("balance_sheet", ("Cash And Cash Equivalents", "Total Debt")),
         ("cashflow", ("Operating Cash Flow", "Capital Expenditure")),
     ):
@@ -4015,6 +4066,9 @@ def _resumen_intl(series, divisa):
                           ("Deuda total", "Total Debt"), ("Flujo operativo", "Operating Cash Flow"),
                           ("CapEx con signo del proveedor", "Capital Expenditure")):
         v = datos.get(campo)
+        if campo == "Total Revenue" and v is None and datos.get("Operating Revenue") is not None:
+            lineas.append("| Ingresos totales | s/d |")
+            nombre, v = "Ingresos de explotación (Operating Revenue)", datos["Operating Revenue"]
         valor = "s/d" if v is None else f"{v/1e6:,.3f}"
         lineas.append(f"| {nombre} | {valor} |")
     return lineas
