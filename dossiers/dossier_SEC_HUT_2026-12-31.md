@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Hut 8 Corp. (HUT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v2.1_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v2.1.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001964789
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm
