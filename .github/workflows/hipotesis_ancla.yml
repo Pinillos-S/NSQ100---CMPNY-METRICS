@@ -1,0 +1,62 @@
+name: Registrar hipótesis de ancla
+on:
+  workflow_dispatch:
+    inputs:
+      proyecto:
+        description: Identificador de proyecto en relaciones_ancla.json
+        required: true
+        type: string
+      ancla:
+        description: Nombre de la contraparte documentada
+        required: true
+        type: string
+      fuente:
+        description: URL HTTPS directa del nuevo documento primario revisado
+        required: true
+        type: string
+      publicado:
+        description: Hora de publicación ISO 8601 con zona horaria
+        required: true
+        type: string
+      hecho:
+        description: Qué anunció la fuente
+        required: true
+        type: string
+      hipotesis:
+        description: Efecto económico esperado y mecanismo de transmisión
+        required: true
+        type: string
+      confirmacion:
+        description: Métrica, umbral, periodo y fuente para confirmar
+        required: true
+        type: string
+      refutacion:
+        description: Evidencia medible que invalidaría la hipótesis
+        required: true
+        type: string
+      vence:
+        description: Fecha y hora límite ISO 8601 con zona horaria
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  registrar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar y registrar con hora UTC de ejecución
+        env:
+          FICHA: ${{ toJSON(inputs) }}
+        run: python -m herramientas.hipotesis_ancla
+      - name: Guardar solo la ficha de esta ejecución
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "datos/hipotesis_ancla/${GITHUB_RUN_ID}.json"
+          git commit -m "Registro prospectivo ${GITHUB_RUN_ID}"
+          git push origin HEAD:main
