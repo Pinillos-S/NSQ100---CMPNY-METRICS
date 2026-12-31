@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Riot Platforms, Inc. (RIOT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v1.8_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001167419
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm
@@ -15,7 +15,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Rango 52s | $11.5 – $30.32 | Media 50d / 200d | $16.562 / $19.726 |
 | Short % Float | 15.1% | Short Ratio / Beta | 2.62 / 3.775 |
 | Consenso | strong_buy (23 an.) | Target medio (rango) | $32.334 ($18.19–$50) |
-| EV/Ventas · EV/EBITDA | 9.47× · -7.208× | P/B · PER fwd | 2.9876976× · -19.821142× |
+| EV/Ventas · EV/EBITDA | 9.47× · NO USAR | P/B · PER fwd | 2.9876976× · -19.821142× |
 | Empleados | 816 | Web / IR | https://www.riotplatforms.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** COHERENTE (APROX.): precio × acciones = $6.38B; capitalización del proveedor = $6.38B; diferencia 0.0% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** COHERENTE (APROX.): MCap + deuda total − caja total = $6.40B; EV del proveedor = $6.40B; diferencia 0.0% (tolerancia orientativa 15%).
@@ -33,6 +33,30 @@ Control orientativo de saldos fechados y emisiones identificadas. Puede haber ot
 
 Diferencia respecto al proveedor (375,183,965 acciones) de +0.000 %.
 
+### Contraste del EV con la SEC
+
+[Balance del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm) · USD · Acciones al 2026-11-02
+
+| Partida | Valor |
+|---|---:|
+| Activos | $3.0440B |
+| Patrimonio | $2.1344B |
+| Caja disponible | $669.052M |
+| Caja restringida excluida | $79.170M |
+| Deuda financiera | $656.645M |
+| Convertibles dentro de la deuda | s/d |
+| Arrendamientos financieros incluidos | $0.000 |
+| Arrendamientos separados del EV | $33.000M |
+| Minoritarios | s/d |
+| Preferentes | s/d |
+
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebtCurrent, LongTermDebtNoncurrent, LongTermDebt, FinanceLeaseLiability, OperatingLeaseLiability, StockholdersEquity, StockholdersEquity, RestrictedCashAndCashEquivalents
+
+EV indicativo de **$6.366B** con capitalización de $6.378B más deuda, minoritarios y preferentes menos caja disponible. Las partidas opcionales sin dato no se suman.
+ Diferencia frente al EV del proveedor de -0.52 %.
+
+EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
+
 ## 2. Resumen oficial XBRL (verificación rápida)
 
 #### Balance e hitos de instante (XBRL oficial)
@@ -41,9 +65,10 @@ Diferencia respecto al proveedor (375,183,965 acciones) de +0.000 %.
 |---|---:|---|---|---|
 | Caja e inv. c/p | $669.1M | 2026-09-30 | 10-Q | `CashAndCashEquivalentsAtCarryingValue` |
 | Caja restringida | $79.2M | 2026-09-30 | 10-Q | `RestrictedCashAndCashEquivalents` |
-| Deuda l/p (elegida) | $589.2M | 2026-09-30 | 10-Q | `LongTermDebtNoncurrent` |
+| Deuda l/p según etiqueta | $589.2M | 2026-09-30 | 10-Q | `LongTermDebtNoncurrent` |
 |   ↳ Deuda l/p Senior/Secured | $2.0M | 2015-12-31 | 10-K | `SecuredDebt` |
-| Deuda c/p (elegida) | $67.5M | 2026-09-30 | 10-Q | `LongTermDebtCurrent` |
+| Deuda c/p según etiqueta | $67.5M | 2026-09-30 | 10-Q | `LongTermDebtCurrent` |
+|   ↳ Convertible c/p | $8.0M | 2019-03-31 | 10-Q | `ConvertibleNotesPayableCurrent` |
 | Pasivo por leases operativos | $33.0M | 2026-09-30 | 10-Q | `OperatingLeaseLiability` |
 | Pasivo por warrants / derivados | $977.0k | 2026-09-30 | 10-Q | `DerivativeLiabilities` |
 | Fondo de comercio (Goodwill) | $122.5M | 2026-09-30 | 10-Q | `Goodwill` |
@@ -56,8 +81,6 @@ Diferencia respecto al proveedor (375,183,965 acciones) de +0.000 %.
 | Patrimonio neto | $2.13B | 2026-09-30 | 10-Q | `StockholdersEquity` |
 | Acciones en portada del filing | 375.18M acc. | 2026-11-02 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 375.18M acc. | 2026-11-02 | 10-Q | `EntityCommonStockSharesOutstanding` |
-
-_Nota rápida XBRL: Deuda bruta (sin leases) = **$656.6M** · Caja libre = **$669.1M** · Deuda neta = **-$12.4M** (verificar notas de deuda post-cierre)._
 
 #### Cuenta de resultados y flujos (últimos cortes XBRL)
 
