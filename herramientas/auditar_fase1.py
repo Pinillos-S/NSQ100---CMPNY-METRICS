@@ -74,6 +74,24 @@ def revisar_rune(doc, dossier):
                 return "RUNE · revisar los módulos de las series de ingresos del dossier."
 
 
+def incidencias_rss(doc):
+    """Agrupa fallos por proveedor y código sin contar reintentos como noticias."""
+    ticker = "sin identificar"
+    grupos = {}
+    for linea in doc.splitlines():
+        if linea.startswith("#"):
+            cab = re.search(r"\(([^() ]+) — ", linea)
+            ticker = cab[1] if cab else "sin identificar"
+        fallo = re.match(r"- ERROR en (Google News RSS|RSS directo): (.*)", linea)
+        if fallo:
+            codigo = re.search(r"HTTP (?:Error )?([45]\d{2})\b", fallo[2])
+            motivo = "HTTP " + codigo[1] if codigo else "consulta fallida"
+            grupos.setdefault((fallo[1], motivo), []).append(ticker)
+    return [f"{fuente} ({motivo}) · {len(tickers)} consultas sin cobertura "
+            f"({', '.join(dict.fromkeys(tickers))}). No inferir ausencia de noticias."
+            for (fuente, motivo), tickers in grupos.items()]
+
+
 def auditar(raiz):
     def leer(nombre):
         return (raiz / nombre).read_text(encoding="utf-8-sig")
@@ -119,6 +137,7 @@ def auditar(raiz):
     for v, nombre in MONITORES.items():
         doc = leer(f"informes/{nombre}.md")
         datos = foto(doc)
+        avisos.extend(f"{v} · {mensaje}" for mensaje in incidencias_rss(doc))
         esperados = Counter(a["ticker"] for a in activos if a["vertical"] == v
                             and a["nivel"] != "DESCARTADA" and a["rol"] != "COLA")
         if v == "CRYPTO_SEC" and "IREN" in esperados:
