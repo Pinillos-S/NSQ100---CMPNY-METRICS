@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.8"
+VERSION = "1.9"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -1351,6 +1351,8 @@ def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, merca
             texto = cache.get(url)
             if texto is None:
                 texto = html_a_texto_limpio(sec_bytes(url, pausa=0.2, max_bytes=MAX_BYTES_FILING))
+            if r["form"] != "424B7":
+                cache[url] = texto
             if not texto.strip():
                 raise ValueError("documento vacío")
         except Exception as exc:
@@ -1911,7 +1913,182 @@ def _buscar_balance_40f(informe, url, corte, avisos):
     avisos.append("No se pudo verificar un balance en USD en los anexos del 40-F.")
 
 
-def _balance_ev(facts, informe, url, avisos):
+def _importe_tabla(celda, factor):
+    valor = celda.replace("$", "").replace(",", "").strip()
+    if valor in ("-", "—", "–"):
+        return 0
+    return round(float(valor) * factor, 2) if re.fullmatch(r"\d+(?:\.\d+)?", valor) else None
+
+
+def _filas_sec(texto):
+    for linea in texto.replace("\u200b", "").splitlines():
+        if linea.strip().startswith("|"):
+            celdas = [" ".join(c.split()).lower() for c in linea.split("|") if c.strip()]
+            if celdas:
+                yield celdas
+
+
+def _balance_periodico(texto, corte, activos):
+    """Solo acepta la primera columna si concuerda con la fecha y los activos XBRL."""
+    if not texto or not activos:
+        return {}, None
+    for m in re.finditer(r"consolidated balance sheets?\b", texto, re.I):
+        bloque = texto[m.end():m.end() + 12000]
+        cab = re.split("current assets", bloque[:600], flags=re.I)[0]
+        escala = re.search(r"in (?:USD )?(thousands|millions)\b", cab, re.I)
+        if not escala:
+            continue
+        factor = 1000 if escala[1].lower() == "thousands" else 1000000
+        filas = list(_filas_sec(cab))
+        if not filas:
+            continue
+        fecha = next((f for f in filas[0] if re.match(_PAT_MESES_EN, f, re.I)), "")
+        if fecha.endswith(",") and len(filas) > 1:
+            fecha += " " + filas[1][0]
+        if _parsear_fecha_en(fecha) != corte:
+            continue
+        valores = {}
+        for fila in _filas_sec(bloque):
+            if len(fila) not in (3, 4) or (len(fila) == 4 and not re.fullmatch(r"[\d, ]+", fila[1])):
+                continue
+            clave = fila[0]
+            if clave in valores:
+                if re.search(r"debt|notes payable|loans|short-term investments|total assets", clave):
+                    break
+                continue
+            valor = _importe_tabla(fila[-2], factor)
+            if valor is None:
+                if re.search(r"debt|notes payable|loans|short-term investments|total assets", clave):
+                    break
+                continue
+            valores[clave] = valor
+            if clave.startswith("total liabilities") and "equity" in clave:
+                if valor == valores.get("total assets") == activos:
+                    return valores, factor
+                break
+    return {}, None
+
+
+def _tramos_tabla(filas, texto, corte, factor):
+    if not filas:
+        return None
+    grupo = "loans, notes payable, and other financial liabilities, "
+    if grupo + "current portion" in filas and grupo + "less current portion" in filas:
+        cp, lp = filas[grupo + "current portion"], filas[grupo + "less current portion"]
+        if any(f[0] == "total carrying amount" and len(f) == 3 and
+               _importe_tabla(f[1], factor) == cp + lp for f in _filas_sec(texto)):
+            return cp, lp, "Préstamos y otros pasivos financieros contrastados con la nota de deuda"
+    notas = ("notes payable", "convertible notes payable")
+    sufijo = ", net of current portion"
+    claves = {k + s for k in notas for s in ("", sufijo, ", related party")}
+    if all(k in filas and k + sufijo in filas for k in notas):
+        if any(re.search(r"\b(debt|loans?|borrowings|notes payable|credit facility)\b", k)
+               and k not in claves for k in filas):
+            return None
+        cp = sum(filas[k] + filas.get(k + ", related party", 0) for k in notas)
+        return cp, sum(filas[k + sufijo] for k in notas), "Pagarés ordinarios y convertibles del balance"
+    if all(filas.get(k) is not None for k in ("current portion of debt", "debt, less current portion")):
+        return filas["current portion of debt"], filas["debt, less current portion"], "Deuda del balance"
+    for fecha in re.findall(rf"\b(?:the company|we) (?:has|had|have) no debt outstanding as of ({_FECHA_EVENTO})", texto, re.I):
+        if _parsear_fecha_en(fecha) == corte and not any(
+                v and re.search(r"\b(debt|loans?|borrowings|notes payable)\b", k) for k, v in filas.items()):
+            return 0, 0, "Ausencia de deuda declarada expresamente al cierre"
+    return None
+
+
+def _cartera_cp(texto, corte, factor, total):
+    """Acepta solo un desglose fechado que cuadre con las inversiones del balance."""
+    if not total:
+        return {}
+    clases = {"u.s. treasury securities": "Tesoro de EE. UU.",
+              "certificates of deposit": "Depósitos a plazo",
+              "fixed income (corporate fixed income and bonds, agency securities)": "Otra renta fija",
+              "publicly traded stock": "Acciones cotizadas",
+              "warrants in publicly traded companies": "Warrants"}
+    cartera = {}
+    vigente = False
+    for fila in _filas_sec(texto):
+        fecha = next((_parsear_fecha_en(c) for c in fila if re.fullmatch(_FECHA_EVENTO, c, re.I)), "")
+        if fecha:
+            vigente = fecha == corte
+            cartera = {}
+        if not vigente or len(fila) < 3:
+            continue
+        valor = _importe_tabla(fila[-1], factor)
+        if fila[0] in clases and valor is not None:
+            if clases[fila[0]] in cartera:
+                return {}
+            cartera[clases[fila[0]]] = valor
+        if fila[0] == "total short-term investments" and valor == total == sum(cartera.values()):
+            return cartera
+    return {}
+
+
+def _principal_convertible(texto, corte, factor):
+    """Nominal informativo de las notas, sin sumarlo al valor contable de la deuda."""
+    if not factor:
+        return None
+    alias = set(re.findall(r"convertible senior notes due \d{4} \(the [“\"](\d{4} notes)[”\"]\)", texto.lower()))
+    valores = {}
+    vigente = False
+    anterior = []
+    for f in _filas_sec(texto):
+        if len(f) >= 2 and re.fullmatch(_FECHA_EVENTO, f[-2], re.I):
+            vigente = _parsear_fecha_en(f[-2]) == corte
+            valores = {}
+        elif len(f) == 2 and re.fullmatch(r"20\d\d", f[0]) and len(anterior) >= 2:
+            vigente = _parsear_fecha_en(anterior[-2] + " " + f[0]) == corte
+            valores = {}
+        anterior = f
+        if not vigente:
+            continue
+        if f[0] in ("total outstanding principal", "total debt, net of unamortized issuance costs"):
+            if valores and len(f) >= 3:
+                return sum(valores.values())
+            vigente = False
+        elif len(f) >= 3 and (f[0] in alias or re.fullmatch(r"20\d\d(?: \(\w+\))? convertible notes", f[0])):
+            importe = _importe_tabla(f[-2], factor)
+            if importe is None or f[0] in valores:
+                return None
+            valores[f[0]] = importe
+    return None
+
+
+def _eventos_financieros(cik, registros, cache, corte, hoy):
+    eventos = []
+    for r in registros:
+        if r["form"] not in ("8-K", "8-K/A", "6-K") or not corte < r["date"] <= hoy.isoformat():
+            continue
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{r['acc_nodash']}/{r['doc']}"
+        texto = " ".join(cache.get(url, "").lower().split())
+        items = r.get("items", "")
+        # La fecha del 8-K puede ser posterior a la transacción (p. ej., resultados).
+        efectiva = r.get("reportDate") or ""
+        if efectiva and efectiva <= corte:
+            continue
+        if "2.02" in items and not any(i in items for i in ("1.01", "2.01", "2.03")):
+            continue
+        if not texto and "1.01" in items and "2.03" not in items:
+            try:
+                texto = " ".join(html_a_texto_limpio(sec_bytes(url, pausa=0.2)).lower().split())
+            except Exception:
+                texto = ""
+            if not texto:
+                eventos.append(("Posible financiación sin verificar", f"[{r['form']} del {r['date']}]({url})"))
+                continue
+        if re.search(r"\b(?:drew|borrowed|repaid|redeemed|issued) (?:an aggregate (?:principal )?amount of )?\$[\d,.]+ (?:million|billion)[^.;]{0,110}(?:notes|loan|facility|debt|credit)", texto):
+            tipo = "Posible disposición, emisión o amortización"
+        elif "2.03" in items or re.search(r"entered into [^.]{0,120}(?:credit agreement|loan agreement)", texto):
+            tipo = "Modificación de financiación" if "amendment" in texto else "Acuerdo de financiación"
+        elif "2.01" in items or re.search(r"completed (?:the previously announced |the )?acquisition of", texto):
+            tipo = "Operación corporativa con posible impacto en caja"
+        else:
+            continue
+        eventos.append((tipo, f"[{r['form']} del {r['date']}]({url})"))
+    return eventos
+
+
+def _balance_ev(facts, informe, url, avisos, texto=""):
     corte = (informe or {}).get("reportDate")
     if not parsear_fecha_iso(corte):
         return None
@@ -1948,6 +2125,26 @@ def _balance_ev(facts, informe, url, avisos):
             return anexo
     if caja is None or activos is None:
         faltan.append("caja libre o activos del cierre")
+    filas, factor = _balance_periodico(texto, corte, activos)
+    tramos = _tramos_tabla(filas, texto, corte, factor)
+    origen = ""
+    if tramos:
+        cp_tab, lp_tab, origen = tramos
+        if ((cp is not None and cp != cp_tab) or (lp is not None and lp != lp_tab)
+                or (total is not None and total > cp_tab + lp_tab)):
+            faltan.append("conflicto entre balance y deuda XBRL")
+        else:
+            cp, lp = cp_tab, lp_tab
+        if "convertible notes payable" in filas:
+            for valor, clave in ((conv_cp, "convertible notes payable"),
+                                 (conv_lp, "convertible notes payable, net of current portion")):
+                if valor is not None and valor != filas.get(clave):
+                    faltan.append("convertibles incompatibles con el balance")
+            conv_cp = filas["convertible notes payable"] + filas.get("convertible notes payable, related party", 0)
+            conv_lp = filas.get("convertible notes payable, net of current portion")
+    inversiones = filas.get("short-term investments")
+    cartera = _cartera_cp(texto, corte, factor, inversiones)
+    nominal = _principal_convertible(texto, corte, factor)
     if total is not None and lp is not None and vencen is None:
         vencen = total - lp
         if vencen < 0:
@@ -1963,8 +2160,8 @@ def _balance_ev(facts, informe, url, avisos):
         cp = (vencen or 0) + (corto or 0)
     if lp is None or cp is None:
         faltan.append("tramos de deuda sin confirmar")
-    if (lp is not None and lp < 0 or (conv_lp or 0) > (lp or 0) or
-            (conv_cp or 0) > (cp or 0) or (vencen or 0) + (corto or 0) > (cp or 0)):
+    if ((lp is not None and (lp < 0 or (conv_lp or 0) > lp)) or
+            (cp is not None and max((conv_cp or 0), (vencen or 0) + (corto or 0)) > cp)):
         faltan.append("desglose de deuda incompatible con los totales")
     if None not in (total, lp, vencen) and abs(total - lp - vencen) > 1:
         faltan.append("total de deuda a largo plazo incompatible")
@@ -2002,7 +2199,8 @@ def _balance_ev(facts, informe, url, avisos):
     return dict(corte=corte, fuente=url, caja=caja, activos=activos, patrimonio=dato(*TAGS_EQUITY),
                 restringida=dato(*TAGS_CAJA_REST), deuda=deuda, leases=op, financieros=fin,
                 convertibles=(conv_cp or 0) + (conv_lp or 0) if conv_cp is not None or conv_lp is not None else None,
-                minoritarios=minor, preferentes=pref, faltan=faltan, etiquetas=usados)
+                inversiones=inversiones, cartera=cartera, origen=origen, nominal=nominal,
+                minoritarios=minor, preferentes=pref, faltan=faltan, etiquetas=list(dict.fromkeys(usados)))
 
 
 def _auditar_ev(mercado, acciones, balance, hoy):
@@ -2021,8 +2219,7 @@ def _auditar_ev(mercado, acciones, balance, hoy):
         m["detalle_ev"] = "NO USAR · Revisar el solapamiento entre minoritarios y unidades canjeables."
         m["detalle_mcap"] = (f"{m['estado_mcap']} · {fmt_usd(capital)} con unidades canjeables. "
                              "El recuento del proveedor tiene otra base.")
-    if acciones.get("clases"):
-        motivos.append("posible solapamiento entre unidades canjeables y minoritarios")
+    multiclase = acciones.get("clases")
     fecha_acc = parsear_fecha_iso(acciones.get("fecha"))
     if not fecha_acc or not 0 <= (hoy - fecha_acc).days <= 180:
         motivos.append("fecha de acciones ausente o fuera de ventana")
@@ -2040,13 +2237,27 @@ def _auditar_ev(mercado, acciones, balance, hoy):
                        "\n| Partida | Valor |", "|---|---:|"])
         for campo, nombre in (("activos", "Activos"), ("patrimonio", "Patrimonio"),
                               ("caja", "Caja disponible"), ("restringida", "Caja restringida excluida"),
+                              ("inversiones", "Inversiones a corto plazo"),
+                              ("nominal", "Nominal convertible informativo, sin suma adicional"),
                               ("deuda", "Deuda financiera"), ("convertibles", "Convertibles dentro de la deuda"),
                               ("financieros", "Arrendamientos financieros incluidos"),
                               ("leases", "Arrendamientos separados del EV"), ("minoritarios", "Minoritarios"),
                               ("preferentes", "Preferentes")):
             lineas.append(f"| {nombre} | {fmt_usd(b.get(campo), dec=3)} |")
+        if b.get("origen"):
+            lineas.append("\n" + b["origen"] + ".")
         if b.get("etiquetas"):
             lineas.append("\nEtiquetas del cierre · " + ", ".join(b["etiquetas"]))
+        escenario = None
+        if multiclase:
+            if (not motivos and acciones.get("canje") and None not in (b["deuda"], b["caja"])
+                    and b.get("origen")):
+                escenario = capital + b["deuda"] + (b["preferentes"] or 0) - b["caja"]
+                m["ev_canje"] = escenario
+                lineas.append(f"\nEscenario Up-C de canje total · **{fmt_usd(escenario, 2)}**. "
+                              "Supone que todos los minoritarios corresponden a las unidades ya incluidas. "
+                              "Verificar si existen otros socios externos antes de usarlo.")
+            motivos.append("posible solapamiento entre unidades canjeables y minoritarios")
         if not motivos and capital and None not in (b["deuda"], b["caja"]):
             ev = capital + b["deuda"] + (b["minoritarios"] or 0) + (b["preferentes"] or 0) - b["caja"]
             m["ev_sec"] = ev
@@ -2062,6 +2273,31 @@ def _auditar_ev(mercado, acciones, balance, hoy):
                 motivos.append("EV sin referencia positiva")
         else:
             motivos.append("EV independiente sin verificar")
+        referencia = m.get("ev_sec", escenario)
+        if b.get("inversiones") and referencia is not None:
+            lineas.append("\n#### Sensibilidad a inversiones a corto plazo")
+            cartera = b.get("cartera", {})
+            if cartera:
+                for clase, importe in cartera.items():
+                    lineas.append(f"- {clase} · {fmt_usd(importe, 3)}")
+                defensivos = sum(cartera.get(k, 0) for k in ("Tesoro de EE. UU.", "Depósitos a plazo"))
+                renta_fija = defensivos + cartera.get("Otra renta fija", 0)
+                for nombre, monto in (("Tesoro y depósitos", defensivos), ("Incluyendo otra renta fija", renta_fija)):
+                    if monto:
+                        lineas.append(f"- {nombre} · EV de {fmt_usd(referencia - monto, 3)}")
+            else:
+                lineas.append("Desglose de liquidez sin confirmar.")
+            m["ev_ajustado_cp"] = referencia - b["inversiones"]
+            lineas.append(f"- EV descontando toda la cartera · {fmt_usd(m['ev_ajustado_cp'], 3)}")
+            lineas.append("Los escenarios suponen disponibilidad al valor contable. No sustituyen al EV base "
+                          "ni habilitan múltiplos. Se excluyen inversiones restringidas.")
+        if b.get("eventos"):
+            lineas.append("\n#### Financiación y operaciones comunicadas después del cierre")
+            for tipo, fuente in b["eventos"]:
+                lineas.append(f"- {tipo} · {fuente}")
+                if tipo.startswith(("Posible", "Operación", "Acuerdo")) and "revisar movimientos posteriores al cierre" not in motivos:
+                    motivos.append("revisar movimientos posteriores al cierre")
+            lineas.append("Sin ajuste automático. El límite de una línea de crédito no equivale al saldo dispuesto.")
     if not mercado.get("multiples_ev_validos"):
         motivos.append("control del proveedor pendiente")
     if motivos:
@@ -2070,6 +2306,17 @@ def _auditar_ev(mercado, acciones, balance, hoy):
     else:
         m["multiples_ev_validos"] = True
         lineas.append("\nEV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.")
+    for clave, etiqueta in (("ev_rev", "EV/Ventas"), ("ev_ebitda", "EV/EBITDA")):
+        valor = _a_float(m.get(clave))
+        if motivos:
+            causa = "EV pendiente de verificación"
+        elif valor is None:
+            causa = "proveedor sin dato"
+        elif valor <= 0:
+            causa = f"ratio del proveedor no positivo ({valor:g}×)"
+        else:
+            continue
+        lineas.append(f"- {etiqueta} bloqueado · {causa}.")
     return m, "\n".join(lineas)
 
 
@@ -2512,8 +2759,7 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         try:
             raw_8 = sec_bytes(url_doc, pausa=0.15, max_bytes=2_000_000)
             cuerpo = html_a_texto_limpio(raw_8)
-            if r["form"] in ("8-K", "8-K/A"):
-                cache_acciones[url_doc] = cuerpo
+            cache_acciones[url_doc] = cuerpo
             txt_8 = recortar_safe_harbor(recortar_portada_8k(cuerpo))
             if len(txt_8) < 40 and len(raw_8) > 1000:
                 errores.append(f"Parser {r['form']} ({r['date']}) devolvió solo {len(txt_8)} chars.")
@@ -2659,7 +2905,9 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
     conciliacion = _conciliar_acciones_sec(
         cik, registros, ultimo_per, txt_p, facts, cache_acciones, mkt, hoy, acciones
     )
-    balance = _balance_ev(facts, ultimo_per, url_per, errores)
+    balance = _balance_ev(facts, ultimo_per, url_per, errores, txt_p)
+    if balance:
+        balance["eventos"] = _eventos_financieros(cik, registros, cache_acciones, balance["corte"], hoy)
     mkt, detalle_sec = _auditar_ev(mkt, acciones, balance, hoy)
 
     def multiplo_ev(clave):
