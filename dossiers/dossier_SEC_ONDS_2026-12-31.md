@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Ondas Inc. (ONDS)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v1.8_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v1.9_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001646188
 - **SIC / Sector:** 3663 — Radio & Tv Broadcasting & Communications Equipment · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm
@@ -49,16 +49,40 @@ Capitalización indicativa al precio mostrado de $4.89 USD con el último saldo 
 | Patrimonio | $2.3673B |
 | Caja disponible | $262.811M |
 | Caja restringida excluida | $37.500M |
-| Deuda financiera | s/d |
+| Inversiones a corto plazo | $526.062M |
+| Nominal convertible informativo, sin suma adicional | s/d |
+| Deuda financiera | $6.108M |
 | Convertibles dentro de la deuda | $5.046M |
 | Arrendamientos financieros incluidos | s/d |
 | Arrendamientos separados del EV | $56.703M |
 | Minoritarios | $3.438M |
 | Preferentes | $0.000 |
 
-Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, ConvertibleDebtCurrent, ConvertibleDebtNoncurrent, OperatingLeaseLiability, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, PreferredStockValue, RedeemableNoncontrollingInterestEquityCarryingAmount, StockholdersEquity, RestrictedCash
+Pagarés ordinarios y convertibles del balance.
 
-**Múltiplos de EV bloqueados** · tramos de deuda sin confirmar, desglose de deuda incompatible con los totales, EV independiente sin verificar.
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, ConvertibleDebtCurrent, ConvertibleDebtNoncurrent, OperatingLeaseLiability, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, PreferredStockValue, RedeemableNoncontrollingInterestEquityCarryingAmount, RestrictedCash
+
+EV indicativo de **$2.672B** con capitalización de $2.925B más deuda, minoritarios y preferentes menos caja disponible. Las partidas opcionales sin dato no se suman.
+ Diferencia frente al EV del proveedor de +23.17 %.
+
+#### Sensibilidad a inversiones a corto plazo
+- Acciones cotizadas · $19.008M
+- Tesoro de EE. UU. · $59.992M
+- Otra renta fija · $170.936M
+- Depósitos a plazo · $274.895M
+- Warrants · $1.231M
+- Tesoro y depósitos · EV de $2.3373B
+- Incluyendo otra renta fija · EV de $2.1664B
+- EV descontando toda la cartera · $2.1462B
+Los escenarios suponen disponibilidad al valor contable. No sustituyen al EV base ni habilitan múltiplos. Se excluyen inversiones restringidas.
+
+#### Financiación y operaciones comunicadas después del cierre
+- Operación corporativa con posible impacto en caja · [8-K del 2026-12-09](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127885/ea0314774-8k_ondas.htm)
+Sin ajuste automático. El límite de una línea de crédito no equivale al saldo dispuesto.
+
+**Múltiplos de EV bloqueados** · diferencia de EV superior al 15 %, revisar movimientos posteriores al cierre.
+- EV/Ventas bloqueado · EV pendiente de verificación.
+- EV/EBITDA bloqueado · EV pendiente de verificación.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
