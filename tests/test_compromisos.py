@@ -59,6 +59,20 @@ class SeguirCompromisosTests(unittest.TestCase):
         self.assertTrue(registrado["revision_completa"])
         self.assertEqual(registrado["documentos_leidos"], ["principal.htm", "ex10.htm"])
 
+    def test_fallo_indice_no_acepta_solo_documento_principal(self):
+        datos = {"compromisos": [self.compromiso]}
+
+        with (
+            patch.object(compromisos, "filings", return_value=[self.filing]),
+            patch.object(compromisos, "documentos", side_effect=RuntimeError("index.json inaccesible")),
+            patch.object(compromisos, "texto") as mock_texto,
+        ):
+            compromisos.seguir(datos, {"TEST": "1"}, self.hoy)
+
+        mock_texto.assert_not_called()
+        self.assertEqual(self.compromiso["revisado"], "2026-12-30")
+        self.assertEqual(self.compromiso["seguimiento"], [])
+
     def test_revision_completa_sin_hallazgos_queda_trazada(self):
         datos = {"compromisos": [self.compromiso]}
 
@@ -89,12 +103,13 @@ class SeguirCompromisosTests(unittest.TestCase):
         datos = {"compromisos": [self.compromiso]}
 
         with (
-            patch.object(compromisos, "filings", return_value=[self.filing]),
+            patch.object(compromisos, "filings", return_value=[self.filing]) as mock_filings,
             patch.object(compromisos, "documentos", return_value=["principal.htm"]),
             patch.object(compromisos, "texto", return_value="No material update was reported."),
         ):
             compromisos.seguir(datos, {"TEST": "1"}, self.hoy)
 
+        mock_filings.assert_called_once_with("1", "2026-12-20")
         self.assertEqual(len(self.compromiso["seguimiento"]), 1)
         self.assertTrue(self.compromiso["seguimiento"][0]["revision_completa"])
         self.assertEqual(self.compromiso["seguimiento"][0]["documentos_leidos"], ["principal.htm"])
