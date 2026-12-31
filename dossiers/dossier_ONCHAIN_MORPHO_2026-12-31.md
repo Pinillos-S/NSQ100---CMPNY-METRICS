@@ -1,5 +1,5 @@
 # Dossier de Auditoría On-Chain — Morpho (MORPHO)
-_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `morpho-blue` · Comisiones/ingresos: `morpho` · CoinGecko: `morpho` · v2.2_
+_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `morpho-blue` · Comisiones/ingresos: `morpho` · CoinGecko: `morpho` · v2.3_
 - **Macro Stablecoins (DeFiLlama):** $280.18B
 - **Listados Tier-1 Spot en vivo:** Coinbase Spot: **SÍ** · Binance Spot: **SÍ**
 - **Clasificación registrada (registro_clasificacion.json):** `PENDIENTE` · Vertical: CRYPTO_ONCHAIN
@@ -9,35 +9,40 @@ _Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TV
 
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
-| Precio | $1.54 | ATH / caída | $4.17 (-63.2%) |
+| Precio | $1.54 | ATH / caída | $4.17 (-63.1%) |
 | MCap | $1.09B | FDV | $1.54B |
 | MCap / FDV | 71.1% | Semáforo | 🟡 Circulante moderado (50–74%) |
-| Circ. / Total / Max | 710.5M / 1.00B / 1.00B | Vol. 24h (Vol/MCap) | $14.3M (1.3%) |
-| Var. 7d / 30d / 1a | +2.1% / -4.9% / +40.4% | P/Fees (MCap / FDV) | 2.4× / 3.4× |
+| Circ. / Total / Max | 710.5M / 1.00B / 1.00B | Vol. 24h (Vol/MCap) | $14.2M (1.3%) |
+| Var. 7d / 30d / 1a | +2.4% / -4.6% / +40.9% | P/Fees (MCap / FDV) | 2.4× / 3.4× |
 | P/Rev (MCap / FDV) | s/d / s/d | P/HoldersRev (MCap / FDV) | s/d / s/d |
 
 - **Contratos principales:** ethereum: `0x58d97b57…`, base: `0xbaa5cc21…`, katana: `0x1e5efca3…`, arbitrum-one: `0x40bd670a…`
 
-**Profundidad de mercado (top venues por volumen reportado CoinGecko):**
-Binance ($1.6M) · BVOX ($1.2M) · Coinbase Exchange ($1.1M) · Bitazza ($942.8k) · bitcastle ($845.7k) · Uniswap V3 (Base) ($715.6k) · OKX ($690.6k) · WhiteBIT ($605.5k) · HTX ($526.0k) · Toobit ($501.8k) · Bybit ($479.9k) · OrangeX ($454.5k)
+**Volumen por mercado según CoinGecko (sin medir profundidad del libro)**
+Binance ($1.6M) · BVOX ($1.2M) · Coinbase Exchange ($1.1M) · Bitazza ($940.2k) · bitcastle ($862.0k) · Uniswap V3 (Base) ($699.7k) · OKX ($686.7k) · WhiteBIT ($608.7k) · HTX ($528.8k) · Toobit ($495.8k) · Bybit ($479.7k) · Hotcoin ($452.8k)
 
-## 2. Tracción orgánica e ingresos reales on-chain (DeFiLlama)
+## 2. TVL e ingresos reportados (DeFiLlama)
 
-- **TVL actual:** **$8.96B** · Pico histórico: $11.47B (2026-11-05) · Var.: 7d +2.0% · 30d -5.2% · 90d -20.6% · 1a +52.4%
+- **TVL del módulo seleccionado:** **$8.96B** · Pico histórico: $11.47B (2026-11-05) · Var.: 7d +4.3% · 30d -4.2% · 90d -19.8% · 1a +57.7%
 - **Cadenas principales:** Ethereum: $3.70B · Base: $3.06B · Robinhood Chain: $709.7M · Stable: $419.2M · Arc: $294.7M · Arbitrum: $163.8M · Pharos: $128.2M · Hyperliquid L1: $127.4M
+
+Corte UTC del 2026-12-30. Ventanas completas hasta ese día. Un hueco se muestra como s/d. Los múltiplos usan 30 días × 12, una estimación distinta del acumulado de 365 días.
 
 | Métrica | 30d | 30d prev. (MoM) | 90d | 365d | Run-rate (30d×12) | Slugs |
 |---|---:|---:|---:|---:|---:|---|
-| Fees | $37.8M | $35.5M (+6.5%) | $98.7M | $243.3M | $454.1M | `morpho` |
+| Fees | $37.8M | $35.7M (+5.9%) | $98.8M | $243.0M | $454.1M | `morpho` |
 | Revenue (Protocolo) | $0.0 | $0.0 (s/d) | $0.0 | $0.0 | $0.0 | `morpho` |
 | Holders Revenue (captura) | $0.0 | $0.0 (s/d) | $0.0 | $0.0 | $0.0 | `morpho` |
-| Supply-Side Revenue | $37.8M | $35.5M (+6.4%) | $98.7M | $243.3M | $453.9M | `morpho` |
+| Supply-Side Revenue | $37.8M | $35.7M (+5.9%) | $98.8M | $243.0M | $454.1M | `morpho` |
 
-**Serie mensual (últimos 12 meses):**
+- **Rev/Fees 30d** 0.0% · **HoldersRev/Rev 30d** s/d
+Solo se comparan las mismas fuentes con denominador positivo. Holders Revenue puede incluir recompras. No implica distribución directa.
+
+**Serie mensual (el último mes llega hasta el corte UTC)**
 
 | Mes | Fees | Revenue | Holders Rev. |
 |---|---:|---:|---:|
-| 2026-12 | $38.5M | $0.0 | $0.0 |
+| 2026-12 | $37.8M | $0.0 | $0.0 |
 | 2026-11 | $35.7M | $0.0 | $0.0 |
 | 2026-10 | $25.9M | $0.0 | $0.0 |
 | 2026-09 | $19.7M | $0.0 | $0.0 |
@@ -107,17 +112,17 @@ Binance ($1.6M) · BVOX ($1.2M) · Coinbase Exchange ($1.1M) · Bitazza ($942.8k
 | 2025-12-09 | closed | [MIP 125 - Lite App Deprecation](https://snapshot.box/#/s:morpho.eth/proposal/0x26416069cb22e9b97a36965d1a4f55ce883b381792386115735e05943f2981bf) | Tesorería / grant | 2.8M | 11 |
 | 2025-12-09 | closed | [MIP 124 - Vault V2 Specific Incentive Campaign](https://snapshot.box/#/s:morpho.eth/proposal/0x97ad17b025d42665558ce4a570209bf2dfcc0946385ac4c26c0a9911de4a5414) | Migración / fusión / tokenomics | 3.1M | 12 |
 
-## 6. Titulares recientes filtrados (45 días)
+## 6. Titulares recientes filtrados (90 días)
 
 - 2026-11-17 · [Coinbase expands onchain crypto loans to New York via Morpho - The Block](https://news.google.com/rss/articles/CBMikAFBVV95cUxPaUVhZ0FLbjVKdzR0SnRIU0FGV0pmb1hJTnk1Vk9XNVhHaUlpQkdsS0g4bGlFR2p6OF8zLXAwOWJBUGNVNHpLeXNCUWQya0tuU1FFSzR3eURnVGVaMk9abXpjVVdHdFNqTEdlSUFSSU14MXBQS3BDNDdSanZZX2dOQUlHU09WMDd5QlBUNjRWNjc?oc=5) *(The Block)*
 - 2026-12-07 · [Morpho to debate taking a cut of lending interest - Crypto News](https://news.google.com/rss/articles/CBMiZEFVX3lxTE8xOFUtMjI1bUIxUTBRV0djVjNOWWpyV0ljY0xocy0xQUplaTFpVkdOUENxNmxLTmt5SFBSY0ZRX2ljcUJ5VjNDS09GaGozVDVJZmxzMWp4eDNZSlBENGtCVUpBYno?oc=5) *(Crypto News)*
+- 2026-11-06 · [Coinbase Enables Borrowing Against Gold via Morpho - Yahoo Finance](https://news.google.com/rss/articles/CBMipwFBVV95cUxPU2dDX2FkUlo5ZkRoZGxvVGlvU2NKWG9NaFdfQmJ5U2haZU1vWnkySXdQUTFTcm1pOGRtelk0aTh5QUlrZV9pNGFQbjk2dTJTc2tLNHFMcFBmREpORTNpcXl6ZWFkWHd5VFZUOTNseG1jeE5IdFFJcFU1NVNvU0NnWjZBX3ROZV94d21abnRTMmxZaElIQXdHUEpVd2FMN25EN1B5WkNpZw?oc=5) *(Yahoo Finance)*
+- 2026-10-13 · [Morpho Reached a New High While DeFi Remained Below Its Peak - CertiK](https://news.google.com/rss/articles/CBMic0FVX3lxTE9HaUZydnc5LThXNFNwTjgyd1kzOGtnNFlZekZlcUhnbnlfNnRQZWtFdEhIUm1ZLWR1dWczNVJDeXVoOXk1V3ZMYjFPWjJUUVhwR0JiNWZPQi10TkU4LW9tLTBFeEpnZlJaRFgtMG13endibGs?oc=5) *(CertiK)*
+- 2026-10-19 · [Morpho sees record Bitcoin-backed borrowing on Base markets - TradingView](https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZzlpNHotN3hNYjNQQ184LXBldF83UzE4U2VHSEFtcTZTUkluSXFfU2tvcmxxd2dybzQ2SzBldVUxX2tTSlowdTA4RE9mMFVEbUoyWnlvc0RoY0tGOFZ2WDVuYU9BajJvQ19ydFV1YkY0SnJIaW9BYkJoSWxoRFlYcVVuVDFBc2NvbEFodlQtenk2bHJEckVtTjJBTXF3YWhlWmQ5amRab2wwQ2pfajFhQXZ3eHZ0MHhnLV9PdFZsUkZWQQ?oc=5) *(TradingView)*
 - 2026-12-08 · [Merlin Egalite, Morpho - Investment Reports](https://news.google.com/rss/articles/CBMib0FVX3lxTE5icHdKcWZBajF3SjAzWnh6WHlzWm9hNjlLS2g4TkpfTHpZbE95SGpLV2QyV2xkN1UtZTExSUdVdkdJV0NnVDZaN0J5SDkyajYyS1o4REFkak5pd2U1emUyblNOZkpmLXNCLThYN29Saw?oc=5) *(Investment Reports)*
 - 2026-12-05 · [Just 326 wallets accounted for 85% of the cbBTC seized in one Morpho market - CryptoSlate](https://news.google.com/rss/articles/CBMioAFBVV95cUxPMExjcU5KUFMtM3JsTEI3RDNDSTZ1ai1BQ25CZEJESmlObGtDcmtRUnFVWkR6R01XemktYUM3aC1yZGNFOUIyZEdmY3lyelplTWszeDJrTy1LbDI4alo5aWxWa0dfMXlLSWNzeHdXQzduWmduSHpnenZqOGZKR05aNmtwT2FmS000eWEtdWNoQ2x0cnV6R1YwaTRvVC1HUHpD?oc=5) *(CryptoSlate)*
-- 2026-12-05 · [Morpho Sees $118 Million in cbBTC Seized in a Day - The Defiant](https://news.google.com/rss/articles/CBMihwFBVV95cUxPSVlicjFLWnY5N3lpUUIzSk9vVE1JdVJ2ZWtjSnAwd1NiclNJU1Nla0I2S3BWU1phSFJlbWZfcGdGZlJCSDZybTNpSFJNZ1M2TG9UTkk5WU5jUEtyQ0pGX2FISVdMM18zODlBTHJzTW5ZWFFKdGhrbkdMRWFPcksxZWRZTDB2OFU?oc=5) *(The Defiant)*
-- 2026-11-20 · [Coinbase expands borrowing service to New York, enabling USDC loans - TradingView](https://news.google.com/rss/articles/CBMiywFBVV95cUxOVUliN0YtZmdVWGwzVGJia1VUTDhrYkpUZTh6Y2xLYWlFbVlkZ3NjMU10dUt5NEl3Wmt0OThRNDRtN2FHblU0ajIxaVFNT2JLdVZLc25vRVdaeF9McEdKZW9qamNURFRCUG43eGV2VHQxTUtHMTlVZ0RONl9YWFlKSThCZUEtaXJYQ09QWkxvRXZVMjNUMTZwMnNjUk15b2JBU0tfR21SM3lTWnZHOFkyRDJqLTZsaXhvOEJZOVI4b0ZPYlJlcHBFeEtpVQ?oc=5) *(TradingView)*
-- 2026-12-08 · [Crypto’s Wild West lending era is ending as Wall Street-style risk managers take over in 2027 - CoinDesk](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPcmQtV1NLZDBybkloamhvOU9sZG1LczVTN21XcFl5QzVWNENJTVpWRlZTai15Q3RiR01xUW1vejM0MUloR1dSTV9SYTFncDlOX3hFQ1FTRDdzaTdpLUQ2SDRTc0tOZkYyQnlKR2VmOUxhazNQRk5IbjlhY2JScktZX1hqaVpXN3hERGZOdjNyUjdoRUhDaUlmTFhnZk85NmZyamdiOUxrV2dfM3Y3UDdKcXFPRVVHX0Z6QzBtMUlEREFfaTh5VTh5aGtvZk01X0xabE9aQg?oc=5) *(CoinDesk)*
-- 2026-12-30 · [United States dollar - MORPHO (USD - MORPHO) price chart - Business Insider](https://news.google.com/rss/articles/CBMiaEFVX3lxTE03VzRvM2wwOHI3NWRxMW9GWDM1emJkR0dkMWRBUEpCTUlscWNTaHlqa3gteWZhUW52RlIyZ2tDaWxudHlfRVVRM3M3TmF0YkJhMFBnSVphcEJjb2lkZmJLeFczMjhRN1NC?oc=5) *(Business Insider)*
+- 2026-11-10 · [Coinbase Integrates Morpho to Launch Gold-Backed Loans via Tokenized PAXG - FF News](https://news.google.com/rss/articles/CBMinwFBVV95cUxNSk5PWURBTjBQbG12eG9FX3NUUHViWEc0N1JEYTNQUk84NjQxdVNob2UySS1qQTNQcjRSQUFlbE00cUIxcEZ4enlGTGNfbzFEdG9PTlljaEtWeE1IQmctMHpkSXgwTWtZVzJ1Xzd5dzBmREd3dld6VXIzY0NhYUxSQVh4OXN1S2d0Z2lxZE9BYl9nbzI0NTlRamVHTDR0N0E?oc=5) *(FF News)*
 
 ## 7. Nota de cobertura manual
 
-- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; revisar solo si MCap/FDV < 75% o si hubo rondas VC recientes.
+- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; verificar el calendario por separado. MCap/FDV no mide el calendario de emisiones.
