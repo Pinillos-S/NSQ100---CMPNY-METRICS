@@ -470,7 +470,11 @@ def registrar_activo(reg, datos):
         "nota_total": nota_total,
         "metodo_nota": metodo_nota,
         "justificacion_nota": justificacion_nota,
-        "version_rubrica": reg.get("schema_version", VERSION),
+        "version_rubrica": (
+            reg.get("schema_version", VERSION)
+            if tiene_nota_nueva
+            else (prev or {}).get("version_rubrica", "")
+        ),
         "nivel": nivel_nuevo,
         "fecha_auditoria": hoy if (nota_total is not None or override in ("DESCARTADA", "ENFOQUE_EXCLUIDO")) else (prev or {}).get("fecha_auditoria", ""),
         "precio_ref": _parse_float(datos.get("precio_ref")) if datos.get("precio_ref") not in (None, "") else (prev or {}).get("precio_ref"),
@@ -541,11 +545,11 @@ def generar_tablero_md(reg):
         f"# Tablero Central de Clasificación — Actualizado {hoy}",
         "",
         f"> Fuente única de verdad: `{REGISTRO_PATH.name}` (v{reg.get('schema_version', VERSION)}). "
-        "Niveles automáticos por rúbrica (0–10): **≥7,0** Candidata · **6,0–6,5** Vigilancia alta · "
-        "**4,0–5,5** Vigilancia débil · **<4,0** Descartada.",
+        "Niveles automáticos por rúbrica (0–10): **≥7,0** Candidata · **6,0–<7,0** Vigilancia alta · "
+        "**4,0–<6,0** Vigilancia débil · **<4,0** Descartada.",
         "",
         "**Trazabilidad:** cada métrica debe incluir fuente, URL, fecha del dato, fecha de consulta, tipo y estado. El indicador v/n muestra cuántas métricas están verificadas.",
-        "" ,
+        "",
         f"**Resumen global ({len(activos)} activos):** "
         + " · ".join(f"{EMOJI_NIVEL[n]} {n}: **{conteo[n]}**" for n in ORDEN_NIVELES),
         "",
