@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — IREN Ltd (IREN)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v1.9_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v2.0_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001878848
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: C3 · Cierre fiscal: 0630
 - **Último informe periódico incluido:** 10-Q (2026-11-05) — https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm
@@ -12,10 +12,10 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 |---|---:|---|---:|
 | Precio | $13.04 USD | Cap. bursátil | $5.53B |
 | EV | $12.23B | Acciones / Float | 424.4M / 408.1M |
-| Rango 52s | $11.07 – $70.707 | Media 50d / 200d | $17.75 / $38.227 |
+| Rango 52s | $11.07 – $70.707 | Media 50d / 200d | $17.456 / $38.068 |
 | Short % Float | 32.4% | Short Ratio / Beta | 1.58 / 4.426 |
 | Consenso | buy (21 an.) | Target medio (rango) | $48.146 ($20–$80) |
-| EV/Ventas · EV/EBITDA | 17.592× · NO USAR | P/B · PER fwd | 1.0370606× · 48.296295× |
+| EV/Ventas · EV/EBITDA | 17.592× · NO USAR | P/B · PER fwd | 1.0370606× · 28.97778× |
 | Empleados | 685 | Web / IR | https://iren.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** COHERENTE (APROX.): precio × acciones = $5.53B; capitalización del proveedor = $5.53B; diferencia 0.0% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** COHERENTE (APROX.): MCap + deuda total − caja total = $12.23B; EV del proveedor = $12.23B; diferencia 0.0% (tolerancia orientativa 15%).
@@ -59,6 +59,41 @@ EV indicativo de **$12.220B** con capitalización de $5.534B más deuda, minorit
 
 EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
 - EV/EBITDA bloqueado · ratio del proveedor no positivo (-398.872×).
+
+### Dilución potencial al cierre
+
+[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
+Condiciones complementarias del [informe anual](https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm).
+El saldo del 2026-10-30 de la sección de mercado es posterior o de otra fecha. No se combina con los instrumentos del cierre.
+
+| Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
+|---|---:|---:|---:|---|
+| RSU de servicio | 34,206,417 | 8096942 | 0 | s/d |
+| RSU de rendimiento | 6,000,440 | 1466321 | 0 | s/d |
+| Opciones | 5,050,763 | 2621708 | 71.8 / 69.53 | 6.85 años de vida media |
+| Bono 2030 notes | 12,611,541 | — | 16.81 | june 15, 2030 |
+| Bono 2029 notes | 17,082,111 | — | 13.64 | december 15, 2029 |
+| Bono 2031 notes | 11,678,150 | — | 85.63 | july 1, 2031 |
+| Bono 2032 notes | 22,373,541 | — | 51.4 | june 1, 2032 |
+| Bono 2033 (jun) notes | 22,373,541 | — | 51.4 | june 1, 2033 |
+| Bono 2033 (dec) notes | 41,056,521 | — | 73.07 | december 1, 2033 |
+
+Precio constante de 13.04 USD. Importes en millones de USD.
+
+| Escenario | Acciones totales | Aumento | Dilución | Caja nueva | Deuda cancelada | Capitalización | EV |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Básico | 406,865,943 | 0.00% | 0.00% | 0.000 | 0.000 | 5,305.532 | 11,991.532 |
+| Al precio actual | 416,429,206 | 2.35% | 2.30% | 0.000 | 0.000 | 5,430.237 | 12,116.237 |
+| Máximo identificado | 579,298,968 | 42.38% | 29.77% | 362.645 | s/d | 7,554.059 | s/d |
+
+**Riesgo de dilución** · 172,433,025 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 29.77%.
+Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone entrega íntegra y ejercicio incluso fuera de dinero. No es un límite contractual ni una previsión de EPS.
+
+**ATM opcional** · Capacidad bruta estimada al cierre de 3,000.000 M USD. A precio constante equivaldría a 230,061,349 acciones antes de gastos. Verificar ventas posteriores antes de usar este saldo.
+
+- Bonos en el máximo bajo conversión íntegra en acciones. Precios iniciales o implícitos. Al precio actual se exige una ventana de conversión vigente e intención de entrega en acciones. No se descuentan coberturas capped call.
+- Opciones y warrants agrupados por precio medio. El escenario a precio actual aproxima el ejercicio de bloques habilitados por debajo de la cotización. Puede omitir tramos o incluir otros fuera de dinero.
+- EV máximo sin confirmar por falta de un ajuste fiable de caja o pasivos.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
