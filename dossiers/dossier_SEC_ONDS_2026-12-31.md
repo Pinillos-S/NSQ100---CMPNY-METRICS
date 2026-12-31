@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Ondas Inc. (ONDS)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v2.0_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v2.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001646188
 - **SIC / Sector:** 3663 — Radio & Tv Broadcasting & Communications Equipment · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm
@@ -91,8 +91,8 @@ El saldo del 2026-12-09 de la sección de mercado es posterior o de otra fecha. 
 
 | Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
 |---|---:|---:|---:|---|
-| Warrants | 196,256,760 | 196230207 | 24.91 | 6.18 años de vida media |
-| Opciones | 35,281,310 | 5644597 | 6.93 / 3.12 | 8.88 años de vida media |
+| Warrants | 196,256,760 | 196,230,207 | 24.91 | 6.18 años de vida media |
+| Opciones | 35,281,310 | 5,644,597 | 6.93 / 3.12 | 8.88 años de vida media |
 | RSU | 41,103,736 | — | 0 | s/d |
 | RSU adquiridas sin entregar | 926,508 | — | 0 | s/d |
 
