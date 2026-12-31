@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Riot Platforms, Inc. (RIOT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v1.8_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v1.9_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001167419
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm
@@ -43,6 +43,8 @@ Diferencia respecto al proveedor (375,183,965 acciones) de +0.000 %.
 | Patrimonio | $2.1344B |
 | Caja disponible | $669.052M |
 | Caja restringida excluida | $79.170M |
+| Inversiones a corto plazo | s/d |
+| Nominal convertible informativo, sin suma adicional | $594.383M |
 | Deuda financiera | $656.645M |
 | Convertibles dentro de la deuda | s/d |
 | Arrendamientos financieros incluidos | $0.000 |
@@ -50,12 +52,19 @@ Diferencia respecto al proveedor (375,183,965 acciones) de +0.000 %.
 | Minoritarios | s/d |
 | Preferentes | s/d |
 
-Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebtCurrent, LongTermDebtNoncurrent, LongTermDebt, FinanceLeaseLiability, OperatingLeaseLiability, StockholdersEquity, StockholdersEquity, RestrictedCashAndCashEquivalents
+Deuda del balance.
+
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebtCurrent, LongTermDebtNoncurrent, LongTermDebt, FinanceLeaseLiability, OperatingLeaseLiability, StockholdersEquity, RestrictedCashAndCashEquivalents
 
 EV indicativo de **$6.366B** con capitalización de $6.378B más deuda, minoritarios y preferentes menos caja disponible. Las partidas opcionales sin dato no se suman.
  Diferencia frente al EV del proveedor de -0.52 %.
 
+#### Financiación y operaciones comunicadas después del cierre
+- Modificación de financiación · [8-K del 2026-12-30](https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm)
+Sin ajuste automático. El límite de una línea de crédito no equivale al saldo dispuesto.
+
 EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
+- EV/EBITDA bloqueado · ratio del proveedor no positivo (-7.208×).
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
