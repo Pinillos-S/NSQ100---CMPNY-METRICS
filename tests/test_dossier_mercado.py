@@ -156,6 +156,31 @@ class AccionesPortadaTests(unittest.TestCase):
         self.assertIn("más reciente", aviso)
         self.assertIn("591.44M", detalle)
 
+    def test_acepta_formato_literal_habitual_de_portada_sec(self):
+        texto = (
+            "As of November 2, 2026, there were 132,533,708 shares of common stock outstanding."
+        )
+        valor, fecha = _extraer_acciones_portada(texto)
+        self.assertEqual(valor, 132_533_708)
+        self.assertEqual(fecha, "2026-11-02")
+
+    def test_portada_mas_reciente_con_salto_mayor_del_25_por_ciento_se_bloquea(self):
+        texto = (
+            "As of November 10, 2026, there were 150,000,000 shares of common stock outstanding."
+        )
+        acc_xbrl = {
+            "val": 100_000_000,
+            "end": "2026-08-11",
+            "tag": "EntityCommonStockSharesOutstanding",
+        }
+        valor, fecha, aviso, detalle = _validar_acciones_xbrl(
+            acc_xbrl, "2026-11-12", texto
+        )
+        self.assertIsNone(valor)
+        self.assertEqual(fecha, "")
+        self.assertIn("DATO INCONSISTENTE", aviso)
+        self.assertEqual(detalle, "")
+
     def test_acepta_formato_iren_de_total_ordinary_shares(self):
         texto = (
             "As of October 30, 2026, the total number of Ordinary shares outstanding "

@@ -39,7 +39,7 @@ _Generado automáticamente el 2026-12-26 · Carril A (Empresas cotizadas SEC) ·
 |   ↳ Pasivo contractual l/p | $3.3M | 2026-09-30 | 10-Q | `ContractWithCustomerLiabilityNoncurrent` |
 | Activos totales | $4.03B | 2026-09-30 | 10-Q | `Assets` |
 | Patrimonio neto | $2.37B | 2026-09-30 | 10-Q | `StockholdersEquity` |
-| Acciones en portada del filing | 591.44M acc. | 2026-11-10 | portada | `cover_page` |
+| Acciones en portada del filing | 5.00M acc. | 2026-09-30 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 570.55M acc. | 2026-08-11 | 10-Q | `EntityCommonStockSharesOutstanding` |
 
 _Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fecha de balance (2026-09-30); no se ha sumado automáticamente._
@@ -83,8 +83,8 @@ _Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fech
 
 **Notas de auditoría XBRL (v1.3):**
 - Deferred revenue total sumado al 2026-09-30: c/p $37.8M + l/p $3.3M = **$41.1M**.
-- Portada del último informe: **591.44M acc.** al 2026-11-10.
-- La portada declara **591.442.459 acciones comunes en circulación al 2026-11-10**. El balance del 10-Q ya mostraba **590.159.870** al 2026-09-30; por tanto, los 5.00M extraídos anteriormente eran una cifra de acciones preferentes autorizadas y no deben usarse. El XBRL de 570.55M está fechado en agosto y es anterior; usar la portada reciente solo tras comprobar la fecha del precio empleado para MCap.
+- Portada del último informe: **5.00M acc.** al 2026-09-30.
+- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 570.55M al 2026-08-11) vs. portada (5.00M al 2026-09-30, -99.1%); usar dato de portada para dilución y MCap.
 
 ## 3. Eventos materiales recientes — 8-K / 6-K (5 en 90 días)
 
@@ -1408,4 +1408,4 @@ On February 26, 2024, Networks completed a private placement with certain purcha
 
 ## Avisos técnicos
 
-- La portada declara **591.442.459 acciones comunes en circulación al 2026-11-10**. El balance del 10-Q ya mostraba **590.159.870** al 2026-09-30; por tanto, los 5.00M extraídos anteriormente eran una cifra de acciones preferentes autorizadas y no deben usarse. El XBRL de 570.55M está fechado en agosto y es anterior; usar la portada reciente solo tras comprobar la fecha del precio empleado para MCap.
+- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 570.55M al 2026-08-11) vs. portada (5.00M al 2026-09-30, -99.1%); usar dato de portada para dilución y MCap.

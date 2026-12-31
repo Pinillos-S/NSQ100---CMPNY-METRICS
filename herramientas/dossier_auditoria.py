@@ -1046,6 +1046,14 @@ def _extraer_acciones_portada(texto_filing):
     clase = r"(?:(?:the\s+)?(?:registrant|issuer|company)(?:'s|’s)\s+)?(?:common\s+stock|ordinary\s+shares)"
 
     patrones = [
+        # Formato literal habitual de la portada SEC:
+        # "As of DATE, there were N shares of common stock outstanding."
+        re.compile(
+            rf"\bas\s+of\s+{fecha},?\s+there\s+(?:were|are)\s+{numero}\s+shares\s+of\s+"
+            rf"(?:the\s+)?(?:common\s+stock|ordinary\s+shares)"
+            rf"(?![^\n.;]*\b(?:authori[sz]ed|preferred|reserved)\b)[^\n.;]{{0,40}}?\boutstanding",
+            re.I,
+        ),
         # "The number of shares of common stock outstanding as of DATE was N."
         re.compile(
             rf"\b(?:the\s+)?(?:total\s+)?number\s+of\s+shares\s+of\s+{clase}\s+"
@@ -1129,11 +1137,11 @@ def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
                 return None, "", aviso, ""
             elif d_port > d_xbrl:
                 ratio = acc_port_val / xbrl_val
-                if not 0.5 <= ratio <= 2.0:
+                if not 0.80 <= ratio <= 1.25:
                     aviso = (
                         f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) "
                         f"frente a XBRL ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
-                        "la diferencia supera 2x y exige reconciliación manual."
+                        "la diferencia supera ±25% y exige reconciliación manual."
                     )
                     return None, "", aviso, ""
                 if diferencia_material:
