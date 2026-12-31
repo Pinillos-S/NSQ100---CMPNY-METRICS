@@ -1,0 +1,62 @@
+[
+  {
+    "id": "AMZN-PROTEUS-20260604",
+    "ancla": "Amazon",
+    "publicacion": "2026-06-04",
+    "registro": "2026-12-31",
+    "fuente": "https://www.aboutamazon.com/news/operations/amazon-proteus-robot-europe-investment-employee-support",
+    "hecho": "Amazon presentó una nueva generación de Proteus dentro de su plan de inversión europeo en logística.",
+    "impactos": [{
+      "proyecto": "ELVA-INFINITY",
+      "canal": "contexto",
+      "hipotesis": "Más automatización podría aumentar la demanda de baterías. El anuncio no identifica al proveedor de Proteus y precede al acuerdo anunciado en julio.",
+      "confirmacion": "Pedido de Amazon a Electrovaya que identifique la aplicación, la cantidad y el calendario.",
+      "refutacion": "Una especificación que excluya esa tecnología o la adjudicación exclusiva a otro fabricante descartaría este vínculo con Proteus."
+    }]
+  },
+  {
+    "id": "ANTHROPIC-JUSTIFIED-20260706",
+    "ancla": "Anthropic",
+    "publicacion": "2026-07-06",
+    "registro": "2026-12-31",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm",
+    "hecho": "TeraWulf comunicó que su filial Raylan firmó un arrendamiento por 20 años con Anthropic en Justified.",
+    "impactos": [{
+      "proyecto": "WULF-JUSTIFIED",
+      "canal": "renta_condicionada",
+      "hipotesis": "El contrato puede generar rentas cuando se entregue la capacidad correspondiente. La firma por sí sola no acredita ingresos del trimestre.",
+      "confirmacion": "Acta de entrega y fecha de inicio de renta por sala, con conciliación posterior en resultados.",
+      "refutacion": "Una rescisión o una reducción contractual de capacidad invalidaría la renta prevista para la parte afectada."
+    }]
+  },
+  {
+    "id": "MSFT-AZURE-20260729",
+    "ancla": "Microsoft",
+    "publicacion": "2026-07-29",
+    "registro": "2026-12-31",
+    "fuente": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast",
+    "hecho": "Microsoft comunicó un crecimiento interanual del 43 % en Azure y otros servicios de nube para el trimestre terminado en junio.",
+    "impactos": [{
+      "proyecto": "IREN-HORIZON",
+      "canal": "contexto",
+      "hipotesis": "El crecimiento agregado puede incentivar contratación de capacidad. El porcentaje no mide pedidos a IREN ni utilización de Horizon.",
+      "confirmacion": "Ampliación identificable del contrato de Horizon, con capacidad adicional y fecha de entrada en servicio.",
+      "refutacion": "Que la capacidad incremental se cubra íntegramente con instalaciones propias u otros proveedores descartaría esa vía de expansión para IREN."
+    }]
+  },
+  {
+    "id": "GOOGLE-JUSTIFIED-20261104",
+    "ancla": "Google",
+    "publicacion": "2026-11-04",
+    "registro": "2026-12-31",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm",
+    "hecho": "TeraWulf anunció tres acuerdos de respaldo crediticio de Google para Justified. La renta de Anthropic comienza por sala entregada. El respaldo se activa al comenzar la última sala de cada arrendamiento.",
+    "impactos": [{
+      "proyecto": "WULF-JUSTIFIED",
+      "canal": "riesgo_crediticio",
+      "hipotesis": "El respaldo podría mejorar las condiciones de financiación. No añade un segundo arrendamiento ni garantiza por sí solo el cobro íntegro.",
+      "confirmacion": "Comparar coste, garantías y plazo de financiación frente a deuda comparable, y verificar la entrada en vigor de cada respaldo.",
+      "refutacion": "Si el respaldo no entra en vigor, no puede atribuirse protección efectiva al contrato durante ese periodo."
+    }]
+  }
+]
