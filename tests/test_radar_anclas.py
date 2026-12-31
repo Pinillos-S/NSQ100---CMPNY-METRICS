@@ -29,7 +29,7 @@ class RadarTests(unittest.TestCase):
         base = "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/"
         texto = f"- **Informe oficial:** 2026-12-14 [6-K]({base}doc.htm)\n  - Extracto oficial: Amazon y ELVA"
         self.assertEqual(len(self.detectar(texto)), 1)
-        self.assertFalse(self.detectar(texto, conocidas={referencia(base+"ex99-1.htm")}))
+        self.assertFalse(self.detectar(texto, conocidas={("ELVA", "Amazon", referencia(base+"ex99-1.htm"))}))
 
     def test_referencia_sin_proyecto(self):
         activos = [{"ticker": "MU", "nombre": "Micron", "nivel": "ANCLA", "carril": "A"},

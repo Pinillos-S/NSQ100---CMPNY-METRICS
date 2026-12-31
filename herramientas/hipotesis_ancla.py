@@ -16,7 +16,7 @@ def instante(texto):
     return t.astimezone(timezone.utc)
 
 
-def preparar(datos, proyectos, ahora, revision):
+def preparar(datos, proyectos, ahora, revision, eventos=()):
     if ahora.tzinfo is None:
         raise ValueError("El reloj requiere zona horaria")
     ahora = ahora.astimezone(timezone.utc)
@@ -41,10 +41,11 @@ def preparar(datos, proyectos, ahora, revision):
     if max(p["registro"], p["publicacion"]) >= publicado.date().isoformat():
         raise ValueError("La relación debe constar antes del día UTC del anuncio")
     u = urlsplit(d["fuente"])
-    if u.scheme != "https" or not u.hostname or u.username or u.hostname == "news.google.com":
+    if u.scheme != "https" or not u.hostname or u.username is not None or u.hostname == "news.google.com" or any(c.isspace() for c in d["fuente"]):
         raise ValueError("Se necesita el enlace HTTPS directo a la fuente contrastada")
-    if referencia(d["fuente"]) == referencia(p["fuente"]):
-        raise ValueError("El propio documento de la relación no es una novedad")
+    previas = {referencia(e["fuente"]) for e in [*proyectos, *eventos]}
+    if referencia(d["fuente"]) in previas:
+        raise ValueError("Una fuente del piloto retrospectivo no constituye un anuncio nuevo")
     d.update(registro_utc=ahora.isoformat(), publicado=publicado.isoformat(), vence=vence.isoformat(),
              ancla=parte["nombre"], rol=parte["rol"], ticker=p["ticker"],
              revision=revision, relacion=p, estado="pendiente_de_evaluacion")
@@ -68,5 +69,5 @@ def guardar(carpeta, ficha, identificador):
 
 if __name__ == "__main__":
     ficha = preparar(json.loads(os.environ["FICHA"]), leer(RAIZ/"datos/relaciones_ancla.json"),
-                     datetime.now(timezone.utc), os.environ["GITHUB_SHA"])
+                     datetime.now(timezone.utc), os.environ["GITHUB_SHA"], leer(RAIZ/"datos/eventos_ancla.json"))
     guardar(RAIZ/"datos/hipotesis_ancla", ficha, os.environ["GITHUB_RUN_ID"])

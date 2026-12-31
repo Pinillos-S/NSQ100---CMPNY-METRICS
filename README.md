@@ -73,3 +73,11 @@ En **Actions → Cerrar hipótesis de ancla**, selecciona `main` e introduce el 
 El revisor comprueba el contenido y la hora real de publicación. El flujo valida los campos y las fechas declaradas. Guarda un único cierre en `datos/resultados_ancla/<id>.json` con autor, fecha, revisión Git y copia de la ficha. Para corregir un error, abre un PR documentado. Si cambia la ficha original, el informe detiene la evaluación y señala la discrepancia.
 
 La siguiente ejecución de **Evaluar hipótesis de ancla** muestra el balance por estado en Markdown y la justificación completa en el JSON. Las hipótesis abiertas, pendientes de revisión y no concluyentes se cuentan por separado. El seguimiento de precios conserva sus propios horizontes aunque ya exista un cierre económico.
+
+### Controles de la muestra
+
+El radar cuenta entradas que ha podido leer en cada informe. Un cero en coincidencias nuevas se refiere a esas entradas. No mide la cobertura de todas las publicaciones. Una fuente ya revisada para una combinación de proveedor y ancla puede generar una alerta para otra combinación. Las fuentes del piloto retrospectivo quedan excluidas del registro prospectivo. El visor de SEC y los anexos del mismo acceso se agrupan.
+
+El balance cuenta fichas, indica cuántas fuentes distintas se identificaron y señala las compartidas. Dos hipótesis sobre un mismo anuncio pueden describir mecanismos económicos distintos y compartir la reacción bursátil. No deben interpretarse como observaciones independientes. Varias URL también pueden describir el mismo hecho, por lo que sigue siendo necesaria la revisión humana.
+
+Al descargar los precios, el evaluador exige que el proveedor identifique a la empresa como acción y a ambos comparadores como ETF en USD. Una identificación ausente o incompatible deja la comparación incompleta. La idoneidad del sector se comprueba manualmente antes de registrar. No se sustituye el ETF después de conocer los resultados.
