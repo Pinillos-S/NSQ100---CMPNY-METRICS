@@ -32,7 +32,12 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.9"
+if __package__:
+    from .dilucion_sec import informe_dilucion
+else:
+    from dilucion_sec import informe_dilucion
+
+VERSION = "2.0"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -2712,6 +2717,7 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
     if ultimo_per and ultimo_per["form"] == "40-F":
         _completar_40f(facts, txt_p, url_per, ultimo_per["date"], errores)
 
+    txt_k = ""
     secciones_10k_extra = []
     url_10k_extra = ""
     if incluir_10k and ultimo_anual and (not ultimo_per or ultimo_anual["acc"] != ultimo_per["acc"]):
@@ -2952,6 +2958,10 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
     out.extend([conciliacion, "", detalle_sec, ""])
     if balance and balance.get("anexo"):
         out.append("El balance del anexo anterior prevalece sobre las partidas históricas de Company Facts.\n")
+
+    out.append(informe_dilucion(txt_p, (ultimo_per or {}).get("reportDate"), mkt, balance,
+                                 acciones, txt_k, url_per, url_10k_extra, hoy))
+    out.append("")
 
     # Sección 2: XBRL
     out.append("## 2. Resumen oficial XBRL (verificación rápida)\n")
