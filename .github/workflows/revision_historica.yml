@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Revisar ELVA, IREN y WOLF
+      - name: Revisar los 99 accesos y la enmienda de RIOT
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: python -m herramientas.revision_historica
