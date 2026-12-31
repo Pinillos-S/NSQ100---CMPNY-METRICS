@@ -1,5 +1,5 @@
 # Dossier de Auditoría On-Chain — Pendle (PENDLE)
-_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `pendle-v2` · Comisiones/ingresos: `pendle` · CoinGecko: `pendle` · v2.2_
+_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `pendle-v2` · Comisiones/ingresos: `pendle` · CoinGecko: `pendle` · v2.3_
 - **Macro Stablecoins (DeFiLlama):** $280.18B
 - **Listados Tier-1 Spot en vivo:** Coinbase Spot: **SÍ** · Binance Spot: **SÍ**
 - **Clasificación registrada (registro_clasificacion.json):** `PENDIENTE` · Vertical: CRYPTO_ONCHAIN
@@ -9,37 +9,40 @@ _Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TV
 
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
-| Precio | $1.019 | ATH / caída | $7.5 (-86.4%) |
-| MCap | $177.6M | FDV | $298.1M |
+| Precio | $1.02 | ATH / caída | $7.5 (-86.4%) |
+| MCap | $177.9M | FDV | $298.6M |
 | MCap / FDV | 59.6% | Semáforo | 🟡 Circulante moderado (50–74%) |
-| Circ. / Total / Max | 174.3M / 292.6M / s/d | Vol. 24h (Vol/MCap) | $29.7M (16.7%) |
-| Var. 7d / 30d / 1a | +7.0% / -17.0% / -47.2% | P/Fees (MCap / FDV) | 29.0× / 48.7× |
-| P/Rev (MCap / FDV) | 29.2× / 49.1× | P/HoldersRev (MCap / FDV) | 44.7× / 75.0× |
+| Circ. / Total / Max | 174.3M / 292.6M / s/d | Vol. 24h (Vol/MCap) | $29.8M (16.7%) |
+| Var. 7d / 30d / 1a | +7.1% / -16.9% / -47.1% | P/Fees (MCap / FDV) | 28.7× / 48.1× |
+| P/Rev (MCap / FDV) | 28.9× / 48.5× | P/HoldersRev (MCap / FDV) | 44.1× / 73.9× |
 
 - **Contratos principales:** ethereum: `0x80850712…`, berachain: `0xff9c599d…`, hyperevm: `0xd6eb8113…`, sonic: `0xf1ef7d2d…`, base: `0xa99f6e67…`
 
-**Profundidad de mercado (top venues por volumen reportado CoinGecko):**
-BitDelta ($11.2M) · BloFin ($3.0M) · Hotcoin ($2.7M) · Binance ($1.3M) · WhiteBIT ($964.7k) · Phemex ($809.6k) · OKX ($631.9k) · Bitazza ($575.3k) · BVOX ($526.9k) · Deepcoin ($526.7k) · Coinbase Exchange ($525.1k) · BTCC ($504.8k)
+**Volumen por mercado según CoinGecko (sin medir profundidad del libro)**
+BitDelta ($11.4M) · BloFin ($3.0M) · Hotcoin ($2.7M) · Binance ($1.2M) · WhiteBIT ($971.3k) · Phemex ($811.8k) · OKX ($631.6k) · Bitazza ($572.6k) · Coinbase Exchange ($534.9k) · Deepcoin ($528.1k) · BVOX ($526.8k) · BTCC ($493.9k)
 
-## 2. Tracción orgánica e ingresos reales on-chain (DeFiLlama)
+## 2. TVL e ingresos reportados (DeFiLlama)
 
-- **TVL actual:** **$460.2M** · Pico histórico: $13.39B (2025-09-19) · Var.: 7d +0.2% · 30d -40.1% · 90d -63.5% · 1a -87.5%
+- **TVL del módulo seleccionado:** **$460.2M** · Pico histórico: $13.39B (2025-09-19) · Var.: 7d -0.9% · 30d -39.9% · 90d -63.4% · 1a -87.7%
 - **Cadenas principales:** Ethereum: $319.1M · X Layer: $51.1M · Monad: $40.8M · Arbitrum: $33.8M · Binance: $5.3M · Hyperliquid L1: $5.2M · Base: $2.7M · Plasma: $1.7M
+
+Corte UTC del 2026-12-30. Ventanas completas hasta ese día. Un hueco se muestra como s/d. Los múltiplos usan 30 días × 12, una estimación distinta del acumulado de 365 días.
 
 | Métrica | 30d | 30d prev. (MoM) | 90d | 365d | Run-rate (30d×12) | Slugs |
 |---|---:|---:|---:|---:|---:|---|
-| Fees | $510.0k | $555.8k (-8.2%) | $1.6M | $10.3M | $6.1M | `pendle` |
-| Revenue (Protocolo) | $506.4k | $550.0k (-7.9%) | $1.6M | $10.1M | $6.1M | `pendle` |
-| Holders Revenue (captura) | $331.4k | $383.5k (-13.6%) | $1.1M | $7.4M | $4.0M | `pendle` |
-| Supply-Side Revenue | $3.6k | $5.7k (-38.1%) | $15.5k | $129.0k | $42.7k | `pendle` |
+| Fees | $517.1k | $552.2k (-6.4%) | $1.6M | $10.3M | $6.2M | `pendle` |
+| Revenue (Protocolo) | $513.5k | $546.5k (-6.0%) | $1.6M | $10.1M | $6.2M | `pendle` |
+| Holders Revenue (captura) | $336.5k | $381.1k (-11.7%) | $1.1M | $7.4M | $4.0M | `pendle` |
+| Supply-Side Revenue | $3.6k | $5.7k (-37.3%) | $15.7k | $129.4k | $43.0k | `pendle` |
 
-- **Take Rate (Rev/Fees 30d):** 99.3% · **Captura token (HoldersRev/Rev 30d):** 65.4%
+- **Rev/Fees 30d** 99.3% · **HoldersRev/Rev 30d** 65.5%
+Solo se comparan las mismas fuentes con denominador positivo. Holders Revenue puede incluir recompras. No implica distribución directa.
 
-**Serie mensual (últimos 12 meses):**
+**Serie mensual (el último mes llega hasta el corte UTC)**
 
 | Mes | Fees | Revenue | Holders Rev. |
 |---|---:|---:|---:|
-| 2026-12 | $521.0k | $517.3k | $338.8k |
+| 2026-12 | $517.1k | $513.5k | $336.5k |
 | 2026-11 | $552.2k | $546.5k | $381.1k |
 | 2026-10 | $529.9k | $523.2k | $356.6k |
 | 2026-09 | $613.0k | $605.4k | $431.4k |
@@ -91,17 +94,17 @@ BitDelta ($11.2M) · BloFin ($3.0M) · Hotcoin ($2.7M) · Binance ($1.3M) · Whi
 
 _Sin espacio Snapshot detectado (puede usar gobernanza on-chain propia tipo Tally/Aragon/Forum)._
 
-## 6. Titulares recientes filtrados (45 días)
+## 6. Titulares recientes filtrados (90 días)
 
 - 2026-12-28 · [ChatGPT Predicts Which Cryptocurrency Under $1 Could Gain the Most in 2027 - Webull](https://news.google.com/rss/articles/CBMiWEFVX3lxTFBfWC0yTl9ZNU1LTG80MFJfNUoyQXJHbVBETkdUUTVvbXVxTTV4a3dMNXp0cjZlX1MybnVEdFYtaS02dHJZOEppRVhYTjVBWXBOM29GdmQtS1U?oc=5) *(Webull)*
+- 2026-11-01 · [Pendle | Token Unlocks | Blockworks Intel - Blockworks](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBWcWxPbE40Mjk1QTZ1Q3g0R29BNlgwMVJYRDhLdDdQQXdLNDlWS3c2bk9xVjNmZG0yWDhBV05QSHhnY0FOcVNrOUNhdDNDYzk3R2RLSVFSdk9kVTZ6dTNGb3QzY2g2U0U?oc=5) *(Blockworks)*
 - 2026-11-27 · [Pendle buybacks near $5 million as repurchases outpace emissions 4x - Crypto Briefing](https://news.google.com/rss/articles/CBMie0FVX3lxTE1vMmxkV1c0Z3BmT1BoRnpmaDltd2JHLXF0dzJiYVJka3FTVlZVcnpOeE9yVTNhZjFGcVN1bWR4SURzR05PTXdna3prZUxETzFCenlhN0Y2RXQwbDNLRlVFMDRudzgwZUVMckFIMWVnNE5TTF95THliS1RUWQ?oc=5) *(Crypto Briefing)*
 - 2026-11-22 · [Pendle Says Protocols Can Issue Fixed-Term Notes Onchain - TradingView](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTTk0SzdzWS1tNzQ2VE5YSEpLOThmV3lqYjlZYnFsS0Y3bmZSSEdsaEd5U19rU1R4STc2cFQ4LXFMZWdYdzh6MUN3OEhVcHVSejZna0t1U2hPd1hRZUxQMjZzQm16Z2J4UHk5cmFCNGNBRVQ3cy1fMkhfaDhoZHBtOThNWExGTU5TaTJvVTNwMmNUTlBBOGY2ZElhWjJDZFJyTWprNHdldld4M2taaWZNMkxLa2g0XzJKVHNv?oc=5) *(TradingView)*
+- 2026-11-10 · [Pendle Lists Four Fixed-Term USDe Markets on Ethereum - The Defiant](https://news.google.com/rss/articles/CBMijgFBVV95cUxPRW5KSXU5TGFzZEROa28wVmRUcVFNakJoM1pMTUktUm1hRE5SZ3h3QlVvQUdGMlhVVmMwTEJ6cW1uQmdEaTRqNmZJMmNhRmh3N3hWQ2RiOE9IYndHc0xmeDRMMWc3enFIdTFzeXktNk5PakR6bDgyYmF6ODNaYlpUNzJJb2pVVlV3WGRqTGln?oc=5) *(The Defiant)*
 - 2026-11-18 · [How Pendle Is Building DeFi’s Fixed Income Desk with Ethena’s USDe - Coingecko](https://news.google.com/rss/articles/CBMib0FVX3lxTE9OM1dMQ2RPajItOWtmeFNMaHJaSkdtdXBRVi00bjJ4dU5FTVlMWnN2UnVObXlzRnNCRllZYWZUWnVvSWVxVDNIME5FdlRNenFqeWhnYlRlazFvYkhwWjl1enBheVd4WDd0dkNHZS1xUQ?oc=5) *(Coingecko)*
-- 2026-12-29 · [Pendle (PENDLE) Price Today | PENDLE Live Price Charts - Revolut](https://news.google.com/rss/articles/CBMiX0FVX3lxTFB2ZFFXMDlLZm1tUTdiM1o0VEw3M0lKaHVKTVZsZ2NGUlhPZzhRM0hCSEpwcFN0VU5oV252bHVudjlXUWUtWWtkdWtULUVSM2xOdjBqc1ZNXzBpcF95T25j?oc=5) *(Revolut)*
+- 2026-10-20 · [Pendle Daily Volume Hits $159 Million, Led by Ethereum - The Defiant](https://news.google.com/rss/articles/CBMijAFBVV95cUxQdUhYdldTalRyWnQxbVduNWpIUHZBV1U3ek1DaWJaM3FKaFZ5dmNpUUotRWRnQmNqYkVoVWJBeXN0Vm1qVjB3WURFY3h6VzVDV0xhdjdaNG1PeUo2WG1BQ3g3Y0lNcm9PVDRuLUw5SUVBVGVuTFlXTXRRaXNHbktYWS0yVVZPd1Y4VmVvOA?oc=5) *(The Defiant)*
 - 2026-12-02 · [Pendle brings its USDC ecosystem vaults directly into its app - Crypto Briefing](https://news.google.com/rss/articles/CBMid0FVX3lxTE80Y2ZwUUx5M2RMcHdiSWtMTUhodlBsLVpUemtHR01MVmgzZkpyUW1QRjU2OE9nYU9oaVVzYy1LTWduT0hXSDFFV2ZxOWtRZ3RpVUZPME9xdGVzQVZwRmU5T1hxRDBGYXhidXlJTzZkanVxTGRTSE9z?oc=5) *(Crypto Briefing)*
-- 2026-12-25 · [Penpie Community Proposes Extending Implementation Deadline for Settlement With Pendle - TradingView](https://news.google.com/rss/articles/CBMi4wFBVV95cUxNS1JhS0otTWlFemlIM2NvbDB2M2dRQ0VvWlFlMHNEWDlVQ1N6UVNtMmVodkdQQW9ZaDBob3hQSk5NYUViWXhjX1I0YXVsanI3eUc1a3hVdG1Cb3dsa3hBbWJ4dDJydG00RjNyek9RRmoyNXJWQkpwSmFUbmxUSTFaM3IwdDRwX0hOcjBCaGJvMnFNTXN2SVFHcllIYTZpM2NOVThQYThuVjJrdnd5Z3BaazNkdnlyYkRMUnRCY3E0aVlTWWpkXzd0OUJXdTF1R3FGT2JlS2F1STY2SWtJTVM1Q3hJcw?oc=5) *(TradingView)*
-- 2026-12-24 · [Pendle (PENDLE) and Monad (MON) Ecosystems Face Key Maturity Date Today - Kriptofoni](https://news.google.com/rss/articles/CBMib0FVX3lxTFByd29EMkhNRHNKbmtZTkJsRlU5dHRYZENJSzZLc21weHA5MmdZWEFsbC1zSmloaUVqMXlKR0dxcEZ0WVNMaDNkdXJMQjdTelJwWk5pX2RVd1duODlNcjVmaVFSMkxJay1Ea1VvaHljWQ?oc=5) *(Kriptofoni)*
 
 ## 7. Nota de cobertura manual
 
-- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; revisar solo si MCap/FDV < 75% o si hubo rondas VC recientes.
+- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; verificar el calendario por separado. MCap/FDV no mide el calendario de emisiones.
