@@ -60,7 +60,7 @@ ANCLAS = {
 # Nivel 1 — CANDIDATAS ON-CHAIN (≥ 7,0 en Rúbrica Carril C)
 CANDIDATAS = {}
 
-# Nivel 2 — VIGILANCIA ALTA (6,0–6,5 o pendientes de auditar en Carril C)
+# Nivel 2 — VIGILANCIA ALTA (6,0–<7,0 o pendientes de auditar en Carril C)
 VIGILANCIA_ALTA = {
     "PENDLE": {
         "nombre": "Pendle",
@@ -117,7 +117,7 @@ VIGILANCIA_ALTA = {
     },
 }
 
-# Nivel 3 — VIGILANCIA DÉBIL (4,0–5,5 en Rúbrica Carril C)
+# Nivel 3 — VIGILANCIA DÉBIL (4,0–<6,0 en Rúbrica Carril C)
 VIGILANCIA_DEBIL = {}
 
 # Nivel 3 — DESCARTADOS (tokens excluidos del radar automático pre-listado)
