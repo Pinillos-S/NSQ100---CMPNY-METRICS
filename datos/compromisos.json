@@ -6,11 +6,12 @@
    "estado": "activo",
    "contraparte": "Morgan Stanley",
    "que": "Vence el puente que financia equipos de Rockdale (191 MW). Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz",
-   "fecha_limite": "2026-12-31",
+   "fecha_limite": "2027-03-01",
    "condiciones": [
     {
      "texto": "8-K con pago, refinanciación o prórroga",
-     "estado": "pendiente"
+     "estado": "cumplida",
+     "prueba": "8-K del 30/12/2026, 0001104659-26-141708. Prórroga del 31/12/2026 al 28/02/2027 (domingo), con traslado al siguiente día hábil. Se usa el 01/03/2027 para seguimiento."
     },
     {
      "texto": "Sin emisión de acciones para cubrirlo",
@@ -36,6 +37,7 @@
      "tipo": "8-K 1.01,2.03",
      "marcas": [],
      "citas": [
+      "The First Amendment extends the maturity date of the Facility from December 31, 2026 to February 28, 2027 […]",
       "(the “ Company ”), RPI AUS01-0H DC LLC, a wholly owned subsidiary of the Company, as guarantor, the lenders party thereto (the “ Lenders ”) and Morgan Stanley Senior Funding, Inc., as administrative agent (the “ Administrative Agent ”), entered into the First…",
       "As previously disclosed in the Current Report on Form 8-K filed by the Company with the Securities and Exchange Commission on August 14, 2026, the Credit Agreement provides for a senior secured delayed-draw term loan facility in an aggregate principal amount…"
      ],
@@ -46,7 +48,8 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2026-12-31"
+   "revisado": "2026-12-31",
+   "plazo_modificado": true
   },
   {
    "id": "RIOT-2027-01-05",

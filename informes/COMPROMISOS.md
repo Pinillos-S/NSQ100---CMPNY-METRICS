@@ -16,15 +16,6 @@ Actualizado: 2026-12-31. No es una señal de compra ni de venta.
 - **Cláusula:** In each Sublease, the parties grant each other certain options, licenses and other rights, including access rights to shared areas of the Mohawk Valley Fab and commitments regarding the allocation of utility capacity. Pursuant to the Subleases, Micron is expected to make a one-time payment for the real property interests of $275 million in total (the “Basic Rent Prepayment”) on December 18, 2026, subject to the satisfaction of certain payment conditions, to prepay the basic rent under the Subleases, which is expected to cover the common operating costs under the Facilities Sublease and the gro
 - [Documento](https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm)
 
-### RIOT-2026-12-31 · RIOT
-
-- **Plazo:** 2026-12-31 (0 días) · **Condiciones:** 0/2 cumplidas
-- **Qué:** Vence el puente que financia equipos de Rockdale (191 MW). Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz · con Morgan Stanley
-- [pendiente] 1. 8-K con pago, refinanciación o prórroga
-- [pendiente] 2. Sin emisión de acciones para cubrirlo
-- **Tu último apunte** (2026-12-29): probabilidad 95%, decisión vigilar, precio 17.765. Est. Claude 29-12: paga o prorroga sin emitir acciones para ello
-- 2026-12-30 [8-K 1.01,2.03](https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm): (the “ Company ”), RPI AUS01-0H DC LLC, a wholly owned subsidiary of the Company, as guarantor, the lenders party thereto (the “ Lenders ”) and Morgan Stanley Senior Funding, Inc., as administrative agent (the “ Administrative Agent ”), entered into the First… / As previously disclosed in the Current Report on Form 8-K filed by the Company with the Securities and Exchange Commission on August 14, 
-
 ### WULF-080583 · WULF
 
 - **Plazo:** 2026-12-31 (0 días) · **Condiciones:** 0/1 cumplidas
@@ -53,6 +44,15 @@ Actualizado: 2026-12-31. No es una señal de compra ni de venta.
 - [pendiente] 2. Holders revenue mayor que cero en DeFiLlama
 - [pendiente] 3. Ingresos del protocolo se mantienen tras el salto de diciembre
 - **Tu último apunte** (2026-12-29): probabilidad 45%, decisión vigilar, precio s/d. Est. Claude 29-12: plan aprobado e ingresos al token antes del 28-02
+
+### RIOT-2026-12-31 · RIOT
+
+- **Plazo:** 2027-03-01 (60 días) · **Condiciones:** 1/2 cumplidas
+- **Qué:** Vence el puente que financia equipos de Rockdale (191 MW). Dispuesto a 30-09: 20,8 M$ de hasta 573 M$, sin recurso a la matriz · con Morgan Stanley
+- [cumplida] 1. 8-K con pago, refinanciación o prórroga — 8-K del 30/12/2026, 0001104659-26-141708. Prórroga del 31/12/2026 al 28/02/2027 (domingo), con traslado al siguiente día hábil. Se usa el 01/03/2027 para seguimiento.
+- [pendiente] 2. Sin emisión de acciones para cubrirlo
+- **Tu último apunte** (2026-12-29): probabilidad 95%, decisión vigilar, precio 17.765. Est. Claude 29-12: paga o prorroga sin emitir acciones para ello
+- 2026-12-30 [8-K 1.01,2.03](https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm): The First Amendment extends the maturity date of the Facility from December 31, 2026 to February 28, 2027 […] / (the “ Company ”), RPI AUS01-0H DC LLC, a wholly owned subsidiary of the Company, as guarantor, the lenders party thereto (the “ Lenders ”) and Morgan Stanley Senior Funding, Inc., as administrative agent (the “ Administrative Agent ”), entered into the First… / As previously disclosed i
 
 ### WOLF-2027-03-31 · WOLF
 
