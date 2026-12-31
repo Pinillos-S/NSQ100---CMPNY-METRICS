@@ -164,8 +164,8 @@ def filings(cik, desde):
     return sorted(x for x in filas if x[0] >= desde)
 
 
-def documentos(cik, acc, principal):
-    """Documento principal y anexos 10 / 99, que es donde suele estar la letra pequeña."""
+def documentos(cik, acc, principal, estricto=False):
+    """Documento principal y anexos 10 / 99; en modo estricto no oculta fallos del índice."""
     base = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/"
     nombres = [principal]
     try:
@@ -173,9 +173,9 @@ def documentos(cik, acc, principal):
         nombres += [f["name"] for f in indice if re.search(r"ex-?(10|99).*\.html?$", f["name"], re.I)][:3]
     except Exception as e:
         print(f"[aviso] índice {acc}: {e}")
+        if estricto:
+            raise RuntimeError(f"No se pudo recuperar el índice de anexos SEC para {acc}") from e
     return [base + n for n in dict.fromkeys(nombres) if n]
-
-
 def precio(ticker):
     try:
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?range=5d&interval=1d"
@@ -300,7 +300,7 @@ def seguir(d, mapa, hoy):
         # aunque su fecha sea anterior al último "revisado".
         fechas_legacy = [
             h.get("fecha") for h in legacy.values()
-            if isinstance(h.get("fecha"), str) and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", h["fecha"])
+            if isinstance(h.get("fecha"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", h["fecha"])
         ]
         desde = min([desde_base, *fechas_legacy]) if fechas_legacy else desde_base
 
@@ -315,7 +315,7 @@ def seguir(d, mapa, hoy):
 
                 items_s = _items_str(items)
                 try:
-                    urls = documentos(mapa[tk], acc, doc)[:2]
+                    urls = documentos(mapa[tk], acc, doc, estricto=True)[:2]
                 except Exception as e:
                     print(f"[aviso] índice/documentos {tk} {acc}: {e}")
                     hubo_fallo_descarga = True
