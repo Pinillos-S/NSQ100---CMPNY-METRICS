@@ -48,4 +48,17 @@ Cada monitor evita repetir la misma combinación de fuente y partes. Los anexos 
 3. Definir el efecto esperado, una métrica con umbral, periodo, fuente de comprobación, condición de refutación y vencimiento futuro. El formulario comprueba los campos y las fechas. La calidad de la fuente y el criterio económico requieren revisión humana.
 4. La ejecución guarda en `datos/hipotesis_ancla/<id>.json` la hora UTC del servidor, la revisión de Git y una copia de la relación. Una segunda ejecución para la misma fuente, ancla y proyecto se rechaza. Si la rama avanza durante el guardado, revisar el fallo y relanzar sin retrotraer la fecha.
 
-El registro mantiene las hipótesis separadas del diario y de los ejemplos retrospectivos. El plazo de evaluación empieza al registrar la hipótesis, nunca en la fecha anterior del anuncio. Todavía no se calculan resultados ni rentabilidades. No se debe cambiar una ficha para adaptarla a información posterior.
+El registro mantiene las hipótesis separadas del diario y de los ejemplos retrospectivos. El plazo de evaluación empieza al registrar la hipótesis, nunca en la fecha anterior del anuncio. No se debe cambiar una ficha para adaptarla a información posterior.
+
+### Seguimiento de precios
+
+Al registrar, elige un ETF sectorial estadounidense en USD que represente la actividad y comprueba su símbolo. El formulario solo valida el formato y que difiera de la empresa y de SPY. La ficha fija ambos comparadores y los horizontes. Las fichas anteriores sin método quedan fuera.
+
+**Actions → Evaluar hipótesis de ancla** genera el artefacto `seguimiento-ancla` de martes a sábado a las 06:17 UTC o por ejecución manual. Incluye una tabla Markdown y un JSON con las fichas compatibles, cierres utilizados y resultados sin redondear. No modifica el diario, las fichas ni las clasificaciones. Para conservar una serie de cortes, descarga los artefactos antes de que caduquen.
+
+- La base es el cierre de la primera sesión XNYS posterior al día local de registro en Nueva York. Se excluye el día en curso. Se omite la reacción inmediata al anuncio.
+- Se usan cierres ajustados en USD de Yahoo Finance en las mismas fechas para los tres símbolos. A 1, 5 y 20 sesiones desde la base, se calcula `100 × (cierre final / cierre base − 1)`. Se resta por separado la rentabilidad de SPY y la del ETF sectorial.
+- Si falta un cierre necesario, la fila queda incompleta. Los precios históricos pueden revisarse. Una diferencia positiva solo describe el comportamiento relativo durante esa ventana.
+- Al vencer, revisa los criterios originales frente a documentos públicos y conserva la fuente y fecha de la evidencia. El informe señala la revisión pendiente. No emite ni registra veredictos económicos.
+
+Para ejecutar localmente con fichas, instala `exchange-calendars>=4.6,<5` y ejecuta `python -m herramientas.evaluar_hipotesis`. Sin fichas no se necesita el paquete ni acceso a precios.
