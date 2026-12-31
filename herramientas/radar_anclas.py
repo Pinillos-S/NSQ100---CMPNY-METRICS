@@ -49,7 +49,8 @@ def pares(activos, proyectos):
             continue
         alias = {nombre}
         alias.update(a["ticker"] for a in empresas.values() if a["nombre"] == nombre)
-        proveedor = re.sub(r"\s+(Inc\.?|Ltd\.?|Corp\.?)$", "", empresas[tk]["nombre"], flags=re.I)
+        nombre_emisor = empresas[tk]["nombre"].removesuffix(" (cola S&P 500)")
+        proveedor = re.sub(r"\s+(Inc\.?|Ltd\.?|Corp\.?)$", "", nombre_emisor, flags=re.I)
         yield tk, nombre, origen, alias, {tk, proveedor}
 
 
@@ -91,6 +92,40 @@ def detectar(texto, relaciones, historial, conocidas, captura):
     return nuevos
 
 
+def descubrir_terceros(texto, activos, relaciones, historial, captura):
+    """Conservar citas estructuradas de terceros sin inferir un contrato."""
+    empresas = [a for a in activos if a["carril"] == "A"]
+    por_cik = {str(a["cik_o_slug"]).lstrip("0"): a["ticker"] for a in empresas
+               if str(a.get("cik_o_slug", "")).isdigit()}
+    anclas = {a["nombre"].removesuffix(" Corp."): a["ticker"]
+              for a in empresas if a["nivel"] == "ANCLA"}
+    anclas.update({a["nombre"]: a["ticker"] for a in empresas if a["nivel"] == "ANCLA"})
+    existentes = {(tk, nombre) for tk, nombre, *_ in relaciones}
+    vistos = {r["id"] for r in historial}
+    nuevos = []
+    for url, contexto in documentos(texto):
+        cita = re.match(r"- \*\*(.+?)\*\*(?: \(`([^`]+)`\))? cita a \*\*(.+?)\*\* — "
+                        r"([0-9]{4}-[0-9]{2}-[0-9]{2}) \[(8-K|6-K)\]", contexto)
+        enlace = urlsplit(url)
+        acceso = re.match(r"/Archives/edgar/data/(\d{1,10})/(\d{18})/", enlace.path)
+        if not (cita and acceso and enlace.scheme == "https" and enlace.netloc in ("www.sec.gov", "sec.gov")):
+            continue
+        emisor, simbolo, nombre, fecha, formulario = cita.groups()
+        cik = acceso[1].lstrip("0")
+        tk = por_cik.get(cik, simbolo)
+        if not cik or nombre not in anclas or tk == anclas[nombre] or (tk, nombre) in existentes:
+            continue
+        clave = hashlib.sha256(f"tercero|{cik}|{anclas[nombre]}|{acceso[2]}".encode()).hexdigest()
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        nuevos.append(dict(id=clave, ticker=tk, cik=cik.zfill(10), emisor=emisor, ancla=nombre,
+                           origen="cita SEC sin relación registrada", estado="por_verificar",
+                           captura_utc=captura, fecha_documento=fecha, formulario=formulario,
+                           url=url, extracto=contexto[:320]))
+    return nuevos
+
+
 def fuentes_conocidas(proyectos, eventos, fichas):
     emisores = {p["id"]: p["ticker"] for p in proyectos}
     fuentes = {(p["ticker"], parte["nombre"], referencia(p["fuente"]))
@@ -110,14 +145,17 @@ def ejecutar(raiz, monitor, captura):
     archivo = datos/f"indicios_{monitor}.json"
     historial = leer(archivo) if archivo.exists() else []
     texto = (raiz/"informes"/INFORMES[monitor]).read_text(encoding="utf-8")
-    relaciones = list(pares(leer(datos/"registro_clasificacion.json")["activos"], proyectos))
+    activos = leer(datos/"registro_clasificacion.json")["activos"]
+    relaciones = list(pares(activos, proyectos))
     nuevos = detectar(texto, relaciones, historial, conocidas, captura)
+    terceros = descubrir_terceros(texto, activos, relaciones, historial, captura)
+    nuevos.extend(terceros)
     if nuevos:
         tmp = archivo.with_suffix(".tmp")
         tmp.write_text(json.dumps(historial + nuevos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(archivo)
     total = sum(1 for _ in documentos(texto))
-    print(f"{monitor} · {total} entradas procesadas · {len(nuevos)} coincidencias nuevas para revisión. Ninguna hipótesis automática.")
+    print(f"{monitor} · {total} entradas procesadas · {len(nuevos)} coincidencias nuevas para revisión, {len(terceros)} de terceros sin relación registrada. Ninguna hipótesis automática.")
     return nuevos
 
 
