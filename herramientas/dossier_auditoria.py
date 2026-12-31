@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.7"
+VERSION = "1.8"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -1264,7 +1264,7 @@ def _completar_40f(facts, texto, url, presentado, errores):
         errores.append(f"No se pudo contrastar el 40-F con {xml} ({exc}).")
 
 
-def _clases_acciones(texto, presentado, mercado):
+def _clases_acciones(texto, presentado, mercado, resultado=None):
     """Las unidades canjeables sustituyen a la B en el cálculo económico."""
     portada = re.sub(r"\bshar es\b", "shares", texto[:14000], flags=re.I)
     portada = re.sub(r"\bst ock\b", "stock", portada, flags=re.I)
@@ -1278,6 +1278,8 @@ def _clases_acciones(texto, presentado, mercado):
     if not fecha or fecha > presentado:
         return "Revisar las fechas de las clases A y B."
     a, b = (int(x.replace(",", "")) for x in m.groups()[1:])
+    if resultado is not None:
+        resultado.update(clases=True, fecha=fecha)
     nota = f"Portada del {fecha} · Clase A {a:,} · Clase B {b:,}."
     limpio = " ".join(texto.lower().split())
     unidades = re.search(r"class b common stock (?:also )?hold(?:s)? an equal number of "
@@ -1286,6 +1288,8 @@ def _clases_acciones(texto, presentado, mercado):
             rf"redeem (?:their )?{re.escape(unidades[1])} for shares of class a common stock "
             r"on a one-for-one basis", limpio):
         return nota + " Sin canje 1:1 confirmado. Revisar por separado."
+    if resultado is not None:
+        resultado.update(canje=True, cantidad=a + b)
     nota += (f"\n\nCon el canje 1:1 de las unidades asociadas a B se obtienen "
              f"**{a + b:,} equivalentes de A**. Se cuenta cada unidad una sola vez.")
     precio = _a_float(mercado.get("precio"))
@@ -1310,11 +1314,11 @@ def _debut_previsto(textos, ticker, hoy):
     return ""
 
 
-def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, mercado, hoy):
+def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, mercado, hoy, resultado=None):
     titulo = "### Conciliación de acciones tras el informe periódico\n"
     if not ultimo:
         return titulo + "\nSin informe periódico de referencia."
-    clases = _clases_acciones(portada, ultimo["date"], mercado)
+    clases = _clases_acciones(portada, ultimo["date"], mercado, resultado)
     if clases:
         return titulo + "\n" + clases
     serie = _extraer_serie_instante(_combinar_taxonomias(facts), TAGS_ACCIONES, "shares", 1)
@@ -1392,6 +1396,7 @@ def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, merca
         tipo = "saldo publicado" if saldos else "estimación tras emisión"
         filas.append(f"| {dia} | {nuevo:,} | {nuevo - total:+,} | {tipo} · {fuentes} |")
         total = nuevo
+        fecha = dia
     if not eventos:
         filas.append("\nSin actualizaciones verificables en los documentos revisados.")
     for dia, cantidad, enlace in reventas:
@@ -1401,6 +1406,8 @@ def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, merca
                          f"{next(iter(fuentes))}. Sin suma adicional.")
         else:
             pendientes.append(f"{enlace} sin prospecto inequívoco para la reventa de {cantidad}")
+    if resultado is not None:
+        resultado.update(cantidad=total, fecha=fecha, pendientes=bool(pendientes))
     proveedor = _a_float(mercado.get("acciones"))
     precio = _a_float(mercado.get("precio"))
     filas.append("\nControl orientativo de saldos fechados y emisiones identificadas. "
@@ -1716,25 +1723,14 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
         acc_xbrl, filing_date_iso, texto_filing
     )
 
-    # Suma segura Senior + Convertibles cuando evita sombrear tramos (mismo criterio v3.4)
-    d_lp_suma = None
-    if d_lp_sen and d_lp_conv and d_lp_sen["end"] == d_lp_conv["end"]:
-        d_lp_suma = {"end": d_lp_sen["end"], "form": d_lp_sen["form"], "val": d_lp_sen["val"] + d_lp_conv["val"], "tag": f"{d_lp_sen['tag']}+{d_lp_conv['tag']}"}
-    d_lp_eleg = d_lp_tot
-    if d_lp_suma and (not d_lp_tot or d_lp_suma["val"] > d_lp_tot["val"] * 1.10):
-        d_lp_eleg = d_lp_suma
-
-    d_cp_eleg = d_cp_tot
-    if d_cp_conv and (not d_cp_tot or (d_cp_conv["end"] == d_cp_tot["end"] and d_cp_conv["val"] > d_cp_tot["val"] * 1.10)):
-        d_cp_eleg = d_cp_conv
-
     instantes = [
         ("Caja e inv. c/p", caja),
         ("Caja restringida", caja_r),
-        ("Deuda l/p (elegida)", d_lp_eleg),
+        ("Deuda l/p según etiqueta", d_lp_tot),
         ("  ↳ Deuda l/p Senior/Secured", d_lp_sen),
         ("  ↳ Deuda l/p Convertible", d_lp_conv),
-        ("Deuda c/p (elegida)", d_cp_eleg),
+        ("Deuda c/p según etiqueta", d_cp_tot),
+        ("  ↳ Convertible c/p", d_cp_conv),
         ("Pasivo por leases operativos", _val_inst(TAGS_LEASES_OP)),
         ("Pasivo por warrants / derivados", _val_inst(TAGS_WARRANT_LIAB)),
         ("Fondo de comercio (Goodwill)", _val_inst(TAGS_GOODWILL)),
@@ -1761,24 +1757,6 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
             continue
         val_txt = f"{d['val'] / 1e6:,.2f}M acc." if "Acciones" in nombre else fmt_usd(d["val"])
         lineas.append(f"| {nombre} | {val_txt} | {d['end']} | {d['form']} | `{d['tag']}` |")
-
-    # Nota de deuda neta rápida (v1.3: no mezclar fechas distintas)
-    def _d_ok(d):
-        if not d:
-            return False
-        if not ref_bal_end:
-            return True
-        d1, d2 = parsear_fecha_iso(d["end"]), parsear_fecha_iso(ref_bal_end)
-        return bool(d1 and d2 and abs((d2 - d1).days) <= 45)
-
-    if caja and (d_lp_eleg or d_cp_eleg):
-        lp_ok = d_lp_eleg if _d_ok(d_lp_eleg) else None
-        cp_ok = d_cp_eleg if _d_ok(d_cp_eleg) else None
-        if lp_ok or cp_ok:
-            deuda_tot = (lp_ok["val"] if lp_ok else 0.0) + (cp_ok["val"] if cp_ok else 0.0)
-            lineas.append(f"\n_Nota rápida XBRL: Deuda bruta (sin leases) = **{fmt_usd(deuda_tot)}** · Caja libre = **{fmt_usd(caja['val'])}** · Deuda neta = **{fmt_usd(deuda_tot - caja['val'])}** (verificar notas de deuda post-cierre)._")
-        if (d_lp_eleg and not lp_ok) or (d_cp_eleg and not cp_ok):
-            lineas.append(f"\n_Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fecha de balance ({ref_bal_end}); no se ha sumado automáticamente._")
 
     # Flujos (últimos 4 cortes)
     lineas.append("\n#### Cuenta de resultados y flujos (últimos cortes XBRL)\n")
@@ -1856,6 +1834,245 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
 
 
 # ─── VALIDACIÓN DEL SNAPSHOT DE MERCADO ───────────────────────────────────────
+# Contraste del EV. Las cifras del proveedor se conservan como referencia.
+def _balance_anexo(texto, corte):
+    """Balance comparativo en USD. Exige dos columnas, fecha y cuadre contable."""
+    for inicio in re.finditer(r"consolidated balance sheets?\b", texto, re.I):
+        bloque = texto[inicio.end():inicio.end() + 12000].lower().replace("’", "'")
+        cab = bloque[:800].split("current assets")[0]
+        escala = re.search(r"in (thousands|millions) of (?:u\.s\.|us) dollars", cab)
+        fechas = re.findall(_FECHA_EVENTO, cab, re.I)
+        if not escala or len(set(fechas)) != 2 or _parsear_fecha_en(fechas[0]) != corte:
+            continue
+        factor = 1000 if escala[1] == "thousands" else 1000000
+        filas = {}
+        for linea in bloque.splitlines():
+            campos = [" ".join(c.split()) for c in linea.strip(" |").split("|") if c.strip()]
+            if len(campos) not in (3, 4):
+                continue
+            if len(campos) == 4 and not re.fullmatch(r"[\d, ]+", campos[1]):
+                continue
+            valor = campos[-2].replace("$", "").replace(",", "").strip()
+            if valor in ("—", "–", "-"):
+                valor = "0"
+            if re.fullmatch(r"\d+(?:\.\d+)?", valor):
+                filas[campos[0]] = float(valor) * factor
+            if campos[0].startswith("total liabilities and "):
+                break
+        activos = filas.get("total assets")
+        patrimonio = filas.get("total stockholders' equity")
+        cp, lp = filas.get("total current liabilities"), filas.get("total non-current liabilities")
+        if (not activos or None in (patrimonio, cp, lp) or
+                filas.get("total liabilities and stockholders' equity") != activos or
+                abs(activos - patrimonio - cp - lp) > factor):
+            continue
+        caja = filas.get("cash", filas.get("cash and cash equivalents"))
+        if caja is None:
+            continue
+        # Solo inferir ausencia de otros préstamos si los pasivos desglosados cuadran.
+        partidas = ("accounts payable and accrued liabilities", "derivative liability",
+                    "current portion of lease liabilities", "current portion of government assistance payable",
+                    "short-term debt", "current portion of long-term debt", "lease liabilities",
+                    "long-term debt", "government assistance payable", "deferred tax liability")
+        faltan = [] if abs(sum(filas.get(k, 0) for k in partidas) - cp - lp) <= factor else ["pasivos sin desglosar"]
+        if any("preferred" in k or "noncontrolling" in k or "non-controlling" in k for k in filas):
+            faltan.append("revisar preferentes y minoritarios del anexo")
+        leases = filas.get("lease liabilities", 0) + filas.get("current portion of lease liabilities", 0)
+        operativos = any(k.startswith("right of use assets related to operating leases") for k in filas)
+        if leases and (not operativos or any("finance lease" in k for k in filas)):
+            faltan.append("clasificación de arrendamientos pendiente")
+        deuda = sum(filas.get(k, 0) for k in ("short-term debt", "current portion of long-term debt",
+                                             "long-term debt"))
+        return dict(corte=corte, caja=caja, restringida=filas.get("restricted cash"),
+                    activos=activos, patrimonio=patrimonio, deuda=deuda,
+                    leases=leases,
+                    minoritarios=None, preferentes=None, faltan=faltan, anexo=True)
+
+
+def _buscar_balance_40f(informe, url, corte, avisos):
+    base = url.rsplit("/", 1)[0]
+    try:
+        indice = sec_bytes(f"{base}/{informe['acc']}-index.htm", pausa=0.2, max_bytes=800000)
+        anexos = [a for a in parsear_anexos_index_htm(indice) if a["tipo"].startswith("EX-99")]
+        anexos.sort(key=lambda a: "financial statements" not in a["desc"].lower())
+    except Exception as exc:
+        avisos.append(f"Índice del 40-F no disponible ({exc}).")
+        return
+    for anexo in anexos:
+        fuente = base + "/" + anexo["name"]
+        try:
+            balance = _balance_anexo(html_a_texto_limpio(sec_bytes(fuente, pausa=0.2)), corte)
+        except Exception as exc:
+            avisos.append(f"No se pudo leer {fuente} ({exc}).")
+            continue
+        if balance:
+            balance["fuente"] = fuente
+            return balance
+    avisos.append("No se pudo verificar un balance en USD en los anexos del 40-F.")
+
+
+def _balance_ev(facts, informe, url, avisos):
+    corte = (informe or {}).get("reportDate")
+    if not parsear_fecha_iso(corte):
+        return None
+    gaap = _combinar_taxonomias(facts)
+    faltan = []
+    usados = []
+
+    def dato(*tags):
+        for tag in tags:
+            filas = gaap.get(tag, {}).get("units", {}).get("USD", [])
+            valores = {_a_float(x.get("val")) for x in filas if x.get("end") == corte
+                       and not x.get("start") and x.get("accn") == informe["acc"]}
+            valores.discard(None)
+            if len(valores) > 1:
+                faltan.append(f"valores incompatibles de {tag}")
+                return None
+            if valores:
+                usados.append(tag)
+                return valores.pop()
+
+    caja = dato("CashAndCashEquivalentsAtCarryingValue", "CashAndCashEquivalents")
+    activos = dato("Assets")
+    cp = dato("DebtCurrent", "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings")
+    vencen = dato("LongTermDebtCurrent")
+    corto = dato("ShortTermBorrowings")
+    lp = dato("LongTermDebtNoncurrent", "LongTermBorrowings")
+    total = dato("LongTermDebt")
+    conv_cp = dato(*TAGS_DEUDA_CP_CONV)
+    conv_lp = dato(*TAGS_DEUDA_LP_CONV)
+    if informe["form"] == "40-F" and (caja is None or activos is None or
+            (lp is None and total is None) or (cp is None and vencen is None and corto is None)):
+        anexo = _buscar_balance_40f(informe, url, corte, avisos)
+        if anexo:
+            return anexo
+    if caja is None or activos is None:
+        faltan.append("caja libre o activos del cierre")
+    if total is not None and lp is not None and vencen is None:
+        vencen = total - lp
+        if vencen < 0:
+            faltan.append("deuda no corriente mayor que el total")
+    if total is not None and lp is None:
+        # LongTermDebt incluye vencimientos corrientes. No añadirlos otra vez.
+        if vencen is not None:
+            lp = total - vencen
+        elif cp is None and corto is not None:
+            lp = total
+            vencen = 0
+    if cp is None and (vencen is not None or corto is not None):
+        cp = (vencen or 0) + (corto or 0)
+    if lp is None or cp is None:
+        faltan.append("tramos de deuda sin confirmar")
+    if (lp is not None and lp < 0 or (conv_lp or 0) > (lp or 0) or
+            (conv_cp or 0) > (cp or 0) or (vencen or 0) + (corto or 0) > (cp or 0)):
+        faltan.append("desglose de deuda incompatible con los totales")
+    if None not in (total, lp, vencen) and abs(total - lp - vencen) > 1:
+        faltan.append("total de deuda a largo plazo incompatible")
+    fin = dato("FinanceLeaseLiability")
+    fin_cp, fin_lp = dato("FinanceLeaseLiabilityCurrent"), dato("FinanceLeaseLiabilityNoncurrent")
+    if fin is None and (fin_cp is not None or fin_lp is not None):
+        if None in (fin_cp, fin_lp):
+            faltan.append("arrendamientos financieros incompletos")
+        fin = (fin_cp or 0) + (fin_lp or 0)
+    if None not in (fin, fin_cp, fin_lp) and abs(fin - fin_cp - fin_lp) > 1:
+        faltan.append("total de arrendamientos financieros incompatible")
+    deuda = None if None in (cp, lp) else cp + lp + (fin or 0)
+    combinado = dato("LongTermDebtAndFinanceLeaseObligations", "LongTermDebtAndCapitalLeaseObligations")
+    if combinado is not None and (lp is None or vencen is None or
+                                  abs(combinado - lp - vencen - (fin or 0)) > 1):
+        faltan.append("deuda y arrendamientos sin conciliar")
+    op = dato("OperatingLeaseLiability")
+    if op is None:
+        oc, ol = dato("OperatingLeaseLiabilityCurrent"), dato("OperatingLeaseLiabilityNoncurrent")
+        if None not in (oc, ol):
+            op = oc + ol
+    minor = dato("MinorityInterest", "NoncontrollingInterestInNonredeemableNoncontrollingInterest")
+    matriz = dato("StockholdersEquity")
+    grupo = dato("StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest")
+    if None not in (matriz, grupo):
+        if minor is None:
+            minor = grupo - matriz
+        elif abs(grupo - matriz - minor) > 1:
+            faltan.append("participaciones minoritarias incompatibles")
+    rescate = dato("PreferredStockRedemptionValue")
+    pref = rescate if rescate is not None else dato("PreferredStockValue")
+    if (dato("RedeemableNoncontrollingInterestEquityCarryingAmount") or dato("TemporaryEquityCarryingAmount")
+            or (pref and rescate is None)):
+        faltan.append("revisar valor económico de preferentes o capital rescatable")
+    return dict(corte=corte, fuente=url, caja=caja, activos=activos, patrimonio=dato(*TAGS_EQUITY),
+                restringida=dato(*TAGS_CAJA_REST), deuda=deuda, leases=op, financieros=fin,
+                convertibles=(conv_cp or 0) + (conv_lp or 0) if conv_cp is not None or conv_lp is not None else None,
+                minoritarios=minor, preferentes=pref, faltan=faltan, etiquetas=usados)
+
+
+def _auditar_ev(mercado, acciones, balance, hoy):
+    """Devuelve una copia del snapshot y el detalle del contraste independiente."""
+    m = dict(mercado)
+    m["multiples_ev_validos"] = False
+    motivos = []
+    precio, cap, proveedor = (_a_float(m.get(k)) for k in ("precio", "mcap", "ev"))
+    capital = None
+    if precio and precio > 0 and acciones.get("cantidad") and m.get("moneda") == "USD":
+        capital = precio * acciones["cantidad"]
+    if not capital or not cap or cap <= 0 or abs(capital - cap) > 0.10 * cap:
+        motivos.append("capitalización sin confirmar")
+    elif acciones.get("canje"):
+        m["estado_mcap"] = "RECONCILIADO POR ESTRUCTURA ACCIONARIAL"
+        m["detalle_ev"] = "NO USAR · Revisar el solapamiento entre minoritarios y unidades canjeables."
+        m["detalle_mcap"] = (f"{m['estado_mcap']} · {fmt_usd(capital)} con unidades canjeables. "
+                             "El recuento del proveedor tiene otra base.")
+    if acciones.get("clases"):
+        motivos.append("posible solapamiento entre unidades canjeables y minoritarios")
+    fecha_acc = parsear_fecha_iso(acciones.get("fecha"))
+    if not fecha_acc or not 0 <= (hoy - fecha_acc).days <= 180:
+        motivos.append("fecha de acciones ausente o fuera de ventana")
+    if acciones.get("pendientes"):
+        motivos.append("movimientos de acciones pendientes")
+    lineas = ["### Contraste del EV con la SEC"]
+    if not balance:
+        motivos.append("sin balance fechado")
+    else:
+        b = balance
+        motivos.extend(b["faltan"])
+        if not 0 <= (hoy - parsear_fecha_iso(b["corte"])).days <= 180:
+            motivos.append("balance futuro o de más de 180 días")
+        lineas.extend([f"\n[Balance del {b['corte']}]({b['fuente']}) · USD · Acciones al {acciones.get('fecha') or 's/d'}",
+                       "\n| Partida | Valor |", "|---|---:|"])
+        for campo, nombre in (("activos", "Activos"), ("patrimonio", "Patrimonio"),
+                              ("caja", "Caja disponible"), ("restringida", "Caja restringida excluida"),
+                              ("deuda", "Deuda financiera"), ("convertibles", "Convertibles dentro de la deuda"),
+                              ("financieros", "Arrendamientos financieros incluidos"),
+                              ("leases", "Arrendamientos separados del EV"), ("minoritarios", "Minoritarios"),
+                              ("preferentes", "Preferentes")):
+            lineas.append(f"| {nombre} | {fmt_usd(b.get(campo), dec=3)} |")
+        if b.get("etiquetas"):
+            lineas.append("\nEtiquetas del cierre · " + ", ".join(b["etiquetas"]))
+        if not motivos and capital and None not in (b["deuda"], b["caja"]):
+            ev = capital + b["deuda"] + (b["minoritarios"] or 0) + (b["preferentes"] or 0) - b["caja"]
+            m["ev_sec"] = ev
+            lineas.append(f"\nEV indicativo de **{fmt_usd(ev, dec=2)}** con capitalización de {fmt_usd(capital, dec=2)} "
+                          "más deuda, minoritarios y preferentes menos caja disponible. "
+                          "Las partidas opcionales sin dato no se suman.")
+            if proveedor and proveedor > 0 and ev > 0:
+                diferencia = (ev - proveedor) / proveedor * 100
+                lineas.append(f" Diferencia frente al EV del proveedor de {diferencia:+.2f} %.")
+                if abs(diferencia) > 15:
+                    motivos.append("diferencia de EV superior al 15 %")
+            else:
+                motivos.append("EV sin referencia positiva")
+        else:
+            motivos.append("EV independiente sin verificar")
+    if not mercado.get("multiples_ev_validos"):
+        motivos.append("control del proveedor pendiente")
+    if motivos:
+        m["estado_ev"] = "NO USAR"
+        lineas.append("\n**Múltiplos de EV bloqueados** · " + ", ".join(motivos) + ".")
+    else:
+        m["multiples_ev_validos"] = True
+        lineas.append("\nEV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.")
+    return m, "\n".join(lineas)
+
+
 def validar_snapshot_mercado(datos, tolerancia_mcap_pct=10.0, tolerancia_ev_pct=15.0):
     """Contrasta las métricas del proveedor; es un control orientativo, no una valoración contable."""
     resultado = dict(datos or {})
@@ -2112,6 +2329,7 @@ def recolectar_filings_recientes(subs, limite_fecha, max_archivos_extra=3):
         dates = b.get("filingDate") or []
         accs = b.get("accessionNumber") or []
         docs = b.get("primaryDocument") or []
+        cierres = b.get("reportDate") or []
         items_list = b.get("items") or []
         descs = b.get("primaryDocDescription") or []
         n = min(len(forms), len(dates), len(accs), len(docs))
@@ -2127,6 +2345,7 @@ def recolectar_filings_recientes(subs, limite_fecha, max_archivos_extra=3):
             registros.append({
                 "form": str(forms[i]).strip().upper(),
                 "date": dates[i],
+                "reportDate": cierres[i] if i < len(cierres) else "",
                 "date_obj": fdate,
                 "acc": accs[i],
                 "acc_nodash": accs[i].replace("-", ""),
@@ -2436,6 +2655,19 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         out.append(f"- **Banderas globales en {ultimo_per['form']}:** {', '.join(banderas_per)}")
     out.append("")
 
+    acciones = {}
+    conciliacion = _conciliar_acciones_sec(
+        cik, registros, ultimo_per, txt_p, facts, cache_acciones, mkt, hoy, acciones
+    )
+    balance = _balance_ev(facts, ultimo_per, url_per, errores)
+    mkt, detalle_sec = _auditar_ev(mkt, acciones, balance, hoy)
+
+    def multiplo_ev(clave):
+        valor = _a_float(mkt.get(clave))
+        if not mkt.get("multiples_ev_validos") or valor is None or valor <= 0:
+            return "NO USAR"
+        return f"{valor}×"
+
     # Sección 1: Mercado
     out.append("## 1. Foto de mercado\n")
     if mkt.get("fuente") == "yfinance":
@@ -2452,8 +2684,8 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         out.append(f"| Rango 52s | {fmt_px(mkt.get('min_52s'))} – {fmt_px(mkt.get('max_52s'))} | Media 50d / 200d | {fmt_px(mkt.get('ma_50'))} / {fmt_px(mkt.get('ma_200'))} |")
         out.append(f"| Short % Float | {fmt_pct(mkt.get('short_pct_float'), signo=False)} | Short Ratio / Beta | {mkt.get('short_ratio') or 's/d'} / {mkt.get('beta') or 's/d'} |")
         out.append(f"| Consenso | {mkt.get('rating') or 's/d'} ({mkt.get('n_analistas') or 0} an.) | Target medio (rango) | {fmt_px(mkt.get('target_mean'))} ({fmt_px(mkt.get('target_low'))}–{fmt_px(mkt.get('target_high'))}) |")
-        ev_rev_txt = f"{mkt.get('ev_rev') or 's/d'}×" if mkt.get("multiples_ev_validos") else f"NO USAR ({mkt.get('estado_ev') or 'NO VERIFICABLE'})"
-        ev_ebitda_txt = f"{mkt.get('ev_ebitda') or 's/d'}×" if mkt.get("multiples_ev_validos") else f"NO USAR ({mkt.get('estado_ev') or 'NO VERIFICABLE'})"
+        ev_rev_txt = multiplo_ev("ev_rev")
+        ev_ebitda_txt = multiplo_ev("ev_ebitda")
         out.append(f"| EV/Ventas · EV/EBITDA | {ev_rev_txt} · {ev_ebitda_txt} | P/B · PER fwd | {mkt.get('pb') or 's/d'}× · {mkt.get('pe_fwd') or 's/d'}× |")
         out.append(f"| Empleados | {mkt.get('empleados') or 's/d'} | Web / IR | {mkt.get('web') or 's/d'} · {mkt.get('ir_web') or 's/d'} |")
         out.append(f"- **Control de Market Cap (snapshot del proveedor):** {mkt.get('detalle_mcap', 'NO VERIFICABLE')}")
@@ -2469,10 +2701,9 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         debut = _debut_previsto(bloques_8k, ticker, hoy)
         if debut:
             out.append(debut + "\n")
-    out.append(_conciliar_acciones_sec(
-        cik, registros, ultimo_per, txt_p, facts, cache_acciones, mkt, hoy
-    ))
-    out.append("")
+    out.extend([conciliacion, "", detalle_sec, ""])
+    if balance and balance.get("anexo"):
+        out.append("El balance del anexo anterior prevalece sobre las partidas históricas de Company Facts.\n")
 
     # Sección 2: XBRL
     out.append("## 2. Resumen oficial XBRL (verificación rápida)\n")
