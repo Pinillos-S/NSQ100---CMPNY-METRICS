@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — X-Energy, Inc. (XE)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v1.7_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0002088896
 - **SIC / Sector:** 3443 — Fabricated Plate Work (Boiler Shops) · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm
@@ -15,7 +15,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Rango 52s | $6.91 – $37.1 | Media 50d / 200d | $9.798 / $17.104 |
 | Short % Float | 15.3% | Short Ratio / Beta | 4.54 / s/d |
 | Consenso | buy (11 an.) | Target medio (rango) | $19.535 ($9–$42) |
-| EV/Ventas · EV/EBITDA | NO USAR (NO USAR) · NO USAR (NO USAR) | P/B · PER fwd | 2.091346× · -13.318874× |
+| EV/Ventas · EV/EBITDA | NO USAR (NO USAR) · NO USAR (NO USAR) | P/B · PER fwd | 2.091346× · -13.323804× |
 | Empleados | 889 | Web / IR | https://www.x-energy.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** DATO INCONSISTENTE: precio × acciones = $3.00B; capitalización del proveedor = $4.24B; diferencia 29.3% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** NO USAR: la capitalización no ha superado el control de coherencia.
@@ -23,7 +23,9 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 
 ### Conciliación de acciones tras el informe periódico
 
-Sin saldo inicial verificable.
+Portada del 2026-11-09 · Clase A 297,495,177 · Clase B 108,710,889.
+
+Con el canje 1:1 de las unidades asociadas a B se obtienen **406,206,066 equivalentes de A**. Se cuenta cada unidad una sola vez. Capitalización equivalente indicativa de $4.24B. Diferencia de -0.04 % frente al proveedor. Revisar el EV y las participaciones minoritarias antes de usar múltiplos.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
