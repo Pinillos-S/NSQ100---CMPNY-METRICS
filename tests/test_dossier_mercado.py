@@ -1,4 +1,8 @@
 import unittest
+from datetime import date
+from unittest.mock import patch
+
+import herramientas.dossier_auditoria as da
 
 from herramientas.dossier_auditoria import (
     _extraer_acciones_portada,
@@ -220,6 +224,106 @@ class AccionesPortadaTests(unittest.TestCase):
         valor, fecha = _extraer_acciones_portada(texto)
         self.assertEqual(valor, 424_357_381)
         self.assertEqual(fecha, "2026-10-30")
+
+
+class ConciliacionTests(unittest.TestCase):
+    portada = "As of November 10, 2026, there were 591,442,459 shares of common stock outstanding."
+    mundo = ("Table based on 591,522,397 shares of our Common Stock outstanding as of "
+             "November 17, 2026, including the 6,292 shares issued to sellers.")
+    aran = ("On December 9, 2026 (the “Closing Date”), we closed. Table based on "
+            "593,241,629 shares of our Common Stock outstanding as of December 8, 2026, "
+            "plus 5,019,533 shares issued to the selling stockholder on the Closing Date.")
+    emision = "On December 9, 2026, the Company issued 5,019,533 shares of its common stock."
+
+    def conciliar(self, *docs, facts=None, portada=None):
+        registros = [{"form": form, "date": fecha, "acc_nodash": str(i), "doc": "doc.htm"}
+                     for i, (form, fecha, _) in enumerate(docs)]
+        with patch.object(da, "sec_bytes", side_effect=[
+                t if isinstance(t, Exception) else f"<p>{t}</p>".encode() for _, _, t in docs]):
+            return da._conciliar_acciones_sec(
+                1, registros, {"form": "10-Q", "date": "2026-11-12"},
+                self.portada if portada is None else portada, facts or {}, {},
+                {"acciones": 598_300_000, "precio": 5.17, "moneda": "USD"}, date(2026, 12, 26))
+
+    def test_onds_orden_inverso_reventa_y_emision_duplicada(self):
+        tabla = self.conciliar(("424B7", "2026-12-09", self.aran),
+                               ("8-K", "2026-12-09", self.emision),
+                               ("424B7", "2026-11-18", self.mundo))
+        self.assertIn("591,522,397 | +79,938", tabla)
+        self.assertIn("593,241,629 | +1,719,232", tabla)
+        self.assertIn("598,261,162 | +5,019,533", tabla)
+        self.assertIn("$3.09B", tabla)
+        self.assertIn("-0.006 %", tabla)
+
+    def test_8k_realizado_y_enmienda(self):
+        tabla = self.conciliar(("8-K", "2026-12-09", self.emision),
+                               ("8-K/A", "2026-12-10", self.emision))
+        self.assertIn("596,461,992", tabla)
+        self.assertEqual(tabla.count("+5,019,533"), 1)
+
+    def test_saldo_posterior_sustituye_estimacion(self):
+        tabla = self.conciliar(("8-K", "2026-11-15", self.emision.replace("December 9", "November 14")),
+                               ("424B7", "2026-11-18", self.mundo))
+        self.assertIn("591,522,397 | -4,939,595", tabla)
+
+    def test_no_suma_futuros_reventas_ni_hechos_anteriores(self):
+        for texto in (self.emision.replace("issued", "may issue"),
+                      self.emision.replace("December 9", "December 30"),
+                      self.emision.replace("December 9", "November 1"),
+                      "Registration for resale of 5,019,533 shares issued in the acquisition."):
+            tabla = self.conciliar(("8-K", "2026-12-09", texto))
+            self.assertNotIn("+5,019,533", tabla)
+
+    def test_cierre_sin_fecha_y_error_descarga(self):
+        tabla = self.conciliar(("424B7", "2026-12-09", self.aran.split("Table")[1]),
+                               ("8-K", "2026-11-18", OSError("timeout")))
+        self.assertIn("Revisión manual", tabla)
+        self.assertIn("timeout", tabla)
+        self.assertNotIn("598,261,162", tabla)
+        self.assertNotIn("Capitalización indicativa", tabla)
+
+    def test_saldo_del_mismo_dia_ya_incluye_la_emision(self):
+        saldo = "As of December 9, 2026, there were 598,261,162 shares of common stock outstanding."
+        tabla = self.conciliar(("8-K", "2026-12-09", self.emision),
+                               ("8-K/A", "2026-12-10", saldo))
+        self.assertIn("598,261,162 | +6,818,703", tabla)
+        self.assertNotIn("+5,019,533", tabla)
+
+    def test_no_proyecta_saldo_hipotetico(self):
+        tabla = self.conciliar(("424B7", "2026-11-18", "Pro forma " + self.mundo))
+        self.assertNotIn("591,522,397", tabla)
+        self.assertIn("Revisión manual", tabla)
+
+    def test_importes_contradictorios(self):
+        tabla = self.conciliar(("8-K", "2026-12-09", self.emision),
+                               ("8-K/A", "2026-12-11", self.emision.replace("533", "534")))
+        self.assertIn("ambiguos", tabla)
+        self.assertNotIn("+5,019,533", tabla)
+
+    def test_promedio_ponderado_no_es_saldo(self):
+        hechos = {"facts": {"us-gaap": {"WeightedAverageNumberOfSharesOutstandingBasic":
+                  {"units": {"shares": [{"val": 123, "end": "2026-09-30"}]}}}}}
+        self.assertIn("Sin saldo inicial", self.conciliar(facts=hechos, portada=""))
+
+    def test_dossier_completo_reutiliza_8k_y_descarga_424b7(self):
+        recientes = {"form": ["424B7", "8-K", "424B7", "10-Q"],
+                     "filingDate": ["2026-12-09", "2026-12-09", "2026-11-18", "2026-11-12"],
+                     "accessionNumber": ["1", "2", "3", "4"],
+                     "primaryDocument": ["aran.htm", "8k.htm", "world.htm", "q.htm"]}
+        docs = {"aran.htm": self.aran, "8k.htm": self.emision, "world.htm": self.mundo,
+                "q.htm": self.portada}
+        def descargar(url, **kwargs):
+            return ("<p>" + docs.get(url.split("/")[-1], "") + "</p>").encode()
+        with patch.object(da, "date", wraps=date) as reloj, \
+             patch.object(da, "sec_json", side_effect=[
+                 {"0": {"cik_str": 1, "ticker": "ONDS", "title": "Ondas"}},
+                 {"filings": {"recent": recientes}}, {}, {}]), \
+             patch.object(da, "sec_bytes", side_effect=descargar) as llamadas, \
+             patch.object(da, "obtener_mercado_sec", return_value={}):
+            reloj.today.return_value = date(2026, 12, 26)
+            dossier, _, _ = da.generar_dossier_sec("ONDS")
+        self.assertIn("598,261,162 | +5,019,533", dossier)
+        self.assertEqual(sum(c.args[0].endswith("/8k.htm") for c in llamadas.call_args_list), 1)
 
 
 if __name__ == "__main__":
