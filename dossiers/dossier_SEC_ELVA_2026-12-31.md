@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Electrovaya Inc. (ELVA)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v1.7_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v1.8_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001844450
 - **SIC / Sector:** 3690 — Miscellaneous Electrical Machinery, Equipment & Supplies · Estado incorp.: A6 · Cierre fiscal: 0930
 - **Último informe periódico incluido:** 40-F (2026-12-22) — https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm
@@ -32,6 +32,30 @@ Sin actualizaciones verificables en los documentos revisados.
 Control orientativo de saldos fechados y emisiones identificadas. Puede haber otros movimientos. Se conservan las métricas del proveedor.
 
 Diferencia respecto al proveedor (49,998,897 acciones) de +0.474 %.
+
+### Contraste del EV con la SEC
+
+[Balance del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/ex99-2.htm) · USD · Acciones al 2026-09-30
+
+| Partida | Valor |
+|---|---:|
+| Activos | $170.142M |
+| Patrimonio | $107.679M |
+| Caja disponible | $8.736M |
+| Caja restringida excluida | $3.440M |
+| Deuda financiera | $40.832M |
+| Convertibles dentro de la deuda | s/d |
+| Arrendamientos financieros incluidos | s/d |
+| Arrendamientos separados del EV | $2.606M |
+| Minoritarios | s/d |
+| Preferentes | s/d |
+
+EV indicativo de **$217.97M** con capitalización de $185.87M más deuda, minoritarios y preferentes menos caja disponible. Las partidas opcionales sin dato no se suman.
+ Diferencia frente al EV del proveedor de -1.18 %.
+
+EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
+
+El balance del anexo anterior prevalece sobre las partidas históricas de Company Facts.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
