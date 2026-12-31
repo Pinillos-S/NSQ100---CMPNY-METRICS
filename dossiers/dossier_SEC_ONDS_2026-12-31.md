@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Ondas Inc. (ONDS)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v1.7_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v1.8_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001646188
 - **SIC / Sector:** 3663 — Radio & Tv Broadcasting & Communications Equipment · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm
@@ -10,11 +10,11 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
 | Precio | $4.89 USD | Cap. bursátil | $2.93B |
-| EV | $2.17B | Acciones / Float | 598.3M / 548.5M |
+| EV | $2.17B (NO USAR) | Acciones / Float | 598.3M / 548.5M |
 | Rango 52s | $3.48 – $15.28 | Media 50d / 200d | $4.936 / $7.823 |
 | Short % Float | 37.3% | Short Ratio / Beta | 6.0 / 3.186 |
 | Consenso | strong_buy (10 an.) | Target medio (rango) | $16.675 ($13–$25) |
-| EV/Ventas · EV/EBITDA | 6.545× · -7.457× | P/B · PER fwd | 1.2191472× · -31.548386× |
+| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 1.2191472× · -31.548386× |
 | Empleados | 459 | Web / IR | https://www.ondas.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** COHERENTE (APROX.): precio × acciones = $2.93B; capitalización del proveedor = $2.93B; diferencia 0.0% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** COHERENTE (APROX.): MCap + deuda total − caja total = $2.20B; EV del proveedor = $2.17B; diferencia 1.4% (tolerancia orientativa 15%).
@@ -39,6 +39,27 @@ Diferencia respecto al proveedor (598,261,162 acciones) de +0.000 %.
 
 Capitalización indicativa al precio mostrado de $4.89 USD con el último saldo de la tabla ≈ $2.93B.
 
+### Contraste del EV con la SEC
+
+[Balance del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm) · USD · Acciones al 2026-12-09
+
+| Partida | Valor |
+|---|---:|
+| Activos | $4.0278B |
+| Patrimonio | $2.3673B |
+| Caja disponible | $262.811M |
+| Caja restringida excluida | $37.500M |
+| Deuda financiera | s/d |
+| Convertibles dentro de la deuda | $5.046M |
+| Arrendamientos financieros incluidos | s/d |
+| Arrendamientos separados del EV | $56.703M |
+| Minoritarios | $3.438M |
+| Preferentes | $0.000 |
+
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, ConvertibleDebtCurrent, ConvertibleDebtNoncurrent, OperatingLeaseLiability, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, PreferredStockValue, RedeemableNoncontrollingInterestEquityCarryingAmount, StockholdersEquity, RestrictedCash
+
+**Múltiplos de EV bloqueados** · tramos de deuda sin confirmar, desglose de deuda incompatible con los totales, EV independiente sin verificar.
+
 ## 2. Resumen oficial XBRL (verificación rápida)
 
 #### Balance e hitos de instante (XBRL oficial)
@@ -47,10 +68,11 @@ Capitalización indicativa al precio mostrado de $4.89 USD con el último saldo 
 |---|---:|---|---|---|
 | Caja e inv. c/p | $262.8M | 2026-09-30 | 10-Q | `CashAndCashEquivalentsAtCarryingValue` |
 | Caja restringida | $68.6M | 2025-06-30 | 10-Q | `RestrictedCashAndCashEquivalents` |
-| Deuda l/p (elegida) | $300.0k | 2021-12-31 | 10-K | `LongTermDebtNoncurrent` |
+| Deuda l/p según etiqueta | $300.0k | 2021-12-31 | 10-K | `LongTermDebtNoncurrent` |
 |   ↳ Deuda l/p Senior/Secured | $18.5M | 2019-06-30 | 10-Q | `SecuredLongTermDebt` |
 |   ↳ Deuda l/p Convertible | $4.2M | 2026-09-30 | 10-Q | `ConvertibleDebtNoncurrent` |
-| Deuda c/p (elegida) | $0.0 | 2021-09-30 | 10-Q | `ShortTermBorrowings` |
+| Deuda c/p según etiqueta | $0.0 | 2021-09-30 | 10-Q | `ShortTermBorrowings` |
+|   ↳ Convertible c/p | $893.0k | 2026-09-30 | 10-Q | `ConvertibleDebtCurrent` |
 | Pasivo por leases operativos | $56.7M | 2026-09-30 | 10-Q | `OperatingLeaseLiability` |
 | Pasivo por warrants / derivados | $918.6M | 2026-09-30 | 10-Q | `DerivativeLiabilitiesNoncurrent` |
 | Fondo de comercio (Goodwill) | $1.50B | 2026-09-30 | 10-Q | `Goodwill` |
@@ -63,8 +85,6 @@ Capitalización indicativa al precio mostrado de $4.89 USD con el último saldo 
 | Patrimonio neto | $2.37B | 2026-09-30 | 10-Q | `StockholdersEquity` |
 | Acciones en portada del filing | 591.44M acc. | 2026-11-10 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 570.55M acc. | 2026-08-11 | 10-Q | `EntityCommonStockSharesOutstanding` |
-
-_Aviso deuda neta: algún tramo de deuda está desfasado >45d respecto a la fecha de balance (2026-09-30); no se ha sumado automáticamente._
 
 #### Cuenta de resultados y flujos (últimos cortes XBRL)
 
