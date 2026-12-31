@@ -37,7 +37,7 @@ if __package__:
 else:
     from dilucion_sec import informe_dilucion
 
-VERSION = "2.1.1"
+VERSION = "2.2"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -1821,6 +1821,8 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
         if not d:
             continue
         val_txt = f"{d['val'] / 1e6:,.2f}M acc." if "Acciones" in nombre else fmt_usd(d["val"])
+        if corte and d["end"] < corte and nombre.startswith(("Deuda ", "  ↳ Deuda", "  ↳ Convertible")):
+            nombre += " (histórico, no usar como saldo actual)"
         lineas.append(f"| {nombre} | {val_txt} | {d['end']} | {d['form']} | `{d['tag']}` |")
 
     # Flujos (últimos 4 cortes)
@@ -1970,12 +1972,14 @@ def _buscar_balance_40f(informe, url, corte, avisos):
     for anexo in anexos:
         fuente = base + "/" + anexo["name"]
         try:
-            balance = _balance_anexo(html_a_texto_limpio(sec_bytes(fuente, pausa=0.2)), corte)
+            texto_anexo = html_a_texto_limpio(sec_bytes(fuente, pausa=0.2))
+            balance = _balance_anexo(texto_anexo, corte)
         except Exception as exc:
             avisos.append(f"No se pudo leer {fuente} ({exc}).")
             continue
         if balance:
             balance["fuente"] = fuente
+            balance["texto_anexo"] = texto_anexo
             return balance
     avisos.append("No se pudo verificar un balance en USD en los anexos del 40-F.")
 
@@ -3021,8 +3025,9 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
     if balance and balance.get("anexo"):
         out.append("El balance del anexo anterior prevalece sobre las partidas históricas de Company Facts.\n")
 
-    out.append(informe_dilucion(txt_p, (ultimo_per or {}).get("reportDate"), mkt, balance,
-                                 acciones, txt_k, url_per, url_10k_extra, hoy))
+    anexo_financiero = (balance or {}).get("texto_anexo")
+    out.append(informe_dilucion(anexo_financiero or txt_p, (ultimo_per or {}).get("reportDate"), mkt, balance,
+                                 acciones, txt_k, balance["fuente"] if anexo_financiero else url_per, url_10k_extra, hoy))
     out.append("")
 
     # Sección 2: XBRL
@@ -3975,61 +3980,135 @@ def resolver_carril(carril, objetivo):
     return ("SEC" if carril == "AUTO" else carril), obj
 
 
+def _anuales_intl(emisor):
+    """No combinar ejercicios distintos ni inferir la moneda contable de la cotización."""
+    series = {}
+    for tabla, campos in (
+        ("income_stmt", ("Total Revenue", "Operating Income", "Net Income")),
+        ("balance_sheet", ("Cash And Cash Equivalents", "Total Debt")),
+        ("cashflow", ("Operating Cash Flow", "Capital Expenditure")),
+    ):
+        try:
+            df = getattr(emisor, tabla)
+            for col in df.columns:
+                fecha = col.date().isoformat()
+                if fecha > date.today().isoformat():
+                    continue
+                fila = series.setdefault(fecha, {})
+                for campo in campos:
+                    if campo in df.index:
+                        fila[campo] = _a_float(df.at[campo, col])
+        except Exception:
+            continue
+    return {f: v for f, v in series.items() if any(x is not None for x in v.values())}
+
+
+def _resumen_intl(series, divisa):
+    if not series or not divisa:
+        return ["_Cuentas anuales sin datos o sin moneda contable confirmada._"]
+    corte = max(series)
+    datos = series[corte]
+    lineas = [f"Ejercicio cerrado el {corte}. Millones de {divisa}. Fuente orientativa de Yahoo Finance.",
+              "", "| Concepto | Importe |", "|---|---:|"]
+    for nombre, campo in (("Ingresos", "Total Revenue"), ("Resultado operativo", "Operating Income"),
+                          ("Resultado neto", "Net Income"), ("Caja y equivalentes", "Cash And Cash Equivalents"),
+                          ("Deuda total", "Total Debt"), ("Flujo operativo", "Operating Cash Flow"),
+                          ("CapEx con signo del proveedor", "Capital Expenditure")):
+        v = datos.get(campo)
+        valor = "s/d" if v is None else f"{v/1e6:,.3f}"
+        lineas.append(f"| {nombre} | {valor} |")
+    return lineas
+
+
 def _foto_yahoo(ticker):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?range=1y&interval=1d"
     try:
         meta = get_json(url, pausa=0.3)["chart"]["result"][0]["meta"]
     except Exception:
         return None
-    if not meta.get("regularMarketPrice"):
+    if (meta.get("symbol", "").upper() != ticker.upper()
+            or (_a_float(meta.get("regularMarketPrice")) or 0) <= 0):
         return None
-    info = {}
+    info, anuales = {}, {}
     try:
-        import yfinance as yf  # opcional
-        info = yf.Ticker(ticker).info or {}
+        import yfinance as yf
+        emisor = yf.Ticker(ticker)
+        candidato = emisor.info or {}
+        if candidato.get("symbol", "").upper() == ticker.upper():
+            info = candidato
+            anuales = _anuales_intl(emisor)
     except Exception:
         pass
-    return {"meta": meta, "info": info}
+    return {"meta": meta, "info": info, "anuales": anuales}
 
 
 def generar_dossier_intl(ticker, dias=90):
     hoy = date.today()
     foto = _foto_yahoo(ticker)
     if not foto:
-        raise RuntimeError(f"'{ticker}' no está en SEC EDGAR ni se resuelve en Yahoo. "
+        raise RuntimeError(f"'{ticker}' no devolvió una cotización verificable en Yahoo. "
                            "Pasa el ticker con sufijo de bolsa, p. ej. AZAD.NS o 4587.T.")
     meta, info = foto["meta"], foto["info"]
     nombre = meta.get("longName") or info.get("longName") or meta.get("shortName") or ticker
     moneda = meta.get("currency") or "s/d"
 
     def num(v):
-        return f"{v:,.2f}" if isinstance(v, (int, float)) else "s/d"
+        valor = _a_float(v)
+        return f"{valor:,.2f}" if valor is not None else "s/d"
+
+    try:
+        instante = datetime.fromtimestamp(meta["regularMarketTime"], timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (KeyError, TypeError, ValueError, OSError, OverflowError):
+        instante = "s/d"
+    divisa = info.get("financialCurrency")
+    misma = moneda != "s/d" and info.get("currency") == moneda
+    comparables = misma and moneda == divisa
+    def multiplo(campo):
+        v = _a_float(info.get(campo))
+        return num(v) if comparables and v and v > 0 else "s/d"
 
     base = ticker.split(".")[0]
     nombre_alias = next((k for k, v in ALIAS_INTL.items() if v == ticker), base)
     clasif = cargar_clasificacion_local(nombre_alias, ticker, base)
     clasif_resumen, clasif_linea = _formatear_clasificacion_linea(clasif)
-    mcap = info.get("marketCap")
+    mcap = _a_float(info.get("marketCap")) if misma else None
+    acciones = _a_float(info.get("sharesOutstanding"))
+    px = _a_float(meta.get("regularMarketPrice"))
+    control = "Sin datos comparables para verificar la capitalización."
+    if mcap and mcap > 0 and acciones and acciones > 0 and px and px > 0:
+        diferencia = (px * acciones - mcap) / mcap
+        control = f"Precio × acciones frente a capitalización del proveedor · diferencia de {diferencia:+.2%}."
+        if abs(diferencia) > 0.10:
+            comparables = False
+            control += " Revisar capitalización. Múltiplos suspendidos."
+    if not misma or moneda != divisa:
+        control += " Múltiplos suspendidos por divisas distintas o sin confirmar."
     out = [f"# Dossier Internacional — {nombre} ({ticker})",
-           f"_Generado automáticamente el {hoy.isoformat()} · Carril INTL (fuera de SEC EDGAR) · v{VERSION}_", ""]
+           f"_Generado automáticamente el {hoy.isoformat()} · Carril INTL · v{VERSION}_", ""]
     if clasif_linea:
-        out += [clasif_linea, ""]
-    out += ["## 1. Foto de mercado (Yahoo Finance, orientativa)", "",
+        out += [clasif_linea, "La vertical del registro es una cola interna. No acredita pertenencia a un índice.", ""]
+    out += [f"## 1. Foto de mercado ([Yahoo Finance](https://finance.yahoo.com/quote/{urllib.parse.quote(ticker)}/))", "",
             "| Dato | Valor |", "|---|---:|",
             f"| Bolsa | {meta.get('fullExchangeName') or meta.get('exchangeName') or 's/d'} |",
-            f"| Precio | {num(meta.get('regularMarketPrice'))} {moneda} |",
-            f"| Capitalización | {num(mcap / 1e6) + ' M ' + moneda if mcap else 's/d'} |",
-            f"| Rango 52 semanas | {num(meta.get('fiftyTwoWeekLow'))} – {num(meta.get('fiftyTwoWeekHigh'))} |",
-            f"| Volumen del día | {num(meta.get('regularMarketVolume'))} |",
-            f"| PER (últimos 12 meses) | {num(info.get('trailingPE'))} |",
-            f"| Precio / ventas | {num(info.get('priceToSalesTrailing12Months'))} |",
-            f"| Precio / valor contable | {num(info.get('priceToBook'))} |", ""]
-    out += ["## 2. Titulares recientes filtrados (45 días)", ""]
-    noticias = _cargar_noticias_gnews(f'"{nombre}" (contract OR agreement OR partnership OR results OR investment)', dias=45, limite=10)
-    out += [f"- {n['fecha']} · [{n['titulo']}]({n['link']}) *({n['source']})*" for n in noticias] or ["_Sin titulares relevantes._"]
-    out += ["", "## 3. Cobertura manual obligatoria", "",
-            "Emisor **fuera de SEC EDGAR**: este dossier no incluye estados financieros, deuda, dilución ni contratos.",
-            "Revisa las cuentas y comunicados oficiales en su bolsa local (NSE/BSE, TDnet/EDINET) y en su web de inversores."]
+            f"| Fecha de cotización | {instante} |",
+            f"| Precio | {num(px)} {moneda} |",
+            f"| Acciones según proveedor | {num(acciones) if acciones and acciones > 0 else 's/d'} |",
+            f"| Capitalización | {num(mcap / 1e6) + ' M ' + moneda if mcap and mcap > 0 else 's/d'} |",
+            f"| Rango 52 semanas | {num(meta.get('fiftyTwoWeekLow'))} – {num(meta.get('fiftyTwoWeekHigh'))} {moneda} |",
+            f"| Volumen de la sesión | {num(meta.get('regularMarketVolume'))} |",
+            f"| PER (últimos 12 meses) | {multiplo('trailingPE')} |",
+            f"| Precio / ventas (últimos 12 meses) | {multiplo('priceToSalesTrailing12Months')} |",
+            f"| Precio / valor contable | {multiplo('priceToBook')} |", "", control, "",
+            "## 2. Cuentas anuales orientativas", ""]
+    out += _resumen_intl(foto.get("anuales"), divisa)
+    out += ["", f"## 3. Titulares recientes filtrados ({dias} días)", ""]
+    noticias = _cargar_noticias_gnews(f'"{nombre}" (contract OR agreement OR partnership OR results OR investment)', dias=dias, limite=10)
+    inicio = (hoy - timedelta(days=dias)).isoformat()
+    out += [f"- {n['fecha']} · [{n['titulo']}]({n['link']}) *({n['source']})*" for n in noticias
+            if parsear_fecha_iso(n["fecha"]) and inicio <= n["fecha"] <= hoy.isoformat()] or ["_Sin titulares verificables en la consulta._"]
+    out += ["", "## 4. Cobertura manual obligatoria", "",
+            "Validar las cuentas, deuda, dilución y contratos en la bolsa local y en la web del emisor. "
+            "Este carril no verifica la cobertura de EDGAR ni realiza conversiones de divisa."]
     stats = {"nombre": nombre, "clasif": clasif_resumen, "precio": f"{num(meta.get('regularMarketPrice'))} {moneda}"}
     return "\n".join(out) + "\n", f"dossier_INTL_{slug_seguro(ticker)}_{hoy.isoformat()}.md", stats
 

@@ -147,6 +147,56 @@ def _premios(texto, fecha, avisos):
     return resultado
 
 
+def _opciones_anexo(texto, fecha, avisos):
+    """Tramos USD. Solo se aceptan si cuadran ambos recuentos con la fila total."""
+    partes = texto.lower().split("schedule of stock options outstanding and exercisable", 1)
+    if len(partes) != 2:
+        return []
+    bloque = partes[1].lstrip(" |\n\t")[:6000]
+    bloque = re.split(r"\n *\|? *[a-z]+ \d{1,2}, 20\d{2} *\|? *\n", bloque, maxsplit=1)[0]
+    if not bloque.startswith(fecha) or not re.search(r"us\s*\$", bloque[:500]):
+        avisos.append("Revisar fecha y divisa de la tabla de opciones del anexo.")
+        return []
+    tramos = []
+    for f in _filas(bloque):
+        if len(f) == 3 and tramos and _numero(f[0]) is not None:
+            if (sum(i.cantidad for i in tramos) == _numero(f[0]) and
+                    sum(i.ejercitable for i in tramos) == _numero(f[1])):
+                avisos.append("Opciones por tramo al cierre en USD. Verificar vencimientos posteriores y tipo de cambio.")
+                return tramos
+            break
+        if len(f) < 5 or not f[0].startswith("$"):
+            continue
+        precio = _numero(f[0])
+        q, vida, libres, control = map(_numero, f[-4:])
+        if (not precio or precio != control or not q or not q.is_integer() or not vida
+                or libres is None or not float(libres).is_integer() or libres > q):
+            break
+        tramos.append(Instrumento(f"Opciones · tramo {len(tramos)+1}", int(q), int(libres), precio,
+                                   precio, f"{vida:g} años de vida media"))
+    avisos.append("Tramos de opciones no conciliados. Se excluyen del cálculo.")
+    return []
+
+
+def _warrants_cliente(plano, avisos):
+    # La concesión y su valoración inicial no demuestran el saldo pendiente al cierre.
+    if "transaction and warrant agreement with amazon" not in plano:
+        return
+    m = re.search(r"transaction and warrant agreement with amazon.{0,220}?acquire up to ([\d,]+) common stocks?"
+                  r" of the company at an exercise price of \$([\d.]+) per stock.{0,120}?expire on "
+                  r"([a-z]+ \d+, \d{4})\..{0,80}?([\d,]+) warrants vested immediately.{0,100}?"
+                  r"remaining ([\d,]+) warrants are subject to performance-based vesting", plano)
+    if m:
+        total, precio, inicial, condicionado = map(_numero, (m[1], m[2], m[4], m[5]))
+        if (all((total, precio, inicial, condicionado)) and inicial + condicionado == total
+                and "qualifying purchases" in plano[m.end():m.end()+110]):
+            avisos.append(f"Amazon · Concesión original de {total:,.0f} warrants a {_precio(precio)} USD, "
+                          f"vencimiento {m[3]}. {inicial:,.0f} adquiridos al firmar y {condicionado:,.0f} "
+                          "sujetos a compras. Excluidos de los escenarios por falta de saldo conciliado al cierre.")
+            return
+    avisos.append("Warrants de Amazon sin desglose verificable. Revisar la nota del anexo.")
+
+
 def _bonos(texto, anual, fecha, avisos, hoy):
     """Vincula condiciones por serie y vencimiento, nunca por posición entre informes."""
     filas = list(_filas(texto))
@@ -327,6 +377,11 @@ def informe_dilucion(texto, corte, mercado, balance, acciones, anual="", fuente=
     avisos = []
     plano = " ".join(texto.lower().split())
     instrumentos = _premios(texto, fecha, avisos)
+    if balance and balance.get("anexo"):
+        tramos = _opciones_anexo(texto, fecha, avisos)
+        if tramos:
+            instrumentos = [i for i in instrumentos if i.nombre != "Opciones"] + tramos
+        _warrants_cliente(plano, avisos)
     bonos = _bonos(texto, anual, fecha, avisos, hoy or date.today())
     instrumentos.extend(bonos)
     _otros(plano, fecha, instrumentos, avisos)
