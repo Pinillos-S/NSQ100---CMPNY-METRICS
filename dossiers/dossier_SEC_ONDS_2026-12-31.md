@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Ondas Inc. (ONDS)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v1.7_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001646188
 - **SIC / Sector:** 3663 — Radio & Tv Broadcasting & Communications Equipment · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm
@@ -29,13 +29,15 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | 2026-12-08 | 593,241,629 | +1,719,232 | saldo publicado · [424B7 del 2026-12-09](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127886/ea0314774-424b7_ondas.htm) |
 | 2026-12-09 | 598,261,162 | +5,019,533 | estimación tras emisión · [424B7 del 2026-12-09](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127886/ea0314774-424b7_ondas.htm) |
 
+[8-K del 2026-12-09](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127885/ea0314774-8k_ondas.htm) · Reventa de 5,019,533 acciones recogida en [424B7 del 2026-12-09](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127886/ea0314774-424b7_ondas.htm). Sin suma adicional.
+
+[8-K del 2026-11-18](https://www.sec.gov/Archives/edgar/data/1646188/000121390026121852/ea0312644-8k_ondas.htm) · Reventa de 6,292 acciones recogida en [424B7 del 2026-11-18](https://www.sec.gov/Archives/edgar/data/1646188/000121390026121845/ea0312644-424b7_ondas.htm). Sin suma adicional.
+
 Control orientativo de saldos fechados y emisiones identificadas. Puede haber otros movimientos. Se conservan las métricas del proveedor.
 
-**Revisión manual necesaria.**
-- [8-K del 2026-12-09](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127885/ea0314774-8k_ondas.htm) sin movimiento inequívoco, excluido del cálculo
-- [8-K del 2026-11-18](https://www.sec.gov/Archives/edgar/data/1646188/000121390026121852/ea0312644-8k_ondas.htm) sin movimiento inequívoco, excluido del cálculo
-
 Diferencia respecto al proveedor (598,261,162 acciones) de +0.000 %.
+
+Capitalización indicativa al precio mostrado de $4.89 USD con el último saldo de la tabla ≈ $2.93B.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
