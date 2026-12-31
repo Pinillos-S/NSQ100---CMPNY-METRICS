@@ -37,7 +37,7 @@ if __package__:
 else:
     from dilucion_sec import informe_dilucion
 
-VERSION = "2.0"
+VERSION = "2.1"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -1493,6 +1493,63 @@ def _resolver_deferred_revenue(gaap, ref_bal_end=""):
     return None, None, None, ""
 
 
+def _compras_inversion(texto, corte):
+    """Solo pagos brutos de tablas comparativas con escala USD y periodo explícitos."""
+    if not texto or not corte:
+        return None
+    cab = re.compile(
+        r"^condensed consolidated statements of cash flows\s+"
+        r"\(unaudited, in usd (thousands|millions)\)\s+"
+        r"(three|six|nine|twelve) months ended\s+([a-z]+ \d{1,2},)\s+"
+        r"\|\s*(20\d\d)\s*\|\s*(20\d\d)\s*\|\s+operating activities\s*$", re.M | re.I)
+    hallados = []
+    for m in cab.finditer(texto):
+        escala, meses, dia, actual, anterior = m.groups()
+        if _parsear_fecha_en(dia + " " + actual) != corte or int(actual) != int(anterior) + 1:
+            continue
+        bloque = texto[m.end():m.end()+14000].lower()
+        tramo = re.search(r"^investing activities\s*\n(.*?)^\| net cash [^|\n]*investing activities \|", bloque, re.M | re.S)
+        if not tramo or "financing activities" in tramo[1]:
+            continue
+        factor = 1000 if escala.lower() == "thousands" else 1000000
+        dur = {"three": "3m", "six": "6m", "nine": "9m", "twelve": "12m"}[meses.lower()]
+
+        def pago(etiqueta):
+            filas = [l.split("|") for l in tramo[1].splitlines() if l.startswith("| " + etiqueta + " |")]
+            if len(filas) != 1 or len(filas[0]) != 5 or not filas[0][3].strip() or filas[0][4].strip():
+                return None
+            importe = re.fullmatch(r"\$?\((\d{1,3}(?:,\d{3})+|\d+)\)", filas[0][2].strip())
+            return int(importe[1].replace(",", "")) * factor if importe else None
+
+        simple = pago("purchases of property and equipment")
+        neto = pago("payments for property, plant and equipment, net of computer hardware")
+        hardware = pago("payments for computer hardware")
+        if simple is not None and "computer hardware" not in tramo[1]:
+            hallados.append((dur, simple, None))
+        elif neto is not None and hardware is not None and simple is None:
+            hallados.append((dur, neto, hardware))
+    return hallados[0] if len(hallados) == 1 else None
+
+
+def _nota_compras(compras, corte, serie):
+    dur, ppe, hardware = compras
+    importe = lambda x: f"{x / 1e6:,.3f} M USD"
+    nota = f"Pagos de inversión del estado de flujos ({dur} al {corte}). "
+    if hardware is None:
+        nota += f"Compras de propiedades y equipos por {importe(ppe)}."
+    else:
+        nota += (f"PP&E sin hardware por {importe(ppe)} y hardware por {importe(hardware)}. "
+                 f"Compras conjuntas de {importe(ppe + hardware)}.")
+    datos = [d["val"] for d in serie if d["end"] == corte and d["dur"] == dur]
+    if not datos:
+        return nota + " Sin CapEx XBRL comparable. Se conserva la fuente del estado de flujos."
+    if datos == [ppe] and hardware is not None:
+        return nota + " El CapEx XBRL mostrado solo recoge la primera partida."
+    if datos != [ppe + (hardware or 0)]:
+        return nota + " Revisar la diferencia de alcance con XBRL."
+    return nota + " Coincide con el importe XBRL del periodo."
+
+
 def _resolver_series_capex(gaap, n=4):
     """Combina PaymentsToAcquireProductiveAssets y PaymentsToAcquirePropertyPlantAndEquipment
     sin duplicar: si ambos existen en el mismo periodo (end, dur), toma max() y avisa."""
@@ -1699,10 +1756,11 @@ def _formatear_clasificacion_linea(clasif):
     return resumen, linea
 
 
-def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None):
+def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None, corte=None):
+    compras = _compras_inversion(texto_filing, corte)
     gaap = _combinar_taxonomias(facts)
     if not gaap:
-        return "_Sin hechos XBRL disponibles._"
+        return "_Sin hechos XBRL disponibles._" + ("\n\n" + _nota_compras(compras, corte, []) if compras else "")
 
     lineas = []
     # Balance (instantes)
@@ -1783,6 +1841,10 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
     ]:
         if nombre.startswith("CapEx"):
             serie, avisos_capex = _resolver_series_capex(gaap, n=4)
+            if compras:
+                if not serie:
+                    avisos_capex = []
+                avisos_capex.append(_nota_compras(compras, corte, serie))
         elif nombre == "Ingresos":
             serie = _extraer_serie_flujo_multi(gaap, tags, n=4, preferir_mayor=True)
         elif nombre.startswith("Gasto financiero"):
@@ -2965,7 +3027,8 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
 
     # Sección 2: XBRL
     out.append("## 2. Resumen oficial XBRL (verificación rápida)\n")
-    out.append(generar_resumen_xbrl(facts, texto_filing=txt_p, filing_date_iso=(ultimo_per["date"] if ultimo_per else ""), avisos=errores))
+    out.append(generar_resumen_xbrl(facts, texto_filing=txt_p, filing_date_iso=(ultimo_per["date"] if ultimo_per else ""), avisos=errores,
+                                     corte=(ultimo_per or {}).get("reportDate")))
     out.append("")
 
     # Sección 3: 8-K / 6-K recientes
