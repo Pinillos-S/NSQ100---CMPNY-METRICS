@@ -90,6 +90,37 @@ class ValidarSnapshotMercadoTests(unittest.TestCase):
 
 
 class AccionesPortadaTests(unittest.TestCase):
+    def test_limites_simetricos_sobre_xbrl(self):
+        for cantidad in (74_999_999, 75_000_000, 78_000_000, 125_000_000, 125_000_001):
+            with self.subTest(cantidad=cantidad):
+                texto = (
+                    f"As of November 10, 2026, there were {cantidad:,} shares "
+                    "of common stock outstanding."
+                )
+                valor, _, aviso, _ = _validar_acciones_xbrl(
+                    {"val": 100_000_000, "end": "2026-08-11"}, "2026-11-12", texto
+                )
+                if 75_000_000 <= cantidad <= 125_000_000:
+                    self.assertEqual(valor, cantidad)
+                else:
+                    self.assertIsNone(valor)
+                    self.assertIn("DATO INCONSISTENTE", aviso)
+
+    def test_no_sustituye_xbrl_por_discrepancia_pequena_sin_fecha_posterior(self):
+        texto = "As of November 10, 2026, there were 100,001,000 shares of common stock outstanding."
+        for fecha in ("2026-11-10", ""):
+            with self.subTest(fecha=fecha):
+                valor, _, aviso, _ = _validar_acciones_xbrl(
+                    {"val": 100_000_000, "end": fecha}, "2026-11-12", texto
+                )
+                self.assertIsNone(valor)
+                self.assertIn("DATO INCONSISTENTE", aviso)
+
+    def test_descarta_fecha_imposible_o_posterior_al_informe(self):
+        for dia in (31, 13):
+            texto = f"As of November {dia}, 2026, there were 100,000,000 shares of common stock outstanding."
+            self.assertIsNone(_validar_acciones_xbrl(None, "2026-11-12", texto)[0])
+
     def test_extrae_acciones_emitidas_y_no_autorizadas_en_krmn(self):
         texto = """
         The number of shares of common stock outstanding as of November 2, 2026 was 132,533,708.

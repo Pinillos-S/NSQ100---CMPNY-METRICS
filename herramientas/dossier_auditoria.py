@@ -1093,8 +1093,9 @@ def _extraer_acciones_portada(texto_filing):
             val = float(num_str.replace(",", ""))
         except (TypeError, ValueError):
             continue
-        if val >= 1_000_000:
-            return val, _parsear_fecha_en(fecha_txt)
+        fecha_iso = _parsear_fecha_en(fecha_txt)
+        if val >= 1_000_000 and fecha_iso:
+            return val, fecha_iso
     return None, ""
 
 
@@ -1103,6 +1104,11 @@ def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
     acc_port_val, acc_port_fecha = _extraer_acciones_portada(texto_filing)
     aviso = ""
     detalle = ""
+
+    if acc_port_val and filing_date_iso:
+        fecha_filing = parsear_fecha_iso(filing_date_iso)
+        if fecha_filing and parsear_fecha_iso(acc_port_fecha) > fecha_filing:
+            return None, "", "DATO INCONSISTENTE: fecha de portada posterior al filing.", ""
 
     if acc_port_val and acc_xbrl and _a_float(acc_xbrl.get("val")):
         xbrl_val = float(acc_xbrl["val"])
@@ -1113,7 +1119,7 @@ def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
             diferencia_material = abs(diff_pct) >= 1.0
 
             if not d_port or not d_xbrl:
-                if diferencia_material:
+                if acc_port_val != xbrl_val:
                     aviso = (
                         f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M) y XBRL "
                         f"({xbrl_val / 1e6:,.2f}M) difieren {diff_pct:+.1f}% y no se pueden "
@@ -1128,7 +1134,7 @@ def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
                         "se mantiene XBRL y no se usa la portada."
                     )
                 return None, "", aviso, ""
-            elif d_port == d_xbrl and diferencia_material:
+            elif d_port == d_xbrl and acc_port_val != xbrl_val:
                 aviso = (
                     f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M) y XBRL "
                     f"({xbrl_val / 1e6:,.2f}M) no concuerdan para la misma fecha "
@@ -1136,8 +1142,7 @@ def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
                 )
                 return None, "", aviso, ""
             elif d_port > d_xbrl:
-                ratio = acc_port_val / xbrl_val
-                if not 0.80 <= ratio <= 1.25:
+                if abs(diff_pct) > 25.0:
                     aviso = (
                         f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) "
                         f"frente a XBRL ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
