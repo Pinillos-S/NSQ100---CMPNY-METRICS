@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — WOLFSPEED, INC. (WOLF)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0000895419` · Ventana 8-K/6-K: 90 días · v2.1.1_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0000895419` · Ventana 8-K/6-K: 90 días · v2.2_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0000895419
 - **SIC / Sector:** 3674 — Semiconductors & Related Devices · Estado incorp.: DE · Cierre fiscal: 0629
 - **Último informe periódico incluido:** 10-Q (2026-11-05) — https://www.sec.gov/Archives/edgar/data/895419/000089541926000081/wolf-20260927.htm
@@ -77,10 +77,10 @@ El saldo del 2026-10-30 de la sección de mercado es posterior o de otra fecha. 
 |---|---:|---|---|---|
 | Caja e inv. c/p | $411.3M | 2026-09-27 | 10-Q | `CashAndCashEquivalentsAtCarryingValue` |
 | Caja restringida | $28.3M | 2025-09-29 | 10-K | `RestrictedCash` |
-| Deuda l/p según etiqueta | $0.0 | 2019-06-30 | 10-K | `LongTermDebtNoncurrent` |
+| Deuda l/p según etiqueta (histórico, no usar como saldo actual) | $0.0 | 2019-06-30 | 10-K | `LongTermDebtNoncurrent` |
 |   ↳ Deuda l/p Senior/Secured | $930.3M | 2026-09-27 | 10-Q | `SecuredLongTermDebt` |
 |   ↳ Deuda l/p Convertible | $750.3M | 2026-09-27 | 10-Q | `ConvertibleLongTermNotesPayable` |
-| Deuda c/p según etiqueta | $0.0 | 2026-06-28 | 10-K | `LongTermDebtCurrent` |
+| Deuda c/p según etiqueta (histórico, no usar como saldo actual) | $0.0 | 2026-06-28 | 10-K | `LongTermDebtCurrent` |
 | Pasivo por leases operativos | $104.0M | 2026-09-27 | 10-Q | `OperatingLeaseLiability` |
 | Fondo de comercio (Goodwill) | $0.0 | 2025-06-29 | 10-K | `Goodwill` |
 | Intangibles netos | $376.4M | 2026-09-27 | 10-Q | `IntangibleAssetsNetExcludingGoodwill` |
