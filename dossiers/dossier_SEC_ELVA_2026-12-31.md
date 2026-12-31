@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Electrovaya Inc. (ELVA)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v2.2_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v2.3_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001844450
 - **SIC / Sector:** 3690 — Miscellaneous Electrical Machinery, Equipment & Supplies · Estado incorp.: A6 · Cierre fiscal: 0930
 - **Último informe periódico incluido:** 40-F (2026-12-22) — https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm
@@ -63,8 +63,35 @@ El balance del anexo anterior prevalece sobre las partidas históricas de Compan
 
 [Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/ex99-2.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
 
+| Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
+|---|---:|---:|---:|---|
+| Opciones · tramo 1 | 142,667 | — | 7.41 | 9.52 años de vida media |
+| Opciones · tramo 2 | 1,754,333 | 63,333 | 7.41 | 9.52 años de vida media |
+| Opciones · tramo 3 | 484,000 | 250,221 | 2.39 | 8.53 años de vida media |
+| Opciones · tramo 4 | 383,665 | 267,015 | 3.29 | 7.51 años de vida media |
+| Opciones · tramo 5 | 934,000 | 334,000 | 3.76 | 6.53 años de vida media |
+| Opciones · tramo 6 | 175,000 | 175,000 | 2.01 | 5.72 años de vida media |
+| Opciones · tramo 7 | 20,000 | 20,000 | 4.05 | 5.16 años de vida media |
+| Opciones · tramo 8 | 1,017,667 | 717,667 | 3.52 | 4.95 años de vida media |
+| Opciones · tramo 9 | 98,518 | 98,518 | 2.32 | 3.95 años de vida media |
+| Opciones · tramo 10 | 24,000 | 24,000 | 1.06 | 2.83 años de vida media |
+| Opciones · tramo 11 | 47,180 | 47,180 | 0.99 | 1.4 años de vida media |
+| Opciones · tramo 12 | 5,000 | 5,000 | 4.29 | 0.84 años de vida media |
+| Opciones · tramo 13 | 91,121 | 91,121 | 7.49 | 0.25 años de vida media |
+
+Precio constante de 3.7 USD. Importes en millones de USD.
+
+| Escenario | Acciones totales | Aumento | Dilución | Caja nueva | Deuda cancelada | Capitalización | EV |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Básico | 50,235,896 | 0.00% | 0.00% | 0.000 | 0.000 | 185.873 | 217.969 |
+| Al precio actual | 51,815,497 | 3.14% | 3.05% | 4.655 | 0.000 | 191.717 | 219.158 |
+| Máximo identificado | 55,413,047 | 10.31% | 9.34% | 25.007 | 0.000 | 205.028 | 212.117 |
+
+**Riesgo de dilución** · 5,177,151 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 9.34%.
+Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone entrega íntegra y ejercicio incluso fuera de dinero. No es un límite contractual ni una previsión de EPS.
+
+- Opciones por tramo al cierre en USD. Verificar vencimientos posteriores y tipo de cambio.
 - Amazon · Concesión original de 13,880,345 warrants a 8.565 USD, vencimiento july 14, 2036. 5,545,880 adquiridos al firmar y 8,334,465 sujetos a compras. Excluidos de los escenarios por falta de saldo conciliado al cierre.
-- Cobertura insuficiente para cuantificar dilución. No equivale a dilución cero.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
