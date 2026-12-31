@@ -594,6 +594,11 @@ def _sumar_entradas_llama_distintas(llama_keys, idx, campos_sum):
     return claves, comb
 
 
+def claves_seguimiento(ticker, cfg):
+    # La serie del DEX no es intercambiable con la del protocolo padre.
+    return ["thorchain-dex"] if ticker == "RUNE" else cfg["llama_keys"]
+
+
 def resolver_llama(llama_keys, prot_idx, fees_idx, rev_idx, hrev_idx, sumar_distintos=False):
     out = {
         "tvl": None,
@@ -1096,7 +1101,7 @@ def main():
     llama_por_ticker = {}
     for ticker, cfg, _ in seguidos:
         ll = resolver_llama(
-            cfg["llama_keys"],
+            claves_seguimiento(ticker, cfg),
             prot_idx,
             fees_idx,
             rev_idx,
@@ -1327,6 +1332,8 @@ def main():
         lineas.append("Sin datos de stablecoins en esta ejecución.\n")
 
     lineas.append("## 1. Foto oficial On-Chain — Anclas y Vigilancia (Carril C)\n")
+    if "RUNE" in simbolos_seguidos:
+        lineas.append("RUNE usa el módulo `thorchain-dex` para TVL, comisiones e ingresos. El precio corresponde al token.\n")
     if filas_cartera:
         lineas.append(
             "| Nivel / Rol | Token | Precio | MCap (Rango) | FDV (MCap/FDV) | TVL | Fees 30d (an.) | Rev. 30d | Holders Revenue 30d | P/Fees (MCap / FDV) | Listados Tier-1 |"

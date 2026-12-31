@@ -49,6 +49,31 @@ def foto(texto):
     return Counter(filas)
 
 
+def revisar_iren(doc, activo):
+    fila = next((l.split("|") for l in doc.splitlines() if "| IREN |" in l), [])
+    if len(fila) < 9 or not fila[8].strip().endswith(")"):
+        return "IREN · FCF no disponible, revisar el desglose de compras."
+    marca = re.search(r"FCF al (\d{4}-\d{2}-\d{2}) incluye PP&E y hardware", doc)
+    if not marca:
+        return "IREN · el informe no acredita la inclusión de hardware. Regenerar Crypto SEC."
+    fuente = activo.get("fuentes_metricas", {}).get("fcf_q_m", {})
+    if fuente.get("estado") == "verificado" and marca[1] == fuente.get("fecha_dato") and "(~3m)" in fila[8]:
+        esperado = f"{activo['metricas']['fcf_q_m']:,.0f} M$ (~3m)"
+        if fila[8].strip() != esperado:
+            return "IREN · el FCF trimestral difiere del valor verificado para el mismo cierre."
+
+
+def revisar_rune(doc, dossier):
+    if "RUNE usa el módulo `thorchain-dex`" not in doc:
+        return "RUNE · el monitor no identifica el módulo DEX. Regenerar On-Chain."
+    if "TVL: `thorchain-dex` · Comisiones/ingresos: `thorchain-dex`" not in dossier:
+        return "RUNE · el dossier no confirma el mismo módulo DEX para TVL y comisiones."
+    for linea in dossier.splitlines():
+        if linea.startswith(("| Fees |", "| Revenue (Protocolo) |", "| Holders Revenue (captura) |")):
+            if "`thorchain-dex`" not in linea:
+                return "RUNE · revisar los módulos de las series de ingresos del dossier."
+
+
 def auditar(raiz):
     def leer(nombre):
         return (raiz / nombre).read_text(encoding="utf-8-sig")
@@ -96,6 +121,16 @@ def auditar(raiz):
         datos = foto(doc)
         esperados = Counter(a["ticker"] for a in activos if a["vertical"] == v
                             and a["nivel"] != "DESCARTADA" and a["rol"] != "COLA")
+        if v == "CRYPTO_SEC" and "IREN" in esperados:
+            activo = next(a for a in activos if a["ticker"] == "IREN" and a["vertical"] == v)
+            aviso = revisar_iren(doc, activo)
+            if aviso:
+                avisos.append(aviso)
+        if v == "CRYPTO_ONCHAIN" and "RUNE" in esperados:
+            ruta = ultimo_dossier(raiz/"dossiers", "ONCHAIN", "RUNE")
+            aviso = revisar_rune(doc, ruta.read_text(encoding="utf-8") if ruta else "")
+            if aviso:
+                avisos.append(aviso)
         if datos != esperados:
             errores.append(f"{v} · faltan {dict(esperados-datos)}, sobran {dict(datos-esperados)}")
         marca = re.search(r"sync_monitores.json. \(([\d-]+)\)", doc)

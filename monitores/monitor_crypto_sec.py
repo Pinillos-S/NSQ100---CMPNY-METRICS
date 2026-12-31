@@ -24,7 +24,14 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-import portada
+if __package__:
+    from . import portada
+else:
+    import sys
+    import portada
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from herramientas.dossier_auditoria import _compras_inversion, html_a_texto_limpio
 
 # ─── CONFIGURACIÓN CRYPTO SEC (ANCLAS INFRAESTRUCTURA / CUSTODIA / STABLECOINS) ─
 ANCLAS = {
@@ -575,6 +582,7 @@ def _ultimo_flujo(gaap, etiquetas, preferir_no_cero=False):
         "val": f["val"],
         "start": f["start"],
         "end": f["end"],
+        "accn": f.get("accn"),
         "dias": dias,
         "filed": f.get("filed", ""),
         "tag": tag,
@@ -903,6 +911,32 @@ def _calcular_liquidez(inst, ref_bal):
     return liquidez_tot, caja_txt, False, caja_ok
 
 
+def _fcf_conciliado(cik, cfo, capex, alertas):
+    """IREN separa hardware y PP&E. Confirmar ambos en la misma presentación."""
+    gasto = abs(capex["val"])
+    if cik != 1878848:
+        return cfo["val"] - gasto
+    acc = capex.get("accn")
+    try:
+        if not acc or acc != cfo.get("accn") or capex["moneda"] != "USD":
+            raise ValueError("origen o moneda no coincidente")
+        recientes = sec(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")["filings"]["recent"]
+        pos = recientes["accessionNumber"].index(acc)
+        doc = recientes["primaryDocument"][pos]
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc}"
+        compras = _compras_inversion(html_a_texto_limpio(sec_bytes(url)), capex["end"])
+        if not compras or "~" + compras[0] != _etiqueta_duracion(cfo["dias"]):
+            raise ValueError("tabla o periodo no conciliado")
+        _, ppe, hardware = compras
+        if hardware is None or gasto not in (ppe, ppe + hardware):
+            raise ValueError("desglose no conciliado")
+    except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError) as exc:
+        alertas.append(f"FCF no disponible. Revisar PP&E y hardware de IREN ({type(exc).__name__})")
+        return None
+    alertas.append(f"FCF al {capex['end']} incluye PP&E y hardware del [estado de flujos]({url})")
+    return cfo["val"] - ppe - hardware
+
+
 def snapshot_oficial(ticker, nombre, rol, cik):
     h = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     facts = h.get("facts", {})
@@ -968,8 +1002,9 @@ def snapshot_oficial(ticker, nombre, rol, cik):
 
     fcf_txt = "s/d"
     if cfo and capex and (cfo["start"], cfo["end"]) == (capex["start"], capex["end"]) and cfo["moneda"] == capex["moneda"]:
-        fcf_val = cfo["val"] - abs(capex["val"])
-        fcf_txt = f"{fcf_val / 1e6:,.0f} M$ ({_etiqueta_duracion(cfo['dias'])})"
+        fcf_val = _fcf_conciliado(cik, cfo, capex, alertas)
+        if fcf_val is not None:
+            fcf_txt = f"{fcf_val / 1e6:,.0f} M$ ({_etiqueta_duracion(cfo['dias'])})"
     elif cfo and not capex:
         alertas.append("Sin CapEx XBRL para calcular FCF")
     elif cfo and capex:
