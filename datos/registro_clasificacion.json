@@ -1,60 +1,106 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.2",
   "actualizado": "2026-12-23",
   "umbrales": {
-    "CANDIDATA": 7.0,
-    "VIGILANCIA_ALTA": 6.0,
-    "VIGILANCIA_DEBIL": 4.0,
-    "DESCARTADA": 0.0
+    "CANDIDATA": 7,
+    "VIGILANCIA_ALTA": 6,
+    "VIGILANCIA_DEBIL": 4,
+    "DESCARTADA": 0
   },
   "rubricas": {
     "A": {
       "nombre": "Carril A — Empresas cotizadas SEC (Nasdaq-100, S&P 500 y Crypto SEC)",
+      "regla_puntuacion": "Usa las anclas 0, 1, 2 y 3 (o 0, 1 y 2 según el máximo). Se permiten decimales intermedios solo con justificación escrita. No sustituir evidencia contractual por previsiones.",
       "criterios": [
         {
           "id": "c1",
           "nombre": "Compromiso de caja / contrato firme",
-          "max": 3.0
+          "max": 3,
+          "escala": {
+            "0": "Sin compromiso verificable: previsión interna, pipeline, interés comercial o anuncio sin contraparte/obligación.",
+            "1": "LOI/MOU o acuerdo marco no vinculante; sin importe mínimo exigible o con condiciones esenciales aún abiertas.",
+            "2": "Contrato, adjudicación o PO firmado y cuantificado, pero con condiciones materiales, cancelabilidad, volumen variable o financiación/regulación pendiente.",
+            "3": "Contrato/PO vinculante con contraparte identificada y mínimo económico/volumen exigible; condiciones críticas resueltas o respaldadas."
+          }
         },
         {
           "id": "c2",
           "nombre": "Criticidad operativa / coste de cambio",
-          "max": 3.0
+          "max": 3,
+          "escala": {
+            "0": "Producto/servicio fácilmente sustituible, sin integración profunda ni coste de cambio relevante.",
+            "1": "Piloto o uso acotado; hay alternativas razonables y la sustitución tendría fricción baja.",
+            "2": "Integración en procesos productivos, cualificación o costes de cambio apreciables; sustituir requiere tiempo y validación.",
+            "3": "Uso misión-crítico o dependencia operativa; sustitución implica riesgo, coste o interrupción material para el cliente."
+          }
         },
         {
           "id": "c3",
           "nombre": "Alineación con el minoritario",
-          "max": 2.0
+          "max": 2,
+          "escala": {
+            "0": "Conflictos de interés o dilución muy perjudiciales; incentivos asimétricos, operaciones vinculadas opacas o protección débil.",
+            "1": "Alineación mixta: incentivos razonables junto con SBC/dilución, conflictos o derechos de minoritarios que requieren vigilancia.",
+            "2": "Intereses e incentivos alineados, dilución razonable, trato transparente y protecciones efectivas para el accionista minoritario."
+          }
         },
         {
           "id": "c4",
           "nombre": "Concentración y gobernanza",
-          "max": 2.0
+          "max": 2,
+          "escala": {
+            "0": "Concentración extrema de clientes/contrapartes/control y/o deficiencias graves de supervisión, controles o derechos.",
+            "1": "Concentración o debilidades de gobernanza relevantes, con mitigantes parciales pero aún no suficientes.",
+            "2": "Concentración controlada o diversificada, supervisión efectiva, controles fiables y derechos/gobernanza transparentes."
+          }
         }
       ]
     },
     "C": {
       "nombre": "Carril C — Protocolos y tokens On-Chain",
+      "regla_puntuacion": "Usa las anclas 0, 1, 2 y 3 (o 0, 1 y 2 según el máximo). Se permiten decimales intermedios solo con justificación escrita. Evaluar captura de valor del token, no solo éxito del protocolo.",
       "criterios": [
         {
           "id": "c1",
           "nombre": "Ingresos reales vs. emisiones / tracción on-chain",
-          "max": 3.0
+          "max": 3,
+          "escala": {
+            "0": "Actividad inexistente o dominada por incentivos/emisiones; ingresos orgánicos no demostrados.",
+            "1": "Hay usuarios/fees reales, pero son pequeños, concentrados, volátiles o todavía dependen mucho de incentivos.",
+            "2": "Ingresos recurrentes y uso orgánico apreciable; la sostenibilidad está razonablemente respaldada, aunque no probada en todo el ciclo.",
+            "3": "Ingresos de calidad, diversificados y recurrentes; uso orgánico sólido y baja dependencia de emisiones o subsidios."
+          }
         },
         {
           "id": "c2",
           "nombre": "Captura de valor para el token",
-          "max": 3.0
+          "max": 3,
+          "escala": {
+            "0": "El uso del protocolo no genera derechos ni captura económica material para el token.",
+            "1": "Captura indirecta, discrecional o fácilmente modificable; el valor depende principalmente de expectativas o gobernanza.",
+            "2": "Mecanismo explícito de captura (fees, buyback, burn o distribución), pero con riesgos de gobernanza, mutabilidad o sostenibilidad.",
+            "3": "Captura económica directa, transparente y durable, con reglas verificables y baja capacidad de diluir/eludir el beneficio del token."
+          }
         },
         {
           "id": "c3",
           "nombre": "Higiene de oferta / dilución y solvencia",
-          "max": 2.0
+          "max": 2,
+          "escala": {
+            "0": "Overhang/emisiones/unlocks opacos o extremos, mint mutable sin controles o solvencia/tesorería comprometida.",
+            "1": "Dilución o desbloqueos relevantes pero identificables; solvencia viable con riesgos de runway, concentración o cambios de oferta.",
+            "2": "Oferta y desbloqueos transparentes y controlados, dilución asumible, tesorería solvente y permisos de emisión acotados."
+          }
         },
         {
           "id": "c4",
           "nombre": "Tracción orgánica, foso, código y gobernanza",
-          "max": 2.0
+          "max": 2,
+          "escala": {
+            "0": "Tracción artificial o débil, código inactivo/vulnerable, dependencia de pocos actores o gobernanza capturada.",
+            "1": "Adopción y desarrollo reales pero aún incipientes; foso limitado o riesgos relevantes de seguridad/gobernanza.",
+            "2": "Uso orgánico y diversificado, desarrollo activo y seguro, ventaja defendible y gobernanza transparente/resiliente."
+          }
         }
       ]
     }
@@ -193,7 +239,7 @@
       "mcap_m": null,
       "metricas": {
         "caja_m": 1805.5,
-        "deuda_m": 0.0,
+        "deuda_m": 0,
         "ingresos_gob_pct": 88.3
       },
       "resumen": "1.805,5 M$ caja, 0 deuda, licencia TX-1 y CPA Dow; precomercial hasta 2030, 88,3% ingresos Gobierno, ARDP vence mar-2027 y debilidad ICFR.",
@@ -213,7 +259,7 @@
       "ancla_ref": "MU",
       "estado_override": "",
       "subnotas": null,
-      "nota_total": 6.0,
+      "nota_total": 6,
       "nivel": "VIGILANCIA_ALTA",
       "fecha_auditoria": "2026-12-22",
       "precio_ref": 26.96,
@@ -230,8 +276,8 @@
           "fecha": "2026-12-22",
           "de_nivel": "CANDIDATA",
           "a_nivel": "VIGILANCIA_ALTA",
-          "de_nota": 8.0,
-          "a_nota": 6.0,
+          "de_nota": 8,
+          "a_nota": 6,
           "motivo": "Revisión por dilución/condicionalidad carta DoW/OSC"
         }
       ]
@@ -247,14 +293,14 @@
       "ancla_ref": "AMZN",
       "estado_override": "",
       "subnotas": null,
-      "nota_total": 4.0,
+      "nota_total": 4,
       "nivel": "VIGILANCIA_DEBIL",
       "fecha_auditoria": "2026-12-22",
       "precio_ref": null,
       "mcap_m": null,
       "metricas": {
         "ingresos_fy_m": 70.5,
-        "margen_bruto_pct": 33.0,
+        "margen_bruto_pct": 33,
         "ebitda_aj_m": 8.8
       },
       "resumen": "FY26 sólido (70,5 M$ ventas, 33% MB, 8,8 M$ EBITDA aj.), pero warrants AMZN por 13,88 M acc. sin mínimos y 0 POs vinculantes en ElvaPulse.",
@@ -297,7 +343,7 @@
       "ancla_ref": "AMZN",
       "estado_override": "",
       "subnotas": null,
-      "nota_total": 1.0,
+      "nota_total": 1,
       "nivel": "DESCARTADA",
       "fecha_auditoria": "2026-12-22",
       "precio_ref": null,
@@ -320,7 +366,7 @@
       "ancla_ref": "MSFT/LMT",
       "estado_override": "",
       "subnotas": null,
-      "nota_total": 0.0,
+      "nota_total": 0,
       "nivel": "DESCARTADA",
       "fecha_auditoria": "2026-12-22",
       "precio_ref": null,
@@ -529,23 +575,23 @@
       "subnotas": {
         "c1": 2.5,
         "c2": 2.5,
-        "c3": 1.0,
-        "c4": 1.0
+        "c3": 1,
+        "c4": 1
       },
-      "nota_total": 7.0,
+      "nota_total": 7,
       "nivel": "CANDIDATA",
       "fecha_auditoria": "2026-12-23",
       "precio_ref": 38.57,
-      "mcap_m": 5112.0,
+      "mcap_m": 5112,
       "metricas": {
         "ev_ebitda_ltm": 29.3,
         "ev_ebitda_q3_an": 24.4,
         "deuda_neta_m": 798.1,
-        "deuda_neta_ebitda": 4.0,
+        "deuda_neta_ebitda": 4,
         "dilucion_1a_pct": 0.16,
         "sbc_pct_ingresos": 0.6,
         "backlog_m": 1669.7,
-        "rpo_m": 1500.0
+        "rpo_m": 1500
       },
       "resumen": "Backlog 1.669,7 M$ (+120% YoY), ~480 M$ incrementales post-Q3 (L3Harris + MAC), margen bruto 42,7%, dilución mínima (+0,16%). Penaliza deuda ~4x e ICFR abierto hasta 2027.",
       "catalizador": "Remediación ICFR en 10-K FY26 y ampliaciones SRM en 1S 2027.",
@@ -557,7 +603,7 @@
           "de_nivel": "PENDIENTE",
           "a_nivel": "CANDIDATA",
           "de_nota": null,
-          "a_nota": 7.0,
+          "a_nota": 7,
           "motivo": "Promovida tras base 10-Q Q3 y ~480 M$ nuevos contratos dic-2026"
         }
       ]
@@ -669,9 +715,9 @@
       "nivel": "ANCLA",
       "fecha_auditoria": "",
       "precio_ref": null,
-      "mcap_m": 25703.0,
+      "mcap_m": 25703,
       "metricas": {
-        "deuda_neta_m": -2124.0,
+        "deuda_neta_m": -2124,
         "dilucion_1a_pct": -1.5
       },
       "resumen": "Ancla Crypto SEC (2.124 M$ caja neta, dilución -1,5%, explora stablecoin KRW sobre Base con Kakao Pay).",
@@ -695,7 +741,7 @@
       "nivel": "ANCLA",
       "fecha_auditoria": "",
       "precio_ref": null,
-      "mcap_m": 11576.0,
+      "mcap_m": 11576,
       "metricas": {
         "ingresos_q_m": 864.9,
         "ebit_q_m": 208.3
@@ -740,19 +786,19 @@
       "ancla_ref": "Google/Anthropic",
       "estado_override": "",
       "subnotas": {
-        "c1": 3.0,
-        "c2": 2.0,
-        "c3": 0.0,
+        "c1": 3,
+        "c2": 2,
+        "c3": 0,
         "c4": 0.5
       },
       "nota_total": 5.5,
       "nivel": "VIGILANCIA_DEBIL",
       "fecha_auditoria": "2026-12-23",
       "precio_ref": 9.79,
-      "mcap_m": 4900.0,
+      "mcap_m": 4900,
       "metricas": {
-        "mcap_diluida_m": 5990.0,
-        "deuda_bruta_m": 10975.0,
+        "mcap_diluida_m": 5990,
+        "deuda_bruta_m": 10975,
         "fcf_9m_m": -2409.7,
         "short_float_pct": 36.4,
         "sbc_9m_m": 215.4
@@ -784,25 +830,25 @@
       "estado_override": "",
       "subnotas": {
         "c1": 2.5,
-        "c2": 2.0,
-        "c3": 0.0,
-        "c4": 1.0
+        "c2": 2,
+        "c3": 0,
+        "c4": 1
       },
       "nota_total": 5.5,
       "nivel": "VIGILANCIA_DEBIL",
       "fecha_auditoria": "2026-12-23",
       "precio_ref": 12.25,
-      "mcap_m": 5200.0,
+      "mcap_m": 5200,
       "metricas": {
-        "deuda_bruta_m": 10352.0,
-        "deuda_neta_m": 6519.0,
-        "fcf_q_m": -4295.0,
+        "deuda_bruta_m": 10352,
+        "deuda_neta_m": 6519,
+        "fcf_q_m": -4295,
         "dilucion_1a_pct": 43.8,
         "short_float_pct": 31.7,
         "sbc_pct_ingresos": 46.5,
-        "rpo_m": 6350.0,
-        "backlog_m": 20300.0,
-        "brecha_capex_fy27_m": 6000.0
+        "rpo_m": 6350,
+        "backlog_m": 20300,
+        "brecha_capex_fy27_m": 6000
       },
       "resumen": "Backlog 20,3B$, RPO 6,35B$, diferidos 2,54B$ y Horizon 1 MSFT aceptado; CapEx real Q1 4,82B$ (FCF -4,30B$), brecha 6B$ FY27, deuda+leases 10,35B$, dilución +43,8% YoY, ATM abierto ~2,3B$ y SBC 46,5% ventas.",
       "catalizador": ">4B$ ARR en ene-feb 2027, cubrir 6B$ sin ATM <15$, Related Parties 10-K limpia y CFO ex-diferidos positivo.",
@@ -834,10 +880,10 @@
       "nivel": "PENDIENTE",
       "fecha_auditoria": "",
       "precio_ref": null,
-      "mcap_m": 6849.0,
+      "mcap_m": 6849,
       "metricas": {
         "mw_contratados": 949,
-        "noi_anual_m": 1750.0
+        "noi_anual_m": 1750
       },
       "resumen": "Pendiente de auditoría formal. 949 MW IT bajo 3 leases NNN 15a (26,6B$ valor base); retiró site plan fases 2 y 3 River Bend en dic-2026.",
       "catalizador": "Auditoría completa con dossier_auditoria.py (180 días).",
@@ -860,9 +906,9 @@
       "nivel": "PENDIENTE",
       "fecha_auditoria": "",
       "precio_ref": null,
-      "mcap_m": 6468.0,
+      "mcap_m": 6468,
       "metricas": {
-        "deuda_neta_m": -12.0,
+        "deuda_neta_m": -12,
         "dilucion_1a_pct": 0.9,
         "mw_contratados": 910
       },
@@ -980,14 +1026,14 @@
         "c3": 1.5,
         "c4": 0.5
       },
-      "nota_total": 7.0,
+      "nota_total": 7,
       "nivel": "CANDIDATA",
       "fecha_auditoria": "2026-12-23",
       "precio_ref": 0.0435,
-      "mcap_m": 1010.0,
+      "mcap_m": 1010,
       "metricas": {
-        "mcap_fdv_pct": 99.0,
-        "tvl_m": 4370.0,
+        "mcap_fdv_pct": 99,
+        "tvl_m": 4370,
         "coinbase_spot": true,
         "binance_spot": true,
         "capital_coverage_pct": 54.2
@@ -1002,7 +1048,7 @@
           "de_nivel": "ANCLA",
           "a_nivel": "CANDIDATA",
           "de_nota": null,
-          "a_nota": 7.0,
+          "a_nota": 7,
           "motivo": "Auditoría formal Carril C"
         }
       ]
@@ -1018,10 +1064,10 @@
       "ancla_ref": "Base",
       "estado_override": "",
       "subnotas": {
-        "c1": 1.0,
-        "c2": 2.0,
+        "c1": 1,
+        "c2": 2,
         "c3": 0.5,
-        "c4": 1.0
+        "c4": 1
       },
       "nota_total": 4.5,
       "nivel": "VIGILANCIA_DEBIL",
@@ -1061,9 +1107,9 @@
       "ancla_ref": "",
       "estado_override": "",
       "subnotas": {
-        "c1": 2.0,
-        "c2": 1.0,
-        "c3": 1.0,
+        "c1": 2,
+        "c2": 1,
+        "c3": 1,
         "c4": 0.5
       },
       "nota_total": 4.5,
@@ -1107,7 +1153,7 @@
       "subnotas": {
         "c1": 1.5,
         "c2": 0.5,
-        "c3": 0.0,
+        "c3": 0,
         "c4": 0.5
       },
       "nota_total": 2.5,
@@ -1155,7 +1201,7 @@
       "precio_ref": null,
       "mcap_m": null,
       "metricas": {
-        "mcap_fdv_pct": 16.0,
+        "mcap_fdv_pct": 16,
         "p_fees": 41.1
       },
       "resumen": "Descartable preliminar del radar (16% circulante, 41,1× P/Fees).",
@@ -1179,10 +1225,10 @@
       "nivel": "PENDIENTE",
       "fecha_auditoria": "",
       "precio_ref": null,
-      "mcap_m": 1380.0,
+      "mcap_m": 1380,
       "metricas": {
-        "mcap_fdv_pct": 97.0,
-        "fees_anual_m": 1010.0
+        "mcap_fdv_pct": 97,
+        "fees_anual_m": 1010
       },
       "resumen": "Pendiente de auditoría formal (97% circ., ~1,01B$/a fees).",
       "catalizador": "Auditar con dossier_auditoria.py (carril ONCHAIN).",
@@ -1343,9 +1389,9 @@
       "nivel": "PENDIENTE",
       "fecha_auditoria": "",
       "precio_ref": null,
-      "mcap_m": 323.0,
+      "mcap_m": 323,
       "metricas": {
-        "mcap_fdv_pct": 49.0
+        "mcap_fdv_pct": 49
       },
       "resumen": "Vigilancia alta pend. nota (323 M$ MCap, 49% circ.).",
       "catalizador": "Auditar con dossier_auditoria.py (carril ONCHAIN).",
