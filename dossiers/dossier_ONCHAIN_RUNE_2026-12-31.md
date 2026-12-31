@@ -1,6 +1,6 @@
 # Dossier de Auditoría On-Chain — THORChain (RUNE)
-_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `thorchain-dex` · Comisiones/ingresos: `thorchain` · CoinGecko: `thorchain` · v2.3_
-- **Macro Stablecoins (DeFiLlama):** $280.13B
+_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `thorchain-dex` · Comisiones/ingresos: `thorchain-dex` · CoinGecko: `thorchain` · v2.3_
+- **Macro Stablecoins (DeFiLlama):** $280.22B
 - **Listados Tier-1 Spot en vivo:** Coinbase Spot: **NO** · Binance Spot: **SÍ**
 - **Clasificación registrada (registro_clasificacion.json):** `VIGILANCIA_DEBIL (4.5/10)` · Vertical: CRYPTO_ONCHAIN · Auditoría: 2026-12-23
 - **Web:** https://thorchain.org/ · **Auditorías enlazadas:** 1
@@ -9,49 +9,49 @@ _Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TV
 
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
-| Precio | $0.477593 | ATH / caída | $20.87 (-97.7%) |
-| MCap | $156.9M | FDV | $168.9M |
+| Precio | $0.463926 | ATH / caída | $20.87 (-97.8%) |
+| MCap | $152.4M | FDV | $164.1M |
 | MCap / FDV | 92.9% | Semáforo | 🟢 MCap/FDV ≥75% |
-| Circ. / Total / Max | 328.5M / 353.7M / 353.7M | Vol. 24h (Vol/MCap) | $107.2M (68.3%) |
-| Var. 7d / 30d / 1a | +1.5% / -19.0% / -16.5% | P/Fees (MCap / FDV) | 698.7× / 752.2× |
-| P/Rev (MCap / FDV) | 698.7× / 752.2× | P/HoldersRev (MCap / FDV) | 343.9× / 370.3× |
+| Circ. / Total / Max | 328.5M / 353.7M / 353.7M | Vol. 24h (Vol/MCap) | $52.9M (34.7%) |
+| Var. 7d / 30d / 1a | -3.5% / -20.0% / -16.3% | P/Fees (MCap / FDV) | 3.1× / 3.3× |
+| P/Rev (MCap / FDV) | 10.8× / 11.6× | P/HoldersRev (MCap / FDV) | 334.1× / 359.7× |
 
 **Volumen por mercado según CoinGecko (sin medir profundidad del libro)**
-THORChain ($98.5M) · Binance ($2.3M) · Bitazza ($1.7M) · BTCC ($1.0M) · MEXC ($907.4k) · Bybit ($513.7k) · BloFin ($401.4k) · Hotcoin ($317.8k) · WhiteBIT ($299.8k) · BitDelta ($286.1k) · BYDFi ($222.1k) · BitKan ($139.4k)
+THORChain ($44.1M) · Binance ($2.4M) · Bitazza ($1.7M) · BTCC ($1.1M) · MEXC ($904.8k) · Bybit ($498.6k) · BloFin ($402.1k) · Hotcoin ($321.5k) · BitDelta ($254.5k) · WhiteBIT ($247.6k) · BYDFi ($226.3k) · BitKan ($145.0k)
 
 ## 2. TVL e ingresos reportados (DeFiLlama)
 
-- **TVL del módulo seleccionado:** **$49.8M** · Pico histórico: $546.4M (2022-04-02) · Var.: 7d +5.1% · 30d -10.3% · 90d -31.7% · 1a -41.8%
-- **Cadenas principales:** Thorchain: $24.8M · Bitcoin: $10.8M · Ethereum: $8.0M · Binance: $1.4M · Tron: $1.1M · Bitcoincash: $979.0k · Ripple: $701.3k · Avalanche: $700.1k
+- **TVL del módulo seleccionado:** **$48.3M** · Pico histórico: $546.4M (2022-04-02) · Var.: 7d +1.9% · 30d -13.1% · 90d -33.8% · 1a -43.6%
+- **Cadenas principales:** Thorchain: $23.9M · Bitcoin: $10.4M · Ethereum: $7.8M · Binance: $1.3M · Tron: $1.0M · Bitcoincash: $942.8k · Avalanche: $678.7k · Ripple: $678.5k
 
 Corte UTC del 2026-12-30. Ventanas completas hasta ese día. Un hueco se muestra como s/d. Los múltiplos usan 30 días × 12, una estimación distinta del acumulado de 365 días.
 
 | Métrica | 30d | 30d prev. (MoM) | 90d | 365d | Run-rate (30d×12) | Slugs |
 |---|---:|---:|---:|---:|---:|---|
-| Fees | $18.7k | $33.1k (-43.5%) | $71.4k | $133.9k | $224.6k | `thorchain` |
-| Revenue (Protocolo) | $18.7k | $33.1k (-43.5%) | $71.4k | $133.9k | $224.6k | `thorchain` |
+| Fees | $4.1M | $6.2M (-33.0%) | $12.3M | $26.3M | $49.7M | `thorchain-dex` |
+| Revenue (Protocolo) | $1.2M | $1.8M (-34.4%) | $3.5M | $5.8M | $14.2M | `thorchain-dex` |
 | Holders Revenue (captura) | $38.0k | $55.7k (-31.7%) | $109.4k | $521.8k | $456.2k | `thorchain-dex` |
-| Supply-Side Revenue | $0.0 | $0.0 (s/d) | $0.0 | $0.0 | $0.0 | `thorchain` |
+| Supply-Side Revenue | $3.0M | $4.4M (-32.5%) | $8.8M | $20.5M | $35.5M | `thorchain-dex` |
 
-- **Rev/Fees 30d** 100.0% · **HoldersRev/Rev 30d** s/d
+- **Rev/Fees 30d** 28.5% · **HoldersRev/Rev 30d** 3.2%
 Solo se comparan las mismas fuentes con denominador positivo. Holders Revenue puede incluir recompras. No implica distribución directa.
 
 **Serie mensual (el último mes llega hasta el corte UTC)**
 
 | Mes | Fees | Revenue | Holders Rev. |
 |---|---:|---:|---:|
-| 2026-12 | $18.7k | $18.7k | $38.0k |
-| 2026-11 | $33.1k | $33.1k | $55.7k |
-| 2026-10 | $20.0k | $20.0k | $16.2k |
-| 2026-09 | $16.2k | $16.2k | $56.3k |
-| 2026-08 | $3.5k | $3.5k | $32.7k |
-| 2026-07 | $1.1k | $1.1k | $44.9k |
-| 2026-06 | $16.4 | $16.4 | $9.0k |
-| 2026-05 | $7.9k | $7.9k | $20.7k |
-| 2026-04 | $14.4k | $14.4k | $88.7k |
-| 2026-03 | $7.5k | $7.5k | $43.6k |
-| 2026-02 | $5.2k | $5.2k | $51.7k |
-| 2026-01 | $6.0k | $6.0k | $61.4k |
+| 2026-12 | $4.1M | $1.2M | $38.0k |
+| 2026-11 | $6.2M | $1.8M | $55.7k |
+| 2026-10 | $2.0M | $514.1k | $16.2k |
+| 2026-09 | $3.5M | $977.9k | $56.3k |
+| 2026-08 | $763.2k | $101.7k | $32.7k |
+| 2026-07 | $1.1M | $136.2k | $44.9k |
+| 2026-06 | $200.1k | $27.3k | $9.0k |
+| 2026-05 | $662.4k | $195.4k | $20.7k |
+| 2026-04 | $2.4M | $268.5k | $88.7k |
+| 2026-03 | $1.3M | $135.4k | $43.6k |
+| 2026-02 | $1.7M | $277.0k | $51.7k |
+| 2026-01 | $2.3M | $187.0k | $61.4k |
 
 ## 3. Solvencia: tesorería, historial de hacks y rondas VC
 
@@ -68,8 +68,8 @@ Solo se comparan las mismas fuentes con denominador positivo. Holders Revenue pu
 
 | Repo | Stars | Lenguaje | Últ. push | Commits | Issues | Releases recientes |
 |---|---:|---|---|---:|---:|---|
-| `thorchain/thorchain-explorer-v2` | 9 | Vue | 2026-12-31 | 43 | 27 | — |
-  _Último commit `thorchain/thorchain-explorer-v2`:_ Update swap transaction UI
+| `thorchain/thorchain-explorer-v2` | 9 | Vue | 2026-12-31 | 59 | 27 | — |
+  _Último commit `thorchain/thorchain-explorer-v2`:_ Add bond tracker main page
 | `thorchain/swap.thorchain` | 3 | TypeScript | 2026-12-31 | 92 | 45 | — |
   _Último commit `thorchain/swap.thorchain`:_ Merge pull request #193 from OathWallet/codex/oath-wallet-direct-connection
 | `thorchain/TCSwap` | 0 | TypeScript | 2026-12-30 | 33 | 0 | — |
@@ -96,7 +96,3 @@ _Sin espacio Snapshot detectado (puede usar gobernanza on-chain propia tipo Tall
 ## 7. Nota de cobertura manual
 
 - Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; verificar el calendario por separado. MCap/FDV no mide el calendario de emisiones.
-
-## Avisos técnicos
-
-- dailyHoldersRevenue · Cobertura parcial de thorchain con thorchain-dex. Sin sumar alias.
