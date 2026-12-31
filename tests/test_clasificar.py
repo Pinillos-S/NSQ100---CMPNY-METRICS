@@ -101,7 +101,7 @@ class JustificacionTests(unittest.TestCase):
             "estado_override": "AUTO",
             "subnotas": {"c1": 2.5, "c2": 2, "c3": 1, "c4": 1},
         }
-        with self.assertRaisesRegex(ValueError, "decimales"):
+        with self.assertRaisesRegex(ValueError, "subnotas intermedias"):
             clasificar.registrar_activo(registro_vacio(), datos)
 
     def test_anclas_enteras_no_exigen_justificacion(self):
