@@ -269,11 +269,10 @@ def buscar_nuevas(d, emp, hoy):
 
 
 def _seguimiento_legacy_incompleto(h):
-    """Identifica revisiones antiguas sin prueba de lectura verificable."""
+    """Reabre registros heredados si no prueban una lectura completa de documentos."""
     return (
-        not h.get("documentos_leidos")
-        and not limpiar_citas(h.get("citas", []))
-        and not h.get("marcas")
+        h.get("revision_completa") is not True
+        or not h.get("documentos_leidos")
     )
 
 
