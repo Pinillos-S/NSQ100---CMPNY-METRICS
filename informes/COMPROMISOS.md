@@ -107,4 +107,5 @@ Actualizado: 2026-12-31. No es una señal de compra ni de venta.
 - **Plazo:** sin fecha · **Condiciones:** sin desglosar
 - **Cláusula:** Because each munition produced requires safe-and-arm and initiation content, Ondas believes GATE is positioned to participate in this growth across a broad range of platforms and programs. 3 Transaction Summary Under the terms of the transaction, Ondas will pay $205 million, consisting of $105 million in cash and $100 million in Ondas common stock, plus a working capital adjustment. Approximately $22.5 million of such stock consideration will be issued within nine months of closing, subject to satisfaction of certain conditions.
 - [Documento](https://www.sec.gov/Archives/edgar/data/1646188/000121390026099531/ea030498001ex99-2.htm)
+- 2026-12-09 [8-K 3.02,8.01,9.01](https://www.sec.gov/Archives/edgar/data/1646188/000121390026127885/ea0314774-8k_ondas.htm) ⚠️ posible dilución: On December 9, 2026 (the “Closing Date”), Ondas Inc. / On the Closing Date, our indirect subsidiary, Airobotics Ltd., acquired 100% of the issued and outstanding share capital of Aran Defense for a combination of cash and common stock of Ondas.
 
