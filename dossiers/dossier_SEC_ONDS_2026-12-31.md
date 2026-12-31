@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Ondas Inc. (ONDS)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v1.9_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001646188` · Ventana 8-K/6-K: 90 días · v2.0_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001646188
 - **SIC / Sector:** 3663 — Radio & Tv Broadcasting & Communications Equipment · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm
@@ -11,7 +11,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 |---|---:|---|---:|
 | Precio | $4.89 USD | Cap. bursátil | $2.93B |
 | EV | $2.17B (NO USAR) | Acciones / Float | 598.3M / 548.5M |
-| Rango 52s | $3.48 – $15.28 | Media 50d / 200d | $4.936 / $7.823 |
+| Rango 52s | $3.48 – $15.28 | Media 50d / 200d | $4.912 / $7.795 |
 | Short % Float | 37.3% | Short Ratio / Beta | 6.0 / 3.186 |
 | Consenso | strong_buy (10 an.) | Target medio (rango) | $16.675 ($13–$25) |
 | EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 1.2191472× · -31.548386× |
@@ -83,6 +83,35 @@ Sin ajuste automático. El límite de una línea de crédito no equivale al sald
 **Múltiplos de EV bloqueados** · diferencia de EV superior al 15 %, revisar movimientos posteriores al cierre.
 - EV/Ventas bloqueado · EV pendiente de verificación.
 - EV/EBITDA bloqueado · EV pendiente de verificación.
+
+### Dilución potencial al cierre
+
+[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/onds-20260930.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
+El saldo del 2026-12-09 de la sección de mercado es posterior o de otra fecha. No se combina con los instrumentos del cierre.
+
+| Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
+|---|---:|---:|---:|---|
+| Warrants | 196,256,760 | 196230207 | 24.91 | 6.18 años de vida media |
+| Opciones | 35,281,310 | 5644597 | 6.93 / 3.12 | 8.88 años de vida media |
+| RSU | 41,103,736 | — | 0 | s/d |
+| RSU adquiridas sin entregar | 926,508 | — | 0 | s/d |
+
+Precio constante de 4.89 USD. Importes en millones de USD.
+
+| Escenario | Acciones totales | Aumento | Dilución | Caja nueva | Deuda cancelada | Capitalización | EV |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Básico | 590,159,870 | 0.00% | 0.00% | 0.000 | 0.000 | 2,885.882 | s/d |
+| Al precio actual | 595,804,467 | 0.96% | 0.95% | 17.611 | 0.000 | 2,913.484 | s/d |
+| Máximo identificado | 863,728,184 | 46.35% | 31.67% | 5,133.255 | 0.000 | 4,223.631 | s/d |
+
+**Riesgo de dilución** · 273,568,314 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 31.67%.
+Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone entrega íntegra y ejercicio incluso fuera de dinero. No es un límite contractual ni una previsión de EPS.
+
+- Se excluye la serie prefinanciada declarada íntegramente ejercida.
+- Revisar posibles compromisos de emisión sin cantidad fija confirmada.
+- Opciones y warrants agrupados por precio medio. El escenario a precio actual aproxima el ejercicio de bloques habilitados por debajo de la cotización. Puede omitir tramos o incluir otros fuera de dinero.
+- EV sin publicar porque el control financiero está pendiente.
+- Deuda convertible sin cantidad fiable de acciones del emisor. Se excluye del incremento.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
