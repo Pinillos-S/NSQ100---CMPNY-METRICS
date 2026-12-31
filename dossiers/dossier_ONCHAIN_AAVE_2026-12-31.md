@@ -1,5 +1,5 @@
 # Dossier de Auditoría On-Chain — Aave (AAVE)
-_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `aave-v3` · Comisiones/ingresos: `aave` · CoinGecko: `aave` · v2.2_
+_Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TVL: `aave-v3` · Comisiones/ingresos: `aave` · CoinGecko: `aave` · v2.3_
 - **Macro Stablecoins (DeFiLlama):** $280.18B · Stable(s) propia(s): GHO: $267.4M (+7.8% 30d)
 - **Listados Tier-1 Spot en vivo:** Coinbase Spot: **SÍ** · Binance Spot: **SÍ**
 - **Clasificación registrada (registro_clasificacion.json):** `PENDIENTE` · Vertical: CRYPTO_ONCHAIN
@@ -9,37 +9,41 @@ _Generado automáticamente el 2026-12-31 · Carril C (Protocolos On-Chain) · TV
 
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
-| Precio | $96.35 | ATH / caída | $661.69 (-85.4%) |
-| MCap | $1.49B | FDV | $1.54B |
-| MCap / FDV | 96.6% | Semáforo | 🟢 Limpio (≥75%) |
-| Circ. / Total / Max | 15.5M / 16.0M / 16.0M | Vol. 24h (Vol/MCap) | $156.7M (10.5%) |
-| Var. 7d / 30d / 1a | +1.8% / -1.7% / -35.2% | P/Fees (MCap / FDV) | 1.6× / 1.7× |
+| Precio | $97 | ATH / caída | $661.69 (-85.3%) |
+| MCap | $1.50B | FDV | $1.55B |
+| MCap / FDV | 96.6% | Semáforo | 🟢 MCap/FDV ≥75% |
+| Circ. / Total / Max | 15.5M / 16.0M / 16.0M | Vol. 24h (Vol/MCap) | $158.5M (10.6%) |
+| Var. 7d / 30d / 1a | +2.5% / -1.0% / -34.7% | P/Fees (MCap / FDV) | 1.6× / 1.7× |
 | P/Rev (MCap / FDV) | 5.9× / 6.1× | P/HoldersRev (MCap / FDV) | s/d / s/d |
 
 - **Contratos principales:** ethereum: `0x7fc66500…`, solana: `AavE1kKKne…`, base: `0x63706e40…`, hydration: `asset_regi…`, harmony-shard-0: `0xcf323aad…`
 
-**Profundidad de mercado (top venues por volumen reportado CoinGecko):**
-CoinUp.io ($637.7M) · BitDelta ($12.2M) · WhiteBIT ($10.8M) · Binance ($10.6M) · Bybit ($9.7M) · Bitazza ($8.6M) · KuCoin ($7.4M) · P2B ($7.0M) · FameEX ($6.3M) · Poloniex ($5.5M) · Gate ($5.0M) · HitBTC ($4.6M)
+**Volumen por mercado según CoinGecko (sin medir profundidad del libro)**
+CoinUp.io ($641.0M) · BitDelta ($12.4M) · WhiteBIT ($10.9M) · Binance ($10.5M) · Bybit ($9.7M) · Bitazza ($8.6M) · KuCoin ($7.4M) · P2B ($7.0M) · FameEX ($6.4M) · Poloniex ($5.6M) · Gate ($5.1M) · HitBTC ($4.6M)
+**Volumen sin conciliar.** Un mercado supera el volumen global de 24 h. Verificar cobertura y filtros.
 
-## 2. Tracción orgánica e ingresos reales on-chain (DeFiLlama)
+## 2. TVL e ingresos reportados (DeFiLlama)
 
-- **TVL actual:** **$12.93B** · Pico histórico: $45.44B (2025-10-07) · Var.: 7d +0.2% · 30d -11.1% · 90d -28.4% · 1a -57.6%
+- **TVL del módulo seleccionado:** **$12.93B** · Pico histórico: $45.44B (2025-10-07) · Var.: 7d +2.9% · 30d -15.2% · 90d -28.6% · 1a -56.7%
 - **Cadenas principales:** Ethereum: $11.03B · Base: $407.1M · Arbitrum: $371.6M · Plasma: $264.7M · Monad: $226.5M · Avalanche: $185.9M · Binance: $160.1M · X Layer: $98.1M
+
+Corte UTC del 2026-12-30. Ventanas completas hasta ese día. Un hueco se muestra como s/d. Los múltiplos usan 30 días × 12, una estimación distinta del acumulado de 365 días.
 
 | Métrica | 30d | 30d prev. (MoM) | 90d | 365d | Run-rate (30d×12) | Slugs |
 |---|---:|---:|---:|---:|---:|---|
-| Fees | $76.3M | $43.9M (+73.8%) | $158.8M | $592.1M | $915.3M | `aave` |
-| Revenue (Protocolo) | $21.1M | $7.4M (+186.9%) | $34.4M | $105.4M | $253.1M | `aave` |
-| Holders Revenue (captura) | $0.0 | $0.0 (s/d) | $0.0 | $12.1M | $0.0 | `aave` |
-| Supply-Side Revenue | $55.1M | $36.5M (+50.8%) | $124.2M | $486.6M | $661.0M | `aave` |
+| Fees | $76.4M | $43.9M (+73.9%) | $159.0M | $593.1M | $916.7M | `aave` |
+| Revenue (Protocolo) | $21.1M | $7.4M (+186.9%) | $34.5M | $105.5M | $253.4M | `aave` |
+| Holders Revenue (captura) | $0.0 | $0.0 (s/d) | $0.0 | $12.3M | $0.0 | `aave` |
+| Supply-Side Revenue | $55.3M | $36.6M (+51.2%) | $124.5M | $487.6M | $663.4M | `aave` |
 
-- **Take Rate (Rev/Fees 30d):** 27.7% · **Captura token (HoldersRev/Rev 30d):** 0.0%
+- **Rev/Fees 30d** 27.6% · **HoldersRev/Rev 30d** 0.0%
+Solo se comparan las mismas fuentes con denominador positivo. Holders Revenue puede incluir recompras. No implica distribución directa.
 
-**Serie mensual (últimos 12 meses):**
+**Serie mensual (el último mes llega hasta el corte UTC)**
 
 | Mes | Fees | Revenue | Holders Rev. |
 |---|---:|---:|---:|
-| 2026-12 | $77.4M | $21.3M | $0.0 |
+| 2026-12 | $76.4M | $21.1M | $0.0 |
 | 2026-11 | $43.9M | $7.4M | $0.0 |
 | 2026-10 | $39.9M | $6.2M | $0.0 |
 | 2026-09 | $37.6M | $5.8M | $0.0 |
@@ -93,17 +97,17 @@ CoinUp.io ($637.7M) · BitDelta ($12.2M) · WhiteBIT ($10.8M) · Binance ($10.6M
 
 _Sin espacio Snapshot detectado (puede usar gobernanza on-chain propia tipo Tally/Aragon/Forum)._
 
-## 6. Titulares recientes filtrados (45 días)
+## 6. Titulares recientes filtrados (90 días)
 
+- 2026-10-13 · [The Engine of DeFi: Inside the Aave Crypto Lending Protocol - S&P Global](https://news.google.com/rss/articles/CBMingFBVV95cUxPLVdwVEFLcTltOFpyaVVydkdfbFllalI3cEQ2RWJfLXRlYzh4M05CSzRRT1ZScjh2emc0NTJZS2NEX1dMRWJoRkxhZUpGMFROV0lXejRTSjBNOFBtQ24xV2lrYmlzeFl2S09mUHRpV0VmNk5nNDNtNF82cVp4XzRqTmpES1BRdTEyM3VZa0cwbVF4WGtaaGx6QmxtaVpJUQ?oc=5) *(S&P Global)*
+- 2026-11-05 · [Payward-affiliated fund and clients buy AAVE token stake on secondary market - The Block](https://news.google.com/rss/articles/CBMi0AFBVV95cUxOeG1lcmFRbmRDQ2lCeGtKR1VCa2RSU3VrdFpETkNtNXRRTFNoMjBUZmwxZWxpNHY3NE1fSm5abXFuWllCOS1uX1JVVVVVZG5ra01hQlc1UUo5aF9rdGt1Q3RvUUtrM2dpdG9RTGZCSldKUFRCX05TamFoemlRWFZpTzZ0UFJUS1FfdzBZa0NoX080amRwSHM3LS1ScExMRk95TUxWaGJxRFZ5c0Iyd2tLcHRwYUowMVVIZzRReGhzRW42SkhpSFVFNTNBZ3NEYWtp?oc=5) *(The Block)*
 - 2026-11-24 · [Fidelity Adds Aave, Chainlink and Uniswap to Its Crypto Trading Platform - Yahoo Finance](https://news.google.com/rss/articles/CBMiowFBVV95cUxQbTdpX0xVc3lZY3R6OG1kalh2RFhqV1Z2RXcwZE1mRzJBNWlyOGE1ZVo4NXBxTVdrYmJmOHQwaEMtNDZzbk51azR4aFFBOVBSV1VMT3lEdnM4QTZkS2hHLUZPTlRmaDh2blZENGt6NmpDWjZycVZmZHVsMU50VmFPb0VhbERYX1RWSFVfT2pkZTZ4LUpKNUd5c250N2JNaVhJZ0xR?oc=5) *(Yahoo Finance)*
-- 2026-11-25 · [Aave Labs publicly launches savings app as balances top $63 million - The Block](https://news.google.com/rss/articles/CBMiugFBVV95cUxQRU9vMzlWcm9Wa243X01Id19nRE11Tl9xUFVPRE9ZQ3hNR2JuUmlEVkZ3YnR0QWU3dVIyZ1RIeTRMM0VUeGNoQ2VnQVZJRkZNVzRaa08tdFcxWElzaFp0RFhqak4yM2syNmVyNWk3MlN6RUhmXzMwdzBTSElzdERac3FxUHdneDVWYzU5cE1TNFNqbXdyNkdyQ3Rsa0U0WmxXX3FhYzNqdVAzRFJxTzBuYTNQQkptSWx2RGc?oc=5) *(The Block)*
-- 2026-12-17 · [SEC Guidance Clears Path for DeFi Lending - Aave Reacts - Briefs Finance](https://news.google.com/rss/articles/CBMikgFBVV95cUxNajVOR2w0UlV6d2I5a2F3SGthR2h2UG0xVUhsTEQwU2t1Qk1XZk42WnNIT3RKQ2stSG42R0l0OGhoVjNZd2t4ekpoemZfOWJIX0s5Sm4tX0dZNGtJakhxVnV0LTBzM21NUWgtSTN1UEkwenpMLUtrTGhOSTRmVGNTUmEtcTE5bENJaDdhYVo5QTVwZw?oc=5) *(Briefs Finance)*
-- 2026-12-20 · [Aave Turned Crypto Market Chaos Into A Near-Record Month, But Its Lending Business Took A Hit - TradingView](https://news.google.com/rss/articles/CBMi6AFBVV95cUxPQVVzN2Y2UmRYZFNZMHNKSlF2OUJBZWx5Y1E4djU5b3dKYW92LU1RSnZQRTZLdXhPb3l1TFM0LVdxR0c5Q0c4TWpFWnlReTIwZU8xdnRmdFZNZ2p3ejhtRVJjdjhadzVvYWlVSGdzbHhINjBDSE1OTWp1dGVqaVpIdlJOQ3ZyLS1kTzZqLWRudGFCWVRpSFJMQkRrelV3RXpuM1dKTURKNjlJQ2QtQWdEQzBzQ3hQRHBCaVJPMlpWVjBid1RJTk1RdE9LbGZlQzc3ejhqeXVDWXQwV3pkcVU5dkZuYmhBZEpU?oc=5) *(TradingView)*
-- 2026-11-24 · [Aave Is Still Making Millions. So Why Did AAVE Buybacks Stop? - Binance](https://news.google.com/rss/articles/CBMiaEFVX3lxTE5VZDJIWS1WeVNtVWI2cWZTcEhyajlIWVpPVzlfdUNISE45bnVCWmlWeTk4dHRoV3hCOFQtdUNfM2hBcEFKaHJveWJyZ2owREZpQm9ETmNja25tUUpwdTk4UWtzdHJSNjRn?oc=5) *(Binance)*
-- 2026-12-29 · [Ether.fi Cash Leads Aave V4 Wallet Tally: TokenLogic - The Defiant](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYlZYTU1hWV9Ba2lJenVNSmZQMVkwRlowYlRLTFl1eHFjc29MVTlpcDVVNmc0YVhOMmlfeXBjbk05aDU3aEc1azdiWFBmUDZvUS10UWZ0cm1LVEFaR1N6TUVTTkJickNGZFlkNW1pZy1VVEpzOU9YOHF1bmo0Z3BKLVpyV1JwWXp5LWdV?oc=5) *(The Defiant)*
-- 2026-12-09 · [One Wallet Pulls $950M in USDC From Aave as AAVE Falls 10% - PrimeXBT](https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOEVLcHJzcDNmbWlicVhZVU1DRk1aZXhaS0xWZ0IyWVh4Mnc0SVlTTFFXbTQtOXR2NkxPS0ZuUXJ5OEhidEtiLUkzb2NuM0lsYi15dzZZZXB3aWZNNTh1OEQybDhjN2xZcnM5OUVUQThsVk9wbUlSZHY0QTZUc1VLaEhRNVREXzJkNkxn?oc=5) *(PrimeXBT)*
-- 2026-12-17 · [Coinbase's Base Enlists Aave, Uniswap and 31 Others to Prepare for Quantum Threats - Moomoo](https://news.google.com/rss/articles/CBMingFBVV95cUxQWnRucHgzZUlIYTR5Ykt0bTcyS0ZBUDFjcVBCUDFleXBxM0JqcVhJNGpaQ2pCT2lJNTFjdTVFQXptNUZQLTNNRHFPYnpmNW84X1hRVVdQTEJFUjVCV25kRkxIcGdnMU93S3Z4WEtnaHFRQVJGeE1YRG9BXzZJT3paVUlnR2dOSll1V2Uxd2tkNVpWOS1PRG5zRFZRemxHUQ?oc=5) *(Moomoo)*
+- 2026-11-05 · [Kraken parent Payward builds AAVE position, eyes closer ties with lender - CoinDesk](https://news.google.com/rss/articles/CBMivwFBVV95cUxQa2w5T0JtYjYtV1RwUWhybUlSLVhtaUNPdGNaNkdXeU5PQ0FFLUQzeFQ2Z2ZVeEphM0hQaWpPdm5jOHhLUy1RVmJhQ3lZQnZBaUgyRF9qamRWUXhRUVBoVERSb185c0N5WjJQMzF0Ukl4VkVkcFdIdXphMWpOMnIxdVIxWkRkOEEtQXZNYmpST2xCWW9Id0xRZU5iZHdSN1kteWlOaEwtYlJSWmZ1NVQ3d0xGY1BpclRNM05OQzdGYw?oc=5) *(CoinDesk)*
+- 2026-11-19 · [BTCS Inc. Discloses $54 million in Aave Debt and $111 million in Crypto Assets - Nasdaq](https://news.google.com/rss/articles/CBMiowFBVV95cUxNeTNrU2lIQWVNWjZhQWlfTFFTb1VqVzlMTE5ncV92VU9PU20wM3E3d0VEZUNoZGd5a0xaS0ZwZHVmS3pzUkFSSnpCdWo2SUstNHhDc2w3dkJuUnhNVFpZYzJNMHoxeDlvRnNwU1NBd3NqSjR4RnNLbnlVTHFwUTRsUW1mZGlWaS1vWERKS3ZnOVh4T1VWQ0V5NFN5dnExc2hYNFRr?oc=5) *(Nasdaq)*
+- 2026-11-24 · [Fidelity Crypto Adds AAVE, LINK and UNI to Its Lineup - The Defiant](https://news.google.com/rss/articles/CBMipAFBVV95cUxQbnVjMXl0am1sdHR0NXl6eHFDUUt0TV9weEJ5OG5vbnlDNzlpVy1zY0xYeXdCdmFueEM4NWp0aHNNN2tJaktLSE1sdml2QmVpNi1pZmVodlNmTmRIelNFbHA0SVBqTHJfYjFIQzl4RW1VaW81SFRDdlB6V0ljNWdNdGdzZDRZdlY2a3h6d2tiZHEwSlU0aUxHR1hmdVN1dVgxc3FoXw?oc=5) *(The Defiant)*
+- 2026-12-09 · [Aave Was Integrated with Balance DeFi - TradingView](https://news.google.com/rss/articles/CBMimwFBVV95cUxQNTJYdGl1QlB6ZzJVZ2o1ZkpuSmtGU0VOZDJtdmlFUGNtTWRuSDVYY0FPOFpaLWVncVV2Zm1yTW43bDNXNkFkdmJKdXVSZFFDOFZYUEZub0dRNWJVemt3WXN0bEs2ZE13NGRYU2pIeTA2VXEzWVVORlU4bFUyVnVQTmxHTEdOTHpNNkdkUkhQcTlxT3otSTBpYVBEMA?oc=5) *(TradingView)*
+- 2026-11-24 · [Securitize’s High-Yield Fund HINC Goes Live as Collateral on Aave Horizon - unchainedcrypto.com](https://news.google.com/rss/articles/CBMiowFBVV95cUxNaHBESkhvZHgtRGlEQTlZSkpzUnpiZGxVUmg5N3pQbWczRi12TlVTekxobUcyNF9BR29wcmU3VUxPNTRyTnp3WHowYVhTNldESng5cjFWOGhZOHM0a2hIbkpvRGpua0N6TTRKbUczLUN6bXFwVDZuMUY4YVBuM0xrMm1qTnJESWc0OWFEanNyVGtidWV6WnhPSWNiZV9VYk9JUWZV?oc=5) *(unchainedcrypto.com)*
 
 ## 7. Nota de cobertura manual
 
-- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; revisar solo si MCap/FDV < 75% o si hubo rondas VC recientes.
+- Calendario exacto de *unlocks* futuros tras muro de pago/Cloudflare (Tokenomist) o discusiones de foros propios (Discourse/Tally) no siempre están en API pública; verificar el calendario por separado. MCap/FDV no mide el calendario de emisiones.
