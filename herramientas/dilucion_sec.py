@@ -17,6 +17,7 @@ class Instrumento:
     deuda: Optional[float] = 0
     conversion: bool = False
     media: bool = False
+    usa_anual: bool = False
 
 
 def _numero(s):
@@ -103,13 +104,13 @@ def _premios(texto, fecha, avisos):
             # Usar el último encabezado, no arrastrar condiciones de un plan anterior.
             previo = re.split(r"(?:a summary of|the following table presents|summary of activity)", previo)[-1]
             previo = previo.split("the following table summarizes")[-1]
-            if re.search(r"subsidiary|american bitcoin|ondas networks|cash.settled|\brsas?\b", previo):
+            if re.search(r"subsidiary|american bitcoin|\babtc\b|ondas networks|cash.settled|\brsas?\b", previo):
                 continue
             nombre = None
             media = "exercise price" in previo
             if media and "number of shares under warrant" in previo:
                 nombre = "Warrants"
-            elif media and ("option" in previo or "number of shares" in previo):
+            elif media and re.search(r"\boptions?\b", previo) and "warrant" not in previo:
                 nombre = "Opciones"
             elif "performance stock units" in previo or re.search(r"\bpsus\b", previo):
                 nombre = "PSU"
@@ -150,7 +151,7 @@ def _bonos(texto, anual, fecha, avisos, hoy):
     """Vincula condiciones por serie y vencimiento, nunca por posición entre informes."""
     filas = list(_filas(texto))
     condiciones = {}
-    for fuente in (anual, texto):
+    for es_anual, fuente in ((True, anual), (False, texto)):
         emisiones, plazos = [], []
         for f in _filas(fuente):
             if all(re.fullmatch(r"20\d\d(?: \(\w+\))? notes", x) for x in f):
@@ -159,7 +160,7 @@ def _bonos(texto, anual, fecha, avisos, hoy):
                 plazos = f[1:]
             elif f[0] == "initial conversion price" and len(plazos) == len(emisiones) == len(f)-1:
                 for serie, plazo, precio in zip(emisiones, plazos, f[1:]):
-                    condiciones[serie, plazo] = _numero(precio)
+                    condiciones[serie, plazo] = (_numero(precio), es_anual)
     bonos = {}
     factor = None
     for f in filas:
@@ -174,11 +175,11 @@ def _bonos(texto, anual, fecha, avisos, hoy):
             factor = None
         if factor and len(f) == 5 and re.fullmatch(r"20\d\d(?: \(\w+\))? convertible notes", f[0]):
             serie = f[0].replace("convertible ", "")
-            strike = condiciones.get((serie, f[1]))
+            strike, usa_anual = condiciones.get((serie, f[1]), (None, False))
             nominal = _numero(f[-2])
             if strike and nominal:
                 bonos[serie] = Instrumento("Bono " + serie, round(nominal * factor / strike),
-                                            precio=strike, plazo=f[1], deuda=None, conversion=True)
+                                            precio=strike, plazo=f[1], deuda=None, conversion=True, usa_anual=usa_anual)
             elif nominal:
                 avisos.append(f"{serie} sin precio de conversión vinculado. Excluido.")
     plano = " ".join(texto.lower().split())
@@ -333,7 +334,7 @@ def informe_dilucion(texto, corte, mercado, balance, acciones, anual="", fuente=
     valido = isinstance(precio, (float, int)) and isfinite(precio) and precio > 0 and mercado.get("moneda") == "USD"
     lineas = [titulo, "", f"[Corte del {corte}]({fuente}). Solo saldos pendientes identificados en el informe. "
               "Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales."]
-    if fuente_anual and bonos:
+    if fuente_anual and anual and any(i.usa_anual for i in bonos):
         lineas.append(f"Condiciones complementarias del [informe anual]({fuente_anual}).")
     if acciones.get("fecha") and acciones["fecha"] != corte:
         lineas.append(f"El saldo del {acciones['fecha']} de la sección de mercado es posterior o de otra fecha. "
@@ -345,7 +346,8 @@ def informe_dilucion(texto, corte, mercado, balance, acciones, anual="", fuente=
             coste = _precio(i.precio)
             if i.ejercitable and i.precio_actual != i.precio:
                 coste += " / " + _precio(i.precio_actual)
-            lineas.append(f"| {i.nombre} | {i.cantidad:,} | {i.ejercitable or '—'} | {coste} | {i.plazo} |")
+            disponibles = f"{i.ejercitable:,}" if i.ejercitable else "—"
+            lineas.append(f"| {i.nombre} | {i.cantidad:,} | {disponibles} | {coste} | {i.plazo} |")
     if acciones.get("canje") and base:
         avisos.append("Base económica con canje 1:1 de la clase B. EV suspendido hasta verificar minoritarios.")
     if not base or (acciones.get("clases") and not acciones.get("canje")):

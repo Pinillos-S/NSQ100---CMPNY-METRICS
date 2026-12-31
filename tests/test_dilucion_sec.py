@@ -7,6 +7,7 @@ from herramientas.dilucion_sec import Instrumento, escenario, informe_dilucion
 CORTE = "2026-09-30"
 BASE = "| Common stock, 1,000,000 and 900,000 shares issued and outstanding as of September 30, 2026 |"
 OPCIONES = """
+A summary of stock options
 | Number of shares | Weighted average exercise price |
 | Outstanding as of September 30, 2026 | 200,000 | $12 |
 | Vested and exercisable as of September 30, 2026 | 100,000 | $3 |
@@ -27,7 +28,7 @@ def informe(texto, base=BASE, acciones=None, hoy=date(2026, 12, 31), anual="", m
     return informe_dilucion(base + "\n" + texto, CORTE,
                             dict(precio=10, moneda=moneda, multiples_ev_validos=True),
                             dict(corte=CORTE, deuda=deuda, caja=1e6),
-                            acciones or {}, anual, hoy=hoy)
+                            acciones or {}, anual, fuente_anual="anual.htm", hoy=hoy)
 
 
 class DilucionTests(unittest.TestCase):
@@ -87,6 +88,8 @@ class DilucionTests(unittest.TestCase):
         periodo = """| USD millions | Maturities | Rate | September 30, 2026 | June 30, 2026 |
         | 2030 Convertible Notes | April 2030 | 1% | 1 | 2 |"""
         self.assertIn("| 12.000 | s/d |", informe(periodo, anual=anual))
+        self.assertIn("Condiciones complementarias", informe(periodo, anual=anual))
+        self.assertNotIn("Condiciones complementarias", informe(anual + "\n" + periodo, anual=anual))
         self.assertNotIn("| Máximo identificado |", informe(periodo, anual=anual.replace("April", "May")))
 
     def test_saldos_separados_y_tabla_repetida(self):
@@ -111,3 +114,27 @@ class DilucionTests(unittest.TestCase):
         salida = informe(OPCIONES, base=base, acciones=dict(canje=True, clases=True))
         self.assertIn("| Básico | 3,000,000 |", salida)
         self.assertIn("| 32.000 | s/d |", salida)
+
+    def test_hut_warrants_filial_y_opciones_matriz(self):
+        filial = """
+        Transactions involving the Company's equity-classified ABTC-Akerna Warrants are summarized as follows:
+        | Number of shares | Weighted average exercise price | Remaining contractual life |
+        | Outstanding as of September 30, 2026 | 1,521 | $555.00 | 0.8 |
+        """
+        matriz = """
+        A summary of stock options for the nine months ended September 30, 2026
+        | Number of shares | Weighted average exercise price | Remaining contractual life |
+        | Outstanding as of September 30, 2026 | 1,876,286 | $2.99 | 5.8 |
+        | Vested and exercisable as of September 30, 2026 | 1,402,188 | $0.39 | 6.1 |
+        """
+        salida = informe(filial + matriz)
+        self.assertIn("| Opciones | 1,876,286 | 1,402,188 |", salida)
+        self.assertNotIn("1,521", salida)
+        self.assertNotIn("incompatibles", salida)
+
+    def test_precio_de_ejercicio_sin_identificar_no_demuestra_opciones(self):
+        self.assertNotIn("| Opciones |", informe(OPCIONES.replace("stock options", "securities")))
+
+    def test_riot_sin_atribuir_condiciones_al_anual(self):
+        salida = informe(BONO, anual="Historical data")
+        self.assertNotIn("Condiciones complementarias", salida)
