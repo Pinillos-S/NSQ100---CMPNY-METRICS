@@ -44,23 +44,33 @@ on:
           - PENDIENTE
           - ENFOQUE_EXCLUIDO
           - DESCARTADA
+      justificacion_nota:
+        description: "Justifica una nota manual o subnotas con decimales intermedios"
+        required: false
+        type: string
+        default: ""
+      fuentes_metricas_json:
+        description: 'Fuentes por métrica (JSON): {"caja_m":{"fuente":"10-Q, nota 6","url":"https://...","fecha_dato":"2026-09-30","fecha_consulta":"2026-12-31","tipo":"reportado","estado":"verificado"}}'
+        required: false
+        type: string
+        default: ""
       c1:
-        description: "Bloque 1 (0–3): Compromiso caja / Ingresos reales"
+        description: "A (0–3): Compromiso de caja/contrato firme · C (0–3): Ingresos reales vs. emisiones"
         required: false
         type: string
         default: ""
       c2:
-        description: "Bloque 2 (0–3): Criticidad / Captura valor"
+        description: "A (0–3): Criticidad/coste de cambio · C (0–3): Captura de valor del token"
         required: false
         type: string
         default: ""
       c3:
-        description: "Bloque 3 (0–2): Alineación / Higiene oferta"
+        description: "A (0–2): Alineación minoritario · C (0–2): Higiene de oferta/dilución"
         required: false
         type: string
         default: ""
       c4:
-        description: "Bloque 4 (0–2): Gobernanza / Tracción y código"
+        description: "A (0–2): Concentración/gobernanza · C (0–2): Tracción, foso, código y gobernanza"
         required: false
         type: string
         default: ""
@@ -134,6 +144,8 @@ jobs:
           PRECIO_REF: ${{ inputs.precio_ref }}
           MCAP_M: ${{ inputs.mcap_m }}
           METRICAS_JSON: ${{ inputs.metricas_json }}
+          FUENTES_METRICAS_JSON: ${{ inputs.fuentes_metricas_json }}
+          JUSTIFICACION_NOTA: ${{ inputs.justificacion_nota }}
           RESUMEN: ${{ inputs.resumen }}
           CATALIZADOR: ${{ inputs.catalizador }}
           INVALIDACION: ${{ inputs.invalidacion }}
