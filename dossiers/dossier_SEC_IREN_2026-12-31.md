@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — IREN Ltd (IREN)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v2.0_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v2.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001878848
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: C3 · Cierre fiscal: 0630
 - **Último informe periódico incluido:** 10-Q (2026-11-05) — https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm
@@ -68,9 +68,9 @@ El saldo del 2026-10-30 de la sección de mercado es posterior o de otra fecha. 
 
 | Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
 |---|---:|---:|---:|---|
-| RSU de servicio | 34,206,417 | 8096942 | 0 | s/d |
-| RSU de rendimiento | 6,000,440 | 1466321 | 0 | s/d |
-| Opciones | 5,050,763 | 2621708 | 71.8 / 69.53 | 6.85 años de vida media |
+| RSU de servicio | 34,206,417 | 8,096,942 | 0 | s/d |
+| RSU de rendimiento | 6,000,440 | 1,466,321 | 0 | s/d |
+| Opciones | 5,050,763 | 2,621,708 | 71.8 / 69.53 | 6.85 años de vida media |
 | Bono 2030 notes | 12,611,541 | — | 16.81 | june 15, 2030 |
 | Bono 2029 notes | 17,082,111 | — | 13.64 | december 15, 2029 |
 | Bono 2031 notes | 11,678,150 | — | 85.63 | july 1, 2031 |
@@ -157,6 +157,7 @@ Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone
 - Deferred revenue total sumado al 2026-09-30: c/p $127.0M + l/p $321.0M = **$448.0M**.
 - Portada del último informe: **424.36M acc.** al 2026-10-30.
 - Portada explícita más reciente (424.36M al 2026-10-30) frente a XBRL (357.38M al 2026-04-30); se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada.
+- Pagos de inversión del estado de flujos (3m al 2026-09-30). PP&E sin hardware por 2,131.000 M USD y hardware por 2,693.000 M USD. Compras conjuntas de 4,824.000 M USD. Sin CapEx XBRL comparable. Se conserva la fuente del estado de flujos.
 - CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
 - Ingresos 2026-09-30 (3m): `Revenues`=$228.0M vs. `RevenueFromContractWithCustomerExcludingAssessedTax`=$200.0M; usar el total consolidado del P&G.
 
@@ -1267,4 +1268,5 @@ This Proxy Statement contains forward-looking statements within the meaning of S
 ## Avisos técnicos
 
 - Portada explícita más reciente (424.36M al 2026-10-30) frente a XBRL (357.38M al 2026-04-30); se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada.
+- Pagos de inversión del estado de flujos (3m al 2026-09-30). PP&E sin hardware por 2,131.000 M USD y hardware por 2,693.000 M USD. Compras conjuntas de 4,824.000 M USD. Sin CapEx XBRL comparable. Se conserva la fuente del estado de flujos.
 - CapEx Investing menciona compras de hardware/GPUs; contrastar tabla Cash Flow (Investing) con XBRL.
