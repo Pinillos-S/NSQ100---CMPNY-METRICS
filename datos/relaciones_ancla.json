@@ -1,0 +1,44 @@
+[
+  {
+    "id": "IREN-HORIZON",
+    "ticker": "IREN",
+    "proyecto": "Horizon 1–4, infraestructura de IA",
+    "registro": "2026-12-31",
+    "publicacion": "2026-11-05",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm",
+    "seccion": "Development and platform updates",
+    "partes": [{"nombre": "Microsoft", "rol": "cliente"}],
+    "evidencia": "IREN comunicó la entrega de Horizon 1 a Microsoft. Horizon 2–4 seguían en construcción avanzada al publicarse el informe.",
+    "limite": "Los 200 M USD trimestrales de AI Cloud son del segmento. No se asignan íntegramente a Microsoft.",
+    "confirmacion": "Entrega y aceptación de capacidad adicional por Microsoft, con fecha de inicio de facturación.",
+    "riesgo": "Un retraso de puesta en servicio o una reducción del alcance aplazaría los ingresos."
+  },
+  {
+    "id": "WULF-JUSTIFIED",
+    "ticker": "WULF",
+    "proyecto": "Justified Data Campus",
+    "registro": "2026-12-31",
+    "publicacion": "2026-11-06",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/a_wulfearningsreleaseq32026.htm",
+    "seccion": "Justified",
+    "partes": [{"nombre": "Anthropic", "rol": "arrendatario"}, {"nombre": "Google", "rol": "respaldo_crediticio"}],
+    "evidencia": "TeraWulf comunicó un arrendamiento de unos 401 MW de capacidad informática por 20 años con Anthropic y un respaldo de Google para la financiación.",
+    "limite": "Los aproximadamente 19.000 M USD corresponden al plazo inicial del arrendamiento. El respaldo de Google no añade otro pedido ni otra renta.",
+    "confirmacion": "Capacidad entregada y comienzo de rentas por fase. El calendario anunciado abarcaba desde finales de 2027 hasta el segundo trimestre de 2028.",
+    "riesgo": "Un aplazamiento de la entrega o una modificación del arrendamiento alteraría los flujos previstos."
+  },
+  {
+    "id": "ELVA-INFINITY",
+    "ticker": "ELVA",
+    "proyecto": "Baterías Infinity para manipulación de materiales",
+    "registro": "2026-12-31",
+    "publicacion": "2026-12-14",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm",
+    "seccion": "Amazon Commercial Agreement",
+    "partes": [{"nombre": "Amazon", "rol": "acuerdo_marco"}],
+    "evidencia": "Electrovaya describe un acuerdo comercial y warrants vinculados a compras. Amazon mantiene su proceso habitual de pedidos.",
+    "limite": "Los 280 M USD en compras acumuladas son el umbral para consolidar todos los warrants. No acreditan una compra mínima ni pedidos por ese importe.",
+    "confirmacion": "Pedido vinculante o ventas identificadas a Amazon, con importe y periodo.",
+    "riesgo": "Sin pedidos incrementales no se puede atribuir crecimiento al acuerdo. Los warrants pueden reducir el ingreso neto reconocido."
+  }
+]
