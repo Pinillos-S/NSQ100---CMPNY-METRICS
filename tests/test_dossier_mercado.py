@@ -14,8 +14,8 @@ class ValidarSnapshotMercadoTests(unittest.TestCase):
             "caja_total": 100.0,
         })
 
-        self.assertEqual(datos["estado_mcap"], "OK")
-        self.assertEqual(datos["estado_ev"], "OK")
+        self.assertEqual(datos["estado_mcap"], "COHERENTE (APROX.)")
+        self.assertEqual(datos["estado_ev"], "COHERENTE (APROX.)")
         self.assertAlmostEqual(datos["mcap_calculada"], 1000.0)
         self.assertAlmostEqual(datos["ev_calculado"], 1100.0)
         self.assertTrue(datos["multiples_ev_validos"])
@@ -44,7 +44,7 @@ class ValidarSnapshotMercadoTests(unittest.TestCase):
             "caja_total": 100.0,
         })
 
-        self.assertEqual(datos["estado_mcap"], "OK")
+        self.assertEqual(datos["estado_mcap"], "COHERENTE (APROX.)")
         self.assertEqual(datos["estado_ev"], "DATO INCONSISTENTE")
         self.assertFalse(datos["multiples_ev_validos"])
 
@@ -55,7 +55,7 @@ class ValidarSnapshotMercadoTests(unittest.TestCase):
             "mcap": 1000.0,
         })
 
-        self.assertEqual(datos["estado_mcap"], "OK")
+        self.assertEqual(datos["estado_mcap"], "COHERENTE (APROX.)")
         self.assertEqual(datos["estado_ev"], "NO VERIFICABLE")
         self.assertIsNone(datos["ev_calculado"])
         self.assertFalse(datos["multiples_ev_validos"])
