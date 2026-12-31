@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.6"
+VERSION = "1.7"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -1040,12 +1040,18 @@ def _extraer_acciones_portada(texto_filing):
 
     # La portada está al principio del documento. Nunca se infiere el dato desde
     # cifras de acciones autorizadas, reservas de planes o acciones preferentes.
-    portada = texto_filing[:14_000]
+    portada = " ".join(texto_filing[:14_000].split())
     fecha = rf"({_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}})"
     numero = r"(\d{1,3}(?:,\d{3}){2,3})"
     clase = r"(?:(?:the\s+)?(?:registrant|issuer|company)(?:'s|’s)\s+)?(?:common\s+stock|ordinary\s+shares)"
 
     patrones = [
+        # Ordinarias con clase B separada. No sumar automáticamente ambas clases.
+        re.compile(rf"\bas of {fecha}, the registrant had {numero} of its ordinary shares"
+                   rf"(?: and [\d,]+ B class shares)? outstanding\b", re.I),
+        # Pregunta normalizada del formulario 40-F.
+        re.compile(rf"\bas of the close of the period covered by the annual report\s*:\s*"
+                   rf"(?P<saldo40>{numero}) outstanding as of (?P<fecha40>{fecha})", re.I),
         # Formato literal habitual de la portada SEC:
         # "As of DATE, there were N shares of common stock outstanding."
         re.compile(
@@ -1088,7 +1094,10 @@ def _extraer_acciones_portada(texto_filing):
         m = patron.search(portada)
         if not m:
             continue
-        fecha_txt, num_str = m.group(1), m.group(2)
+        if "saldo40" in m.groupdict():
+            fecha_txt, num_str = m["fecha40"], m["saldo40"]
+        else:
+            fecha_txt, num_str = m.group(1), m.group(2)
         try:
             val = float(num_str.replace(",", ""))
         except (TypeError, ValueError):
@@ -1223,10 +1232,91 @@ def _eventos_acciones_sec(texto, presentado):
             yield dia, "emisión", int(m[2].replace(",", ""))
 
 
+def _completar_40f(facts, texto, url, presentado, errores):
+    """Contrasta la portada con el XML del mismo informe si Company Facts va retrasado."""
+    valor, fecha = _extraer_acciones_portada(texto)
+    if not valor or not fecha or fecha > presentado:
+        return
+    serie = _extraer_serie_instante(_combinar_taxonomias(facts), TAGS_ACCIONES, "shares", 1)
+    if serie and serie[0]["end"] >= fecha:
+        return
+    directorio, nombre = url.rsplit("/", 1)
+    xml = directorio + "/" + nombre.replace(".", "_") + ".xml"
+    try:
+        raiz = ET.fromstring(sec_bytes(xml, pausa=0.2, max_bytes=MAX_BYTES_FILING))
+        contextos = {c.get("id") for c in raiz.findall("{*}context")
+                     if c.findtext("{*}period/{*}instant") == fecha
+                     and c.find(".//{*}segment") is None and c.find(".//{*}scenario") is None}
+        unidades = {u.get("id") for u in raiz.findall("{*}unit")
+                    if u.findtext("{*}measure", "").split(":")[-1] == "shares"}
+        tag = "EntityCommonStockSharesOutstanding"
+        valores = {int(n.text) for n in raiz.findall("{*}" + tag)
+                   if n.get("contextRef") in contextos and n.get("unitRef") in unidades and n.text}
+        if valores != {valor}:
+            errores.append(f"Revisar el 40-F. Sin confirmación única de acciones en {xml}")
+            return
+        dei = facts.setdefault("facts", {}).setdefault("dei", {})
+        filas = dei.setdefault(tag, {}).setdefault("units", {}).setdefault("shares", [])
+        filas.append(dict(end=fecha, filed=presentado, form="40-F", val=valor))
+        errores.append(f"Acciones del 40-F verificadas contra el [XBRL del informe]({xml}). "
+                       "El resto de las partidas conserva las fechas de Company Facts.")
+    except (OSError, ValueError, ET.ParseError, RuntimeError) as exc:
+        errores.append(f"No se pudo contrastar el 40-F con {xml} ({exc}).")
+
+
+def _clases_acciones(texto, presentado, mercado):
+    """Las unidades canjeables sustituyen a la B en el cálculo económico."""
+    portada = re.sub(r"\bshar es\b", "shares", texto[:14000], flags=re.I)
+    portada = re.sub(r"\bst ock\b", "stock", portada, flags=re.I)
+    m = re.search(
+        rf"as of ({_FECHA_EVENTO}), the registrant had ({_CANT_EVENTO}) shares of class A "
+        rf"common stock, [^;]{{0,65}}?and ({_CANT_EVENTO}) shares of class B common stock,"
+        r" [^;]{0,65}? outstanding\b", " ".join(portada.split()), re.I)
+    if not m:
+        return ""
+    fecha = _parsear_fecha_en(m[1])
+    if not fecha or fecha > presentado:
+        return "Revisar las fechas de las clases A y B."
+    a, b = (int(x.replace(",", "")) for x in m.groups()[1:])
+    nota = f"Portada del {fecha} · Clase A {a:,} · Clase B {b:,}."
+    limpio = " ".join(texto.lower().split())
+    unidades = re.search(r"class b common stock (?:also )?hold(?:s)? an equal number of "
+                         r"([a-z0-9]+ common units)\b", limpio)
+    if not unidades or not re.search(
+            rf"redeem (?:their )?{re.escape(unidades[1])} for shares of class a common stock "
+            r"on a one-for-one basis", limpio):
+        return nota + " Sin canje 1:1 confirmado. Revisar por separado."
+    nota += (f"\n\nCon el canje 1:1 de las unidades asociadas a B se obtienen "
+             f"**{a + b:,} equivalentes de A**. Se cuenta cada unidad una sola vez.")
+    precio = _a_float(mercado.get("precio"))
+    mcap = _a_float(mercado.get("mcap"))
+    if precio and precio > 0 and mercado.get("moneda") == "USD":
+        estimada = (a + b) * precio
+        nota += f" Capitalización equivalente indicativa de {fmt_usd(estimada)}."
+        if mcap and mcap > 0:
+            nota += f" Diferencia de {(estimada / mcap - 1) * 100:+.2f} % frente al proveedor."
+    return nota + " Revisar el EV y las participaciones minoritarias antes de usar múltiplos."
+
+
+def _debut_previsto(textos, ticker, hoy):
+    patron = re.compile(r"expected to begin trading .?regular[ -]way.? on [^.;]{1,60}?"
+                        rf"under the ticker symbol .?{re.escape(ticker)}.? on ({_FECHA_EVENTO})", re.I)
+    for texto in textos:
+        m = patron.search(" ".join(texto.split()))
+        if m:
+            fecha = _parsear_fecha_en(m[1])
+            if fecha > hoy.isoformat():
+                return f"Inicio previsto de cotización ordinaria de {ticker} el {fecha} según el 8-K."
+    return ""
+
+
 def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, mercado, hoy):
     titulo = "### Conciliación de acciones tras el informe periódico\n"
     if not ultimo:
         return titulo + "\nSin informe periódico de referencia."
+    clases = _clases_acciones(portada, ultimo["date"], mercado)
+    if clases:
+        return titulo + "\n" + clases
     serie = _extraer_serie_instante(_combinar_taxonomias(facts), TAGS_ACCIONES, "shares", 1)
     xbrl = serie[0] if serie else None
     base, fecha, aviso, _ = _validar_acciones_xbrl(xbrl, ultimo["date"], portada)
@@ -1243,6 +1333,8 @@ def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, merca
     eventos = defaultdict(lambda: defaultdict(set))
     pendientes = [aviso] if "desfase de" in aviso else []
     vistos = set()
+    reventas = []
+    prospectos = defaultdict(set)
     for r in registros:
         if r["form"] not in ("8-K", "8-K/A", "424B7") or not fecha < r["date"] <= hoy.isoformat():
             continue
@@ -1264,6 +1356,19 @@ def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, merca
         for dia, tipo, cantidad in hechos:
             if dia > fecha:
                 eventos[dia][tipo, cantidad].add(enlace)
+        if r["form"] == "424B7":
+            for m in re.finditer(rf", (?:including (?:the )?|plus )({_CANT_EVENTO}) shares issued\b",
+                                 " ".join(texto.split()), re.I):
+                if any(tipo == "saldo" and dia > fecha for dia, tipo, _ in hechos):
+                    prospectos[r["date"], m[1]].add(enlace)
+        if not hechos and r["form"] == "8-K":
+            plano = " ".join(texto.split())
+            ventas = re.findall(rf"covering the resale [^.;]{{0,100}}?of ({_CANT_EVENTO}) shares\b",
+                                plano, re.I)
+            if (len(ventas) == 1 and "prospectus supplement" in plano.lower()
+                    and not re.search(r"\bissued (?:an aggregate of )?[\d,]+ shares", plano, re.I)):
+                reventas.append((r["date"], ventas[0], enlace))
+                continue
         if not hechos and (r["form"] == "424B7" or "3.02" in r.get("items", "") or
                            re.search(r"\bissued\b[^.;]{0,80}\bshares\b", texto, re.I)):
             pendientes.append(f"{enlace} sin movimiento inequívoco, excluido del cálculo")
@@ -1289,6 +1394,13 @@ def _conciliar_acciones_sec(cik, registros, ultimo, portada, facts, cache, merca
         total = nuevo
     if not eventos:
         filas.append("\nSin actualizaciones verificables en los documentos revisados.")
+    for dia, cantidad, enlace in reventas:
+        fuentes = prospectos[dia, cantidad]
+        if len(fuentes) == 1:
+            filas.append(f"\n{enlace} · Reventa de {cantidad} acciones recogida en "
+                         f"{next(iter(fuentes))}. Sin suma adicional.")
+        else:
+            pendientes.append(f"{enlace} sin prospecto inequívoco para la reventa de {cantidad}")
     proveedor = _a_float(mercado.get("acciones"))
     precio = _a_float(mercado.get("precio"))
     filas.append("\nControl orientativo de saldos fechados y emisiones identificadas. "
@@ -1594,6 +1706,10 @@ def generar_resumen_xbrl(facts, texto_filing="", filing_date_iso="", avisos=None
     d_assets = _val_inst(TAGS_ASSETS)
 
     ref_bal_end = caja["end"] if caja else (d_assets["end"] if d_assets else "")
+    corte, presentado = parsear_fecha_iso(ref_bal_end), parsear_fecha_iso(filing_date_iso)
+    if corte and presentado and (presentado - corte).days > 365:
+        lineas.append(f"**Balance XBRL desactualizado** · Último corte de referencia {corte}. "
+                      "Verificar el balance del informe antes de usar deuda o caja.\n")
     def_rev_tot, def_rev_c, def_rev_nc, nota_def_rev = _resolver_deferred_revenue(gaap, ref_bal_end)
     acc_xbrl = _val_inst(TAGS_ACCIONES, unidad="shares")
     acc_port_val, acc_port_fecha, aviso_acc, detalle_acc = _validar_acciones_xbrl(
@@ -2127,6 +2243,9 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         except Exception as e:
             errores.append(f"Descarga {ultimo_per['form']} ({ultimo_per['date']}): {e}")
 
+    if ultimo_per and ultimo_per["form"] == "40-F":
+        _completar_40f(facts, txt_p, url_per, ultimo_per["date"], errores)
+
     secciones_10k_extra = []
     url_10k_extra = ""
     if incluir_10k and ultimo_anual and (not ultimo_per or ultimo_anual["acc"] != ultimo_per["acc"]):
@@ -2346,6 +2465,10 @@ def generar_dossier_sec(objetivo, dias=90, incluir_10k=False):
         out.append(f"_Sin datos de mercado ({mkt.get('error', 'sin conexión')})._")
     out.append("")
 
+    if not ultimo_per and not mkt.get("precio"):
+        debut = _debut_previsto(bloques_8k, ticker, hoy)
+        if debut:
+            out.append(debut + "\n")
     out.append(_conciliar_acciones_sec(
         cik, registros, ultimo_per, txt_p, facts, cache_acciones, mkt, hoy
     ))
@@ -3282,6 +3405,14 @@ def _es_token_registrado(ticker):
 def resolver_carril(carril, objetivo):
     """(carril, objetivo). Los sufijos de bolsa de Yahoo y los alias conocidos van a INTL."""
     obj = objetivo.strip()
+    if carril == "ONCHAIN":
+        try:
+            registro = json.loads(Path("datos/registro_clasificacion.json").read_text(encoding="utf-8"))
+            if any(a.get("carril") == "A" and str(a.get("ticker", "")).upper() == obj.upper()
+                   for a in registro.get("activos", [])):
+                print(f"::warning::{obj.upper()} está registrado como empresa SEC. Se respeta ONCHAIN.")
+        except (OSError, ValueError):
+            pass
     if carril != "ONCHAIN" and (SUFIJOS_INTL.search(obj) or obj.upper() in ALIAS_INTL):
         return "INTL", ALIAS_INTL.get(obj.upper(), obj.upper())
     if carril == "INTL":
