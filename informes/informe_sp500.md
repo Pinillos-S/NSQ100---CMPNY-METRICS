@@ -6,15 +6,15 @@
 
 | Nivel / Rol | Ticker | Precio* | Cap.* | Ingresos | EBIT (margen) | CFO | FCF | Caja / Inv. | Deuda l/p y c/p | Deuda neta | Intereses | Dilución 1a |
 |---|---|---:|---:|---|---|---|---|---|---|---|---|---:|
-| Ancla S&P | LMT | 627.37 USD | 144,924 M$ (Grande (>15B)) | 20,711 M$ (~3m) | 2,443 M$ (11.8%) | 6,893 M$ (~9m) | 5,625 M$ (~9m) | 5,960 M$ | l/p: 20,498 M$ / c/p: 0 M$ | 14,538 M$ | 264 M$ (cob: 9.3×) | -0.2% |
-| Ancla S&P | RTX | 206.51 USD | 278,680 M$ (Grande (>15B)) | 24,965 M$ (~3m) | 3,337 M$ (13.4%) | 8,270 M$ (~9m) | 6,306 M$ (~9m) | 9,173 M$ + 707 M$ inv. | l/p: 31,490 M$ / c/p: 210 M$ | 21,820 M$ | 1,862 M$ (cob: s/d) | +0.6% |
-| Ancla S&P | GE | 339.11 USD | 350,420 M$ (Grande (>15B)) | 14,118 M$ (~3m) | 5,869 M$ (s/d) | 7,170 M$ (~9m) | 6,168 M$ (~9m) | 8,764 M$ | l/p: 16,991 M$ / c/p: 2,335 M$ | 10,562 M$ | 463 M$ (cob: s/d) | -2.0% |
-| Ancla S&P | GEV | 794.11 USD | 210,183 M$ (Grande (>15B)) | 12,642 M$ (~3m) | 1,394 M$ (11.0%) | 16,737 M$ (~9m) | 15,307 M$ (~9m) | 16,764 M$ | l/p: 2,795 M$ / c/p: s/d (último 2025-12-31) | -13,969 M$ (solo l/p) | s/d | -2.4% |
-| Ancla S&P | ETN | 323.89 USD | 125,833 M$ (Grande (>15B)) | 8,947 M$ (~3m) | 3,675 M$ (s/d) | 2,943 M$ (~9m) | 2,222 M$ (~9m) | 528 M$ + 290 M$ inv. | l/p: 18,512 M$ / c/p: 1,594 M$ | 19,288 M$ | 198 M$ (cob: s/d) | +0.0% |
-| Ancla S&P | NEE | 82.19 USD | 172,378 M$ (Grande (>15B)) | 6,100 M$ (~3m) | 2,208 M$ (36.2%) | 2,614 M$ (~3m) | s/d | 1,998 M$ | l/p: 93,948 M$ / c/p: 3,837 M$ | 95,787 M$ | s/d | s/d |
-| Ancla S&P | XOM | 162.74 USD | 663,853 M$ (Grande (>15B)) | 113,164 M$ (~3m) | s/d | 57,910 M$ (~9m) | 37,735 M$ (~9m) | 12,153 M$ | l/p: 29,727 M$ / c/p: 4,523 M$ | 22,097 M$ | 183 M$ (cob: s/d) | -3.3% |
-| Ancla S&P | LLY | 1,326.20 USD | 1,247,616 M$ (Grande (>15B)) | 24,397 M$ (~3m) | s/d | 27,420 M$ (~9m) | s/d | 4,885 M$ | l/p: 46,986 M$ / c/p: 2,517 M$ | 44,618 M$ | 895 M$ (cob: s/d) | -0.5% |
-| Candidata 7,0/10 | KRMN | 34.22 USD | 4,535 M$ (Núcleo (1–10B)) | 202 M$ (~3m) | 32 M$ (15.7%) | 24 M$ (~9m) | -11 M$ (~9m) | 68 M$ | l/p: 851 M$ / c/p: 7 M$ | 791 M$ | 18 M$ (cob: 1.8×) | +0.2% |
+| Ancla S&P | LMT | 627.71 USD | 145,004 M$ (Grande (>15B)) | 20,711 M$ (~3m) | 2,443 M$ (11.8%) | 6,893 M$ (~9m) | 5,625 M$ (~9m) | 5,960 M$ | l/p: 20,498 M$ / c/p: 0 M$ | 14,538 M$ | 264 M$ (cob: 9.3×) | -0.2% |
+| Ancla S&P | RTX | 206.47 USD | 278,619 M$ (Grande (>15B)) | 24,965 M$ (~3m) | 3,337 M$ (13.4%) | 8,270 M$ (~9m) | 6,306 M$ (~9m) | 9,173 M$ + 707 M$ inv. | l/p: 31,490 M$ / c/p: 210 M$ | 21,820 M$ | 1,862 M$ (cob: s/d) | +0.6% |
+| Ancla S&P | GE | 339.15 USD | 350,466 M$ (Grande (>15B)) | 14,118 M$ (~3m) | 5,869 M$ (s/d) | 7,170 M$ (~9m) | 6,168 M$ (~9m) | 8,764 M$ | l/p: 16,991 M$ / c/p: 2,335 M$ | 10,562 M$ | 463 M$ (cob: s/d) | -2.0% |
+| Ancla S&P | GEV | 793.65 USD | 210,061 M$ (Grande (>15B)) | 12,642 M$ (~3m) | 1,394 M$ (11.0%) | 16,737 M$ (~9m) | 15,307 M$ (~9m) | 16,764 M$ | l/p: 2,795 M$ / c/p: s/d (último 2025-12-31) | -13,969 M$ (solo l/p) | s/d | -2.4% |
+| Ancla S&P | ETN | 323.68 USD | 125,748 M$ (Grande (>15B)) | 8,947 M$ (~3m) | 3,675 M$ (s/d) | 2,943 M$ (~9m) | 2,222 M$ (~9m) | 528 M$ + 290 M$ inv. | l/p: 18,512 M$ / c/p: 1,594 M$ | 19,288 M$ | 198 M$ (cob: s/d) | +0.0% |
+| Ancla S&P | NEE | 82.31 USD | 172,619 M$ (Grande (>15B)) | 6,100 M$ (~3m) | 2,208 M$ (36.2%) | 2,614 M$ (~3m) | s/d | 1,998 M$ | l/p: 93,948 M$ / c/p: 3,837 M$ | 95,787 M$ | s/d | s/d |
+| Ancla S&P | XOM | 162.69 USD | 663,669 M$ (Grande (>15B)) | 113,164 M$ (~3m) | s/d | 57,910 M$ (~9m) | 37,735 M$ (~9m) | 12,153 M$ | l/p: 29,727 M$ / c/p: 4,523 M$ | 22,097 M$ | 183 M$ (cob: s/d) | -3.3% |
+| Ancla S&P | LLY | 1,324.56 USD | 1,246,073 M$ (Grande (>15B)) | 24,397 M$ (~3m) | s/d | 27,420 M$ (~9m) | s/d | 4,885 M$ | l/p: 46,986 M$ / c/p: 2,517 M$ | 44,618 M$ | 895 M$ (cob: s/d) | -0.5% |
+| Candidata 7,0/10 | KRMN | 34.28 USD | 4,544 M$ (Núcleo (1–10B)) | 202 M$ (~3m) | 32 M$ (15.7%) | 24 M$ (~9m) | -11 M$ (~9m) | 68 M$ | l/p: 851 M$ / c/p: 7 M$ | 791 M$ | 18 M$ (cob: 1.8×) | +0.2% |
 
 *\*Precio orientativo no oficial (Yahoo chart); acciones, balances y flujos son oficiales de SEC EDGAR (US-GAAP con respaldo IFRS). No comparar directamente periodos distintos (`~3m`, `~9m`, `~12m`).*
 
