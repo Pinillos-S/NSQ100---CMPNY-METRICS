@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — IREN Ltd (IREN)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v1.8_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001878848` · Ventana 8-K/6-K: 90 días · v1.9_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001878848
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: C3 · Cierre fiscal: 0630
 - **Último informe periódico incluido:** 10-Q (2026-11-05) — https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm
@@ -15,7 +15,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 | Rango 52s | $11.07 – $70.707 | Media 50d / 200d | $17.75 / $38.227 |
 | Short % Float | 32.4% | Short Ratio / Beta | 1.58 / 4.426 |
 | Consenso | buy (21 an.) | Target medio (rango) | $48.146 ($20–$80) |
-| EV/Ventas · EV/EBITDA | 17.592× · NO USAR | P/B · PER fwd | 1.0370606× · 28.97778× |
+| EV/Ventas · EV/EBITDA | 17.592× · NO USAR | P/B · PER fwd | 1.0370606× · 48.296295× |
 | Empleados | 685 | Web / IR | https://iren.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** COHERENTE (APROX.): precio × acciones = $5.53B; capitalización del proveedor = $5.53B; diferencia 0.0% (tolerancia orientativa 10%).
 - **Control de EV (snapshot del proveedor):** COHERENTE (APROX.): MCap + deuda total − caja total = $12.23B; EV del proveedor = $12.23B; diferencia 0.0% (tolerancia orientativa 15%).
@@ -43,6 +43,8 @@ Diferencia respecto al proveedor (424,357,381 acciones) de +0.000 %.
 | Patrimonio | $5.1160B |
 | Caja disponible | $3.5220B |
 | Caja restringida excluida | $2.2560B |
+| Inversiones a corto plazo | s/d |
+| Nominal convertible informativo, sin suma adicional | $6.7450B |
 | Deuda financiera | $10.2080B |
 | Convertibles dentro de la deuda | s/d |
 | Arrendamientos financieros incluidos | $311.000M |
@@ -50,12 +52,13 @@ Diferencia respecto al proveedor (424,357,381 acciones) de +0.000 %.
 | Minoritarios | s/d |
 | Preferentes | s/d |
 
-Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebtCurrent, LongTermDebtNoncurrent, LongTermDebt, FinanceLeaseLiability, FinanceLeaseLiabilityCurrent, FinanceLeaseLiabilityNoncurrent, OperatingLeaseLiabilityCurrent, OperatingLeaseLiabilityNoncurrent, StockholdersEquity, StockholdersEquity, RestrictedCash
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebtCurrent, LongTermDebtNoncurrent, LongTermDebt, FinanceLeaseLiability, FinanceLeaseLiabilityCurrent, FinanceLeaseLiabilityNoncurrent, OperatingLeaseLiabilityCurrent, OperatingLeaseLiabilityNoncurrent, StockholdersEquity, RestrictedCash
 
 EV indicativo de **$12.220B** con capitalización de $5.534B más deuda, minoritarios y preferentes menos caja disponible. Las partidas opcionales sin dato no se suman.
  Diferencia frente al EV del proveedor de -0.06 %.
 
 EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
+- EV/EBITDA bloqueado · ratio del proveedor no positivo (-398.872×).
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
