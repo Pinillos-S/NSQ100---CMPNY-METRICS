@@ -149,14 +149,27 @@ def _premios(texto, fecha, avisos):
 
 def _opciones_anexo(texto, fecha, avisos):
     """Tramos USD. Solo se aceptan si cuadran ambos recuentos con la fila total."""
-    partes = texto.lower().split("schedule of stock options outstanding and exercisable", 1)
-    if len(partes) != 2:
+    # EDGAR puede ocultar el título XBRL. Anclar la tabla al corte y a sus columnas visibles.
+    limpio = " ".join(texto.lower().replace("\u200b", "").split())
+    if not re.search(r"options?\s+outstanding and exercisable|stock options?", limpio):
         return []
-    bloque = partes[1].lstrip(" |\n\t")[:6000]
-    bloque = re.split(r"\n *\|? *[a-z]+ \d{1,2}, 20\d{2} *\|? *\n", bloque, maxsplit=1)[0]
-    if not bloque.startswith(fecha) or not re.search(r"us\s*\$", bloque[:500]):
-        avisos.append("Revisar fecha y divisa de la tabla de opciones del anexo.")
+    candidatos = []
+    lineas = texto.lower().replace("\u200b", "").splitlines()
+    for pos, linea in enumerate(lineas):
+        if " ".join(linea.strip(" |\t").split()) != fecha:
+            continue
+        cab = " ".join(lineas[pos+1:pos+7]).replace("|", " ")
+        if re.search(r"exercise\s+price\s+outstanding\s+\(years\)\s+exercisable\s+\(us\s*\$\)", cab):
+            candidatos.append(pos)
+    if len(candidatos) != 1:
+        avisos.append("Revisar fecha, columnas y divisa de las opciones del anexo.")
         return []
+    filas = []
+    for linea in lineas[candidatos[0]+1:candidatos[0]+120]:
+        if re.fullmatch(r"[a-z]+ \d{1,2}, 20\d{2}", linea.strip(" |\t")):
+            break
+        filas.append(linea)
+    bloque = "\n".join(filas)
     tramos = []
     for f in _filas(bloque):
         if len(f) == 3 and tramos and _numero(f[0]) is not None:
