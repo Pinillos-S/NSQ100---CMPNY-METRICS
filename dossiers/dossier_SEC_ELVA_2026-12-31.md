@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Electrovaya Inc. (ELVA)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v1.8_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v2.1.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001844450
 - **SIC / Sector:** 3690 — Miscellaneous Electrical Machinery, Equipment & Supplies · Estado incorp.: A6 · Cierre fiscal: 0930
 - **Último informe periódico incluido:** 40-F (2026-12-22) — https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm
@@ -12,7 +12,7 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 |---|---:|---|---:|
 | Precio | $3.7 USD | Cap. bursátil | $185.0M |
 | EV | $220.6M | Acciones / Float | 50.0M / 33.0M |
-| Rango 52s | $2.56 – $12.78 | Media 50d / 200d | $4.257 / $7.431 |
+| Rango 52s | $2.56 – $12.78 | Media 50d / 200d | $4.226 / $7.408 |
 | Short % Float | s/d | Short Ratio / Beta | 8.54 / 0.863 |
 | Consenso | none (6 an.) | Target medio (rango) | $11.667 ($6–$15) |
 | EV/Ventas · EV/EBITDA | 3.129× · 64.799× | P/B · PER fwd | 1.7265517× · 12.251657× |
@@ -43,6 +43,8 @@ Diferencia respecto al proveedor (49,998,897 acciones) de +0.474 %.
 | Patrimonio | $107.679M |
 | Caja disponible | $8.736M |
 | Caja restringida excluida | $3.440M |
+| Inversiones a corto plazo | s/d |
+| Nominal convertible informativo, sin suma adicional | s/d |
 | Deuda financiera | $40.832M |
 | Convertibles dentro de la deuda | s/d |
 | Arrendamientos financieros incluidos | s/d |
@@ -56,6 +58,12 @@ EV indicativo de **$217.97M** con capitalización de $185.87M más deuda, minori
 EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
 
 El balance del anexo anterior prevalece sobre las partidas históricas de Company Facts.
+
+### Dilución potencial al cierre
+
+[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
+
+- Cobertura insuficiente para cuantificar dilución. No equivale a dilución cero.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
