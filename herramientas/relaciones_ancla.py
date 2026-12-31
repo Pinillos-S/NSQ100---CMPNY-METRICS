@@ -5,9 +5,16 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
+# Documentos concretos revisados de emisores fuera del flujo EDGAR.
+FUENTES_LOCALES = {
+    "AZAD": "https://azad.in/wp-content/uploads/2025/01/Covering_Signed-3.pdf",
+    "PEPTIDREAM": "https://www.peptidream.com/ir/blog/000686.html",
+}
+
 ROLES = {"cliente": "cliente", "arrendatario": "arrendatario",
          "respaldo_crediticio": "respaldo crediticio", "acuerdo_marco": "acuerdo marco",
-         "socio_desarrollo": "socio de desarrollo", "financiacion_desarrollo": "financiación del desarrollo"}
+         "socio_desarrollo": "socio de desarrollo", "financiacion_desarrollo": "financiación del desarrollo",
+         "socio_tecnologico": "socio tecnológico", "licenciatario": "licenciatario"}
 
 
 def seleccionar(proyectos, activos, corte, ancla=None):
@@ -26,7 +33,11 @@ def seleccionar(proyectos, activos, corte, ancla=None):
         if p["ticker"] not in emisores:
             raise ValueError("Emisor sin ficha de empresa")
         url = urlparse(p["fuente"])
-        if (url.scheme, url.hostname) != ("https", "www.sec.gov") or not url.path.startswith("/Archives/edgar/data/"):
+        local = FUENTES_LOCALES.get(p["ticker"])
+        if local:
+            if p["fuente"] != local or p.get("solo_documental") is not True:
+                raise ValueError("Documento local o alcance sin verificar")
+        elif url.netloc != "www.sec.gov" or url.scheme != "https" or not url.path.startswith("/Archives/edgar/data/"):
             raise ValueError("Se requiere una referencia EDGAR para el piloto")
         if not all(p[k].strip() for k in ("id", "proyecto", "seccion", "evidencia", "limite", "confirmacion", "riesgo")):
             raise ValueError("Ficha incompleta")
@@ -56,10 +67,13 @@ def informe(proyectos, corte):
               "", "Cada proyecto aparece una sola vez. La consulta por ancla conserva las demás partes para distinguir sus funciones. "
               "La fecha de publicación identifica el documento citado y puede ser posterior al anuncio original. "
               "El corte utiliza la fecha de alta de la ficha en el piloto. Estas fichas retrospectivas no demuestran anticipación ni rentabilidad.", "",
+              "Las fichas marcadas como solo documentales carecen de instrumento validado para la comparación en USD. "
+              "La presencia de una empresa en esta tabla no implica que se consulte su mercado local.", "",
               "| Empresa | Proyecto | Partes | Alta | Documento |", "|---|---|---|---|---|"]
     for p in proyectos:
         partes = ", ".join(f"{e['nombre']} ({ROLES[e['rol']]})" for e in p["partes"])
-        lineas.append(f"| {p['ticker']} | {p['proyecto']} | {partes} | {p['registro']} | [{p['publicacion']}]({p['fuente']}) |")
+        alcance = " (solo documental)" if p.get("solo_documental") else ""
+        lineas.append(f"| {p['ticker']}{alcance} | {p['proyecto']} | {partes} | {p['registro']} | [{p['publicacion']}]({p['fuente']}) |")
     for p in proyectos:
         lineas += ["", f"## {p['ticker']} · {p['proyecto']}", "", p["evidencia"], "", p["limite"], "",
                    f"- **Qué comprobar.** {p['confirmacion']}", f"- **Qué puede fallar.** {p['riesgo']}",

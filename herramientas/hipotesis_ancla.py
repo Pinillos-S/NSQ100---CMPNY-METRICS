@@ -28,6 +28,8 @@ def preparar(datos, proyectos, ahora, revision, eventos=()):
     p = next((p for p in proyectos if p["id"] == d["proyecto"]), None)
     if not p:
         raise ValueError("Proyecto sin documentar")
+    if p.get("solo_documental"):
+        raise ValueError("Proyecto solo documental, instrumento pendiente de validación")
     d["sector"] = d["sector"].upper()
     if not re.fullmatch(r"[A-Z]{1,5}", d["sector"]) or d["sector"] in ("SPY", p["ticker"]):
         raise ValueError("Selecciona un ETF sectorial distinto de SPY y de la empresa")

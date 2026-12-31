@@ -2,11 +2,13 @@
 
 ¿Qué hecho de una empresa ancla puede traducirse en pedidos, facturación o cobros para un proveedor, y qué evidencia permitiría descartarlo?
 
-Empresas con proyecto: 8. Proyectos distintos: 10. Relaciones por proyecto: 12. Pares empresa y contraparte: 11.
+Empresas con proyecto: 11. Proyectos distintos: 13. Relaciones por proyecto: 16. Pares empresa y contraparte: 15.
 
 Una misma empresa puede trabajar con la misma contraparte en varios proyectos. El radar agrupa esas menciones por pareja y fuente. Antes de registrar una hipótesis hay que identificar el proyecto afectado.
 
 Cada proyecto aparece una sola vez. La consulta por ancla conserva las demás partes para distinguir sus funciones. La fecha de publicación identifica el documento citado y puede ser posterior al anuncio original. El corte utiliza la fecha de alta de la ficha en el piloto. Estas fichas retrospectivas no demuestran anticipación ni rentabilidad.
+
+Las fichas marcadas como solo documentales carecen de instrumento validado para la comparación en USD. La presencia de una empresa en esta tabla no implica que se consulte su mercado local.
 
 | Empresa | Proyecto | Partes | Alta | Documento |
 |---|---|---|---|---|
@@ -20,6 +22,9 @@ Cada proyecto aparece una sola vez. La consulta por ancla conserva las demás pa
 | XE | Estudio de viabilidad con AEP en Sullivan County | Amazon (financiación del desarrollo) | 2026-12-31 | [2026-11-12](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm) |
 | RIOT | Corsicana, terrenos e infraestructura eléctrica | Anthropic (arrendatario) | 2026-12-31 | [2026-11-04](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm) |
 | RIOT | Rockdale, arrendamiento de AMD | AMD (arrendatario) | 2026-12-31 | [2026-11-04](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm) |
+| ONDS | Integración tecnológica con Palantir y World View | Palantir (socio tecnológico), World View (socio tecnológico) | 2026-12-31 | [2026-03-12](https://www.sec.gov/Archives/edgar/data/1646188/000121390026026689/ea028130801ex99-1.htm) |
+| AZAD (solo documental) | Álabes para turbinas de gas | GE Vernova (cliente) | 2026-12-31 | [2025-01-15](https://azad.in/wp-content/uploads/2025/01/Covering_Signed-3.pdf) |
+| PEPTIDREAM (solo documental) | Ampliación de la licencia de tecnología PDPS | Eli Lilly (licenciatario) | 2026-12-31 | [2026-12-17](https://www.peptidream.com/ir/blog/000686.html) |
 
 ## IREN · Horizon 1–4, infraestructura de IA
 
@@ -120,3 +125,33 @@ La capacidad potencial de 200 MW incluye derechos condicionados. Separar este co
 - **Qué comprobar.** Verificar la entrega efectiva de los tramos adicionales de 10 y 15 MW y sus correspondientes rentas.
 - **Qué puede fallar.** El aplazamiento de entregas o la falta de ejercicio de opciones limita los ingresos adicionales.
 - [Fuente del emisor · 10-Q, nota 3, AMD Lease y AMD Lease Amendment](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm)
+
+## ONDS · Integración tecnológica con Palantir y World View
+
+Ondas y World View anunciaron una colaboración para integrar software de Palantir en sus sistemas.
+
+El anuncio no identifica un pedido de Palantir a Ondas ni cuantifica ventas para Ondas.
+
+- **Qué comprobar.** Contrastar adjudicaciones firmes con importe, cliente, periodo y participación económica de Ondas.
+- **Qué puede fallar.** La integración podría no convertirse en ventas o los ingresos podrían corresponder a otra parte.
+- [Fuente del emisor · 8-K, anexo 99.1, anuncio conjunto](https://www.sec.gov/Archives/edgar/data/1646188/000121390026026689/ea028130801ex99-1.htm)
+
+## AZAD · Álabes para turbinas de gas
+
+Azad Engineering comunicó un suministro a largo plazo a GE Vernova International LLC. Valoró la fase anunciada en unos 112 M USD.
+
+El importe de la fase no representa ventas anuales, margen ni efectivo cobrado. La contraparte contractual es la filial identificada.
+
+- **Qué comprobar.** Conciliar órdenes de entrega, ventas reconocidas y cobros imputables a esta fase.
+- **Qué puede fallar.** Un cambio en los volúmenes o plazos de entrega puede retrasar los ingresos.
+- [Fuente del emisor · Comunicación bursátil de Azad, anexo, puntos 2 y 3](https://azad.in/wp-content/uploads/2025/01/Covering_Signed-3.pdf)
+
+## PEPTIDREAM · Ampliación de la licencia de tecnología PDPS
+
+PeptiDream anunció la ampliación de su licencia de 2016 con Eli Lilly y un pago inicial previsto de unos 10.500 millones de yenes.
+
+El pago inicial es distinto de los pagos por hitos y regalías sobre ventas futuras. La comunicación no demuestra por sí sola el cobro.
+
+- **Qué comprobar.** Identificar el cobro y su reconocimiento contable. Verificar por separado los hitos alcanzados y las regalías.
+- **Qué puede fallar.** Sin avances o ventas de los productos vinculados podrían no devengarse pagos adicionales.
+- [Fuente del emisor · Relaciones con inversores, ampliación de licencia con Eli Lilly](https://www.peptidream.com/ir/blog/000686.html)

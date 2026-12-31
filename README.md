@@ -81,3 +81,11 @@ El radar cuenta entradas que ha podido leer en cada informe. Un cero en coincide
 El balance cuenta fichas, indica cuántas fuentes distintas se identificaron y señala las compartidas. Dos hipótesis sobre un mismo anuncio pueden describir mecanismos económicos distintos y compartir la reacción bursátil. No deben interpretarse como observaciones independientes. Varias URL también pueden describir el mismo hecho, por lo que sigue siendo necesaria la revisión humana.
 
 Al descargar los precios, el evaluador exige que el proveedor identifique a la empresa como acción y a ambos comparadores como ETF en USD. Una identificación ausente o incompatible deja la comparación incompleta. La idoneidad del sector se comprueba manualmente antes de registrar. No se sustituye el ETF después de conocer los resultados.
+
+### Descubrimiento de contrapartes
+
+Los tres monitores buscan documentos de terceros que citan a sus anclas. El radar conserva también las citas estructuradas de 8-K y 6-K sin pareja registrada en `datos/indicios_<monitor>.json`, con estado `por_verificar`. Agrupa los anexos por CIK del emisor, acceso SEC y ancla dentro de cada monitor. El símbolo puede faltar. La fecha del documento se conserva separada de la captura.
+
+Antes de añadir un proyecto, abre el documento, verifica las entidades y comprueba si la cita corresponde a un acuerdo, un competidor o una referencia incidental. El radar no añade empresas, asigna puntuaciones ni crea hipótesis. Solo examina los documentos que los monitores incorporan a sus informes.
+
+Azad Engineering y PeptiDream cuentan con documentos específicos revisados de los emisores. Sus identificadores internos permiten buscar menciones en los informes disponibles. El sistema no descarga automáticamente avisos de sus bolsas locales. Ambas fichas permanecen fuera del registro prospectivo con precios hasta validar el instrumento, la moneda y el calendario aplicable.

@@ -138,5 +138,49 @@
     "limite": "La capacidad potencial de 200 MW incluye derechos condicionados. Separar este contrato de los demás arrendamientos de Rockdale.",
     "confirmacion": "Verificar la entrega efectiva de los tramos adicionales de 10 y 15 MW y sus correspondientes rentas.",
     "riesgo": "El aplazamiento de entregas o la falta de ejercicio de opciones limita los ingresos adicionales."
+  },
+  {
+    "id": "ONDS-PALANTIR",
+    "ticker": "ONDS",
+    "proyecto": "Integración tecnológica con Palantir y World View",
+    "registro": "2026-12-31",
+    "publicacion": "2026-03-12",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026026689/ea028130801ex99-1.htm",
+    "seccion": "8-K, anexo 99.1, anuncio conjunto",
+    "partes": [{"nombre": "Palantir", "rol": "socio_tecnologico"}, {"nombre": "World View", "rol": "socio_tecnologico"}],
+    "evidencia": "Ondas y World View anunciaron una colaboración para integrar software de Palantir en sus sistemas.",
+    "limite": "El anuncio no identifica un pedido de Palantir a Ondas ni cuantifica ventas para Ondas.",
+    "confirmacion": "Contrastar adjudicaciones firmes con importe, cliente, periodo y participación económica de Ondas.",
+    "riesgo": "La integración podría no convertirse en ventas o los ingresos podrían corresponder a otra parte."
+  },
+  {
+    "id": "AZAD-GEV",
+    "ticker": "AZAD",
+    "proyecto": "Álabes para turbinas de gas",
+    "registro": "2026-12-31",
+    "publicacion": "2025-01-15",
+    "fuente": "https://azad.in/wp-content/uploads/2025/01/Covering_Signed-3.pdf",
+    "seccion": "Comunicación bursátil de Azad, anexo, puntos 2 y 3",
+    "partes": [{"nombre": "GE Vernova", "rol": "cliente"}],
+    "evidencia": "Azad Engineering comunicó un suministro a largo plazo a GE Vernova International LLC. Valoró la fase anunciada en unos 112 M USD.",
+    "limite": "El importe de la fase no representa ventas anuales, margen ni efectivo cobrado. La contraparte contractual es la filial identificada.",
+    "confirmacion": "Conciliar órdenes de entrega, ventas reconocidas y cobros imputables a esta fase.",
+    "riesgo": "Un cambio en los volúmenes o plazos de entrega puede retrasar los ingresos.",
+    "solo_documental": true
+  },
+  {
+    "id": "PEPTIDREAM-LLY",
+    "ticker": "PEPTIDREAM",
+    "proyecto": "Ampliación de la licencia de tecnología PDPS",
+    "registro": "2026-12-31",
+    "publicacion": "2026-12-17",
+    "fuente": "https://www.peptidream.com/ir/blog/000686.html",
+    "seccion": "Relaciones con inversores, ampliación de licencia con Eli Lilly",
+    "partes": [{"nombre": "Eli Lilly", "rol": "licenciatario"}],
+    "evidencia": "PeptiDream anunció la ampliación de su licencia de 2016 con Eli Lilly y un pago inicial previsto de unos 10.500 millones de yenes.",
+    "limite": "El pago inicial es distinto de los pagos por hitos y regalías sobre ventas futuras. La comunicación no demuestra por sí sola el cobro.",
+    "confirmacion": "Identificar el cobro y su reconocimiento contable. Verificar por separado los hitos alcanzados y las regalías.",
+    "riesgo": "Sin avances o ventas de los productos vinculados podrían no devengarse pagos adicionales.",
+    "solo_documental": true
   }
 ]
