@@ -43,7 +43,7 @@ class RegistroTests(unittest.TestCase):
     def setUp(self):
         self.ahora = datetime(2027, 1, 3, 10, tzinfo=timezone.utc)
         self.proyectos = leer(RAIZ/"datos/relaciones_ancla.json")
-        self.d = dict(proyecto="ELVA-INFINITY", ancla="Amazon", fuente="https://ejemplo.test/nuevo",
+        self.d = dict(sector="abc", proyecto="ELVA-INFINITY", ancla="Amazon", fuente="https://ejemplo.test/nuevo",
                       publicado="2027-01-03T10:30:00+01:00", hecho="Hecho de prueba",
                       hipotesis="Hipótesis de prueba", confirmacion="A", refutacion="B",
                       vence="2027-02-01T10:30:00Z", registro_utc="2020-01-01")
@@ -53,6 +53,7 @@ class RegistroTests(unittest.TestCase):
 
     def test_reloj_y_zona(self):
         ficha = self.ficha()
+        self.assertEqual(ficha["sector"], "ABC")
         self.assertEqual(ficha["registro_utc"], self.ahora.isoformat())
         self.assertEqual(ficha["publicado"], "2027-01-03T09:30:00+00:00")
         self.assertEqual(ficha["rol"], "acuerdo_marco")
@@ -61,6 +62,7 @@ class RegistroTests(unittest.TestCase):
         for k, valor in [("publicado", "2026-12-31T12:00:00Z"), ("publicado", "2027-01-04T00:00:00Z"),
                          ("publicado", "2027-01-01T00:00:00"), ("vence", self.ahora.isoformat()),
                          ("fuente", "https://news.google.com/rss/ejemplo"), ("ancla", "Google"),
+                         ("sector", "spy"), ("sector", "ELVA"), ("sector", "A/B"), ("sector", ""),
                          ("confirmacion", "B"), ("hipotesis", " ")]:
             with self.subTest(k=k, valor=valor), self.assertRaises(ValueError):
                 preparar({**self.d, k: valor}, self.proyectos, self.ahora, "revision")

@@ -21,13 +21,17 @@ def preparar(datos, proyectos, ahora, revision):
         raise ValueError("El reloj requiere zona horaria")
     ahora = ahora.astimezone(timezone.utc)
     campos = ("proyecto", "ancla", "fuente", "publicado", "hecho", "hipotesis",
-              "confirmacion", "refutacion", "vence")
+              "confirmacion", "refutacion", "vence", "sector")
     d = {k: datos.get(k, "").strip() for k in campos}
     if not all(d.values()) or d["confirmacion"].casefold() == d["refutacion"].casefold():
         raise ValueError("Completa la ficha con criterios distintos")
     p = next((p for p in proyectos if p["id"] == d["proyecto"]), None)
     if not p:
         raise ValueError("Proyecto sin documentar")
+    d["sector"] = d["sector"].upper()
+    if not re.fullmatch(r"[A-Z]{1,5}", d["sector"]) or d["sector"] in ("SPY", p["ticker"]):
+        raise ValueError("Selecciona un ETF sectorial distinto de SPY y de la empresa")
+    d.update(mercado="SPY", horizontes=[1, 5, 20], metodo="XNYS_siguiente_v1")
     parte = next((x for x in p["partes"] if x["nombre"].casefold() == d["ancla"].casefold()), None)
     if not parte:
         raise ValueError("El ancla no participa en el proyecto")

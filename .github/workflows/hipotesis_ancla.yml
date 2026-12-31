@@ -34,6 +34,10 @@ on:
         description: Evidencia medible que invalidaría la hipótesis
         required: true
         type: string
+      sector:
+        description: Símbolo del ETF sectorial estadounidense de referencia (1 a 5 letras)
+        required: true
+        type: string
       vence:
         description: Fecha y hora límite ISO 8601 con zona horaria
         required: true
