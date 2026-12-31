@@ -32,7 +32,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.4"
+VERSION = "1.5"
 DOSSIERS_DIR = Path("dossiers")
 MAX_BYTES_FILING = 14_000_000
 MAX_BYTES_YIELD = 28_000_000
@@ -1034,90 +1034,133 @@ def _parsear_fecha_en(texto_fecha):
 
 
 def _extraer_acciones_portada(texto_filing):
-    """Extrae el recuento de acciones en circulación y fecha de la portada del 10-Q/10-K/20-F."""
+    """Extrae acciones comunes/ordinarias en circulación solo desde frases inequívocas."""
     if not texto_filing:
         return None, ""
+
+    # La portada está al principio del documento. Nunca se infiere el dato desde
+    # cifras de acciones autorizadas, reservas de planes o acciones preferentes.
     portada = texto_filing[:14_000]
+    fecha = rf"({_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}})"
+    numero = r"(\d{1,3}(?:,\d{3}){2,3})"
+    clase = r"(?:(?:the\s+)?(?:registrant|issuer|company)(?:'s|’s)\s+)?(?:common\s+stock|ordinary\s+shares)"
+
     patrones = [
-        # "As of October 30, 2026, there were 424,357,381 Ordinary Shares outstanding"
+        # "The number of shares of common stock outstanding as of DATE was N."
         re.compile(
-            rf"(?:as\s+of|at)\s+({_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}})[^.\n]{{0,120}}?"
-            r"(\d{1,3}(?:,\d{3}){2,3})\s+(?:shares\s+of\s+)?(?:[\w\s\-]{0,45}?)?(?:common\s+stock|ordinary\s+shares|class\s+[a-z]\s+common|shares)[^.\n]{0,60}?outstanding",
-            re.I | re.S,
+            rf"\b(?:the\s+)?(?:total\s+)?number\s+of\s+shares\s+of\s+{clase}\s+"
+            rf"outstanding\s+as\s+of\s+{fecha}[^\n.;]{{0,35}}?\b(?:was|were|is|are)\s+{numero}",
+            re.I,
         ),
-        # "424,357,381 shares of common stock ... outstanding as of October 30, 2026"
+        # "The number of shares outstanding of the issuer's common stock as of DATE was N."
         re.compile(
-            r"(\d{1,3}(?:,\d{3}){2,3})\s+(?:shares\s+of\s+)?(?:[\w\s\-]{0,45}?)?(?:common\s+stock|ordinary\s+shares|class\s+[a-z]\s+common|shares)[^.\n]{0,90}?"
-            rf"outstanding[^.\n]{{0,60}}?(?:as\s+of|at)\s+({_PAT_MESES_EN}\s+\d{{1,2}},?\s+20\d{{2}})",
-            re.I | re.S,
+            rf"\b(?:the\s+)?(?:total\s+)?number\s+of\s+shares\s+outstanding\s+of\s+{clase}\s+"
+            rf"as\s+of\s+{fecha}[^\n.;]{{0,35}}?\b(?:was|were|is|are)\s+{numero}",
+            re.I,
         ),
-        # "Indicate the number of shares outstanding ... 375,183,965 shares ... as of November 2, 2026"
+        # "As of DATE, the registrant had N shares of its common stock ... outstanding."
+        # Se excluyen expresamente frases que contengan authorized/preferred/reserved.
         re.compile(
-            r"number\s+of\s+shares\s+outstanding[^.\n]{0,180}?(\d{1,3}(?:,\d{3}){2,3})",
-            re.I | re.S,
+            rf"\bas\s+of\s+{fecha},?\s+(?:the\s+)?(?:registrant|issuer|company)\s+"
+            rf"(?:had|has)\s+{numero}\s+shares\s+of\s+(?:its\s+|our\s+|the\s+)?"
+            rf"(?:common\s+stock|ordinary\s+shares)"
+            rf"(?![^.;\n]*\b(?:authori[sz]ed|preferred|reserved)\b)[^.;\n]{{0,55}}?\boutstanding",
+            re.I,
+        ),
+        # "As of DATE, the total number of Ordinary shares outstanding was N."
+        re.compile(
+            rf"\bas\s+of\s+{fecha},?\s+(?:the\s+)?total\s+number\s+of\s+"
+            rf"(?:ordinary|common)\s+shares\s+outstanding"
+            rf"[^\n.;]{{0,35}}?\b(?:was|were|is|are)\s+{numero}",
+            re.I,
         ),
     ]
-    for idx, pat in enumerate(patrones):
-        m = next((x for x in pat.finditer(portada)
-                  if not re.search(r"authori[sz]ed", portada[x.start():x.end() + 40], re.I)), None)
+
+    for patron in patrones:
+        m = patron.search(portada)
         if not m:
             continue
-        if idx == 0:
-            fecha_iso = _parsear_fecha_en(m.group(1))
-            num_str = m.group(2)
-        elif idx == 1:
-            num_str = m.group(1)
-            fecha_iso = _parsear_fecha_en(m.group(2))
-        else:
-            num_str = m.group(1)
-            ventana = portada[max(0, m.start() - 120):min(len(portada), m.end() + 140)]
-            fecha_iso = _parsear_fecha_en(ventana)
+        fecha_txt, num_str = m.group(1), m.group(2)
         try:
             val = float(num_str.replace(",", ""))
-        except ValueError:
+        except (TypeError, ValueError):
             continue
         if val >= 1_000_000:
-            return val, fecha_iso
+            return val, _parsear_fecha_en(fecha_txt)
     return None, ""
 
 
 def _validar_acciones_xbrl(acc_xbrl, filing_date_iso, texto_filing):
-    """Contrasta EntityCommonStockSharesOutstanding (XBRL) con la fecha del filing y la portada."""
+    """Valida portada frente a XBRL; solo prevalece una cifra explícita y más reciente."""
     acc_port_val, acc_port_fecha = _extraer_acciones_portada(texto_filing)
     aviso = ""
     detalle = ""
 
-    if acc_port_val and acc_xbrl and acc_xbrl["val"] > 0 and not 0.5 <= acc_port_val / acc_xbrl["val"] <= 2:
-        aviso = (f"La cifra leída en portada ({acc_port_val / 1e6:,.2f}M) difiere demasiado del XBRL "
-                 f"({acc_xbrl['val'] / 1e6:,.2f}M): se mantiene el XBRL; verificar en el documento.")
-        return None, "", aviso, ""
+    if acc_port_val and acc_xbrl and _a_float(acc_xbrl.get("val")):
+        xbrl_val = float(acc_xbrl["val"])
+        if xbrl_val > 0:
+            d_port = parsear_fecha_iso(acc_port_fecha)
+            d_xbrl = parsear_fecha_iso(acc_xbrl.get("end"))
+            diff_pct = (acc_port_val - xbrl_val) / xbrl_val * 100.0
+            diferencia_material = abs(diff_pct) >= 1.0
+
+            if not d_port or not d_xbrl:
+                if diferencia_material:
+                    aviso = (
+                        f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M) y XBRL "
+                        f"({xbrl_val / 1e6:,.2f}M) difieren {diff_pct:+.1f}% y no se pueden "
+                        "comparar sus fechas; no usar la cifra de portada para MCap sin revisión manual."
+                    )
+                    return None, "", aviso, ""
+            elif d_port < d_xbrl:
+                if diferencia_material:
+                    aviso = (
+                        f"Portada anterior ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) frente "
+                        f"a XBRL más reciente ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
+                        "se mantiene XBRL y no se usa la portada."
+                    )
+                return None, "", aviso, ""
+            elif d_port == d_xbrl and diferencia_material:
+                aviso = (
+                    f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M) y XBRL "
+                    f"({xbrl_val / 1e6:,.2f}M) no concuerdan para la misma fecha "
+                    f"({acc_port_fecha}); no usar la cifra de portada para MCap sin revisión manual."
+                )
+                return None, "", aviso, ""
+            elif d_port > d_xbrl:
+                ratio = acc_port_val / xbrl_val
+                if not 0.5 <= ratio <= 2.0:
+                    aviso = (
+                        f"DATO INCONSISTENTE: portada ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) "
+                        f"frente a XBRL ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
+                        "la diferencia supera 2x y exige reconciliación manual."
+                    )
+                    return None, "", aviso, ""
+                if diferencia_material:
+                    aviso = (
+                        f"Portada explícita más reciente ({acc_port_val / 1e6:,.2f}M al {acc_port_fecha}) "
+                        f"frente a XBRL ({xbrl_val / 1e6:,.2f}M al {acc_xbrl.get('end')}); "
+                        "se usa la cifra de portada por ser posterior, manteniendo la diferencia documentada."
+                    )
 
     if acc_port_val:
         f_txt = f" al {acc_port_fecha}" if acc_port_fecha else ""
         detalle = f"Portada del último informe: **{acc_port_val / 1e6:,.2f}M acc.**{f_txt}."
 
-    if acc_xbrl and filing_date_iso:
+    if acc_xbrl and filing_date_iso and not acc_port_val:
         d_x = parsear_fecha_iso(acc_xbrl.get("end"))
         d_f = parsear_fecha_iso(filing_date_iso)
         desfase_dias = (d_f - d_x).days if (d_x and d_f) else 0
-        if acc_port_val and acc_xbrl["val"] > 0:
-            diff_pct = (acc_port_val - acc_xbrl["val"]) / acc_xbrl["val"] * 100.0
-            if abs(diff_pct) >= 1.0 or desfase_dias > 45:
-                aviso = (
-                    f"Acciones XBRL desfasadas (`{acc_xbrl['tag']}` = {acc_xbrl['val'] / 1e6:,.2f}M al {acc_xbrl['end']}) "
-                    f"vs. portada ({acc_port_val / 1e6:,.2f}M{(' al ' + acc_port_fecha) if acc_port_fecha else ''}, "
-                    f"{diff_pct:+.1f}%); usar dato de portada para dilución y MCap."
-                )
-        elif desfase_dias > 45:
+        if desfase_dias > 45:
             aviso = (
-                f"Acciones XBRL (`{acc_xbrl['tag']}` al {acc_xbrl['end']}) con desfase de {desfase_dias} días "
-                f"respecto al último filing ({filing_date_iso}); verificar portada del 10-Q/10-K."
+                f"Acciones XBRL ({acc_xbrl.get('tag', 'tag desconocido')} al {acc_xbrl.get('end')}) "
+                f"con desfase de {desfase_dias} días respecto al último filing ({filing_date_iso}); "
+                "no se encontró una cifra inequívoca en portada: revisión manual necesaria."
             )
     elif not acc_xbrl and acc_port_val:
-        aviso = f"Sin tag XBRL de acciones; recuperado desde portada ({acc_port_val / 1e6:,.2f}M acc.)."
+        aviso = f"Sin tag XBRL de acciones; recuperado desde frase explícita de portada ({acc_port_val / 1e6:,.2f}M acc.)."
 
     return acc_port_val, (acc_port_fecha or filing_date_iso or "portada"), aviso, detalle
-
 
 def _resolver_deferred_revenue(gaap, ref_bal_end=""):
     """Suma ContractWithCustomerLiabilityCurrent + Noncurrent solo si coinciden en fecha `end`.

@@ -36,7 +36,7 @@ _Generado automáticamente el 2026-12-30 · Carril A (Empresas cotizadas SEC) ·
 | RPO (obligaciones pendientes) | $1.50B | 2026-09-30 | 10-Q | `RevenueRemainingPerformanceObligation` |
 | Activos totales | $1.64B | 2026-09-30 | 10-Q | `Assets` |
 | Patrimonio neto | $441.8M | 2026-09-30 | 10-Q | `StockholdersEquity` |
-| Acciones en portada del filing | 1,000.00M acc. | 2026-09-30 | portada | `cover_page` |
+| Acciones en portada del filing | 132.53M acc. | 2026-11-02 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 132.53M acc. | 2026-11-02 | 10-Q | `EntityCommonStockSharesOutstanding` |
 
 _Nota rápida XBRL: Deuda bruta (sin leases) = **$858.8M** · Caja libre = **$68.2M** · Deuda neta = **$790.6M** (verificar notas de deuda post-cierre)._
@@ -80,8 +80,8 @@ _Nota rápida XBRL: Deuda bruta (sin leases) = **$858.8M** · Caja libre = **$68
 
 **Notas de auditoría XBRL (v1.3):**
 - Deferred revenue XBRL solo reporta tramo c/p ($42.5M al 2026-09-30); verificar si existe pasivo l/p o prepaid lease revenue en balance.
-- Portada del último informe: **1,000.00M acc.** al 2026-09-30.
-- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 132.53M al 2026-11-02) vs. portada (1,000.00M al 2026-09-30, +654.5%); usar dato de portada para dilución y MCap.
+- Portada del último informe: **132.53M acc.** al 2026-11-02.
+- La portada y XBRL concuerdan en **132.533.708 acciones comunes en circulación al 2026-11-02**. La cifra de **1.000.000.000** que aparece en el balance corresponde a acciones comunes autorizadas, no emitidas; no debe utilizarse para calcular MCap.
 
 ## 3. Eventos materiales recientes — 8-K / 6-K (2 en 90 días)
 
@@ -711,4 +711,4 @@ Pursuant to the Third Amendment and Restated Limited Liability Company Agreement
 
 ## Avisos técnicos
 
-- Acciones XBRL desfasadas (`EntityCommonStockSharesOutstanding` = 132.53M al 2026-11-02) vs. portada (1,000.00M al 2026-09-30, +654.5%); usar dato de portada para dilución y MCap.
+- La portada y XBRL concuerdan en **132.533.708 acciones comunes en circulación al 2026-11-02**. La cifra de **1.000.000.000** que aparece en el balance corresponde a acciones comunes autorizadas, no emitidas; no debe utilizarse para calcular MCap.
