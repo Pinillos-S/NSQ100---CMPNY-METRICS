@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Karman Holdings Inc. (KRMN)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002040127` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002040127` · Ventana 8-K/6-K: 90 días · v1.8_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0002040127
 - **SIC / Sector:** 3728 — Aircraft Parts & Auxiliary Equipment, NEC · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-06) — https://www.sec.gov/Archives/edgar/data/2040127/000119312526450476/krmn-20260930.htm
@@ -33,6 +33,30 @@ Control orientativo de saldos fechados y emisiones identificadas. Puede haber ot
 
 Diferencia respecto al proveedor (132,533,708 acciones) de +0.000 %.
 
+### Contraste del EV con la SEC
+
+[Balance del 2026-09-30](https://www.sec.gov/Archives/edgar/data/2040127/000119312526450476/krmn-20260930.htm) · USD · Acciones al 2026-11-02
+
+| Partida | Valor |
+|---|---:|
+| Activos | $1.6432B |
+| Patrimonio | $441.760M |
+| Caja disponible | $68.168M |
+| Caja restringida excluida | s/d |
+| Deuda financiera | $989.578M |
+| Convertibles dentro de la deuda | s/d |
+| Arrendamientos financieros incluidos | $130.771M |
+| Arrendamientos separados del EV | $19.470M |
+| Minoritarios | s/d |
+| Preferentes | s/d |
+
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebtCurrent, LongTermDebtNoncurrent, FinanceLeaseLiabilityCurrent, FinanceLeaseLiabilityNoncurrent, OperatingLeaseLiabilityCurrent, OperatingLeaseLiabilityNoncurrent, StockholdersEquity, StockholdersEquity
+
+EV indicativo de **$5.728B** con capitalización de $4.807B más deuda, minoritarios y preferentes menos caja disponible. Las partidas opcionales sin dato no se suman.
+ Diferencia frente al EV del proveedor de -0.34 %.
+
+EV dentro de tolerancia. Los denominadores de los múltiplos proceden del proveedor.
+
 ## 2. Resumen oficial XBRL (verificación rápida)
 
 #### Balance e hitos de instante (XBRL oficial)
@@ -40,8 +64,8 @@ Diferencia respecto al proveedor (132,533,708 acciones) de +0.000 %.
 | Concepto | Valor | Fecha corte | Form | Etiqueta XBRL |
 |---|---:|---|---|---|
 | Caja e inv. c/p | $68.2M | 2026-09-30 | 10-Q | `CashAndCashEquivalentsAtCarryingValue` |
-| Deuda l/p (elegida) | $851.5M | 2026-09-30 | 10-Q | `LongTermDebtNoncurrent` |
-| Deuda c/p (elegida) | $7.3M | 2026-09-30 | 10-Q | `LongTermDebtCurrent` |
+| Deuda l/p según etiqueta | $851.5M | 2026-09-30 | 10-Q | `LongTermDebtNoncurrent` |
+| Deuda c/p según etiqueta | $7.3M | 2026-09-30 | 10-Q | `LongTermDebtCurrent` |
 | Pasivo por leases operativos | $6.8M | 2025-12-31 | 10-K | `OperatingLeaseLiability` |
 | Fondo de comercio (Goodwill) | $550.6M | 2026-09-30 | 10-Q | `Goodwill` |
 | Intangibles netos | $354.0M | 2026-09-30 | 10-Q | `IntangibleAssetsNetExcludingGoodwill` |
@@ -53,8 +77,6 @@ Diferencia respecto al proveedor (132,533,708 acciones) de +0.000 %.
 | Patrimonio neto | $441.8M | 2026-09-30 | 10-Q | `StockholdersEquity` |
 | Acciones en portada del filing | 132.53M acc. | 2026-11-02 | portada | `cover_page` |
 | Acciones en circulación (XBRL) | 132.53M acc. | 2026-11-02 | 10-Q | `EntityCommonStockSharesOutstanding` |
-
-_Nota rápida XBRL: Deuda bruta (sin leases) = **$858.8M** · Caja libre = **$68.2M** · Deuda neta = **$790.6M** (verificar notas de deuda post-cierre)._
 
 #### Cuenta de resultados y flujos (últimos cortes XBRL)
 
