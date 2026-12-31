@@ -10,7 +10,7 @@
 | Vertical | Ticker | Nombre | MCap | Nota / Próximo paso |
 | --- | --- | --- | --- | --- |
 | `SP500` | **AZAD** | Azad Engineering (cola S&P 500) | — | En cola S&P 500 (verificar si cotiza en SEC/ADR o bolsa local). |
-| `SP500` | **ONDAS** | Ondas (cola S&P 500) | — | En cola de verificación S&P 500 (ticker exacto por confirmar). |
+| `SP500` | **ONDS** | Ondas Inc. | — | En cola de verificación. Identidad confirmada en la portada del 10-Q del 30 de septiembre de 2026. |
 | `SP500` | **PEPTIDREAM** | PeptiDream (cola S&P 500) | — | En cola S&P 500 (verificar cobertura SEC/ADR). |
 | `CRYPTO_SEC` | **HUT** | Hut 8 Corp. | $6,85B | Pendiente de auditoría formal. 949 MW IT bajo 3 leases NNN 15a (26,6B$ valor base); retiró site plan fases 2 y 3 River Bend en dic-2026. |
 | `CRYPTO_SEC` | **RIOT** | Riot Platforms Inc. | $6,47B | Pendiente de auditoría formal. Casi sin deuda neta (-12 M$), dilución +0,9%, Corsicana 910 MW NNN 15a (~28B$ valor base; prensa cita Anthropic). |
@@ -29,7 +29,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 🟢 CANDIDATA | **KRMN** | Karman Holdings Inc. | **7,0/10** | 2,5 / 2,5 / 1,0 / 1,0 | $5,11B | — | 0/8 verificadas · 8 pendientes · 0 inconsistentes | 2026-12-23 | Backlog 1.669,7 M$ (+120% YoY), ~480 M$ incrementales post-Q3 (L3Harris + MAC), margen bruto 42,7%, dilución mínima (+0,16%). P… |
 | ⏳ PENDIENTE | **AZAD** | Azad Engineering (cola S&P 500) | — | — | — | — | — | — | En cola S&P 500 (verificar si cotiza en SEC/ADR o bolsa local). |
-| ⏳ PENDIENTE | **ONDAS** | Ondas (cola S&P 500) | — | — | — | — | — | — | En cola de verificación S&P 500 (ticker exacto por confirmar). |
+| ⏳ PENDIENTE | **ONDS** | Ondas Inc. | — | — | — | — | — | — | En cola de verificación. Identidad confirmada en la portada del 10-Q del 30 de septiembre de 2026. |
 | ⏳ PENDIENTE | **PEPTIDREAM** | PeptiDream (cola S&P 500) | — | — | — | — | — | — | En cola S&P 500 (verificar cobertura SEC/ADR). |
 | ⚓ ANCLA | **ETN** | Eaton | — | — | — | — | — | — | Ancla S&P 500 (Energía/Red). |
 | ⚓ ANCLA | **GE** | GE Aerospace | — | — | — | — | — | — | Ancla S&P 500 (Defensa/Aero). |

@@ -47,3 +47,16 @@ class ComprasTests(unittest.TestCase):
                       HUT.replace("(1,092,208)", "—"), HUT.replace("Investing activities", "Financing activities")):
             self.assertIsNone(_compras_inversion(texto, CORTE))
         self.assertIsNone(_compras_inversion(HUT, "2026-06-30"))
+
+    def test_informe_con_balance_y_capex_de_fechas_distintas(self):
+        for fecha in (CORTE, "2026-06-30"):
+            gaap = {
+                "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [
+                    dict(end=fecha, val=10, form="10-Q")]}},
+                "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": [
+                    dict(start="2026-07-01", end=CORTE, val=2131000000, form="10-Q")]}},
+            }
+            salida = generar_resumen_xbrl({"facts": {"us-gaap": gaap}}, IREN, corte=CORTE)
+            self.assertIn("3m al 2026-09-30", salida)
+            self.assertIn("solo recoge la primera partida", salida)
+            self.assertNotIn("Sin CapEx XBRL comparable", salida)
