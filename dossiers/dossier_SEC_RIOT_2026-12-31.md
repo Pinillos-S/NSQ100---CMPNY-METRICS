@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Riot Platforms, Inc. (RIOT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v2.0_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001167419` · Ventana 8-K/6-K: 90 días · v2.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001167419
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: NV · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm
@@ -69,14 +69,13 @@ EV dentro de tolerancia. Los denominadores de los múltiplos proceden del provee
 ### Dilución potencial al cierre
 
 [Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
-Condiciones complementarias del [informe anual](https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm).
 El saldo del 2026-11-02 de la sección de mercado es posterior o de otra fecha. No se combina con los instrumentos del cierre.
 
 | Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
 |---|---:|---:|---:|---|
 | RSU de rendimiento | 538,396 | — | 0 | s/d |
 | RSU de servicio | 262,650 | — | 0 | s/d |
-| Bono 2030 notes | 39,988,127 | 39988127 | 14.864412 | 2030 |
+| Bono 2030 notes | 39,988,127 | 39,988,127 | 14.864412 | 2030 |
 
 Precio constante de 17 USD. Importes en millones de USD.
 
