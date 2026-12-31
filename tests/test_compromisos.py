@@ -97,7 +97,7 @@ class SeguirCompromisosTests(unittest.TestCase):
             "fecha": "2026-12-20",
             "tipo": "8-K 2.03",
             "marcas": [],
-            "citas": [],
+            "citas": ["Cita antigua de lectura parcial"],
             "url": "old.htm",
         }]
         datos = {"compromisos": [self.compromiso]}
