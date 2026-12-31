@@ -1,0 +1,45 @@
+[
+  {
+    "proyecto": "IREN-HORIZON",
+    "registro": "2026-12-31",
+    "fuentes": {
+      "contrato": ["2025-11-03", "Contrato con Microsoft", "https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_ex99-1.htm"],
+      "trimestre": ["2026-11-05", "Resultados de IREN al 30/09/2026", "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"],
+      "detalle": ["2026-12-31", "Dossier de IREN con el detalle del 10-Q", "https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/57306a29e2f47a7e517f9f3e14281a527cc27a26/dossiers/dossier_SEC_IREN_2026-12-31.md"]
+    },
+    "datos": {
+      "contrato_m": [9700, "contrato"], "anos": [5, "contrato"], "prepago_pct": [20, "contrato"],
+      "mw_it": [200, "contrato"], "equipo_m": [5800, "contrato"],
+      "ventas_q_m": [228, "trimestre"], "alquiler_q_m": [65, "trimestre"],
+      "coste_alquiler_q_m": [11, "detalle"], "financiacion_gpu_m": [3645, "detalle"]
+    }
+  },
+  {
+    "proyecto": "WULF-JUSTIFIED",
+    "registro": "2026-12-31",
+    "fuentes": {
+      "contrato": ["2026-07-06", "Arrendamiento de Justified", "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_ex99-1.htm"],
+      "respaldo": ["2026-11-04", "Condiciones del respaldo de Google", "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm"],
+      "modelo": ["2026-12-14", "Proyección de Raylan, página 3", "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm"],
+      "cierre": ["2026-12-28", "Cierre de la emisión, apartado 1.01", "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"]
+    },
+    "datos": {
+      "mw_it": [401, "contrato"], "anos": [20, "contrato"],
+      "renta_total_m": [19286, "modelo"], "opex_total_m": [2857, "modelo"],
+      "renta_2027_m": [40, "modelo"], "renta_2028_m": [612, "modelo"],
+      "tasa_modelo_pct": [8.5625, "modelo"], "principal_m": [5250, "cierre"], "cupon_pct": [10.25, "cierre"]
+    }
+  },
+  {
+    "proyecto": "ELVA-INFINITY",
+    "registro": "2026-12-31",
+    "fuentes": {
+      "anual": ["2026-12-14", "Resultados FY2026 y acuerdo comercial con Amazon", "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm"]
+    },
+    "datos": {
+      "ventas_fy_m": [70.5, "anual"], "margen_fy_pct": [33, "anual"],
+      "umbral_warrants_m": [280, "anual"], "ajuste_warrants_m": [0.5, "anual"],
+      "caja_m": [12.2, "anual"], "restringida_m": [3.4, "anual"]
+    }
+  }
+]
