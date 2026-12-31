@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — X-Energy, Inc. (XE)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v1.7_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v1.8_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0002088896
 - **SIC / Sector:** 3443 — Fabricated Plate Work (Boiler Shops) · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm
@@ -10,15 +10,15 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 
 | Métrica | Valor | Métrica | Valor |
 |---|---:|---|---:|
-| Precio | $10.44 USD | Cap. bursátil | $4.24B (DATO INCONSISTENTE) |
+| Precio | $10.44 USD | Cap. bursátil | $4.24B (RECONCILIADO POR ESTRUCTURA ACCIONARIAL) |
 | EV | $2.13B (NO USAR) | Acciones / Float | 287.5M / 184.9M |
 | Rango 52s | $6.91 – $37.1 | Media 50d / 200d | $9.798 / $17.104 |
 | Short % Float | 15.3% | Short Ratio / Beta | 4.54 / s/d |
 | Consenso | buy (11 an.) | Target medio (rango) | $19.535 ($9–$42) |
-| EV/Ventas · EV/EBITDA | NO USAR (NO USAR) · NO USAR (NO USAR) | P/B · PER fwd | 2.091346× · -13.323804× |
+| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 2.091346× · -13.318874× |
 | Empleados | 889 | Web / IR | https://www.x-energy.com · s/d |
-- **Control de Market Cap (snapshot del proveedor):** DATO INCONSISTENTE: precio × acciones = $3.00B; capitalización del proveedor = $4.24B; diferencia 29.3% (tolerancia orientativa 10%).
-- **Control de EV (snapshot del proveedor):** NO USAR: la capitalización no ha superado el control de coherencia.
+- **Control de Market Cap (snapshot del proveedor):** RECONCILIADO POR ESTRUCTURA ACCIONARIAL · $4.24B con unidades canjeables. El recuento del proveedor tiene otra base.
+- **Control de EV (snapshot del proveedor):** NO USAR · Revisar el solapamiento entre minoritarios y unidades canjeables.
 - _Control orientativo: caja/deuda, leases, acciones y marcas temporales pueden diferir de XBRL; contrastar balance y clases de acciones antes de usar múltiplos como dato definitivo._
 
 ### Conciliación de acciones tras el informe periódico
@@ -27,6 +27,27 @@ Portada del 2026-11-09 · Clase A 297,495,177 · Clase B 108,710,889.
 
 Con el canje 1:1 de las unidades asociadas a B se obtienen **406,206,066 equivalentes de A**. Se cuenta cada unidad una sola vez. Capitalización equivalente indicativa de $4.24B. Diferencia de -0.04 % frente al proveedor. Revisar el EV y las participaciones minoritarias antes de usar múltiplos.
 
+### Contraste del EV con la SEC
+
+[Balance del 2026-09-30](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm) · USD · Acciones al 2026-11-09
+
+| Partida | Valor |
+|---|---:|
+| Activos | $2.2195B |
+| Patrimonio | $1.4853B |
+| Caja disponible | $1.0441B |
+| Caja restringida excluida | s/d |
+| Deuda financiera | s/d |
+| Convertibles dentro de la deuda | s/d |
+| Arrendamientos financieros incluidos | s/d |
+| Arrendamientos separados del EV | $26.756M |
+| Minoritarios | $552.559M |
+| Preferentes | $0.000 |
+
+Etiquetas del cierre · CashAndCashEquivalentsAtCarryingValue, Assets, LongTermDebt, OperatingLeaseLiabilityCurrent, OperatingLeaseLiabilityNoncurrent, MinorityInterest, StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, PreferredStockValue, StockholdersEquity
+
+**Múltiplos de EV bloqueados** · posible solapamiento entre unidades canjeables y minoritarios, tramos de deuda sin confirmar, EV independiente sin verificar, control del proveedor pendiente.
+
 ## 2. Resumen oficial XBRL (verificación rápida)
 
 #### Balance e hitos de instante (XBRL oficial)
@@ -34,7 +55,7 @@ Con el canje 1:1 de las unidades asociadas a B se obtienen **406,206,066 equival
 | Concepto | Valor | Fecha corte | Form | Etiqueta XBRL |
 |---|---:|---|---|---|
 | Caja e inv. c/p | $1.04B | 2026-09-30 | 10-Q | `CashAndCashEquivalentsAtCarryingValue` |
-| Deuda l/p (elegida) | $0.0 | 2026-09-30 | 10-Q | `LongTermDebt` |
+| Deuda l/p según etiqueta | $0.0 | 2026-09-30 | 10-Q | `LongTermDebt` |
 | Pasivo por leases operativos | $27.4M | 2026-03-31 | 10-Q | `OperatingLeaseLiability` |
 | Activos contractuales | $600.0k | 2026-09-30 | 10-Q | `ContractWithCustomerAssetNetCurrent` |
 | Ingresos diferidos / pasivo contr. (total) | $21.9M | 2026-03-31 | 10-Q | `DeferredRevenueCurrent+DeferredRevenueNoncurrent` |
@@ -42,8 +63,6 @@ Con el canje 1:1 de las unidades asociadas a B se obtienen **406,206,066 equival
 |   ↳ Pasivo contractual l/p | $18.0M | 2026-03-31 | 10-Q | `DeferredRevenueNoncurrent` |
 | Activos totales | $2.22B | 2026-09-30 | 10-Q | `Assets` |
 | Patrimonio neto | $1.49B | 2026-09-30 | 10-Q | `StockholdersEquity` |
-
-_Nota rápida XBRL: Deuda bruta (sin leases) = **$0.0** · Caja libre = **$1.04B** · Deuda neta = **-$1.04B** (verificar notas de deuda post-cierre)._
 
 #### Cuenta de resultados y flujos (últimos cortes XBRL)
 
