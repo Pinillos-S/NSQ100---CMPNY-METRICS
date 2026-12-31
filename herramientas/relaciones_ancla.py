@@ -6,7 +6,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROLES = {"cliente": "cliente", "arrendatario": "arrendatario",
-         "respaldo_crediticio": "respaldo crediticio", "acuerdo_marco": "acuerdo marco"}
+         "respaldo_crediticio": "respaldo crediticio", "acuerdo_marco": "acuerdo marco",
+         "socio_desarrollo": "socio de desarrollo", "financiacion_desarrollo": "financiación del desarrollo"}
 
 
 def seleccionar(proyectos, activos, corte, ancla=None):
@@ -43,9 +44,15 @@ def seleccionar(proyectos, activos, corte, ancla=None):
 
 
 def informe(proyectos, corte):
+    empresas = {p["ticker"] for p in proyectos}
+    pares = {(p["ticker"], parte["nombre"].casefold()) for p in proyectos for parte in p["partes"]}
     lineas = [f"# Relaciones comerciales · piloto al {corte}", "",
               "¿Qué hecho de una empresa ancla puede traducirse en pedidos, facturación o cobros para un proveedor, y qué evidencia permitiría descartarlo?", "",
-              f"Proyectos distintos: {len(proyectos)}. Relaciones documentadas: {sum(len(p['partes']) for p in proyectos)}.",
+              f"Empresas con proyecto: {len(empresas)}. Proyectos distintos: {len(proyectos)}. "
+              f"Relaciones por proyecto: {sum(len(p['partes']) for p in proyectos)}. "
+              f"Pares empresa y contraparte: {len(pares)}.",
+              "", "Una misma empresa puede trabajar con la misma contraparte en varios proyectos. "
+              "El radar agrupa esas menciones por pareja y fuente. Antes de registrar una hipótesis hay que identificar el proyecto afectado.",
               "", "Cada proyecto aparece una sola vez. La consulta por ancla conserva las demás partes para distinguir sus funciones. "
               "La fecha de publicación identifica el documento citado y puede ser posterior al anuncio original. "
               "El corte utiliza la fecha de alta de la ficha en el piloto. Estas fichas retrospectivas no demuestran anticipación ni rentabilidad.", "",
