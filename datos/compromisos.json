@@ -29,8 +29,24 @@
      "nota": "Est. Claude 29-12: paga o prorroga sin emitir acciones para ello"
     }
    ],
-   "seguimiento": [],
-   "revisado": "2026-12-30"
+   "seguimiento": [
+    {
+     "acc": "0001104659-26-141708",
+     "fecha": "2026-12-30",
+     "tipo": "8-K 1.01,2.03",
+     "marcas": [],
+     "citas": [
+      "(the “ Company ”), RPI AUS01-0H DC LLC, a wholly owned subsidiary of the Company, as guarantor, the lenders party thereto (the “ Lenders ”) and Morgan Stanley Senior Funding, Inc., as administrative agent (the “ Administrative Agent ”), entered into the First…",
+      "As previously disclosed in the Current Report on Form 8-K filed by the Company with the Securities and Exchange Commission on August 14, 2026, the Credit Agreement provides for a senior secured delayed-draw term loan facility in an aggregate principal amount…"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm"
+     ],
+     "revision_completa": true
+    }
+   ],
+   "revisado": "2026-12-31"
   },
   {
    "id": "RIOT-2027-01-05",
@@ -65,8 +81,24 @@
      "nota": "asumible sería menos de 50 M$"
     }
    ],
-   "seguimiento": [],
-   "revisado": "2026-12-30"
+   "seguimiento": [
+    {
+     "acc": "0001104659-26-141708",
+     "fecha": "2026-12-30",
+     "tipo": "8-K 1.01,2.03",
+     "marcas": [],
+     "citas": [
+      "(the “ Company ”), RPI AUS01-0H DC LLC, a wholly owned subsidiary of the Company, as guarantor, the lenders party thereto (the “ Lenders ”) and Morgan Stanley Senior Funding, Inc., as administrative agent (the “ Administrative Agent ”), entered into the First…",
+      "As previously disclosed in the Current Report on Form 8-K filed by the Company with the Securities and Exchange Commission on August 14, 2026, the Credit Agreement provides for a senior secured delayed-draw term loan facility in an aggregate principal amount…"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm"
+     ],
+     "revision_completa": true
+    }
+   ],
+   "revisado": "2026-12-31"
   },
   {
    "id": "KRMN-2027-03-15",
@@ -87,10 +119,14 @@
      "tipo": "8-K 5.02",
      "marcas": [],
      "citas": [],
-     "url": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526482208/krmn-20261130.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526482208/krmn-20261130.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/2040127/000119312526482208/krmn-20261130.htm"
+     ],
+     "revision_completa": true
     }
    ],
-   "revisado": "2026-12-30"
+   "revisado": "2026-12-31"
   },
   {
    "id": "HUT-2027-03-31",
@@ -132,10 +168,17 @@
      "tipo": "8-K 8.01,9.01",
      "marcas": [],
      "citas": [
-      "On November 16, 2026, the United States District Court for the Southern District of Florida (the “Court”) entered an order (the “Preliminary Approval Order”) preliminarily approving the proposed settlement of the consolidated derivative action captio",
+      "On November 16, 2026, the United States District Court for the Southern District of Florida (the “Court”) entered an order (the “Preliminary Approval Order”) preliminarily approving the proposed settlement of the consolidated derivative action captioned Aliko…",
+      "In accordance with the Court’s Preliminary Approval Order, the Company is making disclosure of the settlement to its shareholders in the Long-Form Notice of Pendency and Proposed Settlement of Stockholder Derivative Matters (the “Notice”), attached hereto as…",
       "IF THE COURT APPROVES THE SETTLEMENT OF THE DERIVATIVE Matters , HUT 8 STOCKHOLDERS WILL BE FOREVER BARRED FROM CONTESTING THE APPROVAL OF THE PROPOSED SETTLEMENT AND DISMISSAL WITH PREJUDICE, AND FROM PURSUING PLAINTIFFS’ RELEASED CLAIMS."
      ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_ex99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_ex99-2.htm"
+     ],
+     "revision_completa": true
     },
     {
      "acc": "0001104659-26-133026",
@@ -144,12 +187,18 @@
      "marcas": [],
      "citas": [
       "A portion of each Monthly Payment obligation will be satisfied through offsets against amounts owed by ABTC to certain of the Company’s subsidiaries, subject to an annual cap.",
-      "The Company does not expect to issue equity for this Transaction. - Relationship Profile: The Agreement contemplates additional AI deployments at other Hut 8 sites, subject to the satisfaction of site-specific conditions. 1 Contracted Portfolio Highl"
+      "As part of the foregoing transactions, ABTC and the Company also terminated the Exclusivity Agreement, dated March 31, 2025, pursuant to which the Company and its subsidiaries were the exclusive providers of hosting, colocation and digital asset mining…",
+      "The Company does not expect to issue equity for this Transaction. - Relationship Profile: The Agreement contemplates additional AI deployments at other Hut 8 sites, subject to the satisfaction of site-specific conditions. 1 Contracted Portfolio Highlights…"
      ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_ex99-1.htm"
+     ],
+     "revision_completa": true
     }
    ],
-   "revisado": "2026-12-30"
+   "revisado": "2026-12-31"
   },
   {
    "id": "SKY-2027-03-31",
@@ -229,15 +278,23 @@
      "fecha": "2026-12-17",
      "tipo": "8-K 1.01,3.02,8.01,9.01",
      "marcas": [
-      "colocación privada estratégica (comprobar prima y S-3)"
+      "dilución / ATM o convertible"
      ],
      "citas": [
-      "The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions."
+      "The closing of the Private Placement is expected to occur on December 18, 2026 (the “Closing”), subject to certain closing conditions.",
+      "The Pre-Funded Warrants will have an initial exercise price of $0.01 per underlying share of Common Stock and will be exercisable at any time on or after issuance, subject to the receipt of any required regulatory approvals and the ownership limitations…",
+      "Amendment 20 (b) Assignability 21 (c) Further Instruments and Acts 21 - ii - (d) Waiver of Jury Trial 21 (e) Governing Law 21 (f) Section and Other Headings 21 (g) Counterparts 21 (h) Notices 21 (i) Binding Effect 22 (j) Notification of Changes 22 (k)…"
      ],
-     "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365dex101.htm",
+      "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365dex102.htm"
+     ],
+     "revision_completa": true
     }
    ],
-   "revisado": "2026-12-30"
+   "revisado": "2026-12-31"
   },
   {
    "id": "XE-2027-03-31",
@@ -258,17 +315,30 @@
      "tipo": "8-K 5.02,7.01,9.01",
      "marcas": [],
      "citas": [
-      "He is the former President and Chief Executive Officer of Texas Central Partners where he led the Texas Central high-speed rail project through permitting and contracting in preparation for execution."
+      "He is the former President and Chief Executive Officer of Texas Central Partners where he led the Texas Central high-speed rail project through permitting and contracting in preparation for execution.",
+      "Department of Energy’s Advanced Reactor Demonstration Program and recently received its construction permit from the U.S."
      ],
-     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-20261130.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-20261130.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-20261130.htm",
+      "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000008/xe-ex99_1.htm"
+     ],
+     "revision_completa": true
     },
     {
      "acc": "0002088896-26-000010",
      "fecha": "2026-12-04",
      "tipo": "8-K 5.02,5.03,9.01",
      "marcas": [],
-     "citas": [],
-     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000010/xe-20261203.htm"
+     "citas": [
+      "On December 3, 2026, in accordance with the Company's Amended and Restated Certificate of Incorporation (the \"Charter\") and Section 243 of the General Corporation Law of the State of Delaware (the “DGCL”), the Company filed a Certificate of Retirement with…",
+      "The Certificate of Retirement had the effect of amending the Charter to (i) reduce the total number of authorized shares of capital stock of the Company by 10,196,485, such that the total number of authorized shares of the Company is 1,999,803,515, and (ii)…"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000010/xe-20261203.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000010/xe-20261203.htm"
+     ],
+     "revision_completa": true
     },
     {
      "acc": "0002088896-26-000012",
@@ -276,7 +346,11 @@
      "tipo": "8-K 5.02",
      "marcas": [],
      "citas": [],
-     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000012/xe-20261208.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000012/xe-20261208.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000012/xe-20261208.htm"
+     ],
+     "revision_completa": true
     },
     {
      "acc": "0002088896-26-000015",
@@ -284,12 +358,18 @@
      "tipo": "8-K 5.02,7.01,9.01",
      "marcas": [],
      "citas": [
-      "X-energy is doing that work today, with a construction permit for our first plant, a licensed fuel facility under construction, and a growing customer pipeline across the United States and the United Kingdom."
+      "X-energy is doing that work today, with a construction permit for our first plant, a licensed fuel facility under construction, and a growing customer pipeline across the United States and the United Kingdom.",
+      "Department of Energy’s Advanced Reactor Demonstration Program and recently received its construction permit from the NRC."
      ],
-     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-20261213.htm",
+      "https://www.sec.gov/Archives/edgar/data/2088896/000208889626000015/xe-ex99_1.htm"
+     ],
+     "revision_completa": true
     }
    ],
-   "revisado": "2026-12-30"
+   "revisado": "2026-12-31"
   },
   {
    "id": "ELVA-056741",
@@ -431,7 +511,7 @@
     }
    ],
    "seguimiento": [],
-   "revisado": "2026-12-30"
+   "revisado": "2026-12-31"
   },
   {
    "id": "WOLF-416987",
@@ -491,7 +571,11 @@
      "tipo": "8-K 7.01,8.01,9.01",
      "marcas": [],
      "citas": [],
-     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm"
+     ],
+     "revision_completa": true
     },
     {
      "acc": "0001628280-26-079803",
@@ -499,7 +583,11 @@
      "tipo": "8-K 7.01,8.01,9.01",
      "marcas": [],
      "citas": [],
-     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm"
+     ],
+     "revision_completa": true
     },
     {
      "acc": "0001628280-26-081321",
@@ -510,10 +598,14 @@
       "The equity portion of the Data Center Development was funded at closing with TeraWulf’s existing capital, inclusive of amounts invested in the project to date.",
       "Amortization of Principal The principal amount of the notes will amortize on a semi-annual basis on June 15 and December 15 of each year in amounts necessary to achieve the Target Project Debt Service Coverage Ratio (as such term is defined in the Indenture)."
      ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
+     ],
+     "revision_completa": true
     }
    ],
-   "revisado": "2026-12-30"
+   "revisado": "2026-12-31"
   },
   {
    "id": "XE-256369",
@@ -549,8 +641,38 @@
    "fragmento": "",
    "registrado": "2026-12-26",
    "diario": [],
-   "seguimiento": [],
-   "revisado": "2026-12-30"
+   "seguimiento": [
+    {
+     "acc": "0001104659-26-141708",
+     "fecha": "2026-12-30",
+     "tipo": "8-K 1.01,2.03",
+     "marcas": [],
+     "citas": [
+      "(the “ Company ”), RPI AUS01-0H DC LLC, a wholly owned subsidiary of the Company, as guarantor, the lenders party thereto (the “ Lenders ”) and Morgan Stanley Senior Funding, Inc., as administrative agent (the “ Administrative Agent ”), entered into the First…",
+      "As previously disclosed in the Current Report on Form 8-K filed by the Company with the Securities and Exchange Commission on August 14, 2026, the Credit Agreement provides for a senior secured delayed-draw term loan facility in an aggregate principal amount…"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm",
+     "documentos_leidos": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926141708/riot-20261229x8k.htm"
+     ],
+     "revision_completa": true
+    }
+   ],
+   "revisado": "2026-12-31"
+  },
+  {
+   "id": "ONDS-099531",
+   "accession": "0001213900-26-099531",
+   "ticker": "ONDS",
+   "estado": "por_auditar",
+   "contraparte": "",
+   "que": "",
+   "fecha_limite": "",
+   "condiciones": [],
+   "fuente": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026099531/ea030498001ex99-2.htm",
+   "fragmento": "Because each munition produced requires safe-and-arm and initiation content, Ondas believes GATE is positioned to participate in this growth across a broad range of platforms and programs. 3 Transaction Summary Under the terms of the transaction, Ondas will pay $205 million, consisting of $105 million in cash and $100 million in Ondas common stock, plus a working capital adjustment. Approximately $22.5 million of such stock consideration will be issued within nine months of closing, subject to satisfaction of certain conditions.",
+   "registrado": "2026-09-14",
+   "diario": []
   }
  ],
  "vistos": [
@@ -585,6 +707,7 @@
   "0001104659-26-115855",
   "0001104659-26-132818",
   "0001104659-26-133026",
+  "0001104659-26-141708",
   "0001140361-26-007905",
   "0001140361-26-007919",
   "0001140361-26-020370",
@@ -605,12 +728,77 @@
   "0001193125-26-256369",
   "0001193125-26-263792",
   "0001193125-26-336486",
+  "0001193125-26-341399",
   "0001193125-26-369561",
   "0001193125-26-374378",
   "0001193125-26-392480",
   "0001193125-26-393237",
   "0001193125-26-416987",
   "0001193125-26-500457",
+  "0001213900-26-000081",
+  "0001213900-26-000083",
+  "0001213900-26-000786",
+  "0001213900-26-000817",
+  "0001213900-26-002367",
+  "0001213900-26-002694",
+  "0001213900-26-003169",
+  "0001213900-26-003521",
+  "0001213900-26-004939",
+  "0001213900-26-006491",
+  "0001213900-26-007197",
+  "0001213900-26-009928",
+  "0001213900-26-010573",
+  "0001213900-26-014622",
+  "0001213900-26-015026",
+  "0001213900-26-015315",
+  "0001213900-26-016523",
+  "0001213900-26-022014",
+  "0001213900-26-023894",
+  "0001213900-26-024965",
+  "0001213900-26-025987",
+  "0001213900-26-026689",
+  "0001213900-26-028040",
+  "0001213900-26-028370",
+  "0001213900-26-028724",
+  "0001213900-26-030046",
+  "0001213900-26-030165",
+  "0001213900-26-032684",
+  "0001213900-26-034783",
+  "0001213900-26-038053",
+  "0001213900-26-039530",
+  "0001213900-26-042559",
+  "0001213900-26-045180",
+  "0001213900-26-047289",
+  "0001213900-26-047582",
+  "0001213900-26-048854",
+  "0001213900-26-050973",
+  "0001213900-26-051162",
+  "0001213900-26-051933",
+  "0001213900-26-053612",
+  "0001213900-26-053914",
+  "0001213900-26-055505",
+  "0001213900-26-057935",
+  "0001213900-26-058153",
+  "0001213900-26-058161",
+  "0001213900-26-059869",
+  "0001213900-26-060322",
+  "0001213900-26-061808",
+  "0001213900-26-062972",
+  "0001213900-26-064477",
+  "0001213900-26-066543",
+  "0001213900-26-068539",
+  "0001213900-26-069889",
+  "0001213900-26-070403",
+  "0001213900-26-072365",
+  "0001213900-26-075227",
+  "0001213900-26-081490",
+  "0001213900-26-095097",
+  "0001213900-26-099531",
+  "0001213900-26-102458",
+  "0001213900-26-108757",
+  "0001213900-26-121852",
+  "0001213900-26-122950",
+  "0001213900-26-127885",
   "0001493152-26-054620",
   "0001493152-26-054907",
   "0001493152-26-055918",
