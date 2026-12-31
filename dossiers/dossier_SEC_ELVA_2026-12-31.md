@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Electrovaya Inc. (ELVA)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001844450` · Ventana 8-K/6-K: 90 días · v1.7_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001844450
 - **SIC / Sector:** 3690 — Miscellaneous Electrical Machinery, Equipment & Supplies · Estado incorp.: A6 · Cierre fiscal: 0930
 - **Último informe periódico incluido:** 40-F (2026-12-22) — https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm
@@ -25,18 +25,17 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 
 | Fecha | Acciones | Variación neta | Fuente |
 |---|---:|---:|---|
-| 2024-09-30 | 34,137,665 | — | EntityCommonStockSharesOutstanding |
+| 2026-09-30 | 50,235,896 | — | 40-F |
 
 Sin actualizaciones verificables en los documentos revisados.
 
 Control orientativo de saldos fechados y emisiones identificadas. Puede haber otros movimientos. Se conservan las métricas del proveedor.
 
-**Revisión manual necesaria.**
-- Acciones XBRL (EntityCommonStockSharesOutstanding al 2024-09-30) con desfase de 813 días respecto al último filing (2026-12-22); no se encontró una cifra inequívoca en portada: revisión manual necesaria.
-
-Diferencia respecto al proveedor (49,998,897 acciones) de -31.723 %.
+Diferencia respecto al proveedor (49,998,897 acciones) de +0.474 %.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
+
+**Balance XBRL desactualizado** · Último corte de referencia 2025-06-30. Verificar el balance del informe antes de usar deuda o caja.
 
 #### Balance e hitos de instante (XBRL oficial)
 
@@ -45,7 +44,8 @@ Diferencia respecto al proveedor (49,998,897 acciones) de -31.723 %.
 | Caja e inv. c/p | $1.3M | 2025-06-30 | 6-K | `CashAndCashEquivalents` |
 | Activos totales | $53.9M | 2025-06-30 | 6-K | `Assets` |
 | Patrimonio neto | $22.3M | 2025-06-30 | 6-K | `Equity` |
-| Acciones en circulación (XBRL) | 34.14M acc. | 2024-09-30 | 40-F | `EntityCommonStockSharesOutstanding` |
+| Acciones en portada del filing | 50.24M acc. | 2026-09-30 | portada | `cover_page` |
+| Acciones en circulación (XBRL) | 50.24M acc. | 2026-09-30 | 40-F | `EntityCommonStockSharesOutstanding` |
 
 #### Cuenta de resultados y flujos (últimos cortes XBRL)
 
@@ -75,7 +75,7 @@ Diferencia respecto al proveedor (49,998,897 acciones) de -31.723 %.
 | Gasto financiero / intereses | 2023-10-01 → 2024-06-30 | 9m | $55.0 | 6-K |
 
 **Notas de auditoría XBRL (v1.3):**
-- Acciones XBRL (EntityCommonStockSharesOutstanding al 2024-09-30) con desfase de 813 días respecto al último filing (2026-12-22); no se encontró una cifra inequívoca en portada: revisión manual necesaria.
+- Portada del último informe: **50.24M acc.** al 2026-09-30.
 
 ## 3. Eventos materiales recientes — 8-K / 6-K (12 en 90 días)
 
@@ -1181,4 +1181,4 @@ _Sin transacciones no derivadas en los 0 Form 4 revisados._
 
 ## Avisos técnicos
 
-- Acciones XBRL (EntityCommonStockSharesOutstanding al 2024-09-30) con desfase de 813 días respecto al último filing (2026-12-22); no se encontró una cifra inequívoca en portada: revisión manual necesaria.
+- Acciones del 40-F verificadas contra el [XBRL del informe](https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f_htm.xml). El resto de las partidas conserva las fechas de Company Facts.
