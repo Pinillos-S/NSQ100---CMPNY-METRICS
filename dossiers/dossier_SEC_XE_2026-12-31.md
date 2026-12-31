@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — X-Energy, Inc. (XE)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v1.9_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v2.0_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0002088896
 - **SIC / Sector:** 3443 — Fabricated Plate Work (Boiler Shops) · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm
@@ -12,10 +12,10 @@ _Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) ·
 |---|---:|---|---:|
 | Precio | $10.44 USD | Cap. bursátil | $4.24B (RECONCILIADO POR ESTRUCTURA ACCIONARIAL) |
 | EV | $2.13B (NO USAR) | Acciones / Float | 287.5M / 184.9M |
-| Rango 52s | $6.91 – $37.1 | Media 50d / 200d | $9.798 / $17.104 |
+| Rango 52s | $6.91 – $37.1 | Media 50d / 200d | $9.796 / $17.066 |
 | Short % Float | 15.3% | Short Ratio / Beta | 4.54 / s/d |
 | Consenso | buy (11 an.) | Target medio (rango) | $19.535 ($9–$42) |
-| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 2.091346× · -13.323804× |
+| EV/Ventas · EV/EBITDA | NO USAR · NO USAR | P/B · PER fwd | 2.091346× · -13.318874× |
 | Empleados | 889 | Web / IR | https://www.x-energy.com · s/d |
 - **Control de Market Cap (snapshot del proveedor):** RECONCILIADO POR ESTRUCTURA ACCIONARIAL · $4.24B con unidades canjeables. El recuento del proveedor tiene otra base.
 - **Control de EV (snapshot del proveedor):** NO USAR · Revisar el solapamiento entre minoritarios y unidades canjeables.
@@ -60,6 +60,33 @@ Los escenarios suponen disponibilidad al valor contable. No sustituyen al EV bas
 **Múltiplos de EV bloqueados** · posible solapamiento entre unidades canjeables y minoritarios, EV independiente sin verificar, control del proveedor pendiente.
 - EV/Ventas bloqueado · EV pendiente de verificación.
 - EV/EBITDA bloqueado · EV pendiente de verificación.
+
+### Dilución potencial al cierre
+
+[Corte del 2026-09-30](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm). Solo saldos pendientes identificados en el informe. Se excluyen ejercicios ya realizados y se separan las ventas ATM opcionales.
+El saldo del 2026-11-09 de la sección de mercado es posterior o de otra fecha. No se combina con los instrumentos del cierre.
+
+| Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
+|---|---:|---:|---:|---|
+| Opciones | 7,501,354 | — | 23.19 | s/d |
+| RSU | 754,810 | — | 0 | s/d |
+
+Precio constante de 10.44 USD. Importes en millones de USD.
+
+| Escenario | Acciones totales | Aumento | Dilución | Caja nueva | Deuda cancelada | Capitalización | EV |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Básico | 406,251,599 | 0.00% | 0.00% | 0.000 | 0.000 | 4,241.267 | s/d |
+| Al precio actual | s/d | — | — | — | — | — | — |
+| Máximo identificado | 414,507,763 | 2.03% | 1.99% | 173.956 | 0.000 | 4,327.461 | s/d |
+
+**Riesgo de dilución** · 8,256,164 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 1.99%.
+Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone entrega íntegra y ejercicio incluso fuera de dinero. No es un límite contractual ni una previsión de EPS.
+
+- Base económica con canje 1:1 de la clase B. EV suspendido hasta verificar minoritarios.
+- Sin volumen ejercitable confirmado al precio actual.
+- Opciones y warrants agrupados por precio medio. El escenario a precio actual aproxima el ejercicio de bloques habilitados por debajo de la cotización. Puede omitir tramos o incluir otros fuera de dinero.
+- EV sin publicar porque el control financiero está pendiente.
+- Warrant sujeto a hitos. Se excluye si no se puede conciliar con el saldo pendiente.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
