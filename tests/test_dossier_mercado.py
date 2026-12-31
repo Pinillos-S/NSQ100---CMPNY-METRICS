@@ -60,6 +60,17 @@ class ValidarSnapshotMercadoTests(unittest.TestCase):
         self.assertIsNone(datos["ev_calculado"])
         self.assertFalse(datos["multiples_ev_validos"])
 
+    def test_snapshot_sin_datos_de_market_cap_queda_explicito_no_verificable(self):
+        datos = validar_snapshot_mercado({
+            "fuente": "yahoo_chart_v8",
+            "precio": 12.5,
+            "moneda": "USD",
+        })
+
+        self.assertEqual(datos["estado_mcap"], "NO VERIFICABLE")
+        self.assertEqual(datos["estado_ev"], "NO USAR")
+        self.assertFalse(datos["multiples_ev_validos"])
+
     def test_market_cap_no_verificable_no_se_usa(self):
         datos = validar_snapshot_mercado({
             "precio": 10.0,
