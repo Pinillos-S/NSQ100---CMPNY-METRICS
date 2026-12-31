@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — X-Energy, Inc. (XE)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v2.0_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002088896` · Ventana 8-K/6-K: 90 días · v2.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0002088896
 - **SIC / Sector:** 3443 — Fabricated Plate Work (Boiler Shops) · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-12) — https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm
