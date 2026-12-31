@@ -326,5 +326,81 @@ class ConciliacionTests(unittest.TestCase):
         self.assertEqual(sum(c.args[0].endswith("/8k.htm") for c in llamadas.call_args_list), 1)
 
 
+    def test_onds_reventa_vinculada_solo_con_fecha_e_importe(self):
+        aviso = ("Prospectus supplement covering the resale from time to time by shareholders "
+                 "of 6,292 shares of common stock.")
+        for dia, cantidad, revisar in (("18", "6,292", False), ("19", "6,292", True),
+                                       ("18", "6,293", True)):
+            tabla = self.conciliar(("8-K", "2026-11-" + dia, aviso.replace("6,292", cantidad)),
+                                   ("424B7", "2026-11-18", self.mundo))
+            self.assertEqual("Revisión manual" in tabla, revisar)
+            self.assertIn("591,522,397 | +79,938", tabla)
+
+    def test_onds_reventa_y_emision_en_cierre(self):
+        aviso = "Prospectus supplement covering the resale from time to time of 5,019,533 shares."
+        tabla = self.conciliar(("424B7", "2026-12-09", self.aran), ("8-K", "2026-12-09", aviso))
+        self.assertIn("Sin suma adicional", tabla)
+        self.assertIn("598,261,162", tabla)
+        self.assertNotIn("Revisión manual", tabla)
+
+
+class RegresionDossiersTests(unittest.TestCase):
+    elva = ("As of the close of the period covered by the annual report: "
+            "50,235,896 outstanding as of September 30, 2026.")
+    xml = b"""<xbrl xmlns="urn:xbrl" xmlns:dei="urn:dei">
+        <context id="c"><period><instant>2026-09-30</instant></period></context>
+        <unit id="u"><measure>xbrli:shares</measure></unit>
+        <dei:EntityCommonStockSharesOutstanding contextRef="c" unitRef="u">50235896</dei:EntityCommonStockSharesOutstanding>
+        </xbrl>"""
+
+    def test_elva_contraste_40f_y_bloqueo_si_falla(self):
+        for xml, correcto in ((self.xml, True), (self.xml.replace(b"896", b"897"), False),
+                              (self.xml.replace(b"2026", b"2024"), False), (b"error", False)):
+            with self.subTest(xml=xml), patch.object(da, "sec_bytes", return_value=xml) as get:
+                facts = {"facts": {"dei": {"EntityCommonStockSharesOutstanding": {"units":
+                         {"shares": [{"end": "2024-09-30", "val": 34137665}]}}}}}
+                da._completar_40f(facts, self.elva, "https://sec.gov/a/form40f.htm", "2026-12-22", [])
+                self.assertTrue(get.call_args.args[0].endswith("form40f_htm.xml"))
+                tabla = da._conciliar_acciones_sec(1, [], {"form": "40-F", "date": "2026-12-22"},
+                                                    self.elva, facts, {}, {"acciones": 49998897},
+                                                    date(2026, 12, 31))
+                self.assertEqual("50,235,896" in tabla, correcto)
+                self.assertEqual("DATO INCONSISTENTE" in tabla, not correcto)
+
+    def test_iren_ordinarias_sin_sumar_b(self):
+        texto = ("As of October 30, 2026, the registrant had 424,357,381 of its Ordinary "
+                 "shares and 2 B Class shares outstanding.")
+        self.assertEqual(da._extraer_acciones_portada(texto), (424357381, "2026-10-30"))
+
+    def test_hut_y_riot(self):
+        for valor, extra in ((120037556, ""), (375183965, ", no par value per share,")):
+            texto = (f"As of November 2, 2026, the registrant had {valor:,} shares of its "
+                     f"common stock{extra} outstanding.")
+            self.assertEqual(da._extraer_acciones_portada(texto), (valor, "2026-11-02"))
+
+    def test_xe_solo_suma_con_paridad_y_canje(self):
+        portada = ("As of November 9, 2026, the registrant had 297,495,177 shares of Class A "
+                   "common stock, $0.0001 par value per share, and 108,710,889 shares of Class B "
+                   "common stock, $0.0001 par value per share, outstanding. ")
+        paridad = "Holders of Class B common stock hold an equal number of XERC Common Units. "
+        canje = "They may redeem their XERC Common Units for shares of Class A common stock on a one-for-one basis."
+        for texto in (portada, portada + paridad, portada + canje, portada + paridad + canje):
+            nota = da._clases_acciones(texto, "2026-11-12", {"precio": 10.44, "moneda": "USD"})
+            self.assertEqual("406,206,066" in nota, paridad in texto and canje in texto)
+            self.assertEqual("$4.24B" in nota, paridad in texto and canje in texto)
+
+    def test_axm_solo_debut_futuro_del_emisor(self):
+        texto = ["Expected to begin trading “regular way” on Nasdaq under the ticker symbol “AXM” on January 4, 2027."]
+        self.assertIn("2027-01-04", da._debut_previsto(texto, "AXM", date(2026, 12, 31)))
+        self.assertFalse(da._debut_previsto(texto, "AXM", date(2027, 1, 4)))
+        self.assertFalse(da._debut_previsto(texto, "FLEX", date(2026, 12, 31)))
+
+    def test_aviso_carril_elva_respeta_seleccion(self):
+        with patch.object(da.Path, "read_text", return_value='{"activos":[{"ticker":"ELVA","carril":"A"}]}'), \
+             patch("builtins.print") as salida:
+            self.assertEqual(da.resolver_carril("ONCHAIN", "ELVA"), ("ONCHAIN", "ELVA"))
+            self.assertIn("warning", salida.call_args.args[0])
+
+
 if __name__ == "__main__":
     unittest.main()
