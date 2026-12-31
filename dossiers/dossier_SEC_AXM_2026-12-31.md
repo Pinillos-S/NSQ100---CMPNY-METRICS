@@ -1,11 +1,13 @@
 # Dossier de Auditoría SEC — Axiom Solutions International, Inc. (AXM)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002130999` · Ventana 8-K/6-K: 90 días · v1.6_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0002130999` · Ventana 8-K/6-K: 90 días · v1.7_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0002130999
 - **SIC / Sector:** 3672 — Printed Circuit Boards · Estado incorp.: TX · Cierre fiscal: 0331
 
 ## 1. Foto de mercado
 
 _Sin datos de mercado (HTTP Error 404: Not Found)._
+
+Inicio previsto de cotización ordinaria de AXM el 2027-01-04 según el 8-K.
 
 ### Conciliación de acciones tras el informe periódico
 
