@@ -1,5 +1,5 @@
 # Dossier de Auditoría SEC — Hut 8 Corp. (HUT)
-_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v2.0_
+_Generado automáticamente el 2026-12-31 · Carril A (Empresas cotizadas SEC) · CIK `0001964789` · Ventana 8-K/6-K: 90 días · v2.1_
 - **Portal EDGAR:** https://www.sec.gov/edgar/browse/index.html?cik=0001964789
 - **SIC / Sector:** 6199 — Finance Services · Estado incorp.: DE · Cierre fiscal: 1231
 - **Último informe periódico incluido:** 10-Q (2026-11-04) — https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm
@@ -69,6 +69,7 @@ El saldo del 2026-11-02 de la sección de mercado es posterior o de otra fecha. 
 
 | Instrumento | Pendientes | Ejercitables identificados | Precio USD (total / ejercitable) | Plazo |
 |---|---:|---:|---:|---|
+| Opciones | 1,876,286 | 1,402,188 | 2.99 / 0.39 | 5.8 años de vida media |
 | RSU de servicio | 3,744,381 | — | 0 | s/d |
 | Unidades diferidas | 73,954 | — | 0 | s/d |
 | PSU | 5,338,334 | — | 0 | s/d |
@@ -78,16 +79,15 @@ Precio constante de 53.35 USD. Importes en millones de USD.
 | Escenario | Acciones totales | Aumento | Dilución | Caja nueva | Deuda cancelada | Capitalización | EV |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Básico | 122,387,956 | 0.00% | 0.00% | 0.000 | 0.000 | 6,529.397 | 14,373.875 |
-| Al precio actual | s/d | — | — | — | — | — | — |
-| Máximo identificado | 131,544,625 | 7.48% | 6.96% | 0.000 | 0.000 | 7,017.906 | 14,862.384 |
+| Al precio actual | 123,790,144 | 1.15% | 1.13% | 0.547 | 0.000 | 6,604.204 | 14,448.135 |
+| Máximo identificado | 133,420,911 | 9.01% | 8.27% | 5.610 | 0.000 | 7,118.006 | 14,956.874 |
 
-**Riesgo de dilución** · 9,156,669 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 6.96%.
+**Riesgo de dilución** · 11,032,955 acciones adicionales bajo los supuestos máximos reducirían la participación relativa de un accionista en 8.27%.
 Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone entrega íntegra y ejercicio incluso fuera de dinero. No es un límite contractual ni una previsión de EPS.
 
 **ATM opcional** · Capacidad bruta estimada al cierre de 695.700 M USD. A precio constante equivaldría a 13,040,299 acciones antes de gastos. Verificar ventas posteriores antes de usar este saldo.
 
-- Opciones con varios saldos incompatibles. Se excluyen del cálculo.
-- Sin volumen ejercitable confirmado al precio actual.
+- Opciones y warrants agrupados por precio medio. El escenario a precio actual aproxima el ejercicio de bloques habilitados por debajo de la cotización. Puede omitir tramos o incluir otros fuera de dinero.
 
 ## 2. Resumen oficial XBRL (verificación rápida)
 
@@ -142,7 +142,7 @@ Aumento = nuevas / básicas. Dilución = nuevas / total final. El máximo supone
 **Notas de auditoría XBRL (v1.3):**
 - Deferred revenue XBRL solo reporta tramo c/p ($1.7M al 2026-09-30); verificar si existe pasivo l/p o prepaid lease revenue en balance.
 - Portada del último informe: **120.04M acc.** al 2026-11-02.
-- Sin tag XBRL de CapEx estándar; revisar tabla Cash Flow (Investing) del 10-Q/10-K.
+- Pagos de inversión del estado de flujos (9m al 2026-09-30). Compras de propiedades y equipos por 1,092.208 M USD. Sin CapEx XBRL comparable. Se conserva la fuente del estado de flujos.
 
 ## 3. Eventos materiales recientes — 8-K / 6-K (3 en 90 días)
 
@@ -1305,4 +1305,4 @@ We have adopted a formal written policy and procedure for the review, approval, 
 
 ## Avisos técnicos
 
-- Sin tag XBRL de CapEx estándar; revisar tabla Cash Flow (Investing) del 10-Q/10-K.
+- Pagos de inversión del estado de flujos (9m al 2026-09-30). Compras de propiedades y equipos por 1,092.208 M USD. Sin CapEx XBRL comparable. Se conserva la fuente del estado de flujos.
