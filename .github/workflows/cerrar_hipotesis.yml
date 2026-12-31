@@ -1,0 +1,50 @@
+name: Cerrar hipótesis de ancla
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Identificador numérico de la hipótesis vencida
+        required: true
+        type: string
+      resultado:
+        description: Evaluación económica según los criterios registrados
+        required: true
+        type: choice
+        options:
+          - no_concluyente
+          - confirmada
+          - refutada
+      justificacion:
+        description: Métrica, periodo, umbral y evidencia o motivos de incertidumbre
+        required: true
+        type: string
+      fuente:
+        description: URL HTTPS del documento primario (obligatoria si hay conclusión)
+        type: string
+      publicado:
+        description: Fecha y hora pública ISO 8601 con zona (obligatoria si hay fuente)
+        type: string
+permissions:
+  contents: write
+jobs:
+  cerrar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar evidencia y conservar la ficha
+        env:
+          CIERRE: ${{ toJSON(inputs) }}
+        run: python -m herramientas.cerrar_hipotesis
+      - name: Guardar el cierre sin modificar la hipótesis
+        env:
+          FICHA_ID: ${{ inputs.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- "datos/resultados_ancla/${FICHA_ID}.json"
+          git commit -m "Revisión económica de la hipótesis ${FICHA_ID}"
+          git push origin HEAD:main

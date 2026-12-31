@@ -59,6 +59,17 @@ Al registrar, elige un ETF sectorial estadounidense en USD que represente la act
 - La base es el cierre de la primera sesión XNYS posterior al día local de registro en Nueva York. Se excluye el día en curso. Se omite la reacción inmediata al anuncio.
 - Se usan cierres ajustados en USD de Yahoo Finance en las mismas fechas para los tres símbolos. A 1, 5 y 20 sesiones desde la base, se calcula `100 × (cierre final / cierre base − 1)`. Se resta por separado la rentabilidad de SPY y la del ETF sectorial.
 - Si falta un cierre necesario, la fila queda incompleta. Los precios históricos pueden revisarse. Una diferencia positiva solo describe el comportamiento relativo durante esa ventana.
-- Al vencer, revisa los criterios originales frente a documentos públicos y conserva la fuente y fecha de la evidencia. El informe señala la revisión pendiente. No emite ni registra veredictos económicos.
+- Al vencer, revisa los criterios originales frente a documentos públicos y conserva la fuente y fecha de la evidencia. El informe señala la revisión pendiente. El cierre económico se registra manualmente.
 
 Para ejecutar localmente con fichas, instala `exchange-calendars>=4.6,<5` y ejecuta `python -m herramientas.evaluar_hipotesis`. Sin fichas no se necesita el paquete ni acceso a precios.
+
+### Revisión económica al vencimiento
+
+En **Actions → Cerrar hipótesis de ancla**, selecciona `main` e introduce el número del archivo de la hipótesis sin la extensión. Compara la métrica observada, el umbral y el periodo con los criterios originales. Justifica por escrito el resultado.
+
+- **Confirmada** si se cumple el criterio de confirmación, o **refutada** si se cumple el de refutación. Ambas requieren un enlace HTTPS directo distinto del anuncio y la hora pública con zona. La publicación debe ser posterior al registro y como máximo del instante de vencimiento.
+- **No concluyente** si la evidencia es insuficiente o contradictoria. Explica qué se revisó y qué falta. Si no hay documento en plazo, deja vacíos tanto la fuente como la hora. El silencio de la empresa por sí solo no implica refutación.
+
+El revisor comprueba el contenido y la hora real de publicación. El flujo valida los campos y las fechas declaradas. Guarda un único cierre en `datos/resultados_ancla/<id>.json` con autor, fecha, revisión Git y copia de la ficha. Para corregir un error, abre un PR documentado. Si cambia la ficha original, el informe detiene la evaluación y señala la discrepancia.
+
+La siguiente ejecución de **Evaluar hipótesis de ancla** muestra el balance por estado en Markdown y la justificación completa en el JSON. Las hipótesis abiertas, pendientes de revisión y no concluyentes se cuentan por separado. El seguimiento de precios conserva sus propios horizontes aunque ya exista un cierre económico.

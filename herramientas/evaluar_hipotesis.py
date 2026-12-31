@@ -6,6 +6,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from herramientas.cerrar_hipotesis import ESTADOS, consultar
 from herramientas.hipotesis_ancla import instante
 from herramientas.radar_anclas import RAIZ, leer
 
@@ -79,19 +80,25 @@ def evaluar(ficha, ahora, calendario=sesiones, proveedor=descargar):
 
 def informe(carpeta, ahora, **opciones):
     casos = {}
+    totales = dict.fromkeys(("abierta", "pendiente", *ESTADOS), 0)
     md = ["# Seguimiento de hipótesis", "", f"Corte UTC {ahora.isoformat()}", "",
           "Cada diferencia se expresa en puntos porcentuales. La cotización por sí sola "
           "no confirma el mecanismo económico ni demuestra causalidad.", ""]
     for ruta in sorted(carpeta.glob("*.json")):
         f = leer(ruta)
-        revision = "revisión económica pendiente" if instante(f["vence"]) <= ahora else "plazo abierto"
+        economica = consultar(ruta, f, ahora)
+        estado = economica["resultado"]
+        totales[estado] += 1
+        revision = {"pendiente": "revisión económica pendiente", "abierta": "plazo abierto"}.get(
+            estado, estado.replace("_", " "))
+        casos[ruta.stem] = dict(ficha=f, economia=economica)
         md.extend([f"## {ruta.stem} · {f['ticker']} · {revision}", ""])
         if f.get("metodo") != "XNYS_siguiente_v1":
-            casos[ruta.stem] = {"estado": "sin método compatible"}
+            casos[ruta.stem]["estado"] = "sin método compatible"
             md.extend(["Sin método compatible. Se excluye de la comparación.", ""])
             continue
         resultado = evaluar(f, ahora, **opciones)
-        casos[ruta.stem] = dict(ficha=f, **resultado)
+        casos[ruta.stem].update(resultado)
         md.extend([f"| Sesiones | Base | Fin | {f['ticker']} % | SPY % | {f['sector']} % | Δ mercado | Δ sector | Estado |",
                    "|---:|---|---|---:|---:|---:|---:|---:|---|"])
         for fila in resultado["filas"]:
@@ -103,9 +110,12 @@ def informe(carpeta, ahora, **opciones):
             if fila["estado"] == "incompleta":
                 print(f"::warning::Ficha {ruta.stem}, faltan cierres de " + ", ".join(fila["faltan"]))
         md.append("")
+    if casos:
+        md[2:2] = ["## Balance económico", "", *[
+            f"- {k.replace('_', ' ').capitalize()} ({v})" for k, v in totales.items()], ""]
     if not casos:
         md.append("Sin hipótesis registradas. No hay resultados que evaluar.")
-    return "\n".join(md), dict(corte=ahora.isoformat(), casos=casos)
+    return "\n".join(md), dict(corte=ahora.isoformat(), balance=totales, casos=casos)
 
 
 if __name__ == "__main__":
