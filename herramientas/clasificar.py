@@ -29,7 +29,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-VERSION = "1.1"
+VERSION = "1.2"
 
 REGISTRO_PATH = Path(os.getenv("REGISTRO_PATH", "datos/registro_clasificacion.json"))
 TABLERO_PATH = Path(os.getenv("TABLERO_PATH", "informes/TABLERO_CLASIFICACION.md"))
@@ -66,6 +66,89 @@ EMOJI_NIVEL = {
 OVERRIDES_VALIDOS = {"", "AUTO", "ANCLA", "PENDIENTE", "ENFOQUE_EXCLUIDO", "DESCARTADA"}
 
 
+RUBRICAS_BASE = {
+    "A": {
+        "nombre": "Carril A — Empresas cotizadas SEC (Nasdaq-100, S&P 500 y Crypto SEC)",
+        "regla_puntuacion": "Usa las anclas 0, 1, 2 y 3 (o 0, 1 y 2 según el máximo). Se permiten decimales intermedios solo con justificación escrita. No sustituir evidencia contractual por previsiones.",
+        "criterios": [
+            {
+                "id": "c1", "nombre": "Compromiso de caja / contrato firme", "max": 3.0,
+                "escala": {
+                    "0": "Sin compromiso verificable: previsión interna, pipeline, interés comercial o anuncio sin contraparte/obligación.",
+                    "1": "LOI/MOU o acuerdo marco no vinculante; sin importe mínimo exigible o con condiciones esenciales aún abiertas.",
+                    "2": "Contrato, adjudicación o PO firmado y cuantificado, pero con condiciones materiales, cancelabilidad, volumen variable o financiación/regulación pendiente.",
+                    "3": "Contrato/PO vinculante con contraparte identificada y mínimo económico/volumen exigible; condiciones críticas resueltas o respaldadas."
+                }
+            },
+            {
+                "id": "c2", "nombre": "Criticidad operativa / coste de cambio", "max": 3.0,
+                "escala": {
+                    "0": "Producto/servicio fácilmente sustituible, sin integración profunda ni coste de cambio relevante.",
+                    "1": "Piloto o uso acotado; hay alternativas razonables y la sustitución tendría fricción baja.",
+                    "2": "Integración en procesos productivos, cualificación o costes de cambio apreciables; sustituir requiere tiempo y validación.",
+                    "3": "Uso misión-crítico o dependencia operativa; sustitución implica riesgo, coste o interrupción material para el cliente."
+                }
+            },
+            {
+                "id": "c3", "nombre": "Alineación con el minoritario", "max": 2.0,
+                "escala": {
+                    "0": "Conflictos de interés o dilución muy perjudiciales; incentivos asimétricos, operaciones vinculadas opacas o protección débil.",
+                    "1": "Alineación mixta: incentivos razonables junto con SBC/dilución, conflictos o derechos de minoritarios que requieren vigilancia.",
+                    "2": "Intereses e incentivos alineados, dilución razonable, trato transparente y protecciones efectivas para el accionista minoritario."
+                }
+            },
+            {
+                "id": "c4", "nombre": "Concentración y gobernanza", "max": 2.0,
+                "escala": {
+                    "0": "Concentración extrema de clientes/contrapartes/control y/o deficiencias graves de supervisión, controles o derechos.",
+                    "1": "Concentración o debilidades de gobernanza relevantes, con mitigantes parciales pero aún no suficientes.",
+                    "2": "Concentración controlada o diversificada, supervisión efectiva, controles fiables y derechos/gobernanza transparentes."
+                }
+            }
+        ]
+    },
+    "C": {
+        "nombre": "Carril C — Protocolos y tokens On-Chain",
+        "regla_puntuacion": "Usa las anclas 0, 1, 2 y 3 (o 0, 1 y 2 según el máximo). Se permiten decimales intermedios solo con justificación escrita. Evaluar captura de valor del token, no solo éxito del protocolo.",
+        "criterios": [
+            {
+                "id": "c1", "nombre": "Ingresos reales vs. emisiones / tracción on-chain", "max": 3.0,
+                "escala": {
+                    "0": "Actividad inexistente o dominada por incentivos/emisiones; ingresos orgánicos no demostrados.",
+                    "1": "Hay usuarios/fees reales, pero son pequeños, concentrados, volátiles o todavía dependen mucho de incentivos.",
+                    "2": "Ingresos recurrentes y uso orgánico apreciable; la sostenibilidad está razonablemente respaldada, aunque no probada en todo el ciclo.",
+                    "3": "Ingresos de calidad, diversificados y recurrentes; uso orgánico sólido y baja dependencia de emisiones o subsidios."
+                }
+            },
+            {
+                "id": "c2", "nombre": "Captura de valor para el token", "max": 3.0,
+                "escala": {
+                    "0": "El uso del protocolo no genera derechos ni captura económica material para el token.",
+                    "1": "Captura indirecta, discrecional o fácilmente modificable; el valor depende principalmente de expectativas o gobernanza.",
+                    "2": "Mecanismo explícito de captura (fees, buyback, burn o distribución), pero con riesgos de gobernanza, mutabilidad o sostenibilidad.",
+                    "3": "Captura económica directa, transparente y durable, con reglas verificables y baja capacidad de diluir/eludir el beneficio del token."
+                }
+            },
+            {
+                "id": "c3", "nombre": "Higiene de oferta / dilución y solvencia", "max": 2.0,
+                "escala": {
+                    "0": "Overhang/emisiones/unlocks opacos o extremos, mint mutable sin controles o solvencia/tesorería comprometida.",
+                    "1": "Dilución o desbloqueos relevantes pero identificables; solvencia viable con riesgos de runway, concentración o cambios de oferta.",
+                    "2": "Oferta y desbloqueos transparentes y controlados, dilución asumible, tesorería solvente y permisos de emisión acotados."
+                }
+            },
+            {
+                "id": "c4", "nombre": "Tracción orgánica, foso, código y gobernanza", "max": 2.0,
+                "escala": {
+                    "0": "Tracción artificial o débil, código inactivo/vulnerable, dependencia de pocos actores o gobernanza capturada.",
+                    "1": "Adopción y desarrollo reales pero aún incipientes; foso limitado o riesgos relevantes de seguridad/gobernanza.",
+                    "2": "Uso orgánico y diversificado, desarrollo activo y seguro, ventaja defendible y gobernanza transparente/resiliente."
+                }
+            }
+        ]
+    }
+};
+
 def _parse_float(val):
     if val is None:
         return None
@@ -92,26 +175,7 @@ def _cargar_registro():
             "schema_version": VERSION,
             "actualizado": date.today().isoformat(),
             "umbrales": {"CANDIDATA": 7.0, "VIGILANCIA_ALTA": 6.0, "VIGILANCIA_DEBIL": 4.0, "DESCARTADA": 0.0},
-            "rubricas": {
-                "A": {
-                    "nombre": "Carril A — Empresas cotizadas SEC",
-                    "criterios": [
-                        {"id": "c1", "nombre": "Compromiso de caja / contrato firme", "max": 3.0},
-                        {"id": "c2", "nombre": "Criticidad operativa / coste de cambio", "max": 3.0},
-                        {"id": "c3", "nombre": "Alineación con el minoritario", "max": 2.0},
-                        {"id": "c4", "nombre": "Concentración y gobernanza", "max": 2.0},
-                    ],
-                },
-                "C": {
-                    "nombre": "Carril C — Protocolos y tokens On-Chain",
-                    "criterios": [
-                        {"id": "c1", "nombre": "Ingresos reales vs. emisiones / tracción on-chain", "max": 3.0},
-                        {"id": "c2", "nombre": "Captura de valor para el token", "max": 3.0},
-                        {"id": "c3", "nombre": "Higiene de oferta / dilución y solvencia", "max": 2.0},
-                        {"id": "c4", "nombre": "Tracción orgánica, foso, código y gobernanza", "max": 2.0},
-                    ],
-                },
-            },
+            "rubricas": json.loads(json.dumps(RUBRICAS_BASE)),
             "activos": [],
         }
     return json.loads(REGISTRO_PATH.read_text(encoding="utf-8"))
@@ -140,6 +204,84 @@ def validar_subnotas(carril, subnotas, reg):
         limpio[cid] = round(v, 2)
         total += v
     return limpio, round(total, 2)
+
+
+def validar_fuentes_metricas(metricas, fuentes):
+    """Valida procedencia y fechas de las métricas; las fuentes omitidas quedan pendientes."""
+    if fuentes in (None, ""):
+        return {}
+    if not isinstance(fuentes, dict):
+        raise ValueError("FUENTES_METRICAS_JSON debe ser un objeto JSON (métrica: evidencia).")
+
+    salida = {}
+    tipos_validos = {"reportado", "estimado", "calculado", "onchain"}
+    estados_validos = {"verificado", "pendiente", "inconsistente"}
+    for clave, evidencia in fuentes.items():
+        if clave not in metricas:
+            raise ValueError(f"La evidencia de '{clave}' no corresponde a una métrica registrada.")
+        if not isinstance(evidencia, dict):
+            raise ValueError(f"La evidencia de '{clave}' debe ser un objeto JSON.")
+
+        estado = str(evidencia.get("estado") or "pendiente").strip().lower()
+        if estado not in estados_validos:
+            raise ValueError(f"Estado de evidencia inválido para '{clave}': {estado}.")
+
+        normalizada = {
+            "fuente": str(evidencia.get("fuente") or "").strip(),
+            "url": str(evidencia.get("url") or "").strip(),
+            "fecha_dato": str(evidencia.get("fecha_dato") or "").strip(),
+            "fecha_consulta": str(evidencia.get("fecha_consulta") or "").strip(),
+            "tipo": str(evidencia.get("tipo") or "").strip().lower(),
+            "estado": estado,
+            "observacion": str(evidencia.get("observacion") or "").strip(),
+        }
+        if estado == "pendiente":
+            salida[clave] = normalizada
+            continue
+
+        for campo in ("fuente", "fecha_dato", "fecha_consulta", "tipo"):
+            if not normalizada[campo]:
+                raise ValueError(f"Falta '{campo}' en la evidencia verificada/inconsistente de '{clave}'.")
+        if normalizada["tipo"] not in tipos_validos:
+            raise ValueError(f"Tipo de dato inválido en '{clave}': {normalizada['tipo']}.")
+        for campo in ("fecha_dato", "fecha_consulta"):
+            try:
+                fecha = date.fromisoformat(normalizada[campo])
+            except ValueError as exc:
+                raise ValueError(f"'{campo}' de '{clave}' debe usar formato AAAA-MM-DD.") from exc
+            if fecha.isoformat() != normalizada[campo]:
+                raise ValueError(f"'{campo}' de '{clave}' debe usar formato AAAA-MM-DD.")
+        if estado == "verificado":
+            u = urllib.parse.urlparse(normalizada["url"])
+            if u.scheme not in ("http", "https") or not u.netloc:
+                raise ValueError(f"La evidencia verificada de '{clave}' necesita una URL HTTP/HTTPS.")
+        if estado == "inconsistente" and not normalizada["observacion"]:
+            raise ValueError(f"La métrica '{clave}' es inconsistente: añade una observación que explique la discrepancia.")
+        salida[clave] = normalizada
+    return salida
+
+
+def resumen_trazabilidad_metricas(activo):
+    metricas = activo.get("metricas") or {}
+    if not metricas:
+        return "—"
+    fuentes = activo.get("fuentes_metricas") or {}
+    verificadas = inconsistentes = 0
+    for clave in metricas:
+        evidencia = fuentes.get(clave) or {}
+        if evidencia.get("estado") == "inconsistente":
+            inconsistentes += 1
+        elif (
+            evidencia.get("estado") == "verificado"
+            and evidencia.get("fuente")
+            and evidencia.get("url")
+            and evidencia.get("fecha_dato")
+            and evidencia.get("fecha_consulta")
+            and evidencia.get("tipo")
+        ):
+            verificadas += 1
+    pendientes = len(metricas) - verificadas - inconsistentes
+    return f"{verificadas}/{len(metricas)} verificadas · {pendientes} pendientes · {inconsistentes} inconsistentes"
 
 
 def calcular_nivel(nota_total, estado_override, umbrales):
@@ -247,6 +389,7 @@ def registrar_activo(reg, datos):
     # Subnotas o nota manual
     subnotas_in = datos.get("subnotas")
     nota_manual = _parse_float(datos.get("nota_manual"))
+    justificacion_in = str(datos.get("justificacion_nota") or "").strip()
     tiene_nota_nueva = (
         (subnotas_in is not None and any(subnotas_in.get(k) not in (None, "") for k in ("c1", "c2", "c3", "c4")))
         or nota_manual is not None
@@ -260,24 +403,58 @@ def registrar_activo(reg, datos):
         override = override_raw
     if subnotas_in is not None and any(subnotas_in.get(k) not in (None, "") for k in ("c1", "c2", "c3", "c4")):
         subnotas, nota_total = validar_subnotas(carril, subnotas_in, reg)
+        hay_decimales = any(abs(float(v) - round(float(v))) > 1e-9 for v in subnotas.values())
+        if hay_decimales and not justificacion_in:
+            raise ValueError("Las subnotas intermedias requieren justificacion_nota (explica por qué no se usa un ancla entera).")
+        metodo_nota = "rubrica"
+        justificacion_nota = justificacion_in
     elif nota_manual is not None:
         if nota_manual < 0.0 or nota_manual > 10.0:
             raise ValueError(f"nota_manual={nota_manual} fuera de [0, 10].")
-        subnotas = prev["subnotas"] if prev and prev.get("nota_total") == round(nota_manual, 2) else None
+        if not justificacion_in:
+            raise ValueError("Una nota_manual exige justificacion_nota; usa subnotas c1-c4 para una evaluación desglosada.")
+        subnotas = None
         nota_total = round(nota_manual, 2)
+        metodo_nota = "manual"
+        justificacion_nota = justificacion_in
     elif prev is not None and override not in ("PENDIENTE", "ANCLA"):
         subnotas = prev.get("subnotas")
         nota_total = prev.get("nota_total")
+        metodo_nota = prev.get("metodo_nota") or ("rubrica" if subnotas else ("manual_legacy" if nota_total is not None else ""))
+        justificacion_nota = justificacion_in or prev.get("justificacion_nota") or ""
     else:
         subnotas = None
         nota_total = None
+        metodo_nota = ""
+        justificacion_nota = justificacion_in
+
 
     nivel_nuevo = calcular_nivel(nota_total, override, reg["umbrales"])
 
-    # Fusionar métricas sin borrar previas si se pasan parciales
-    metricas = dict((prev or {}).get("metricas") or {})
-    if datos.get("metricas"):
-        metricas.update(datos["metricas"])
+    # Fusionar métricas y mantener evidencia por clave sin atribuir fuentes que no se han aportado.
+    metricas_prev = dict((prev or {}).get("metricas") or {})
+    metricas = dict(metricas_prev)
+    metricas_in = datos.get("metricas") or {}
+    if not isinstance(metricas_in, dict):
+        raise ValueError("METRICAS_JSON debe ser un objeto JSON (clave: valor).")
+    metricas.update(metricas_in)
+
+    fuentes_metricas = dict((prev or {}).get("fuentes_metricas") or {})
+    fuentes_in = validar_fuentes_metricas(metricas, datos.get("fuentes_metricas"))
+    for clave, valor in metricas_in.items():
+        if clave not in fuentes_in and (clave not in metricas_prev or metricas_prev.get(clave) != valor):
+            fuentes_metricas[clave] = {
+                "fuente": "",
+                "url": "",
+                "fecha_dato": "",
+                "fecha_consulta": hoy,
+                "tipo": "",
+                "estado": "pendiente",
+                "observacion": "Métrica nueva o modificada sin evidencia nueva asociada.",
+            }
+    fuentes_metricas.update(fuentes_in)
+    for clave in metricas:
+        fuentes_metricas.setdefault(clave, {"estado": "pendiente"})
 
     nuevo = {
         "id": f"{vertical}:{ticker}",
@@ -291,11 +468,19 @@ def registrar_activo(reg, datos):
         "estado_override": override,
         "subnotas": subnotas,
         "nota_total": nota_total,
+        "metodo_nota": metodo_nota,
+        "justificacion_nota": justificacion_nota,
+        "version_rubrica": (
+            reg.get("schema_version", VERSION)
+            if tiene_nota_nueva
+            else (prev or {}).get("version_rubrica", "")
+        ),
         "nivel": nivel_nuevo,
         "fecha_auditoria": hoy if (nota_total is not None or override in ("DESCARTADA", "ENFOQUE_EXCLUIDO")) else (prev or {}).get("fecha_auditoria", ""),
         "precio_ref": _parse_float(datos.get("precio_ref")) if datos.get("precio_ref") not in (None, "") else (prev or {}).get("precio_ref"),
         "mcap_m": _parse_float(datos.get("mcap_m")) if datos.get("mcap_m") not in (None, "") else (prev or {}).get("mcap_m"),
         "metricas": metricas,
+        "fuentes_metricas": fuentes_metricas,
         "resumen": datos.get("resumen") or (prev or {}).get("resumen") or "",
         "catalizador": datos.get("catalizador") or (prev or {}).get("catalizador") or "",
         "invalidacion": datos.get("invalidacion") or (prev or {}).get("invalidacion") or "",
@@ -306,13 +491,17 @@ def registrar_activo(reg, datos):
     motivo = datos.get("motivo") or ("Alta inicial" if prev is None else "Actualización desde workflow")
     cambio_nivel = prev is not None and prev.get("nivel") != nuevo["nivel"]
     cambio_nota = prev is not None and prev.get("nota_total") != nuevo["nota_total"]
-    if prev is None or cambio_nivel or cambio_nota:
+    cambio_justificacion = prev is not None and prev.get("justificacion_nota") != nuevo["justificacion_nota"]
+    if prev is None or cambio_nivel or cambio_nota or cambio_justificacion:
         nuevo["historial"].append({
             "fecha": hoy,
             "de_nivel": prev.get("nivel") if prev else "NUEVO",
             "a_nivel": nuevo["nivel"],
             "de_nota": prev.get("nota_total") if prev else None,
             "a_nota": nuevo["nota_total"],
+            "metodo_nota": nuevo["metodo_nota"],
+            "justificacion_nota": nuevo["justificacion_nota"],
+            "version_rubrica": nuevo["version_rubrica"],
             "motivo": motivo,
         })
 
@@ -356,8 +545,10 @@ def generar_tablero_md(reg):
         f"# Tablero Central de Clasificación — Actualizado {hoy}",
         "",
         f"> Fuente única de verdad: `{REGISTRO_PATH.name}` (v{reg.get('schema_version', VERSION)}). "
-        "Niveles automáticos por rúbrica (0–10): **≥7,0** Candidata · **6,0–6,5** Vigilancia alta · "
-        "**4,0–5,5** Vigilancia débil · **<4,0** Descartada.",
+        "Niveles automáticos por rúbrica (0–10): **≥7,0** Candidata · **6,0–<7,0** Vigilancia alta · "
+        "**4,0–<6,0** Vigilancia débil · **<4,0** Descartada.",
+        "",
+        "**Trazabilidad:** cada métrica debe incluir fuente, URL, fecha del dato, fecha de consulta, tipo y estado. El indicador v/n muestra cuántas métricas están verificadas.",
         "",
         f"**Resumen global ({len(activos)} activos):** "
         + " · ".join(f"{EMOJI_NIVEL[n]} {n}: **{conteo[n]}**" for n in ORDEN_NIVELES),
@@ -388,8 +579,8 @@ def generar_tablero_md(reg):
         lineas += [
             f"## {ETIQUETA_VERTICAL.get(v, v)}",
             "",
-            "| Nivel | Ticker | Nombre | Nota | Desglose (c1/c2/c3/c4) | MCap | Alertas de métricas | Fecha aud. | Resumen |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+            "| Nivel | Ticker | Nombre | Nota | Desglose (c1/c2/c3/c4) | MCap | Alertas | Trazabilidad métricas | Fecha aud. | Resumen |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
         for a in sub:
             nv = a.get("nivel", "PENDIENTE")
@@ -400,7 +591,7 @@ def generar_tablero_md(reg):
                 res = res[:127] + "…"
             lineas.append(
                 f"| {EMOJI_NIVEL.get(nv, '')} {nv} | **{a['ticker']}** | {a['nombre']} | {nota_txt} | "
-                f"{_fmt_subnotas(a)} | {_fmt_mcap(a.get('mcap_m'))} | {fl} | {a.get('fecha_auditoria') or '—'} | {res} |"
+                f"{_fmt_subnotas(a)} | {_fmt_mcap(a.get('mcap_m'))} | {fl} | {resumen_trazabilidad_metricas(a)} | {a.get('fecha_auditoria') or '—'} | {res} |"
             )
         lineas.append("")
 
@@ -427,6 +618,8 @@ def generar_csv(reg):
         "id", "vertical", "carril", "ticker", "nombre", "cik_o_slug", "rol",
         "nivel", "nota_total", "c1", "c2", "c3", "c4", "estado_override",
         "fecha_auditoria", "precio_ref", "mcap_m", "alertas_metricas",
+        "trazabilidad_metricas", "fuentes_metricas_json",
+        "metodo_nota", "justificacion_nota", "version_rubrica",
         "catalizador", "invalidacion", "resumen", "fuente_cuaderno",
     ]
     with CSV_PATH.open("w", encoding="utf-8", newline="") as fh:
@@ -442,6 +635,10 @@ def generar_csv(reg):
                 "estado_override": a.get("estado_override"), "fecha_auditoria": a.get("fecha_auditoria"),
                 "precio_ref": a.get("precio_ref"), "mcap_m": a.get("mcap_m"),
                 "alertas_metricas": "; ".join(alertas_metricas(a)),
+                "trazabilidad_metricas": resumen_trazabilidad_metricas(a),
+                "fuentes_metricas_json": json.dumps(a.get("fuentes_metricas") or {}, ensure_ascii=False),
+                "metodo_nota": a.get("metodo_nota"), "justificacion_nota": a.get("justificacion_nota"),
+                "version_rubrica": a.get("version_rubrica"),
                 "catalizador": a.get("catalizador"), "invalidacion": a.get("invalidacion"),
                 "resumen": a.get("resumen"), "fuente_cuaderno": a.get("fuente_cuaderno"),
             })
@@ -520,6 +717,8 @@ def main():
     ap.add_argument("--precio-ref", dest="precio_ref", default=os.getenv("PRECIO_REF", ""))
     ap.add_argument("--mcap-m", dest="mcap_m", default=os.getenv("MCAP_M", ""))
     ap.add_argument("--metricas-json", dest="metricas_json", default=os.getenv("METRICAS_JSON", ""))
+    ap.add_argument("--fuentes-metricas-json", dest="fuentes_metricas_json", default=os.getenv("FUENTES_METRICAS_JSON", ""))
+    ap.add_argument("--justificacion-nota", dest="justificacion_nota", default=os.getenv("JUSTIFICACION_NOTA", ""))
     ap.add_argument("--resumen", default=os.getenv("RESUMEN", ""))
     ap.add_argument("--catalizador", default=os.getenv("CATALIZADOR", ""))
     ap.add_argument("--invalidacion", default=os.getenv("INVALIDACION", ""))
@@ -537,6 +736,9 @@ def main():
         met = json.loads(args.metricas_json) if (args.metricas_json or "").strip() else {}
         if not isinstance(met, dict):
             raise ValueError("METRICAS_JSON debe ser un objeto JSON (clave: valor).")
+        fuentes_met = json.loads(args.fuentes_metricas_json) if (args.fuentes_metricas_json or "").strip() else {}
+        if not isinstance(fuentes_met, dict):
+            raise ValueError("FUENTES_METRICAS_JSON debe ser un objeto JSON (métrica: evidencia).")
         nuevo, prev = registrar_activo(reg, {
             "vertical": args.vertical,
             "ticker": args.ticker,
@@ -550,6 +752,8 @@ def main():
             "precio_ref": args.precio_ref,
             "mcap_m": args.mcap_m,
             "metricas": met,
+            "fuentes_metricas": fuentes_met,
+            "justificacion_nota": args.justificacion_nota,
             "resumen": args.resumen,
             "catalizador": args.catalizador,
             "invalidacion": args.invalidacion,
