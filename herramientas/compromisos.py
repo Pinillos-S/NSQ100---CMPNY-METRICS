@@ -75,7 +75,9 @@ def _abrir(url, agente):
     req = urllib.request.Request(url, headers={"User-Agent": agente, "Accept-Encoding": "gzip"})
     time.sleep(0.15)
     with urllib.request.urlopen(req, timeout=30) as r:
-        crudo = r.read(4_000_000)
+        crudo = r.read(16_000_001)
+        if len(crudo) > 16_000_000:
+            raise ValueError("Descarga demasiado grande para verificarla completa")
     return gzip.decompress(crudo) if crudo[:2] == b"\x1f\x8b" else crudo
 
 
@@ -167,10 +169,12 @@ def filings(cik, desde):
 def documentos(cik, acc, principal, estricto=False):
     """Documento principal y anexos 10 / 99; en modo estricto no oculta fallos del índice."""
     base = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/"
+    if estricto and not principal:
+        raise ValueError("Falta el documento principal")
     nombres = [principal]
     try:
         indice = json.loads(sec(base + "index.json"))["directory"]["item"]
-        nombres += [f["name"] for f in indice if re.search(r"ex-?(10|99).*\.html?$", f["name"], re.I)][:3]
+        nombres += [f["name"] for f in indice if re.search(r"ex[-_]?(10|99).*\.html?$", f["name"], re.I)]
     except Exception as e:
         print(f"[aviso] índice {acc}: {e}")
         if estricto:
@@ -222,7 +226,24 @@ def empresas(extra):
     for a in activos:
         if a.get("carril") == "C":
             mapa.pop(a["ticker"].upper(), None)
+        elif a.get("carril") == "A":
+            ticker = a["ticker"].upper()
+            cik = str(a.get("cik_o_slug") or "").strip()
+            if ticker in ("AZAD", "PEPTIDREAM"):
+                mapa.pop(ticker, None)
+            elif cik.isdigit() and int(cik) > 0 and ticker in mapa and int(mapa[ticker]) != int(cik):
+                print(f"::warning::{ticker} excluido por discrepancia de CIK con el registro")
+                mapa.pop(ticker)
     return {t: mapa[t] for t in sorted(tks) if t in mapa}, mapa
+
+
+def _es_origen(c, acc):
+    if c.get("accession"):
+        return c["accession"] == acc
+    fuente = c.get("fuente") or ""
+    if not fuente:
+        return False
+    return "/" + acc.replace("-", "") + "/" in fuente
 
 
 def buscar_nuevas(d, emp, hoy):
@@ -241,29 +262,38 @@ def buscar_nuevas(d, emp, hoy):
             items_set = {x.strip() for x in items_s.split(",") if x.strip()}
             if acc in vistos or form not in ("8-K", "6-K") or (form == "8-K" and not items_set & ITEMS_CLAUSULA):
                 continue
+            if halladas >= MAX_POR_TICKER:
+                break
+            try:
+                urls = documentos(cik, acc, doc, estricto=True)
+                if not urls:
+                    raise ValueError("No hay documentos para revisar")
+                candidato = None
+                for url in urls:
+                    contenido = texto(url)
+                    if not contenido.strip():
+                        raise ValueError(f"Documento sin texto legible en {url}")
+                    for frag, limite in clausulas(contenido):
+                        if limite and (limite < fecha or limite < corte_vencido):
+                            continue
+                        if candidato is None:
+                            candidato = (url, frag, limite)
+            except Exception as e:
+                print(f"[aviso] {tk} {acc} pendiente de reintento: {e}")
+                continue
             vistos.add(acc)
-            for url in documentos(cik, acc, doc):
-                if halladas >= MAX_POR_TICKER:
-                    break
-                try:
-                    encontradas = clausulas(texto(url))
-                except Exception as e:
-                    print(f"[aviso] {url}: {e}")
-                    vistos.discard(acc)          # se reintenta mañana
-                    continue
-                if encontradas:
-                    frag, limite = encontradas[0]
-                    # ignora fechas anteriores al propio filing o cierres vencidos hace >14 días
-                    if limite and (limite < fecha or limite < corte_vencido):
-                        continue
-                    c = {"id": f"{tk}-{acc[-6:]}", "ticker": tk, "estado": "por_auditar", "contraparte": "",
-                         "que": "", "fecha_limite": limite, "condiciones": [], "fuente": url, "fragmento": frag,
-                         "registrado": fecha, "diario": []}
-                    if all(x["id"] != c["id"] for x in d["compromisos"]):
-                        d["compromisos"].append(c)
-                        nuevas.append(c)
-                        halladas += 1
-                    break
+            if not candidato or any(_es_origen(x, acc) for x in d["compromisos"]):
+                continue
+            url, frag, limite = candidato
+            identificador = f"{tk}-{acc[-6:]}"
+            if any(x["id"] == identificador for x in d["compromisos"]):
+                identificador = f"{tk}-{acc}"
+            c = {"id": identificador, "accession": acc, "ticker": tk, "estado": "por_auditar",
+                 "contraparte": "", "que": "", "fecha_limite": limite, "condiciones": [],
+                 "fuente": url, "fragmento": frag, "registrado": fecha, "diario": []}
+            d["compromisos"].append(c)
+            nuevas.append(c)
+            halladas += 1
     d["vistos"] = sorted(vistos)
     return nuevas
 
@@ -309,12 +339,12 @@ def seguir(d, mapa, hoy):
                 cache[(tk, desde)] = filings(mapa[tk], desde)
 
             for fecha, form, items, acc, doc in cache[(tk, desde)]:
-                if acc in conocidos or acc[-6:] == c["id"][-6:] or form not in ("8-K", "6-K", "10-Q", "10-K", "424B5"):
+                if acc in conocidos or _es_origen(c, acc) or form not in ("8-K", "6-K", "10-Q", "10-K", "40-F", "20-F", "424B5", "8-K/A", "6-K/A"):
                     continue
 
                 items_s = _items_str(items)
                 try:
-                    urls = documentos(mapa[tk], acc, doc, estricto=True)[:2]
+                    urls = documentos(mapa[tk], acc, doc, estricto=True)
                 except Exception as e:
                     print(f"[aviso] índice/documentos {tk} {acc}: {e}")
                     hubo_fallo_descarga = True
@@ -387,7 +417,10 @@ def cuenta_atras(d, hoy):
             continue
         dr = (date.fromisoformat(c["fecha_limite"]) - hoy).days
         if 0 <= dr <= UMBRALES[-1]:
-            clave = f"{c['id']}@{next(u for u in UMBRALES if dr <= u)}"
+            umbral = next(u for u in UMBRALES if dr <= u)
+            clave = f"{c['id']}@{c['fecha_limite']}@{umbral}"
+            if f"{c['id']}@{umbral}" in d["avisados"] and not c.get("plazo_modificado"):
+                continue
             if clave not in d["avisados"]:
                 d["avisados"].append(clave)
                 avisos.append((c, dr))
@@ -466,7 +499,9 @@ def anotar(d, a):
         c["estado"] = a.estado
     if a.fecha_limite:
         date.fromisoformat(a.fecha_limite)
-        c["fecha_limite"] = a.fecha_limite
+        if c.get("fecha_limite") != a.fecha_limite:
+            c["plazo_modificado"] = True
+            c["fecha_limite"] = a.fecha_limite
     if a.probabilidad or a.decision or a.nota:
         c["diario"].append({"fecha": date.today().isoformat(), "probabilidad": a.probabilidad, "decision": a.decision,
                             "precio": precio(c["ticker"]), "nota": a.nota})
