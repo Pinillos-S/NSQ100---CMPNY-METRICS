@@ -123,6 +123,8 @@ Ejecuta `python -m herramientas.escenarios_empresa` para reproducir los [escenar
 
 Ejecuta `python -m herramientas.viabilidad_crecimiento` para reproducir la [evaluación de viabilidad](informes/VIABILIDAD_CRECIMIENTO.md). Contrasta el escenario intermedio con los plazos, la capacidad y la financiación de los proyectos. También calcula el crecimiento necesario si las ventas se estancan en 2027.
 
+Ejecuta `python -m herramientas.liquidez` para reproducir la [prueba de cobertura de caja](informes/LIQUIDEZ.md). Usa los balances de septiembre de 2026 y distingue consumo operativo, inversión, vencimientos y financiación restringida. Los meses se cuentan desde el cierre de cada balance.
+
 La captura original de expectativas se conserva. La versión `datos/expectativas_2027-01-01_conciliadas.json` mantiene las capitalizaciones originales y añade precio y CIK para contrastarlas con `datos/acciones_contrastadas.json`. Este registro manual se alimenta de documentos SEC revisados. Para una actualización, conserva las referencias anteriores y añade fecha del saldo, publicación, fuente y alcance. Solo se añade una emisión si está documentada, con fecha efectiva posterior a la del saldo de partida. No se incluyen derechos sin ejercer. Un saldo más reciente prevalece sobre la estimación anterior.
 
 Los tres monitores aplican el control tanto en la estimación rápida como en la ficha. Ante saldos intermedios incompatibles se omite la capitalización. Si se sustituye el número de acciones, la dilución interanual queda sin calcular hasta disponer de una base comparable. Los controles se limitan a los emisores y documentos revisados. Las nuevas emisiones no se incorporan automáticamente a este registro.
