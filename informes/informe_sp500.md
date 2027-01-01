@@ -26,18 +26,12 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 
 ### Lockheed Martin (LMT — Ancla S&P)
 - **Alertas oficiales:** Inv. c/p desfasada (2011-12-31 vs 2026-09-27) [ShortTermInvestments]
-- Noticia: [Lockheed Martin completes test for Future Interceptor programme - Janes Defence Intelligence](https://news.google.com/rss/articles/CBMi0gFBVV95cUxOUTN0bndxUk5GblphQk9OVU1hcDA0RV92ckVTZUxnT09JUDJXYWhsSlYwdzlZdnB2NnY5bmg2UmZ5R1pRVktnMzFBb0E1VzBoeGRoZ1FJREpVLWN4cWQwekNvcFYyUWliZHRTS2hBNzQyc0VZaGZBeVFRMGJxQnVqQWZxTlJCVEdwcVNDNTlWY25NMFEzSEpzYzlHY1pkSHQ4aURCWFB4V3FiQ0txVXZocmxFTng2eU1NU3VxNWlWa1pZVC04VGRPT1JuMExIMXBQLWc?oc=5) — *Janes Defence Intelligence*
-
-### RTX (RTX — Ancla S&P)
-- Noticia [catalizador]: [Can RTX's $53M Expansion Scale Its Advanced Radar Production? - The Globe and Mail](https://news.google.com/rss/articles/CBMi3gFBVV95cUxOdXE1cXlGV24xLTJPNUUzU0tEZVBCN3czMmkyZkpscVN3RWJTNzVDT283ellGQW5XVFNxZUJvRDZLWDRJYmhRTDNDblRFZzBnbGZiMHB2VWtSc0syeGZIZ2g1dThyVHg3ZnFMaXUzSk44VUFNTmVpUnk2bjRuSlJpTWR3bHRQZzhDMzJhczlHQnI1LTFpZEZmLVdHd0QxZVRCcFZfMmFLU3IwTFNha0E4eUFUN2ZzV1I4Q3k2UWUwRGdqNUZ1d0lxU24zbE5WTXVTX2p2aGhMenZQYkZTa0E?oc=5) — *The Globe and Mail*
-- Noticia: [RTX Has Paid Dividends Since 1936 but L3Harris Offers Retirees a Higher Yield Today - Yahoo Finance](https://news.google.com/rss/articles/CBMimgFBVV95cUxQTzJwWXh1X2VuUUdwdHEyNjk3YXhwN2lsOUhrLVoyMmlaNzZnbXVPUFRDTVlYNV9XOEhIYUF6ZW1IT25tSFYzenU0S0docnBxQWE4dVpnM05SSGRGT05aVHVUNUdMZ2xEcUNpRE9XaHFuQ1ZwbGtFZW5Xd1l4S2tPMF8xRGNIZVJNTGZqZ3hBUGVoc1Y2aGpCS3Jn?oc=5) — *Yahoo Finance*
 
 ### GE Aerospace (GE — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Ingresos y EBIT con distinto periodo
 
 ### GE Vernova (GEV — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Deuda c/p desfasada (2025-12-31 vs 2026-09-30) [ShortTermBorrowings]
-- Noticia: [Kiewit, GE Vernova to Build $3.2B Texas Power Plant for Undisclosed AI Hyperscaler - Engineering News-Record](https://news.google.com/rss/articles/CBMitAFBVV95cUxQcUlkdlhvSHNzX3pBdV91SkxyZHdBUWhMbVIwNjExQ2xOV3E4R1V3cDVRZmQ2M0ppSTlyTF9qQU93X0pnZlVNZHhVVHpIMVVLOUIzN29ReFNmZVZ1TnhfVWE4ZE9LRjFyS0EtOWZHYkVDU2VnbF91TnkycGhMbkZVVmNSYkdoTTE4MTFSLVhTVTlHd3BUckoyM2tUVC01VEZuN3FlWnFseTEzOEZSZkY5Skt3NUM?oc=5) — *Engineering News-Record*
 
 ### Eaton (ETN — Ancla S&P)
 - **Alertas oficiales:** Ingresos y EBIT con distinto periodo · Acciones XBRL >90d y portada no concluyente (verificar)
