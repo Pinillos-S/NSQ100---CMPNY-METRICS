@@ -29,6 +29,7 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 
 ### GE Aerospace (GE — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Ingresos y EBIT con distinto periodo
+- Noticia: [40 Under 40: Jenna Heaphy of GE Aerospace keeps her bucket list filled to the brim - The Business Journals](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVzdZbFVmRmkzX0VoVHZtOWFKMDZtNHBJV3ZsVWxGTUJCc3N3X29ldWNnbkVxNVllMnF0U05qS1dfX3ktdGRvb1NMSjZhLUN3R1FpOTJOY2FIM2JPVkFEQ1JCbmlKNTlmVU1XSHUybTdqRVhtakU3ZkVIUnhEMXpfUlN1Xzh2aTB3Y3ZwUmoySUxrdG1ZaG9KeUNGSl95VkgyZmpGUU9vMzI?oc=5) — *The Business Journals*
 
 ### GE Vernova (GEV — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Deuda c/p desfasada (2025-12-31 vs 2026-09-30) [ShortTermBorrowings]
