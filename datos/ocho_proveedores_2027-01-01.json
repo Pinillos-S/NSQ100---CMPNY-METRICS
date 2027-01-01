@@ -1,0 +1,97 @@
+{
+  "corte": "2027-01-01",
+  "precio_fecha": "2026-12-31",
+  "unidad": "millones USD salvo precio y número de acciones",
+  "empresas": {
+    "POWL": {
+      "fin": "2026-09-30",
+      "ventas": 1256,
+      "operativo": 264.99,
+      "flujo": 433.69,
+      "libre": 415.23,
+      "precio": 153.31,
+      "acciones": 36458474,
+      "fecha_acciones": "2026-11-16",
+      "sec": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+      "neto_sec": 220.985,
+      "ventas_sec": 1256.246
+    },
+    "AAON": {
+      "fin": "2026-09-30",
+      "ventas": 2266,
+      "operativo": 279.37,
+      "flujo": 166.21,
+      "libre": -34.38,
+      "precio": 82.03,
+      "acciones": 82462535,
+      "fecha_acciones": "2026-11-05",
+      "sec": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm"
+    },
+    "AAOI": {
+      "fin": "2026-09-30",
+      "ventas": 747.22,
+      "operativo": -50.66,
+      "flujo": -106.23,
+      "libre": -1300,
+      "precio": 29.13,
+      "acciones": 95570279,
+      "fecha_acciones": "2026-12-17",
+      "sec": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926139601/tm2631408-2_def14a.htm"
+    },
+    "NVTS": {
+      "fin": "2026-09-30",
+      "ventas": 40.41,
+      "operativo": -101.85,
+      "flujo": -75.01,
+      "libre": -76.41,
+      "precio": 6.54,
+      "acciones": 269507528,
+      "fecha_acciones": "2026-11-02",
+      "sec": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm"
+    },
+    "EOSE": {
+      "fin": "2026-09-30",
+      "ventas": 266.47,
+      "operativo": -322.82,
+      "flujo": -311.86,
+      "libre": -442.55,
+      "precio": 1.6,
+      "acciones": 366363999,
+      "fecha_acciones": "2026-11-03",
+      "sec": "https://www.sec.gov/Archives/edgar/data/1805077/000162828026070529/eose-20260930.htm"
+    },
+    "TSSI": {
+      "fin": "2026-09-30",
+      "ventas": 201.45,
+      "operativo": 12.49,
+      "flujo": 6.04,
+      "libre": -8.76,
+      "precio": 5.24,
+      "acciones": 28220220,
+      "fecha_acciones": "2026-10-30",
+      "sec": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009564/tssi_10q.htm"
+    },
+    "SUPX": {
+      "fin": "2026-06-30",
+      "ventas": 20.34,
+      "operativo": -101.74,
+      "flujo": -73.8,
+      "libre": -80.76,
+      "precio": 3.73,
+      "acciones": 46238011,
+      "fecha_acciones": "2026-10-29",
+      "sec": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea0308507-20f_superx.htm"
+    },
+    "TGEN": {
+      "fin": "2026-09-30",
+      "ventas": 25.27,
+      "operativo": -8.88,
+      "flujo": -9.15,
+      "libre": -9.35,
+      "precio": 1.42,
+      "acciones": 30187822,
+      "fecha_acciones": "2026-11-12",
+      "sec": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000097/tgen-20260930.htm"
+    }
+  }
+}
