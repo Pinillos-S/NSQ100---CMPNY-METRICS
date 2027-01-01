@@ -1,0 +1,18 @@
+{
+  "margen_proyecto_pct": 85,
+  "centro_mw_m": [
+    14,
+    15,
+    16
+  ],
+  "vida_gpu": 5,
+  "vida_centro": 20,
+  "swap_pct": 3.8,
+  "meses_sin_compensar": 24,
+  "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_ex99-2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+  ]
+}
