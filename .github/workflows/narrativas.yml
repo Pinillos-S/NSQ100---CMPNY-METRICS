@@ -24,8 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_narrativas.py
-      - run: python -m herramientas.narrativas
-      - run: cat informes/NARRATIVAS.md >> "$GITHUB_STEP_SUMMARY"
+      - run: python -m herramientas.narrativas --vista-previa
   publicar:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:

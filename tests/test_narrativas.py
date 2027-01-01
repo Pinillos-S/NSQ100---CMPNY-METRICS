@@ -158,3 +158,22 @@ class Radar(unittest.TestCase):
         self.assertEqual((x["directos"], x["fichas"], len(x["directas"])), (5,2,5))
         self.assertFalse(any(d["ficha"] for d in x["ejemplos"]))
         self.assertFalse(r.exposiciones(filas("Microsoft GPU options chain"), {}, CFG, REL))
+
+    def test_previa_parcial_no_publica(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        import json
+        with TemporaryDirectory() as carpeta:
+            hist = Path(carpeta)/"hist.json"
+            informe = Path(carpeta)/"informe.md"
+            previo = r.muestra(r.datetime.now(timezone.utc), {"Negocios": filas("GPU"), "Trends": filas("GPU")}, CFG)
+            hist.write_text(json.dumps([previo]))
+            with patch.object(r,"HISTORIAL",hist), patch.object(r,"INFORME",informe), \
+                 patch.object(r,"mercados",return_value=(None,{})), \
+                 patch.object(r,"buscar_proyectos",return_value=({IA: filas("Microsoft GPU")},{})), \
+                 patch.object(r,"observar",return_value=({"Negocios": filas("GPU")},{"Trends":"HTTPError"})):
+                self.assertIn("IREN-HORIZON", r.main(vista_previa=True))
+                with self.assertRaises(SystemExit):
+                    r.main()
+                self.assertEqual(json.loads(hist.read_text()),[previo])
+                self.assertFalse(informe.exists())

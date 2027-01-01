@@ -55,7 +55,7 @@ Cada monitor evita repetir la misma combinación de fuente y partes. Los anexos 
 
 ### Radar de narrativas de EE. UU.
 
-El flujo **Radar de narrativas** toma una muestra diaria a las 12:37 UTC y admite ejecución manual en main. También se puede ejecutar con `python -m herramientas.narrativas`. Consulta el [informe diario](informes/NARRATIVAS.md) y el [historial](datos/historial_narrativas.json). Se conserva una muestra por día UTC durante 90 días. Una repetición con menos fuentes del mismo día no reemplaza la muestra.
+El flujo **Radar de narrativas** toma una muestra diaria a las 12:37 UTC y admite ejecución manual en main. También se puede ejecutar con `python -m herramientas.narrativas`. Para inspeccionar las fuentes sin escribir en el historial ni sustituir el informe, usa `python -m herramientas.narrativas --vista-previa`. Una vista previa puede tener cobertura parcial. Consulta el [informe diario](informes/NARRATIVAS.md) y el [historial](datos/historial_narrativas.json). Se conserva una muestra por día UTC durante 90 días. Una repetición con menos fuentes del mismo día no reemplaza la muestra.
 
 - Google Trends señala picos de interés. Contamos las consultas coincidentes y los días en que aparecen durante la última semana. Se pueden perder picos entre capturas. No mide aprobación ni el volumen total de búsquedas.
 - Google News aporta titulares de negocios y tecnología de las últimas 24 horas. Se eliminan títulos idénticos normalizados. La cuota de cada tema se compara con su media en los siete días anteriores tras tres días comparables. Los huecos se indican con s/d.

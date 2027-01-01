@@ -424,7 +424,7 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
     return "\n".join(out)+"\n"
 
 
-def main():
+def main(vista_previa=False):
     ahora = datetime.now(timezone.utc)
     cfg = leer(CONFIG)
     relaciones = leer(RAIZ/"datos/relaciones_ancla.json")
@@ -448,6 +448,13 @@ def main():
     hoy["dirigidas"] = resumen
     hoy["indirectas"] = indirectas
     hoy.update(cierre=str(corte) if corte else None, diferencias_pp=precios)
+    print("Fuentes disponibles:", sorted(datos), "Sin cobertura:", fallos, "Cierre:", corte,
+          "Empresas con precios:", sum(bool(x) for x in precios.values()))
+    if vista_previa:
+        if not resumen:
+            sys.exit("Sin búsquedas dirigidas válidas para la vista previa.")
+        print("Proyectos para revisar:", sorted({r["proyecto"] for h in indirectas for r in h["rutas"]}))
+        return salida
     anterior = next((x for x in hist if x["fecha"] == hoy["fecha"]), None)
     if anterior and (not set(anterior["fuentes"]).issubset(datos)
                      or not set(anterior.get("dirigidas", {})).issubset(resumen)):
@@ -455,9 +462,18 @@ def main():
     hist = [x for x in hist if 0 < (ahora.date()-date.fromisoformat(x["fecha"])).days < 90]
     HISTORIAL.write_text(json.dumps(hist+[hoy], ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     INFORME.write_text(salida, encoding="utf-8")
-    print("Fuentes disponibles:", sorted(datos), "Sin cobertura:", fallos, "Cierre:", corte,
-          "Empresas con precios:", sum(bool(x) for x in precios.values()))
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--vista-previa"]:
+        import os
+        informe_previo = main(vista_previa=True)
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as resumen:
+                resumen.write(informe_previo)
+        else:
+            print(informe_previo)
+    elif sys.argv[1:]:
+        sys.exit("Uso: python -m herramientas.narrativas [--vista-previa]")
+    else:
+        main()
