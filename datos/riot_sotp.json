@@ -1,0 +1,22 @@
+{
+  "corte": "2027-01-01",
+  "balance": "2026-09-30",
+  "bitcoin_m": 201.995,
+  "principal_m": 674.512,
+  "puente_dispuesto_m": 20.848,
+  "convertible_m": 594.383,
+  "acciones_conversion": 39988127,
+  "ventas_mineria_t": 115.990,
+  "coste_mineria_t": 88.940,
+  "creditos_energia_t": 24.664,
+  "depreciacion_mineros_t": 64.728,
+  "ventas_ingenieria_t": 47.007,
+  "coste_ingenieria_t": 39.951,
+  "gastos_generales_9m": 226.215,
+  "remuneracion_acciones_9m": 95.823,
+  "escenarios": {
+    "Exigente": {"descuento": 0.14, "recorte": 0.30, "margen": 0.90, "demora": 2, "exceso_obra": 0.20, "coste_rd": 2300, "noi_rd": 361, "pendiente_rd": 1, "pendiente_amd": 1, "btc": 0.5, "retencion_mina": 0, "retencion_ing": 0},
+    "Central": {"descuento": 0.10, "recorte": 0.20, "margen": 0.99, "demora": 0, "exceso_obra": 0, "coste_rd": 2200, "noi_rd": 383.5, "pendiente_rd": 0.90, "pendiente_amd": 0.50, "btc": 1, "retencion_mina": 0.25, "retencion_ing": 0.50},
+    "Favorable": {"descuento": 0.08, "recorte": 0.10, "margen": 0.99, "demora": 0, "exceso_obra": 0, "coste_rd": 2100, "noi_rd": 406, "pendiente_rd": 0.80, "pendiente_amd": 0, "btc": 1, "retencion_mina": 0.50, "retencion_ing": 0.75}
+  }
+}
