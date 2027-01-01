@@ -1,4 +1,4 @@
-# Radar de narrativas · EE. UU. · 2027-01-01 16:25 UTC
+# Radar de narrativas · EE. UU. · 2027-01-01 16:49 UTC
 
 Una consulta al alza, un titular y una subida bursátil son observaciones distintas. El radar ordena la revisión de evidencias. No modifica notas, contratos ni hipótesis.
 
@@ -32,12 +32,12 @@ Una búsqueda de Google News por tema incluye los alias de las empresas expuesta
 | Tema | Titulares del tema | Con empresa | De ellas, fichas bursátiles | Con ambos | Adicionales únicos frente a prensa general |
 |---|---:|---:|---:|---:|---:|
 | Infraestructura de IA | 2 | 0 | 0 | 0 | 2 |
-| Semiconductores de potencia | 0 | 3 | 1 | 0 | 3 |
+| Semiconductores de potencia | 0 | 2 | 0 | 0 | 2 |
 | Baterías industriales | 37 | 0 | 0 | 0 | 37 |
 | Defensa antimisiles | 10 | 0 | 0 | 0 | 10 |
 | Nuclear avanzada | 35 | 2 | 2 | 0 | 37 |
-| Drones y vigilancia aérea | 86 | 0 | 0 | 0 | 86 |
-| Generación con gas | 3 | 0 | 0 | 0 | 3 |
+| Drones y vigilancia aérea | 82 | 0 | 0 | 0 | 82 |
+| Generación con gas | 5 | 0 | 0 | 0 | 5 |
 | Fármacos peptídicos | 31 | 0 | 0 | 0 | 31 |
 
 Hasta tres ejemplos por búsqueda. Los recuentos se solapan. Una mención conjunta requiere verificar la relación en el original.
@@ -46,7 +46,6 @@ Hasta tres ejemplos por búsqueda. Los recuentos se solapan. Una mención conjun
 - **Infraestructura de IA** · solo tema · BigGo Finance · [Xcel Energy Lands 20-Year Data Center Power Deal With Unnamed Hyperscaler, 8B Investment](https://news.google.com/rss/articles/CBMidkFVX3lxTE9SdGJQZXpUbkdscFFsdDlvcHFwUDhyMmJhR2M3eUIza0NrZF9GcDVsUVpyZDBlOEFHRDBNT0pHWXlfbEFJSVR2ZE5mSmszNnRzejZjeVRwN056YUJuTkJYMXZIa0FQSk1XUEh0UGNiVTN3WUtDd2c?oc=5)
 - **Semiconductores de potencia** · WOLF · FourWeekMBA · [Who Owns Wolfspeed WOLF ? Renesas Has 28%, Votes 9.9%](https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UZ2VjM1dZSXBJQVdFbE1ZX3h4TDZRZVQ4VlZXZ2twbUs0ZWJIZm0zSkFKVXZpSFlORjdMc01SRFdvd3NzcTZVbk1Sb0tScnZEcXNIVFZn?oc=5)
 - **Semiconductores de potencia** · WOLF · FourWeekMBA · [Wolfspeed WOLF : 1,000 Old Shares Are Now Worth About 383](https://news.google.com/rss/articles/CBMikAFBVV95cUxPdUlkZDJfS29HenY2VHNuUU56a1NjLTBvWTU1VVdHUk5EcEdlWGg4Q25ZQl9HaTMtVnRwRHdrUTJEOXJUWm9CYUExMUdQS0M3eVBLcEd5cGVxazJJQjIyMEFfTXFycElVZkJLZDJNT3B6QmRPd2pOaTlOS1hPUHc3WHQzQ2txTm1yNDhQSHNtb3Y?oc=5)
-- **Semiconductores de potencia** · WOLF (ficha bursátil) · Yahoo! Finance Canada · [Wolfspeed, Inc. WOLF Options Chain - Yahoo Finance](https://news.google.com/rss/articles/CBMikgFBVV95cUxNY0ZEd3pGb2NsVVZrWGI2aWw3UzUtQXlkVFZaS1VVZnFTWHZLRWp6c1FsYWR3RGtGSGYydHV2VC1QYjE5dHZIX3duVTRzb1NhQ3RzT0Y0d29Zb3hYNEFvbUIwY2pIMXd5V3RoQnk0QXo3MDlsZEN3UGtpVWxTQ2FQaWF6eFprZEVCcHNFRjM4ZTFLQQ?oc=5)
 - **Baterías industriales** · solo tema · The Financial Express · [2 stocks pass our battery storage screen. One is down 31.6%. It just won a Rs 2,410 cr order](https://news.google.com/rss/articles/CBMi5gFBVV95cUxPM2pCNkxmc1VtV0JWeVAwYm5kY3JjdlFBcTBRMVNmbS1nVUxrR3hnaTZoSlZXYXdWM1RRX1Z5b3NKaXV2NzQ4a1E1YlBWVW1KX3gzb3ZTdHdTcGEtTjNlLXRCTmlQTy1xVV92c2FwYVczOXgxXzZZRVhqR0RNdjBUNVBxWHFwd3luZkp6cERvNHg5TWV1SXFsVkM2RFY5UWNieTduQnRfOGZTUWV0N3p0R2lYV1o4VTVISmUzbk1ZRkI3UjFTU3dHN2NtdW5LRzdaeFlKc3kyTklHMF9QdGwzUjhVUDY5QdIB7AFBVV95cUxOS1VRbUlZSEFSUF9Xc2xPcm44eVI4U1FmRHhfY3BuTVBKSFU0TXZreUEyNGVyaU1TT0VFYnlQZlltWldWbU1xQzFQV21HTkNVaV9FeUhoVlh2Vk5GYW12NWwyQkVpLWxaY3cxbDZKR2M4alhWbGlueVlFTlNGa28yVGtsQk16ZGhLcFl6YlAzcGs0Wjh6WF93bmJMblVXbW11Q3d1dU00Zl9tdHVLWmoyT1RucmRXWFZuUmozYU5mNDFka2hjbWtUMDFQeTRtYjhqN0lTd1ZhTWFjeGdtVnI4SDlFcGdMYzFIVzh3aw?oc=5)
 - **Baterías industriales** · solo tema · The Financial Express · [40% local content must for battery storage aid](https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRnZna1dMcnRRRzZCSzJiZTk2OGVOZ0dGV2NueUpha29kQVFnbzBnemx1WXpEbU9YejNZbGkwT0xKV19sUXlSVm85d3U3dlJ2N2c1MHhvOURxZVN2YlA4VndjenJZdjZwX1ItZ1hlOHVUQkFoV3ZmRUFqeDk4eUVsVmhTU2FnQkM2a0p1aUw0Uzg4Qi1DWVB2b05xR3lfUHdsdU9yMTVlZ2fSAa8BQVVfeXFMTmVmQnNhOHYyX1V3NGtxUWNoRnJ4bVdVUy1kLXVtR1Q0NjBjTkdQTWFOOW5ELWZkMFMtVGZVZnU5N3dKSDhMQmVIbnJpd2dEUDhYN0NMUUhBbGZETUh0dWlQeHBsMFdtZTZJcjEwR1RKejJ6TEZNS1FfeHlGX0JiQU1EUVh2WTVaSDI2TEFzN0FNbWRKZnhmc3pCLTJDNk1aUWlDMWdZVHJ0aDJ1U25wRQ?oc=5)
 - **Baterías industriales** · solo tema · NJ.com · [A N.J. church wanted to lease its land for battery storage then the township stepped in](https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRmI1akhoWjZLRExkTjN5d2RoOVhRWHVnS1gzWUM5d2pXS050c0ZPTWs5ZWVNOFVJVmJzMkVQZmU3UXB6Ri1RVGFjWGtEMG55OGdFVV9DTmNFNUpsQkxySlI3ek8zM2FUOTZlMklxcGRPSFNHN3lVeXpwVWlKY25lMEJ3alFLMU96TkJYSWMySnlJY1UzWXJLR1VQMFhYaXN2MGh4UXlLUHA2ajJUNjlZamJHY0xKT3lsVjExT3NZZUZCZ3dnTVRNTDBYRzNRLWY4Yldj?oc=5)
@@ -59,9 +58,9 @@ Hasta tres ejemplos por búsqueda. Los recuentos se solapan. Una mención conjun
 - **Drones y vigilancia aérea** · solo tema · AzerNews · [10,000 drones light up China's Chongqing for New Year celebrations VIDEO](https://news.google.com/rss/articles/CBMiVEFVX3lxTFBiMUt2d3pRbE1WRmhpX09qVzFTaW0zNkh4RXQ1ajljVFZyb2hUZHJDa2VrdHdBenhjcjZjRnR5Nm5wX1hnTzRhM0tnb2JINHEtRzlBag?oc=5)
 - **Drones y vigilancia aérea** · solo tema · Kyiv Post · [600 km h and Made in China: The Engines Behind Russia’s Jet Drones That Ukraine Can’t Stop](https://news.google.com/rss/articles/CBMiS0FVX3lxTFBhSlRvOHRpSVhXa0ZaWjB6WWdLYUlCNUNIbkZ3ckw3cU9Ubm82M1R3MzNzYW5salV1RmFaYVdmQ1dKVE4zMmZTc3prVQ?oc=5)
 - **Drones y vigilancia aérea** · solo tema · Military.com · [A Sensor Built to Spot Road Debris Could Help Troops Shoot Down Drones](https://news.google.com/rss/articles/CBMilgFBVV95cUxQR3Q2Y3ROY1RRbmZTMWZkRlhGREFURkl1V2VLQnlITzlTRGprZEZkTnFjVkRoUzYxZy05c0gxUTRrSXRSdUhnMGRIVk9hTk4zeEFIOW5vNHpJQzdXWkZ6MWo2ejFyaGdyaWV3cmkwek4zdUtRR3hveUlfVFFPQjB6T1lUZThZME1XNDBIX0l6QmVQV05abWc?oc=5)
+- **Generación con gas** · solo tema · EnergyNow · [CARBON CAPTURE: Post-Combustion Carbon Capture Implications and Opportunities in Gas Fired Power Generation](https://news.google.com/rss/articles/CBMivgFBVV95cUxPVWpVbnREOV93bUlmbFZsT2YyZURpcDdQd1BGWXN1TEFSejVZcHlNNzJ5NTBwc19XdlJMeVBaaTQ1Ry1SU3JRUlczV3U5N3hUY2NmZ2lBZGpxSk10MGoxQ3VIRVI2Rk1jWXB0R18tNy0wLW1aV1VTZEZINUliOGhZLVd5ckFfbFd1UVJzWkRUbUhoYXlkRW9NLURfaV9kcUE3R1dXRU9vVUJTTS1vS2R5bEFXakxUejNuZm5RNWt3?oc=5)
+- **Generación con gas** · solo tema · DD News · [CSIR-NAL unveils indigenous gas turbine engines for UAVs, drone interceptors and missiles](https://news.google.com/rss/articles/CBMitAFBVV95cUxOM0V0U1puNlFsbDRSWE5KSm91d05vZDBTV3FFb0RjQk5UbXAyeVA5TWxOdDVGbl9iUFFsTWFuZzVnQno3eHRJVmgzLTJ4dThFc3pUZFdUeDBDVzdWRm4tM0gyLXJyM0hoRGxiQW14R1RBNXhRWEtKbUI2aUliUWkwSWo5UGFORzZvcTZPdDZIdmx0LS1DbUNhUlFUUjFna08wUG52RlBSejhINHBPckRiOXZvZmU?oc=5)
 - **Generación con gas** · solo tema · MLive.com · [Michigan seeks input on utility plans that call for 10B in new gas power plants](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPU2tQek52RGpQcnRQaHJkTFFoTkpTQm54RUtsSUl6dUJXTjhiMFVCQXZQMFg4cjdiRlFMbE9hQ2ZNMG1iUlhGLTlxYW16N3BhZlhuQlhrb1pQWFF0VDJhcUxqYkxRN3VNMTM0OG1zZ194X1NuNE9TSERCQmRhRjg1X1RpSUNybHFmS1o3akh2MUFYT1dIVlZ1ZVQ1TTJNZU5TZlJpcmFTcFMzM2ZWQkxFWmp6ckdrRkRGX0dv?oc=5)
-- **Generación con gas** · solo tema · The North Africa Post · [Sino-Moroccan Consortium Wins Contracts for Tahaddart 2 and 3 Gas Power Plants](https://news.google.com/rss/articles/CBMiugFBVV95cUxPWmlNdll3YnhTbGl0WnktVGo0MHktcW5ja2RvaVl1XzZvdy1IdktVNU5LYUNFWVZFY2trTXhSbTZHaFJmZzlWRGxidk5MSk94WXlWdXJBQ0NHR1RjV0xaa1Q0eUFkS1NIbWoya1FmWFY0QTRFT2t3XzY4MGdyTlUwMXhiVGlwemdWMS1qMkxKV1VBQXp6OVBhNWo5Z0JTUEN4bnBzVk4yWmxJQzRGd3l2N3J0T2I3VDFoWHc?oc=5)
-- **Generación con gas** · solo tema · BigGo Finance · [South Korea's Doosan Chairman Park Jeong-won Calls for Timely AI-Era Investment, Backing SK Siltron Deal and Gas Turbine Orders](https://news.google.com/rss/articles/CBMidkFVX3lxTE5QUUZtT2xsSl9wclZybEs4YU9KNGpMOVBJRWtoOW03MWtHaHRROHA4a1h5QUpfb1FwYmJ2bFpmU3BLc0ZncW5FXzM3TnJYN1dlTGNBMWR3OHdHaEEzVmR6Y19yQ0lNRllsZWN5Zk9NMnF4d0hoZEE?oc=5)
 - **Fármacos peptídicos** · solo tema · Irish Star · [All celebrities who have admitted to using GLP-1 from Oprah Winfrey to Elon Musk](https://news.google.com/rss/articles/CBMioAFBVV95cUxOa0FFUU5DM1p6ZkNyM05FTWdubFozMVVGQTc1Y3ZpeVB6WE1UWUVDXzJ1ZWlmazl3cnZYakJnVnMwNEExaDQteWNDTFpZdHdYdEs2bENVZzh6YU91dVdkQ0RRNFIzX2R0MjZHN2VvMlE0LTdDbHFQSzQzOUxaanRNR2hBTnFjYmQ2MVFQR2YtTVBMTUxYZjFnVlR4TDViX0Vj0gGbAUFVX3lxTFAxdFBOZWtGYmJYemhMN3BWQ1JtZXhTWENwM1N1clVlUFE2MHBuTC15eHFFVXU5cDJ2YTJzWTJNTXhtUGZhemk4RDl5M2NTUmlUbWFpV2ZkVTVMSjBuWmh2ZHBKbVhwZktYN2RiQTAwcmdkVy1zZGExeG5FV2pIb0VjNkowQmF3MlAyb1gxcVN4Q2E0NnNobmpaOUxr?oc=5)
 - **Fármacos peptídicos** · solo tema · International Business Times · [Big Pharma Is Riding High. But A 120 Billion Patent Cliff And Cheaper Weight-Loss Drugs Could Spoil The Party.](https://news.google.com/rss/articles/CBMijAFBVV95cUxOVnVhTGFwXzk1YnhRTTJHWmtLME1WdE5XWEtvOWFPQlhTY00temo4eXAxY2lRaWQwM2ktYUJHMGQ3bmY4RUhTMTcxOWVNelRZb0lEV1FGQlhtQzE3VGdGWE9rbV9wREtMYW5yZjdHUldsTjNSOEM3cEw2ZjVzbnpVN1hFc3JvV0h5Uy10bQ?oc=5)
 - **Fármacos peptídicos** · solo tema · MLive.com · [Brome adds six high-protein, low-calorie options for GLP-1 users](https://news.google.com/rss/articles/CBMisAFBVV95cUxOZm1VWUc3c1RuYlQ1a2ZmSlR5Q0pobmlJNDRQR3RFdTB4VWtpelY3ekY1b01UYlBDZ056R3pmMkpIeUwybmJydFBET1BneDVVMm5TbFZKeTV0b0ZfbGdfSEhNRWx0NHBvOUFnU2JyMmFRa3czbHU4SmRaTzB4M3hCUHZlejJRRExHWTFHTVdyRnJuY3JJbGtYXzdrR3ZuYWx4LXFnZWtMc2QwOF92MExadg?oc=5)
@@ -79,6 +78,20 @@ El titular orienta la revisión de un proyecto. Los proveedores proceden del doc
   - Verificar emplazamiento, órdenes por fabricante y entregas. No atribuir compras a AZAD sin pedido específico.
 
 Se muestran hasta doce de 1 cruces. Verificar cada vínculo antes de abrir una hipótesis.
+
+## Proveedores por investigar
+
+[Fichas y umbrales al 2027-01-01](PROVEEDORES_EMERGENTES.md). Menciones por alias en prensa general y Trends. Una ausencia solo describe la muestra.
+
+- SUPX · prensa 0 · Trends 0
+- TSSI · prensa 0 · Trends 0
+- TGEN · prensa 0 · Trends 0
+
+**Pistas pendientes de verificar.** 8 búsquedas dirigidas disponibles. 3 titulares y 0 citas SEC acumuladas sin validar. Se muestran hasta diez de cada grupo. Pueden incluir compradores y empresas grandes. Verificar identidad, papel contractual y capitalización.
+
+- Xcel Energy · Infraestructura de IA · [Xcel Energy Lands 20-Year Data Center Power Deal With Unnamed Hyperscaler,  8B Investment](https://news.google.com/rss/articles/CBMidkFVX3lxTE9SdGJQZXpUbkdscFFsdDlvcHFwUDhyMmJhR2M3eUIza0NrZF9GcDVsUVpyZDBlOEFHRDBNT0pHWXlfbEFJSVR2ZE5mSmszNnRzejZjeVRwN056YUJuTkJYMXZIa0FQSk1XUEh0UGNiVTN3WUtDd2c?oc=5)
+- Sino-Moroccan Consortium · Generación con gas · [Sino-Moroccan Consortium Wins Contracts for Tahaddart 2 and 3 Gas Power Plants](https://news.google.com/rss/articles/CBMiugFBVV95cUxPWmlNdll3YnhTbGl0WnktVGo0MHktcW5ja2RvaVl1XzZvdy1IdktVNU5LYUNFWVZFY2trTXhSbTZHaFJmZzlWRGxidk5MSk94WXlWdXJBQ0NHR1RjV0xaa1Q0eUFkS1NIbWoya1FmWFY0QTRFT2t3XzY4MGdyTlUwMXhiVGlwemdWMS1qMkxKV1VBQXp6OVBhNWo5Z0JTUEN4bnBzVk4yWmxJQzRGd3l2N3J0T2I3VDFoWHc?oc=5)
+- Moroccan-Chinese Consortium · Generación con gas · [Moroccan-Chinese Consortium Wins  1 Bn Contract to Expand Tahaddart Gas Power Plant](https://news.google.com/rss/articles/CBMiswFBVV95cUxQbDlDeklMZjJPZ0pPSEZSZlkzLURqMjZZU2Y3VjBwRmdacG9LUW1ISGRHVjBXSjUtTUVkTFNlVzFiYXhKdDZERV9hd3VDLVNGYjdMWV9VRy14VzVPWW4yWDV2bXBBZTcwUUJTcUMtOVRLMHZIcEljNkNRZG1lWW93bUJXZWdVaTZVZ0VKMFBLOUlCR19VbnU4X25oWVk0OWVLbWV6d1RuRkJSTUs1WENjeDFaUQ?oc=5)
 
 ## Exposición indirecta por verificar
 
@@ -99,16 +112,16 @@ El titular debe mencionar el tema y una contraparte registrada sin nombrar al em
 
 Consultas del RSS sin coincidencia temática, en el orden de la fuente. El volumen aproximado corresponde al pico registrado por Google. No representa las búsquedas totales del mercado.
 
-- [pechanga band land bill vetoed](https://trends.google.com/trends/explore?geo=US&q=pechanga%20band%20land%20bill%20vetoed) · 200+
-- [arthur sales](https://trends.google.com/trends/explore?geo=US&q=arthur%20sales) · 200+
-- [dar e nijaat last episode](https://trends.google.com/trends/explore?geo=US&q=dar%20e%20nijaat%20last%20episode) · 200+
-- [georgia football](https://trends.google.com/trends/explore?geo=US&q=georgia%20football) · 10000+
-- [magic johnson](https://trends.google.com/trends/explore?geo=US&q=magic%20johnson) · 500+
-- [is cooper flagg playing tonight](https://trends.google.com/trends/explore?geo=US&q=is%20cooper%20flagg%20playing%20tonight) · 200+
-- [jensen huang](https://trends.google.com/trends/explore?geo=US&q=jensen%20huang) · 500+
-- [jocelyn benson](https://trends.google.com/trends/explore?geo=US&q=jocelyn%20benson) · 200+
-- [al-nassr vs al-hilal](https://trends.google.com/trends/explore?geo=US&q=al-nassr%20vs%20al-hilal) · 10000+
-- [ncaa division i women's basketball](https://trends.google.com/trends/explore?geo=US&q=ncaa%20division%20i%20women%27s%20basketball) · 200+
+- [hobby lobby](https://trends.google.com/trends/explore?geo=US&q=hobby%20lobby) · 10000+
+- [winter olympics](https://trends.google.com/trends/explore?geo=US&q=winter%20olympics) · 1000+
+- [winter olympics 2026](https://trends.google.com/trends/explore?geo=US&q=winter%20olympics%202026) · 200+
+- [coinbase hack 86 million](https://trends.google.com/trends/explore?geo=US&q=coinbase%20hack%2086%20million) · 200+
+- [jordan faison](https://trends.google.com/trends/explore?geo=US&q=jordan%20faison) · 200+
+- [flash flood warning orange county](https://trends.google.com/trends/explore?geo=US&q=flash%20flood%20warning%20orange%20county) · 200+
+- [falsificación](https://trends.google.com/trends/explore?geo=US&q=falsificaci%C3%B3n) · 200+
+- [pechanga band land bill vetoed](https://trends.google.com/trends/explore?geo=US&q=pechanga%20band%20land%20bill%20vetoed) · 500+
+- [arthur sales](https://trends.google.com/trends/explore?geo=US&q=arthur%20sales) · 500+
+- [derrick ansley](https://trends.google.com/trends/explore?geo=US&q=derrick%20ansley) · 200+
 
 Expresiones de dos palabras en al menos dos medios, pendientes de interpretación. Pueden incluir nombres o ruido.
 
@@ -144,7 +157,7 @@ Contrastar documento anterior y nuevo, fechas, cliente, importe, plazo, anticipo
 
 ¿El cliente adelanta pagos o garantiza capacidad? Revisar aceptación, penalizaciones, coste de deuda y quién repone equipos.
 
-- Fox Business · [FCC approves Starcloud’s 88,000 satellite constellation for orbital data centers](https://news.google.com/rss/articles/CBMivgFBVV95cUxPUDNScjFPeGRKZDlBWGZ3MDQ1OEpobXBEZHNOaWRUWnF4MGJRUHgwSmkzZXJ6d3o0ZHpUVHBqWXBhU09GSXl0VEtOZzEzbElITF9VcUEzRWY5b2c4U2RsQTRRVGU2MllpUjNuSUVrMVVPSTlOa0ZNdE1ONzNMX3ZQbFh6Q0g2N1hMY2pLUUZTbWdsOGZaRVJ4R295bnU0bWtZTUJHMjQ2VkxRckZoc2syQnl6N0RFd1pNOVlUam9R0gHDAUFVX3lxTFBGTURMSlQxeVVaR1VQOC1fUW43Z3pzU2kyZmhfUmdvTnd2a2FDel9NVDVtRk1HZEtPRDllMkV0dU8wRGNHeXFlWEk4RmJwN0NqOVRJRkp2ODdpcU1ueFR2ODBBaVRVQUhyejN5LXdYX0REWFRFQTlETkd4Xy0wVzc3WWl3OHlhMnppZnRmdUtfYUU5eko0Y0ZPd2VwUUZuVUVsU1JHN2RoM0o3S0xDVzRsMm9OdGxsUmx0YjAyeldwenNkQQ?oc=5)
+- Bloomberg.com · [Nvidia-Backed Startup Wins FCC Approval for Orbital Data Centers](https://news.google.com/rss/articles/CBMitgFBVV95cUxOMTl5cndna3BrdzNyaTN5S29LUGNRQ3V1dE55TS13YmhfckNDbWl3MGdoUHV5aExUZXVHX1hRU2hNX3V5VU5TWWFjQUlGR2NGS2kwOWJjRDZoeVhCRVhHTEpZUnFELWVtVzFNMHU4WVpUeVhCQmxjOWkxV093Smg5QU1EVU50Q2R3WmdhNWNMLVAzdHFhd1NQVDRHY1lxT2k3NGI1cVB2MTFXYms3bkJ1ckszMW13UQ?oc=5)
 - Proyectos · IREN-HORIZON, HUT-RIVER-BEND, RIOT-CORSICANA, RIOT-ROCKDALE-AMD, WULF-JUSTIFIED
 
 [Relaciones del piloto](RELACIONES_ANCLA.md) · [Seguimiento económico](MATERIALIZACION_ANCLA.md)
