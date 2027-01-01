@@ -1,0 +1,16 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "miles de USD",
+  "informe": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009564/tssi_10q.htm",
+  "resultados": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009565/tssi_ex991.htm",
+  "cliente": {"ventas_pct": 99, "cuentas_comerciales_pct": 97},
+  "trimestre_2026_09": {
+    "servicios_integracion": 16112, "renta": 433, "ventas_segmento": 16545,
+    "coste_servicios": 9222, "depreciacion_directa": 1120, "coste_renta": 353,
+    "bruto_segmento": 5850, "ventas_grupo": 50060, "coste_grupo": 41428,
+    "bruto_grupo": 8632, "gastos_operativos": 7473, "operativo": 1159
+  },
+  "georgetown": {"cuota_mensual": null, "costes_anuales_cubiertos": null, "racks_semanales_minimos": null},
+  "grupo_2027_al_30_09": {"principal": 4319, "alquileres": 3789, "rentas_a_recibir": 1775},
+  "berry_creek": {"fin_cliente": "2033-09-30", "fin_alquiler": "2034-04-30", "pagos_fijos_aprox": 32300}
+}
