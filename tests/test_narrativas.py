@@ -85,3 +85,47 @@ class Radar(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 r.main()
             md.write_text.assert_not_called()
+
+    def test_busqueda_por_proyecto(self):
+        def proveedor(url):
+            if "terawulf" in url:
+                return rss(("TeraWulf renegotiates GPU deal", "Daily", 0))
+            raise OSError()
+        datos, errores = r.buscar_proyectos(AHORA, CFG, MAPA, proveedor)
+        self.assertEqual(list(datos), [IA])
+        self.assertEqual(len(errores), 7)
+        resumen, alertas = r.seguimiento_dirigido(datos, CFG, MAPA, {})
+        self.assertEqual(resumen[IA]["juntos"], 1)
+        self.assertEqual(len(alertas), 1)
+        self.assertIn("sin muestra reciente", " ".join(r.panel_dirigido(MAPA, resumen, errores)).lower())
+
+    def test_coincidencias_y_duplicados(self):
+        general = filas("GPU delays", "Hut 8 renegotiates lease")
+        datos = {IA: dict(general, **filas("Riot extends", "TeraWulf opens data center", "Other"))}
+        resumen, alertas = r.seguimiento_dirigido(datos, CFG, MAPA, general)
+        x = resumen[IA]
+        self.assertEqual([x[k] for k in ("tematicos","directos","juntos","adicionales")], [2,2,1,1])
+        self.assertFalse(alertas)
+        self.assertEqual(x["ejemplos"][0]["empresas"], ["WULF"])
+
+    def test_separacion(self):
+        datos = {"Negocios": filas("Other")}
+        resumen, alertas = r.seguimiento_dirigido({IA: filas("Hut 8 extends GPU lease")}, CFG, MAPA, {})
+        salida = r.informe(AHORA, datos, {}, CFG, MAPA, [], None, {}, (resumen, alertas, {}))
+        self.assertIn("**HUT** · búsqueda dirigida", salida)
+        self.assertIn("Infraestructura de IA | s/d | s/d | 0/1", salida)
+        self.assertEqual(r.muestra(AHORA, datos, CFG)["total"], 1)
+
+    def test_trayectorias(self):
+        def serie(patron):
+            return [r.muestra(AHORA-i*r.DIA, {"Negocios": filas("GPU","AI cloud") if n else filas("GPU")}, CFG)
+                    for i,n in enumerate(reversed(patron))]
+        for patron, estado in [("000011","emergente"), ("110011","persistente"),
+                               ("110001","menor presencia"), ("100010","sin continuidad")]:
+            dias = serie([int(x) for x in patron])
+            self.assertTrue(r.trayectoria(dias[0], dias, IA).startswith(estado))
+        for campo, valor in [("version","otra"), ("fuentes",["Tecnología"]), ("total",0)]:
+            dias = serie([1]*6)
+            dias[2][campo] = valor
+            self.assertEqual(r.trayectoria(dias[0], dias, IA), "base incompleta")
+        self.assertEqual(r.trayectoria(dias[0], dias[:2]*4, IA), "base incompleta")

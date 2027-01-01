@@ -195,7 +195,101 @@ def enlace(d):
     return f"[{t}]({d['enlace']})" if d["enlace"] else t
 
 
-def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios):
+def buscar_proyectos(ahora, cfg, mapa, proveedor=obtener):
+    """Una consulta por tema. No mezclar sus resultados con la muestra general."""
+    filas, errores = {}, {}
+    for tema, empresas in mapa.items():
+        terminos = cfg["temas"][tema]["terminos"]
+        alias = [a for tk in empresas for a in cfg["empresas"][tk]]
+        consulta = " OR ".join(f'"{t}"' for t in dict.fromkeys(terminos + alias))
+        url = ("https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
+               + quote(f"({consulta}) when:1d", safe=""))
+        try:
+            filas[tema] = parsear(proveedor(url), False, ahora)
+        except ERRORES as exc:
+            errores[tema] = type(exc).__name__
+    return filas, errores
+
+
+def seguimiento_dirigido(filas, cfg, mapa, general):
+    resumen, alertas = {}, {}
+    for tema, noticias in filas.items():
+        terminos = cfg["temas"][tema]["terminos"]
+        tematicos = {k for k in noticias if coincide(k, terminos)}
+        menciones = {}
+        for k, noticia in noticias.items():
+            empresas = [tk for tk in mapa[tema] if coincide(k, cfg["empresas"][tk])]
+            if not empresas:
+                continue
+            menciones[k] = empresas
+            if k not in general and coincide(k, cfg["condiciones"]):
+                for tk in empresas:
+                    alertas[tk, k] = noticia
+        juntos = tematicos.intersection(menciones)
+        relevantes = tematicos.union(menciones)
+        def orden(k):
+            return (k not in juntos, k not in menciones, k)
+        ejemplos = []
+        for k in sorted(relevantes, key=orden)[:3]:
+            dato = noticias[k]
+            ejemplos.append(dict(titulo=seguro(dato["titulo"]), medio=seguro(dato["medio"]),
+                                 enlace=dato["enlace"], empresas=menciones.get(k, []),
+                                 tema=k in tematicos))
+        resumen[tema] = dict(tematicos=len(tematicos), directos=len(menciones),
+                             juntos=len(juntos), adicionales=len(relevantes.difference(general)),
+                             ejemplos=ejemplos)
+    return resumen, alertas
+
+
+def trayectoria(hoy, historial, tema):
+    """Contrastar dos bloques contiguos de tres días naturales de prensa general."""
+    fecha = date.fromisoformat(hoy["fecha"])
+    def secciones(x):
+        return set(x["fuentes"]) - {"Trends"}
+    dias = {date.fromisoformat(x["fecha"]): x for x in [*historial, hoy]
+            if x["version"] == hoy["version"] and secciones(x) == secciones(hoy)}
+    serie = [dias.get(fecha-i*DIA) for i in range(6)]
+    if not hoy["total"]:
+        return "s/d"
+    if not all(x and x["total"] for x in serie):
+        return "base incompleta"
+    def presencia(bloque):
+        return sum(x["temas"][tema]["medios"] >= 2 for x in bloque)
+    antes, ahora = presencia(serie[3:]), presencia(serie[:3])
+    if ahora >= 2:
+        estado = "persistente" if antes >= 2 else "emergente"
+    elif antes >= 2:
+        estado = "menor presencia"
+    else:
+        estado = "sin continuidad"
+    return f"{estado} ({antes} → {ahora})"
+
+
+def panel_dirigido(mapa, resumen, errores):
+    out = ["## Búsquedas dirigidas por proyecto", "",
+           "Una búsqueda de Google News por tema incluye los alias de las empresas expuestas. "
+           "Se vuelve a comprobar el texto del titular. Estas búsquedas quedan fuera de las cuotas y trayectorias generales.", "",
+           "| Tema | Titulares del tema | Con empresa | Con ambos | Adicionales únicos frente a prensa general |",
+           "|---|---:|---:|---:|---:|"]
+    ejemplos = []
+    for tema in mapa:
+        x = resumen.get(tema)
+        if x is None:
+            out.append(f"| {tema} | s/d | s/d | s/d | s/d |")
+            continue
+        out.append(f"| {tema} | {x['tematicos']} | {x['directos']} | {x['juntos']} | {x['adicionales']} |")
+        for d in x["ejemplos"]:
+            etiqueta = ", ".join(d["empresas"])
+            if d["tema"]:
+                etiqueta = etiqueta + " + tema" if etiqueta else "solo tema"
+            ejemplos.append(f"- **{tema}** · {etiqueta} · {d['medio']} · {enlace(d)}")
+    if errores:
+        out += ["", "Sin muestra reciente válida · " + ", ".join(sorted(errores))]
+    return out + ["", "Hasta tres ejemplos por búsqueda. Los recuentos se solapan. Una mención conjunta requiere verificar la relación en el original.", "",
+                  *ejemplos, ""]
+
+
+def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigidas=None):
     hoy = muestra(ahora, datos, cfg)
     prensa, temas, frases = resumir(datos,cfg)
     trends = datos.get("Trends", {})
@@ -207,15 +301,15 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios):
                   f"sin cobertura ({fallos.get(nombre, 'sin muestra')})")
         out.append(f"- [{nombre}]({url}) · {estado}")
     out += ["", "## Temas vinculados a proyectos", "",
-            "| Tema | Consultas en tendencia | Días en Trends / observados (7 d) | Titulares / total | Medios | Cambio de cuota | Empresas expuestas |",
-            "|---|---:|---:|---:|---:|---:|---|"]
+            "| Tema | Consultas en tendencia | Días en Trends / observados (7 d) | Titulares / total | Medios | Cambio de cuota | Trayectoria | Empresas expuestas |",
+            "|---|---:|---:|---:|---:|---:|---|---|"]
     detalles = []
     for nombre, t in sorted(temas.items(), key=lambda x: (-len(x[1]["consultas"]),-x[1]["medios"],x[0])):
         cambio, n = comparar(hoy, historial, nombre)
         diff = f"{cambio:+.1f} pp" if cambio is not None else f"base {n}/3" if prensa else "s/d"
         noticias = f"{len(t['noticias'])}/{len(prensa)}" if prensa else "s/d"
         out.append(f"| {nombre} | {len(t['consultas']) if trends else 's/d'} | {persistencia(hoy, historial, nombre)} | {noticias} | "
-                   f"{t['medios'] if prensa else 's/d'} | {diff} | {', '.join(mapa[nombre])} |")
+                   f"{t['medios'] if prensa else 's/d'} | {diff} | {trayectoria(hoy, historial, nombre)} | {', '.join(mapa[nombre])} |")
         if t["consultas"] or t["noticias"]:
             detalles += [f"### {nombre}", "", cfg["temas"][nombre]["contraste"], ""]
             for k in t["consultas"][:3]:
@@ -224,7 +318,11 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios):
                 detalles.append(f"- {seguro(prensa[k]['medio'])} · {enlace(prensa[k])}")
             detalles += ["- Proyectos · " + ", ".join(cfg["temas"][nombre]["proyectos"]), ""]
     out += ["", "Los días en Trends cuentan apariciones del tema en las capturas disponibles, incluida la de hoy. El cambio compara el porcentaje de titulares del tema con su media diaria en los siete días anteriores. Exige tres días con las mismas secciones y configuración. Las categorías pueden solaparse. Los medios distintos pueden repetir la misma noticia.", "",
-            "## Descubrimiento fuera del catálogo", "",
+            "Trayectoria experimental de prensa general · días con dos o más medios en cada bloque de tres días (anterior → reciente). Se exigen seis días consecutivos comparables. Dos días de presencia por bloque marcan continuidad. No mide sentimiento ni rentabilidad.", ""]
+    if dirigidas is not None:
+        resumen, alertas_extra, errores = dirigidas
+        out += panel_dirigido(mapa, resumen, errores)
+    out += ["## Descubrimiento fuera del catálogo", "",
             "Consultas del RSS sin coincidencia temática, en el orden de la fuente. El volumen aproximado corresponde al pico registrado por Google. No representa las búsquedas totales del mercado.", ""]
     usados = {x for t in temas.values() for x in t["consultas"]}
     candidatos = [d for k,d in trends.items() if k not in usados]
@@ -240,9 +338,12 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios):
         out.append("Sin expresiones repetidas." if prensa else "Prensa sin cobertura.")
     out += ["", "## Mercado y menciones directas", "",
             f"Último cierre de SPY utilizado · {corte or 's/d'}. Diferencia en puntos porcentuales entre la rentabilidad ajustada de cada acción y SPY en las mismas fechas. Se usa el último día completo disponible antes de la fecha de Nueva York.", "",
-            "| Empresa | 5 sesiones de SPY | 20 sesiones de SPY | Búsquedas directas | Titulares directos |",
+            "| Empresa | 5 sesiones de SPY | 20 sesiones de SPY | Búsquedas directas | Titulares directos en prensa general |",
             "|---|---:|---:|---:|---:|"]
     alertas = []
+    if dirigidas is not None:
+        alertas.extend(f"- **{tk}** · búsqueda dirigida · {enlace(d)}"
+                       for (tk, _), d in alertas_extra.items())
     for tk, alias in sorted(cfg["empresas"].items()):
         directo = [k for k in prensa if coincide(k,alias)]
         consultas = sum(coincide(k,alias) for k in trends)
@@ -269,11 +370,18 @@ def main():
         sys.exit(f"Sin cobertura. Se conserva el último informe. {fallos}")
     simbolos = leer(RAIZ/"datos/expectativas_2027-01-01_conciliadas.json")["empresas"]
     corte, precios = mercados(ahora, simbolos)
-    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios)
+    filas, errores = buscar_proyectos(ahora, cfg, mapa)
+    general = resumir(datos, cfg)[0]
+    resumen, extra = seguimiento_dirigido(filas, cfg, mapa, general)
+    print("Búsquedas dirigidas válidas:", len(resumen), "Sin muestra:", errores,
+          "Menciones por tema:", {t: x["directos"] for t, x in resumen.items()})
+    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios, (resumen, extra, errores))
     hoy = muestra(ahora, datos, cfg)
+    hoy["dirigidas"] = resumen
     hoy.update(cierre=str(corte) if corte else None, diferencias_pp=precios)
     anterior = next((x for x in hist if x["fecha"] == hoy["fecha"]), None)
-    if anterior and not set(anterior["fuentes"]).issubset(datos):
+    if anterior and (not set(anterior["fuentes"]).issubset(datos)
+                     or not set(anterior.get("dirigidas", {})).issubset(resumen)):
         sys.exit("La repetición pierde fuentes del mismo día. Se conserva la muestra previa.")
     hist = [x for x in hist if 0 < (ahora.date()-date.fromisoformat(x["fecha"])).days < 90]
     HISTORIAL.write_text(json.dumps(hist+[hoy], ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
