@@ -1,0 +1,26 @@
+{
+  "corte": "2027-01-01", "unidad": "miles de USD salvo acciones, potencia, energía y porcentajes",
+  "mammoth": {"mw": 10, "mwh": 100, "operacion_prevista": 2030, "precio": null, "ingreso": null, "cobro": null},
+  "nueve_meses": {
+    "ventas": 208469, "vinculadas": 123481, "coste": 345900, "bruto": -137431,
+    "gastos": 105013, "operativo": -242444, "neto": 358216,
+    "cambio_warrants": 223886, "cambio_derivados": 108710, "cambio_derivados_vinculados": 346235
+  },
+  "trimestre": {"ventas": 82731, "vinculadas": 68447, "coste": 126934},
+  "caja": {
+    "inicial_total": 624566, "operacion": -261591, "inversion": -218955,
+    "fpusa": -112638, "financiacion": 200065, "final_total": 344085,
+    "libre": 271162, "restringida": 72923
+  },
+  "creditos_45x": {"neto_min": 135000, "neto_max": 148500, "recibido_aprox": 27000},
+  "capital": {
+    "dic_2025": 337132374, "sep_2026": 365758222, "warrants": 39050278,
+    "por_emision": {"HBMF": 6004378, "derechos": 3019242, "CCM": 20017772, "HBC": 10008886}
+  },
+  "fuentes": {
+    "Acuerdo con MN8 de 2025": "https://investors.eose.com/news-releases/news-release-details/mn8-energy-signs-supply-agreement-eos-energy-deploy-750-mwh",
+    "Mammoth Solar · 2 de septiembre": "https://investors.eose.com/news-releases/news-release-details/mn8-energy-google-and-eos-energy-enterprises-bring-advanced",
+    "10-Q · septiembre de 2026": "https://www.sec.gov/Archives/edgar/data/1805077/000162828026070529/eose-20260930.htm",
+    "Venta de créditos · 22 de diciembre": "https://investors.eose.com/news-releases/news-release-details/eos-energy-receive-1485-million-net-proceeds-through-sale"
+  }
+}
