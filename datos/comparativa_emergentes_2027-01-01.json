@@ -1,0 +1,26 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "USD",
+  "empresas": {
+    "TSSI": {
+      "inicio": "2026-01-01", "fin": "2026-09-30",
+      "ventas": 140547000, "coste": 115100000, "bruto": 25447000,
+      "gastos": 20412000, "operativo": 5035000, "flujo": -10283000,
+      "variacion_proveedores_y_devengos": -16963000, "variacion_ingresos_diferidos": -11442000,
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009564/tssi_10q.htm"
+    },
+    "SUPX": {
+      "inicio": "2025-07-01", "fin": "2026-06-30",
+      "ventas": 20340857, "coste": 21434962, "bruto": -1094105,
+      "gastos": 100646117, "operativo": -101740222, "flujo": -73798742,
+      "remuneracion_acciones": 52395211,
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea0308507-20f_superx.htm"
+    },
+    "TGEN": {
+      "inicio": "2026-01-01", "fin": "2026-09-30",
+      "ventas": 19955725, "coste": 12246216, "bruto": 7709509,
+      "gastos": 13561980, "operativo": -5852471, "flujo": -6846543,
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000097/tgen-20260930.htm"
+    }
+  }
+}

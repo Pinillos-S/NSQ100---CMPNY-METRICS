@@ -19,6 +19,7 @@ El piloto del **1 de enero de 2027** cubre **11 empresas, 14 proyectos y 18 rela
 | Qué aporta Apex AI a SuperX | [Apex AI y SuperX](informes/AUDITORIA_APEX_AI.md) | Separar control, participación económica y anticipos. Reproducir con `python -m herramientas.auditoria_apex` |
 | Qué cubren los mínimos de TSS | [Auditoría de TSS](informes/AUDITORIA_TSSI.md) | Distinguir cuota fija, volumen y margen. Reproducir con `python -m herramientas.auditoria_tssi` |
 | Qué financia Opus Bloom | [Auditoría de Tecogen](informes/AUDITORIA_TGEN.md) | Distinguir financiación, pedidos y caja. Reproducir con `python -m herramientas.auditoria_tgen` |
+| Qué proveedor investigar primero | [SuperX, TSS y Tecogen](informes/COMPARATIVA_EMERGENTES.md) | Comparar evidencia comercial, márgenes y flujo operativo. Reproducir con `python -m herramientas.comparar_emergentes` |
 | Qué se ha cumplido | [Compromisos](informes/COMPROMISOS.md) y [materialización](informes/MATERIALIZACION_ANCLA.md) | Contrato, financiación, ejecución, dilución y próxima comprobación |
 | Qué crecimiento exige el precio | [Expectativas](informes/EXPECTATIVAS.md), [escenarios](informes/ESCENARIOS_EMPRESA.md) y [viabilidad](informes/VIABILIDAD_CRECIMIENTO.md) | Cómo cambian las ventas necesarias con el margen, el múltiplo y las nuevas acciones |
 | Cuánto dinero puede llegar a la matriz | [Liquidez](informes/LIQUIDEZ.md), [financiación](informes/FINANCIACION_PROYECTOS.md) y [caja de proyectos](informes/CAJA_PROYECTOS.md) | Qué queda después de la inversión, las restricciones y el servicio de la deuda |
