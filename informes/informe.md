@@ -12,8 +12,8 @@
 | Ancla | AVGO | 386.85 USD | 1,850,681 M$ (Grande (>15B)) | 106,531 M$ (~12m) | 54,742 M$ (51.4%) | 47,239 M$ (~12m) | 45,281 M$ (~12m) | 28,624 M$ | l/p: 57,223 M$ / c/p: 0 M$ | 28,599 M$ | 3,005 M$ (cob: 18.2×) | +0.9% |
 | Ancla | MU | 680.03 USD | 768,879 M$ (Grande (>15B)) | 63,613 M$ (~3m) | 52,763 M$ (82.9%) | 48,248 M$ (~3m) | 35,038 M$ (~3m) | 62,493 M$ + 8,911 M$ inv. | l/p: 4,388 M$ / c/p: 356 M$ | -66,660 M$ | 0 M$ (cob: n/a (0)) | +0.5% |
 | Vig. alta 6,5/10 | XE | 10.34 USD | s/d | 66 M$ (~3m) | -104 M$ (-156.2%) | -216 M$ (~9m) | -394 M$ (~9m) | 1,044 M$ + 514 M$ inv. | l/p: 0 M$ / c/p: s/d | -1,558 M$ (solo l/p) | 0 M$ (cob: n/a (0)) | s/d |
-| Vig. alta 6,0/10 | WOLF | 25.80 USD | 1,382 M$ (Núcleo (1–10B)) | 155 M$ (~3m) | -113 M$ (-72.8%) | -84 M$ (~3m) | -95 M$ (~3m) | 411 M$ + 584 M$ inv. | l/p: 1,681 M$ / c/p: s/d (último 2026-06-28) | 686 M$ (solo l/p) | 40 M$ (cob: -2.8×) | +106.9% |
-| Vig. débil 4,0/10 | ELVA | 3.59 USD | 123 M$ (Micro/Small (<1B: vigilar liquidez/dilución)) | 17 M$ (~3m) | s/d | -7 M$ (~9m) | -10 M$ (~9m) | 1 M$ | l/p: 19 M$ / c/p: 0 M$ | 18 M$ | 1 M$ (cob: s/d) | +0.9% |
+| Vig. alta 6,0/10 | WOLF | 25.80 USD | 1,530 M$ (Núcleo (1–10B)) | 155 M$ (~3m) | -113 M$ (-72.8%) | -84 M$ (~3m) | -95 M$ (~3m) | 411 M$ + 584 M$ inv. | l/p: 1,681 M$ / c/p: s/d (último 2026-06-28) | 686 M$ (solo l/p) | 40 M$ (cob: -2.8×) | s/d |
+| Vig. débil 4,0/10 | ELVA | 3.59 USD | 180 M$ (Micro/Small (<1B: vigilar liquidez/dilución)) | 17 M$ (~3m) | s/d | -7 M$ (~9m) | -10 M$ (~9m) | 1 M$ | l/p: 19 M$ / c/p: 0 M$ | 18 M$ | 1 M$ (cob: s/d) | s/d |
 
 *\*Precio orientativo no oficial (Yahoo chart); acciones, balances y flujos son oficiales de SEC EDGAR (US-GAAP con respaldo IFRS). No comparar directamente periodos distintos (`~3m`, `~9m`, `~12m`).*
 
@@ -26,11 +26,11 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 ### Nvidia (NVDA — Ancla)
 - **Alertas oficiales:** Inv. c/p desfasada (2025-10-26 vs 2026-10-25) [MarketableSecuritiesCurrent]
 
-### Micron (MU — Ancla)
-- Noticia: [Micron continues to fall on final session of 2026, can 2027 revive its fortunes? - Invezz](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNV1Zwd3pHU1pEQ1FxSlJYZF9TQVJXUmFvQlh0di1ZTk1tTVUwY3dCUm93dTV5NUhMSEJzQ3oyUkJ2UVhJY3FVQW5TeWhwd0puZUtUMnQweTRJczNMWHNwVVMtSlVlZnVCWDh2azJCei1qNDBxX1NmYTN1Nm1zZzJBR0xKS2lLb1hRMGFMQzhvWkhzWmg0d1VTZDFYblVmVTF0NmZhU0ZsVlRyLXNRdHJnS1J3VmRFYi1W?oc=5) — *Invezz*
+### Microsoft (MSFT — Ancla)
+- Noticia: [Can Azure Lift Microsoft Stock as Cloud Growth Faces Scrutiny? - The Globe and Mail](https://news.google.com/rss/articles/CBMi3wFBVV95cUxOWjd0c2pJYktoRWtfeWM4VDZFVmdZak9KOXA5bFc1TVptb3o0eHBVbklBbXhySDdsZWhvc1hFS3RMYzVFU0VLcW5feUVrTWZkWDdxZ19ndzZWc2Q2STRsek1BLVZtTXZ0QW8tVE1Ua2VEbUk5ZmFfSDNtckdjNGRCNjBWa3p3S1htNzJueFlGUk1oZ3R4N2RDT1NyY1dxc2dvcjVITkV2dmhiMDlKSlVnV2hmQmZOalBXaWs2VnFHTVlicWhRV2dzekxYTjdtRDd0ZG9pa1AyTGRyTDFsUF9n?oc=5) — *The Globe and Mail*
 
 ### Wolfspeed (WOLF — Vig. alta 6,0/10)
-- **Alertas oficiales:** Deuda c/p desfasada (2026-06-28 vs 2026-09-27) [LongTermDebtCurrent] · Dilución 1a alta (+106.9%)
+- **Alertas oficiales:** Deuda c/p desfasada (2026-06-28 vs 2026-09-27) [LongTermDebtCurrent] · Acciones · [estimación tras emisión al 2026-12-18](https://www.sec.gov/Archives/edgar/data/895419/000110465926140573/xslSCHEDULE_13G_X02/primary_doc.xml) · 59,303,177. Saldo de octubre más acciones emitidas a Micron. Se excluyen 2.883.398 warrants prefinanciados. Estimación parcial.
 
 ### Electrovaya (ELVA — Vig. débil 4,0/10)
-- **Alertas oficiales:** Small/Micro (<1B)
+- **Alertas oficiales:** Acciones · [saldo SEC al 2026-09-30](https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm) · 50,235,896. Portada del 40-F. La tabla de movimientos coincide. El texto del MD&A difiere en una acción. Saldo de más de 90 días. · Small/Micro (<1B)
