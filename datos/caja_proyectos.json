@@ -1,0 +1,162 @@
+{
+  "HUT-RIVER-BEND": {
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926049090/tm2612485d1_ex99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm"
+    ],
+    "nominal_modelo": 3248,
+    "cupon_final_pct": 6.192,
+    "totales": {
+      "renta": 6982,
+      "obra": 83,
+      "interes": 1982,
+      "principal": 3248,
+      "saldo": 1670
+    },
+    "anual": [
+      {
+        "ano": 2027,
+        "renta": 171,
+        "obra": 83,
+        "interes": 51,
+        "principal": 0,
+        "saldo": 37
+      },
+      {
+        "ano": 2028,
+        "renta": 373,
+        "obra": 0,
+        "interes": 202,
+        "principal": 63,
+        "saldo": 107
+      },
+      {
+        "ano": 2029,
+        "renta": 384,
+        "obra": 0,
+        "interes": 197,
+        "principal": 96,
+        "saldo": 91
+      },
+      {
+        "ano": 2030,
+        "renta": 395,
+        "obra": 0,
+        "interes": 190,
+        "principal": 112,
+        "saldo": 93
+      },
+      {
+        "ano": 2031,
+        "renta": 407,
+        "obra": 0,
+        "interes": 183,
+        "principal": 128,
+        "saldo": 96
+      }
+    ]
+  },
+  "WULF-JUSTIFIED": {
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/ex-41xprojecttectonicxin.htm"
+    ],
+    "anual": [
+      {
+        "ano": 2027,
+        "renta": 40,
+        "gastos": 6,
+        "mantenimiento": 0,
+        "disponible": 33,
+        "interes": 0,
+        "principal": 0,
+        "oferta": 0,
+        "saldo": 33,
+        "inicial": 5250,
+        "final": 5250,
+        "antes_oferta": 33
+      },
+      {
+        "ano": 2028,
+        "renta": 612,
+        "gastos": 91,
+        "mantenimiento": 6,
+        "disponible": 515,
+        "interes": 340,
+        "principal": 42,
+        "oferta": 67,
+        "saldo": 67,
+        "inicial": 5250,
+        "final": 5141,
+        "antes_oferta": 134
+      },
+      {
+        "ano": 2029,
+        "renta": 731,
+        "gastos": 108,
+        "mantenimiento": 9,
+        "disponible": 613,
+        "interes": 422,
+        "principal": 33,
+        "oferta": 80,
+        "saldo": 80,
+        "inicial": 5141,
+        "final": 5029,
+        "antes_oferta": 159
+      },
+      {
+        "ano": 2030,
+        "renta": 753,
+        "gastos": 112,
+        "mantenimiento": 11,
+        "disponible": 630,
+        "interes": 411,
+        "principal": 56,
+        "oferta": 82,
+        "saldo": 82,
+        "inicial": 5029,
+        "final": 4891,
+        "antes_oferta": 163
+      },
+      {
+        "ano": 2031,
+        "renta": 776,
+        "gastos": 115,
+        "mantenimiento": 14,
+        "disponible": 647,
+        "interes": 398,
+        "principal": 81,
+        "oferta": 84,
+        "saldo": 84,
+        "inicial": 4891,
+        "final": 4726,
+        "antes_oferta": 168
+      }
+    ]
+  },
+  "IREN-HORIZON": {
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm"
+    ],
+    "tipo_bonos_pct": 5.96,
+    "diferencial_pct": 2.25,
+    "comision_pct": 0.4
+  },
+  "RIOT-CORSICANA": {
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d2.htm",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    ],
+    "renta_media": 1800,
+    "margen_pct": 99
+  },
+  "RIOT-ROCKDALE-AMD": {
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d2.htm",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    ],
+    "renta_media": 63,
+    "noi_medio": 50
+  }
+}
