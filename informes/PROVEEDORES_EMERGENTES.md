@@ -12,11 +12,11 @@ La caja corresponde al final del periodo de ventas. Los periodos son distintos. 
 
 ## SUPX · SuperX AI Technology · Servidores de IA
 
-Pedido de WOODMAN a SuperX Japan para servidores NVIDIA B300 en Yokohama. El objetivo de entrega era mediados de noviembre de 2026. No se ha verificado la aceptación ni el cobro.
+Pedido de WOODMAN a SuperX Japan para servidores NVIDIA B300 en Yokohama. El objetivo de entrega era mediados de noviembre de 2026. SuperX declaró un anticipo cercano al 20 % a 20 de agosto. Falta verificar el resto del pago, la entrega y la aceptación.
 
-Margen bruto anual de −5,4 %. La concentración corresponde al ejercicio previo al pedido y no se atribuye a WOODMAN. Revisar la financiación externa y los convertibles de julio por 26,895 M USD.
+Margen bruto anual de −5,4 %. La concentración corresponde al ejercicio previo al pedido y no se atribuye a WOODMAN. El 6-K de diciembre informa de la salida de la directora financiera y una revisión interna. No identifica a WOODMAN como parte de esa revisión.
 
-**Próxima comprobación.** Localizar entrega, factura, cobro y coste del hardware. Contrastar las acciones emitidas tras las conversiones.
+**Próxima comprobación.** Revisar la [auditoría de SuperX](AUDITORIA_SUPX.md). Contrastar el coste de los equipos y comprobar si las notas se reembolsan o convierten.
 
 [Documento](https://www.sec.gov/Archives/edgar/data/1897087/000121390026093254/ea030329801ex99-1.htm) · [Resultados](https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/0001213900-26-113814-index.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/supx/market-cap/)
 

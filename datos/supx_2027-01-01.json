@@ -1,0 +1,28 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "millones de USD salvo acciones, porcentajes y precios por acción",
+  "woodman": {
+    "pedido_m": 38.8, "anticipo_pct": 20, "fecha_anticipo_declarado": "2026-08-20",
+    "saldo_cobrado_m": null, "envio": null, "entrega": null, "aceptacion": null,
+    "ventas_reconocidas_m": null, "margen_bruto_pct": null
+  },
+  "fy26": {
+    "ventas_m": 20.340857, "margen_servidores_pct": -6.4, "margen_grupo_pct": -5.4,
+    "cliente_pct": 90.3, "perdida_neta_m": 109.171114, "caja_m": 98.93651,
+    "flujo_operativo_m": -73.798742, "flujo_inversion_m": -30.593411, "flujo_financiacion_m": 186.172094
+  },
+  "mercuria": {
+    "principal_m": 26.895, "tipo_pct": 6.22163, "conversion_usd": 8.15, "acciones_conversion": 3300000,
+    "warrants_condicionados": 1100000, "ejercicio_usd": 8.15, "acciones_tabla_2026_10_29": 46238011
+  },
+  "fuentes": {
+    "Pedido y anticipo · 25/08": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026093254/ea030329801ex99-1.htm",
+    "20-F · apartados 4, 5, 7 y 15, notas contables y hechos posteriores": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea0308507-20f_superx.htm",
+    "Eole · acuerdo de intercambio de acciones": "https://www2.jpx.co.jp/disc/23340/140120261014550933.pdf",
+    "Eole · presentación de noviembre": "https://www2.jpx.co.jp/disc/23340/140120261116581030.pdf",
+    "Eole · cierre de la adquisición": "https://www.eole.co.jp/news/release/2026/news_post913/",
+    "Mercuria · condiciones del convertible": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026079883/ea0297787-6k_superx.htm",
+    "Mercuria · Schedule 13G": "https://www.sec.gov/Archives/edgar/data/1897087/000094562126000942/xslSCHEDULE_13G_X02/primary_doc.xml",
+    "6-K · dimisión y revisión interna": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026131125/ea0316117-6k_superx.htm"
+  }
+}
