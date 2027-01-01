@@ -211,6 +211,64 @@ def buscar_proyectos(ahora, cfg, mapa, proveedor=obtener):
     return filas, errores
 
 
+def ficha_bursatil(titulo):
+    return coincide(titulo, ["options chain", "option chain", "seasonal returns chart",
+                             "historical prices", "historical stock prices", "stock price history"])
+
+
+def exposiciones(general, filas, cfg, relaciones):
+    """Solo cruzar términos en un mismo titular. No inferir pedidos entre noticias."""
+    proyectos_por_id = {p["id"]: p for p in relaciones}
+    noticias = general.copy()
+    for grupo in filas.values():
+        for clave, dato in grupo.items():
+            noticias.setdefault(clave, dato)
+    resultados = []
+    for clave, dato in noticias.items():
+        if ficha_bursatil(clave):
+            continue
+        temas = [t for t, info in cfg["temas"].items() if coincide(clave, info["terminos"])]
+        for tema in temas:
+            info = cfg["temas"][tema]
+            rutas = []
+            for pid in info["proyectos"]:
+                p = proyectos_por_id[pid]
+                if coincide(clave, cfg["empresas"][p["ticker"]]):
+                    continue
+                for parte in p["partes"]:
+                    if coincide(clave, [parte["nombre"]]):
+                        rutas.append(dict(proyecto=pid, empresa=p["ticker"], ancla=parte["nombre"],
+                                          rol=parte["rol"], fuente=p["fuente"]))
+            cruce = (tema in ("Generación con gas", "Nuclear avanzada") and
+                     coincide(clave, ["data center", "data centers", "data centre", "data centres",
+                                      "datacenter", "datacenters"]))
+            if rutas or cruce:
+                resultados.append(dict(tema=tema, rutas=rutas, centros=cruce,
+                                        titulo=seguro(dato["titulo"]), enlace=dato["enlace"],
+                                        medio=seguro(dato["medio"]),
+                                        origen="general" if clave in general else "dirigida"))
+    return sorted(resultados, key=lambda x: (not x["rutas"], x["tema"], x["titulo"]))
+
+
+def panel_exposiciones(hallazgos, cfg):
+    out = ["## Exposición indirecta por verificar", "",
+           "El titular debe mencionar el tema y una contraparte registrada sin nombrar al emisor. "
+           "Los cruces de centros de datos con gas o nuclear también aparecen como contexto sectorial. "
+           "La relación previa no prueba participación, beneficio ni pedidos nuevos.", "",
+           f"{len(hallazgos)} cruces. Se muestran hasta doce, primero los que tienen contraparte. "
+           "Un titular puede corresponder a varios proyectos.", ""]
+    for h in hallazgos[:12]:
+        out.append(f"- **{h['tema']}** · {h['origen']} · {h['medio']} · {enlace(h)}")
+        for r in h["rutas"]:
+            rol = r["rol"].replace("_", " ")
+            out.append(f"  - {r['ancla']} ({rol}) → [{r['proyecto']}]({r['fuente']})")
+        if h["rutas"]:
+            out.append("  - " + cfg["temas"][h["tema"]]["contraste"])
+        else:
+            out.append("  - Solo contexto sectorial. Verificar emplazamiento, adjudicatario y proveedor antes de atribuir exposición.")
+    return out + [""]
+
+
 def seguimiento_dirigido(filas, cfg, mapa, general):
     resumen, alertas = {}, {}
     for tema, noticias in filas.items():
@@ -222,22 +280,24 @@ def seguimiento_dirigido(filas, cfg, mapa, general):
             if not empresas:
                 continue
             menciones[k] = empresas
-            if k not in general and coincide(k, cfg["condiciones"]):
+            if k not in general and not ficha_bursatil(k) and coincide(k, cfg["condiciones"]):
                 for tk in empresas:
                     alertas[tk, k] = noticia
         juntos = tematicos.intersection(menciones)
         relevantes = tematicos.union(menciones)
         def orden(k):
-            return (k not in juntos, k not in menciones, k)
+            return (ficha_bursatil(k), k not in juntos, k not in menciones, k)
         ejemplos = []
-        for k in sorted(relevantes, key=orden)[:3]:
+        for k in sorted(relevantes, key=orden):
             dato = noticias[k]
             ejemplos.append(dict(titulo=seguro(dato["titulo"]), medio=seguro(dato["medio"]),
                                  enlace=dato["enlace"], empresas=menciones.get(k, []),
-                                 tema=k in tematicos))
+                                 tema=k in tematicos, ficha=ficha_bursatil(k)))
         resumen[tema] = dict(tematicos=len(tematicos), directos=len(menciones),
                              juntos=len(juntos), adicionales=len(relevantes.difference(general)),
-                             ejemplos=ejemplos)
+                             fichas=sum(ficha_bursatil(k) for k in menciones),
+                             directas=[d for d in ejemplos if d["empresas"]],
+                             ejemplos=ejemplos[:3])
     return resumen, alertas
 
 
@@ -269,17 +329,19 @@ def panel_dirigido(mapa, resumen, errores):
     out = ["## Búsquedas dirigidas por proyecto", "",
            "Una búsqueda de Google News por tema incluye los alias de las empresas expuestas. "
            "Se vuelve a comprobar el texto del titular. Estas búsquedas quedan fuera de las cuotas y trayectorias generales.", "",
-           "| Tema | Titulares del tema | Con empresa | Con ambos | Adicionales únicos frente a prensa general |",
-           "|---|---:|---:|---:|---:|"]
+           "| Tema | Titulares del tema | Con empresa | De ellas, fichas bursátiles | Con ambos | Adicionales únicos frente a prensa general |",
+           "|---|---:|---:|---:|---:|---:|"]
     ejemplos = []
     for tema in mapa:
         x = resumen.get(tema)
         if x is None:
-            out.append(f"| {tema} | s/d | s/d | s/d | s/d |")
+            out.append(f"| {tema} | s/d | s/d | s/d | s/d | s/d |")
             continue
-        out.append(f"| {tema} | {x['tematicos']} | {x['directos']} | {x['juntos']} | {x['adicionales']} |")
+        out.append(f"| {tema} | {x['tematicos']} | {x['directos']} | {x['fichas']} | {x['juntos']} | {x['adicionales']} |")
         for d in x["ejemplos"]:
             etiqueta = ", ".join(d["empresas"])
+            if d["ficha"]:
+                etiqueta += " (ficha bursátil)"
             if d["tema"]:
                 etiqueta = etiqueta + " + tema" if etiqueta else "solo tema"
             ejemplos.append(f"- **{tema}** · {etiqueta} · {d['medio']} · {enlace(d)}")
@@ -289,7 +351,7 @@ def panel_dirigido(mapa, resumen, errores):
                   *ejemplos, ""]
 
 
-def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigidas=None):
+def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigidas=None, indirectas=None):
     hoy = muestra(ahora, datos, cfg)
     prensa, temas, frases = resumir(datos,cfg)
     trends = datos.get("Trends", {})
@@ -322,6 +384,8 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
     if dirigidas is not None:
         resumen, alertas_extra, errores = dirigidas
         out += panel_dirigido(mapa, resumen, errores)
+    if indirectas is not None:
+        out += panel_exposiciones(indirectas, cfg)
     out += ["## Descubrimiento fuera del catálogo", "",
             "Consultas del RSS sin coincidencia temática, en el orden de la fuente. El volumen aproximado corresponde al pico registrado por Google. No representa las búsquedas totales del mercado.", ""]
     usados = {x for t in temas.values() for x in t["consultas"]}
@@ -351,7 +415,7 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
         valores = [f"{rend[n]:+.2f}" if n in rend else "s/d" for n in (5,20)]
         out.append(f"| {tk} | {valores[0]} | {valores[1]} | {consultas if trends else 's/d'} | "
                    f"{len(directo) if prensa else 's/d'} |")
-        alertas.extend(f"- **{tk}** · {enlace(prensa[k])}" for k in directo if coincide(k,cfg["condiciones"]))
+        alertas.extend(f"- **{tk}** · {enlace(prensa[k])}" for k in directo if not ficha_bursatil(k) and coincide(k,cfg["condiciones"]))
     out += ["", "Solo se consultan cotizaciones de las siete empresas de la captura conciliada. Una asociación por proyecto es indirecta. Las menciones directas requieren un alias en la consulta o el titular y pueden ser ambiguas.", "",
             "## Posibles cambios de condiciones", "",
             *(alertas or ["Sin coincidencias directas en esta muestra." if prensa else "Prensa sin cobertura."]), "",
@@ -360,10 +424,11 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
     return "\n".join(out)+"\n"
 
 
-def main():
+def main(vista_previa=False):
     ahora = datetime.now(timezone.utc)
     cfg = leer(CONFIG)
-    mapa = proyectos(cfg, leer(RAIZ/"datos/relaciones_ancla.json"))
+    relaciones = leer(RAIZ/"datos/relaciones_ancla.json")
+    mapa = proyectos(cfg, relaciones)
     hist = leer(HISTORIAL) if HISTORIAL.exists() else []
     datos, fallos = observar(ahora)
     if not datos:
@@ -375,10 +440,21 @@ def main():
     resumen, extra = seguimiento_dirigido(filas, cfg, mapa, general)
     print("Búsquedas dirigidas válidas:", len(resumen), "Sin muestra:", errores,
           "Menciones por tema:", {t: x["directos"] for t, x in resumen.items()})
-    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios, (resumen, extra, errores))
+    indirectas = exposiciones(general, filas, cfg, relaciones)
+    print("Cruces indirectos:", len(indirectas), "Con contraparte:", sum(bool(h["rutas"]) for h in indirectas),
+          "Fichas bursátiles dirigidas:", sum(x["fichas"] for x in resumen.values()))
+    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios, (resumen, extra, errores), indirectas)
     hoy = muestra(ahora, datos, cfg)
     hoy["dirigidas"] = resumen
+    hoy["indirectas"] = indirectas
     hoy.update(cierre=str(corte) if corte else None, diferencias_pp=precios)
+    print("Fuentes disponibles:", sorted(datos), "Sin cobertura:", fallos, "Cierre:", corte,
+          "Empresas con precios:", sum(bool(x) for x in precios.values()))
+    if vista_previa:
+        if not resumen:
+            sys.exit("Sin búsquedas dirigidas válidas para la vista previa.")
+        print("Proyectos para revisar:", sorted({r["proyecto"] for h in indirectas for r in h["rutas"]}))
+        return salida
     anterior = next((x for x in hist if x["fecha"] == hoy["fecha"]), None)
     if anterior and (not set(anterior["fuentes"]).issubset(datos)
                      or not set(anterior.get("dirigidas", {})).issubset(resumen)):
@@ -386,9 +462,18 @@ def main():
     hist = [x for x in hist if 0 < (ahora.date()-date.fromisoformat(x["fecha"])).days < 90]
     HISTORIAL.write_text(json.dumps(hist+[hoy], ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     INFORME.write_text(salida, encoding="utf-8")
-    print("Fuentes disponibles:", sorted(datos), "Sin cobertura:", fallos, "Cierre:", corte,
-          "Empresas con precios:", sum(bool(x) for x in precios.values()))
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--vista-previa"]:
+        import os
+        informe_previo = main(vista_previa=True)
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as resumen:
+                resumen.write(informe_previo)
+        else:
+            print(informe_previo)
+    elif sys.argv[1:]:
+        sys.exit("Uso: python -m herramientas.narrativas [--vista-previa]")
+    else:
+        main()

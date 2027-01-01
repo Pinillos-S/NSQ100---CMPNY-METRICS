@@ -129,3 +129,51 @@ class Radar(unittest.TestCase):
             dias[2][campo] = valor
             self.assertEqual(r.trayectoria(dias[0], dias, IA), "base incompleta")
         self.assertEqual(r.trayectoria(dias[0], dias[:2]*4, IA), "base incompleta")
+
+    def test_cliente_indirecto(self):
+        datos = filas("GE Vernova wins gas turbine order for data center")
+        hallazgos = r.exposiciones(datos, {"Generación con gas": datos}, CFG, REL)
+        self.assertEqual(len(hallazgos), 1)
+        ruta = hallazgos[0]["rutas"][0]
+        self.assertEqual((ruta["proyecto"], ruta["rol"]), ("AZAD-GEV", "cliente"))
+        self.assertIn(ruta["fuente"], " ".join(r.panel_exposiciones(hallazgos, CFG)))
+
+    def test_sin_atribucion(self):
+        datos = filas("GE Vernova results", "Gas turbines for data center",
+                      "Azad Engineering and GE Vernova discuss gas turbines")
+        hallazgos = r.exposiciones({}, {"Generación con gas": datos}, CFG, REL)
+        self.assertEqual([x["rutas"] for x in hallazgos], [[]])
+        self.assertEqual(hallazgos[0]["origen"], "dirigida")
+
+    def test_respaldo_no_cliente(self):
+        hallazgos = r.exposiciones(filas("Google data centers"), {}, CFG, REL)
+        rutas = hallazgos[0]["rutas"]
+        self.assertEqual({x["empresa"] for x in rutas}, {"HUT","WULF"})
+        self.assertEqual({x["rol"] for x in rutas}, {"respaldo_crediticio"})
+
+    def test_fichas_y_archivo_completo(self):
+        datos = filas("Hut 8 options chain", "Hut 8 seasonal returns chart",
+                      "Hut 8 opens campus", "Hut 8 expands", "Hut 8 updates plan")
+        x = r.seguimiento_dirigido({IA: datos}, CFG, MAPA, {})[0][IA]
+        self.assertEqual((x["directos"], x["fichas"], len(x["directas"])), (5,2,5))
+        self.assertFalse(any(d["ficha"] for d in x["ejemplos"]))
+        self.assertFalse(r.exposiciones(filas("Microsoft GPU options chain"), {}, CFG, REL))
+
+    def test_previa_parcial_no_publica(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        import json
+        with TemporaryDirectory() as carpeta:
+            hist = Path(carpeta)/"hist.json"
+            informe = Path(carpeta)/"informe.md"
+            previo = r.muestra(r.datetime.now(timezone.utc), {"Negocios": filas("GPU"), "Trends": filas("GPU")}, CFG)
+            hist.write_text(json.dumps([previo]))
+            with patch.object(r,"HISTORIAL",hist), patch.object(r,"INFORME",informe), \
+                 patch.object(r,"mercados",return_value=(None,{})), \
+                 patch.object(r,"buscar_proyectos",return_value=({IA: filas("Microsoft GPU")},{})), \
+                 patch.object(r,"observar",return_value=({"Negocios": filas("GPU")},{"Trends":"HTTPError"})):
+                self.assertIn("IREN-HORIZON", r.main(vista_previa=True))
+                with self.assertRaises(SystemExit):
+                    r.main()
+                self.assertEqual(json.loads(hist.read_text()),[previo])
+                self.assertFalse(informe.exists())

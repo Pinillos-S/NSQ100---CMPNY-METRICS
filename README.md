@@ -55,7 +55,7 @@ Cada monitor evita repetir la misma combinación de fuente y partes. Los anexos 
 
 ### Radar de narrativas de EE. UU.
 
-El flujo **Radar de narrativas** toma una muestra diaria a las 12:37 UTC y admite ejecución manual en main. También se puede ejecutar con `python -m herramientas.narrativas`. Consulta el [informe diario](informes/NARRATIVAS.md) y el [historial](datos/historial_narrativas.json). Se conserva una muestra por día UTC durante 90 días. Una repetición con menos fuentes del mismo día no reemplaza la muestra.
+El flujo **Radar de narrativas** toma una muestra diaria a las 12:37 UTC y admite ejecución manual en main. También se puede ejecutar con `python -m herramientas.narrativas`. Para inspeccionar las fuentes sin escribir en el historial ni sustituir el informe, usa `python -m herramientas.narrativas --vista-previa`. Una vista previa puede tener cobertura parcial. Consulta el [informe diario](informes/NARRATIVAS.md) y el [historial](datos/historial_narrativas.json). Se conserva una muestra por día UTC durante 90 días. Una repetición con menos fuentes del mismo día no reemplaza la muestra.
 
 - Google Trends señala picos de interés. Contamos las consultas coincidentes y los días en que aparecen durante la última semana. Se pueden perder picos entre capturas. No mide aprobación ni el volumen total de búsquedas.
 - Google News aporta titulares de negocios y tecnología de las últimas 24 horas. Se eliminan títulos idénticos normalizados. La cuota de cada tema se compara con su media en los siete días anteriores tras tres días comparables. Los huecos se indican con s/d.
@@ -76,7 +76,13 @@ La **prensa general** permite observar qué temas ganan espacio sin pedirle al b
 
 Una base incompleta impide clasificar. Las ventanas de 24 horas pueden solaparse y varios medios pueden repetir una noticia. Los umbrales son exploratorios. No indican la etapa de un ciclo bursátil.
 
-Las **búsquedas dirigidas** consultan Google News por tema y alias de las empresas vinculadas. El radar vuelve a comprobar cada titular y separa las menciones del tema, de las empresas y de ambos juntos. Los adicionales excluyen títulos normalizados ya vistos en prensa general. Si la consulta falla o no devuelve entradas recientes válidas se muestra s/d. El historial conserva recuentos y hasta tres ejemplos por tema. Los indicios de cambios comerciales se etiquetan por procedencia y requieren revisión. Los titulares dirigidos quedan fuera de la cuota, la trayectoria y el descubrimiento de expresiones generales.
+Las **búsquedas dirigidas** consultan Google News por tema y alias de las empresas vinculadas. El radar vuelve a comprobar cada titular y separa las menciones del tema, de las empresas y de ambos juntos. Los adicionales excluyen títulos normalizados ya vistos en prensa general. Si la consulta falla o no devuelve entradas recientes válidas se muestra s/d. El historial conserva todos los titulares dirigidos con mención empresarial desde la incorporación de este control y hasta tres ejemplos por tema. Las fichas de opciones o series históricas identificadas mediante palabras clave cuentan dentro del total bruto y se desglosan aparte. Los indicios de cambios comerciales se etiquetan por procedencia y requieren revisión. Los titulares dirigidos quedan fuera de la cuota, la trayectoria y el descubrimiento de expresiones generales.
+
+#### Exposición indirecta
+
+El radar cruza un tema y una contraparte en el mismo titular, tanto en la prensa general como en las búsquedas dirigidas. Si el proveedor no aparece por sus alias, muestra el proyecto que conviene verificar, el papel contractual de la contraparte y la fuente de la relación. Se agrupan títulos normalizados idénticos. Un mismo anuncio puede apuntar a varios proyectos. La detección por palabras puede confundir entidades, negaciones o negocios ajenos.
+
+El piloto también busca centros de datos junto a turbinas de gas o energía nuclear. Sin contraparte identificada, el cruce solo aporta contexto sectorial. Antes de registrar una hipótesis hay que verificar el emplazamiento, el adjudicatario y el alcance del contrato. Consulta la [revisión de la primera muestra dirigida](informes/REVISION_NARRATIVAS_2027-01-01.md).
 
 ### Registro prospectivo
 
