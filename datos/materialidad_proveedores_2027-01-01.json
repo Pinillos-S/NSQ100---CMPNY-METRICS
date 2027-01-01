@@ -1,0 +1,35 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "millones de USD",
+  "DELL": {
+    "proyecto": "IREN-HORIZON",
+    "compra_original": 5800,
+    "ventas": {"fy26": 113538, "nueve_meses_fy27": 145750, "nueve_meses_fy26": 80159},
+    "beneficio": {"fy26": 5936, "nueve_meses_fy27": 13244, "nueve_meses_fy26": 3677},
+    "cartera_ia": 132300,
+    "capitalizacion": 222940,
+    "fecha_cap": "31/12/2026, 11:33 EST",
+    "fuentes": {
+      "Compra de IREN": "https://www.sec.gov/Archives/edgar/data/1878848/000187884825000081/iren-20250930.htm",
+      "Condiciones de entrega": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000015/iren-20251231.htm",
+      "Dell FY26": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000008/R5.htm",
+      "Dell T3 FY27": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm",
+      "Capitalización DELL": "https://stockanalysis.com/stocks/dell/market-cap/"
+    }
+  },
+  "J": {
+    "proyecto": "HUT-RIVER-BEND",
+    "honorarios": null,
+    "ventas": 15776.851,
+    "ventas_netas_ajustadas": 9591.967,
+    "beneficio_continuado_atribuible": 385.212,
+    "cartera": 28700,
+    "capitalizacion": 16690,
+    "fecha_cap": "30/12/2026",
+    "fuentes": {
+      "Adjudicación de Jacobs": "https://www.jacobs.com/newsroom/press-release/jacobs-appointed-engineering-procurement-and-construction-management-lead",
+      "Jacobs FY26": "https://www.sec.gov/Archives/edgar/data/52988/000162828026075492/jfy2026q4earningsrelease.htm",
+      "Capitalización J": "https://stockanalysis.com/stocks/j/market-cap/"
+    }
+  }
+}
