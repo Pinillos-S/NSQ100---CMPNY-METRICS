@@ -135,6 +135,8 @@ El [modelo de GPU de IREN](informes/IREN_HORIZON.md) separa cobros de Microsoft,
 
 El [análisis de RIOT](informes/RIOT_INFRAESTRUCTURA.md) compara deuda y créditos contra rentas en Corsicana, separa los dos contratos de Rockdale y contrasta el riesgo de reposición con Horizon. Se reproduce con `python -m herramientas.riot_infraestructura`.
 
+La [suma de partes de RIOT](informes/RIOT_SOTP.md) incorpora los activos financieros, el principal exigible, los gastos corporativos y los negocios existentes. Se reproduce con `python -m herramientas.riot_sotp`.
+
 La captura original de expectativas se conserva. La versión `datos/expectativas_2027-01-01_conciliadas.json` mantiene las capitalizaciones originales y añade precio y CIK para contrastarlas con `datos/acciones_contrastadas.json`. Este registro manual se alimenta de documentos SEC revisados. Para una actualización, conserva las referencias anteriores y añade fecha del saldo, publicación, fuente y alcance. Solo se añade una emisión si está documentada, con fecha efectiva posterior a la del saldo de partida. No se incluyen derechos sin ejercer. Un saldo más reciente prevalece sobre la estimación anterior.
 
 Los tres monitores aplican el control tanto en la estimación rápida como en la ficha. Ante saldos intermedios incompatibles se omite la capitalización. Si se sustituye el número de acciones, la dilución interanual queda sin calcular hasta disponer de una base comparable. Los controles se limitan a los emisores y documentos revisados. Las nuevas emisiones no se incorporan automáticamente a este registro.
