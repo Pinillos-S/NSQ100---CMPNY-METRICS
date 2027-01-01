@@ -1,0 +1,79 @@
+{
+  "ELVA": {
+    "margenes_pct": [
+      1.1,
+      5,
+      10
+    ],
+    "warrants": 13880345,
+    "hecho": "En 2026 ganó 0,8 M sin el beneficio fiscal de 12,5 M, sobre ventas de 70,5 M. Amazon puede adquirir hasta 13.880.345 acciones. La consolidación completa exige compras acumuladas de 280 M.",
+    "tesis": "El 1,1 % aproxima el margen sin ese efecto fiscal. Llegar al 5 % o al 10 % exige absorber gastos con más volumen. Las compras condicionantes no son ventas aseguradas.",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm"
+  },
+  "WOLF": {
+    "margenes_pct": [
+      1,
+      5,
+      10
+    ],
+    "warrants": 2883398,
+    "hecho": "El margen bruto GAAP fue del −22 % en el primer trimestre fiscal de 2027. El compromiso de préstamo por 1.500 M era condicional. Micron declaró warrants prefinanciados por 2.883.398 acciones.",
+    "tesis": "Incluso el 1 % neto exige recuperar primero el margen bruto y cubrir gastos e intereses. El saldo parcial ya recoge las 5.721.299 acciones emitidas a Micron.",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/895419/000089541926000075/ex991q1-27.htm"
+  },
+  "KRMN": {
+    "margenes_pct": [
+      5,
+      7,
+      10
+    ],
+    "referencia_m": 851.495,
+    "hecho": "En el tercer trimestre de 2026 obtuvo 13,3 M antes de impuestos y 20,9 M netos gracias a un beneficio fiscal de 7,6 M. La deuda a largo plazo sin la parte corriente era de 851,5 M.",
+    "tesis": "El 7 % aproxima el margen antes de impuestos del trimestre. Mantenerlo después de impuestos requiere mejoras operativas o menores costes financieros. El 10 % prueba si se sostiene el margen publicado.",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526449899/krmn-ex99_1.htm"
+  },
+  "IREN": {
+    "margenes_pct": [
+      3,
+      10,
+      20
+    ],
+    "referencia_m": 6000,
+    "hecho": "En el primer trimestre fiscal de 2027, la nube de IA aportó 200 M de 228 M. Para 15.000 M de inversión restante prevista, la empresa identificó 9.000 M de recursos y 6.000 M sujetos al mercado.",
+    "tesis": "La referencia son los 6.000 M aún por captar en ese plan. La utilización de GPU y su depreciación separan el caso de baja rentabilidad del 20 % neto. Anticipos y deuda también pueden financiar la expansión.",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+  },
+  "HUT": {
+    "margenes_pct": [
+      5,
+      12,
+      20
+    ],
+    "referencia_m": 3250,
+    "hecho": "La filial de River Bend emitió 3.250 M al 6,192 %. Sobre el principal inicial equivale a unos 201,2 M de intereses anuales.",
+    "tesis": "La deuda ya se emitió. El 12 % y el 20 % exigen que la entrega y ocupación cubran intereses y depreciación. La renta contractual por sí sola no acredita ese margen.",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm"
+  },
+  "WULF": {
+    "margenes_pct": [
+      2,
+      6,
+      12
+    ],
+    "referencia_m": 5250,
+    "hecho": "Raylan colocó 5.250 M al 10,25 % con vencimiento en 2031. El cupón sobre el principal inicial equivale a 538,1 M anuales.",
+    "tesis": "El coste del bono ya colocado y la refinanciación cerca del horizonte justifican probar márgenes bajos. Alcanzar el 12 % dependería también de los demás activos y del coste futuro de la deuda.",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
+  },
+  "RIOT": {
+    "margenes_pct": [
+      3,
+      8,
+      15
+    ],
+    "referencia_m": 3640,
+    "hecho": "Corsicana prevé reembolsos de hasta 4 M por MW efectivo. A 910 MW serían como máximo 3.640 M. Si no se consigue financiación en las condiciones pactadas, se aplican créditos contra rentas con un interés anual del 12 %.",
+    "tesis": "La referencia es el máximo condicionado. El extremo bajo explora la presión sobre el cobro de rentas. El 15 % exige entregas, control de costes y una contribución suficiente del resto del negocio.",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+  }
+}
