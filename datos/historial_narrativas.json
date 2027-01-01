@@ -1,25 +1,25 @@
 [
   {
     "fecha": "2027-01-01",
-    "hora": "2027-01-01T15:49:55.671668+00:00",
+    "hora": "2027-01-01T16:25:44.998088+00:00",
     "version": "12e866e4b20d",
     "fuentes": [
       "Negocios",
       "Tecnología",
       "Trends"
     ],
-    "total": 82,
+    "total": 81,
     "consultas": [
-      "pat mcafee",
-      "wake forest football",
-      "democrats",
-      "la tornado warning",
-      "gio lopez",
-      "yellowjackets",
-      "debt",
-      "birmingham vs portsmouth",
-      "derby county vs blackburn rovers",
-      "christina ricci"
+      "pechanga band land bill vetoed",
+      "arthur sales",
+      "dar e nijaat last episode",
+      "georgia football",
+      "magic johnson",
+      "is cooper flagg playing tonight",
+      "jensen huang",
+      "jocelyn benson",
+      "al nassr vs al hilal",
+      "ncaa division i women s basketball"
     ],
     "temas": {
       "Infraestructura de IA": {
@@ -92,10 +92,10 @@
         ]
       },
       "Semiconductores de potencia": {
-        "tematicos": 1,
+        "tematicos": 0,
         "directos": 3,
         "juntos": 0,
-        "adicionales": 4,
+        "adicionales": 3,
         "fichas": 1,
         "directas": [
           {
@@ -151,12 +151,14 @@
             "ficha": false
           },
           {
-            "titulo": "Layered Carbon–Silicon Carbide Aerogels Absorb Microwaves Across Broad Bands",
-            "medio": "Bioengineer.org",
-            "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQzYxbmZ2MG9TVFJ4Y3I3SU16WFFoVTN2emVKM2I5bElWNHh1VHlxd2tGRHp1NGVCYldaZldhLV8yVWFQN2tTZTF0ZEF2UkJXV3JVWC1uUUZPRllJdjJQZWZmTjY0ZkpLWkZRazNrU0lOeHVRTURKVVhFYVU5WnBSdW5zSHR5TXVKY0RmOG1MX2ROSE16eW1vSkNIQkhIUUo3Nl84?oc=5",
-            "empresas": [],
-            "tema": true,
-            "ficha": false
+            "titulo": "Wolfspeed, Inc.  WOLF  Options Chain - Yahoo Finance",
+            "medio": "Yahoo! Finance Canada",
+            "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNY0ZEd3pGb2NsVVZrWGI2aWw3UzUtQXlkVFZaS1VVZnFTWHZLRWp6c1FsYWR3RGtGSGYydHV2VC1QYjE5dHZIX3duVTRzb1NhQ3RzT0Y0d29Zb3hYNEFvbUIwY2pIMXd5V3RoQnk0QXo3MDlsZEN3UGtpVWxTQ2FQaWF6eFprZEVCcHNFRjM4ZTFLQQ?oc=5",
+            "empresas": [
+              "WOLF"
+            ],
+            "tema": false,
+            "ficha": true
           }
         ]
       },
@@ -196,33 +198,12 @@
       },
       "Defensa antimisiles": {
         "tematicos": 10,
-        "directos": 1,
+        "directos": 0,
         "juntos": 0,
-        "adicionales": 11,
+        "adicionales": 10,
         "fichas": 0,
-        "directas": [
-          {
-            "titulo": "Karman Holdings  KRMN  Stock Could Be 37% Undervalued On Cash Flow",
-            "medio": "Simply Wall St",
-            "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOS3BxZTJ0ZFFobVotSTY0LTRyVFVYakltXzd6TVMtNmRiMm53cnJ0Vk1nMUtOSDRWd2hUM2FuODcxTHVBN2pzckhCNDNhTW5YdGRWdDgxbHJCdjBMVlhObjcyeTNMaDcwX3U2ZENiRmZXdXcyLTQ5b2ctYzdNTkt6aHRuNnNNZGRGSGsydnVOeHBKMjlfMERLYmk3TzM2NTRDaDI5ZnpvUVViOE5HUkJDY1N2M1huLXJZR0RadURzc1p0Yl9NcHQtZjdXVzM4U2pFbTVv0gHYAUFVX3lxTFA4c1BLcC0zTy1Fdnk5SWl2U3pEWFBfY0U2anJMTG5kZFRaSzhMeXdIT2N6aXl3SWxCNWRwdHBMOUlaOTZFQ2dVQnpURmFUR0dfTDVDSXhxbTdBM0k1cGJCTVRocm9SNlhMTFktYVVmVkN4dGhJMF9kYno2OTNFWVZJMklUdkV5alJDaGlndXlKYURmbVE3aExvcGdWdFBVZmN3QTVUQWY5NWFhRG9TQVpHdGFRVmNSLXk4WVJLb0pTbHZEd2VVZnhNODE3UGlrZWxlbmZINUVyZA?oc=5",
-            "empresas": [
-              "KRMN"
-            ],
-            "tema": false,
-            "ficha": false
-          }
-        ],
+        "directas": [],
         "ejemplos": [
-          {
-            "titulo": "Karman Holdings  KRMN  Stock Could Be 37% Undervalued On Cash Flow",
-            "medio": "Simply Wall St",
-            "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOS3BxZTJ0ZFFobVotSTY0LTRyVFVYakltXzd6TVMtNmRiMm53cnJ0Vk1nMUtOSDRWd2hUM2FuODcxTHVBN2pzckhCNDNhTW5YdGRWdDgxbHJCdjBMVlhObjcyeTNMaDcwX3U2ZENiRmZXdXcyLTQ5b2ctYzdNTkt6aHRuNnNNZGRGSGsydnVOeHBKMjlfMERLYmk3TzM2NTRDaDI5ZnpvUVViOE5HUkJDY1N2M1huLXJZR0RadURzc1p0Yl9NcHQtZjdXVzM4U2pFbTVv0gHYAUFVX3lxTFA4c1BLcC0zTy1Fdnk5SWl2U3pEWFBfY0U2anJMTG5kZFRaSzhMeXdIT2N6aXl3SWxCNWRwdHBMOUlaOTZFQ2dVQnpURmFUR0dfTDVDSXhxbTdBM0k1cGJCTVRocm9SNlhMTFktYVVmVkN4dGhJMF9kYno2OTNFWVZJMklUdkV5alJDaGlndXlKYURmbVE3aExvcGdWdFBVZmN3QTVUQWY5NWFhRG9TQVpHdGFRVmNSLXk4WVJLb0pTbHZEd2VVZnhNODE3UGlrZWxlbmZINUVyZA?oc=5",
-            "empresas": [
-              "KRMN"
-            ],
-            "tema": false,
-            "ficha": false
-          },
           {
             "titulo": "Defence Ministry Clears Mission Sudarshan Chakra, India Plans Further Missile Defence Tests",
             "medio": "The Hans India",
@@ -238,14 +219,22 @@
             "empresas": [],
             "tema": true,
             "ficha": false
+          },
+          {
+            "titulo": "Kim Jong-un boasts of homegrown missile defense technology despite suspicions of Russian assistance",
+            "medio": "Korea JoongAng Daily",
+            "enlace": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQbjF4QjRMdUcyWVJ0b3ZEM1A3RkRvMFhOZGZPMF9xVUZXNWhqQm1oV29OUzV1THlTTnY1UTdaMU8yWDh5TlRTRFR3aVQ4dktKeS1jUjRXNkt2NV9OUGZMZTZlUFZpUWtiakFjTUpfQnJrelZKanRlajFEWFV4bkNJRzlPdFFFaEJEcFp3NzFyTFN6bG1EaHJWWTNWQjV1QXhtbUtKbUIzXzRWYmFMSTlISGo0Z3ZiWERxNmI3N2F1eXROcmx5V0NRMUkyWktQNzJocXlUZ2ZMd255MWRnYXBsd2FkTEJNc3M?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
           }
         ]
       },
       "Nuclear avanzada": {
-        "tematicos": 38,
+        "tematicos": 35,
         "directos": 2,
         "juntos": 0,
-        "adicionales": 40,
+        "adicionales": 37,
         "fichas": 2,
         "directas": [
           {
@@ -297,10 +286,10 @@
         ]
       },
       "Drones y vigilancia aérea": {
-        "tematicos": 82,
+        "tematicos": 86,
         "directos": 0,
         "juntos": 0,
-        "adicionales": 82,
+        "adicionales": 86,
         "fichas": 0,
         "directas": [],
         "ejemplos": [
@@ -339,17 +328,17 @@
         "directas": [],
         "ejemplos": [
           {
-            "titulo": "CSIR-NAL unveils indigenous gas turbine engines for UAVs, drone interceptors and missiles",
-            "medio": "DD News",
-            "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOM0V0U1puNlFsbDRSWE5KSm91d05vZDBTV3FFb0RjQk5UbXAyeVA5TWxOdDVGbl9iUFFsTWFuZzVnQno3eHRJVmgzLTJ4dThFc3pUZFdUeDBDVzdWRm4tM0gyLXJyM0hoRGxiQW14R1RBNXhRWEtKbUI2aUliUWkwSWo5UGFORzZvcTZPdDZIdmx0LS1DbUNhUlFUUjFna08wUG52RlBSejhINHBPckRiOXZvZmU?oc=5",
+            "titulo": "Michigan seeks input on utility plans that call for  10B in new gas power plants",
+            "medio": "MLive.com",
+            "enlace": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPU2tQek52RGpQcnRQaHJkTFFoTkpTQm54RUtsSUl6dUJXTjhiMFVCQXZQMFg4cjdiRlFMbE9hQ2ZNMG1iUlhGLTlxYW16N3BhZlhuQlhrb1pQWFF0VDJhcUxqYkxRN3VNMTM0OG1zZ194X1NuNE9TSERCQmRhRjg1X1RpSUNybHFmS1o3akh2MUFYT1dIVlZ1ZVQ1TTJNZU5TZlJpcmFTcFMzM2ZWQkxFWmp6ckdrRkRGX0dv?oc=5",
             "empresas": [],
             "tema": true,
             "ficha": false
           },
           {
-            "titulo": "Michigan seeks input on utility plans that call for  10B in new gas power plants",
-            "medio": "MLive.com",
-            "enlace": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPU2tQek52RGpQcnRQaHJkTFFoTkpTQm54RUtsSUl6dUJXTjhiMFVCQXZQMFg4cjdiRlFMbE9hQ2ZNMG1iUlhGLTlxYW16N3BhZlhuQlhrb1pQWFF0VDJhcUxqYkxRN3VNMTM0OG1zZ194X1NuNE9TSERCQmRhRjg1X1RpSUNybHFmS1o3akh2MUFYT1dIVlZ1ZVQ1TTJNZU5TZlJpcmFTcFMzM2ZWQkxFWmp6ckdrRkRGX0dv?oc=5",
+            "titulo": "Sino-Moroccan Consortium Wins Contracts for Tahaddart 2 and 3 Gas Power Plants",
+            "medio": "The North Africa Post",
+            "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWmlNdll3YnhTbGl0WnktVGo0MHktcW5ja2RvaVl1XzZvdy1IdktVNU5LYUNFWVZFY2trTXhSbTZHaFJmZzlWRGxidk5MSk94WXlWdXJBQ0NHR1RjV0xaa1Q0eUFkS1NIbWoya1FmWFY0QTRFT2t3XzY4MGdyTlUwMXhiVGlwemdWMS1qMkxKV1VBQXp6OVBhNWo5Z0JTUEN4bnBzVk4yWmxJQzRGd3l2N3J0T2I3VDFoWHc?oc=5",
             "empresas": [],
             "tema": true,
             "ficha": false
@@ -365,21 +354,13 @@
         ]
       },
       "Fármacos peptídicos": {
-        "tematicos": 32,
+        "tematicos": 31,
         "directos": 0,
         "juntos": 0,
-        "adicionales": 32,
+        "adicionales": 31,
         "fichas": 0,
         "directas": [],
         "ejemplos": [
-          {
-            "titulo": "A Boom in Weight Loss Drugs Has U.S. Factories Humming",
-            "medio": "The New York Times",
-            "enlace": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMFFucmZFN29mRU5hc3VwM25oRlFlUGtXMUlHcnNyaVdEa2tYcVJhNm9RSG1oYlNURl8yWTV2MnJQWHNIX3UwY3NwdktPNUN2ekhycFZlVXU0aXJ5aVZncXNWa0todXVuRU9lUlAxSXczdGFrUHI2SlJpMTFKbWVKMzFNNFZMazJ2eU1ZOQ?oc=5",
-            "empresas": [],
-            "tema": true,
-            "ficha": false
-          },
           {
             "titulo": "All celebrities who have admitted to using GLP-1 from Oprah Winfrey to Elon Musk",
             "medio": "Irish Star",
@@ -395,28 +376,19 @@
             "empresas": [],
             "tema": true,
             "ficha": false
+          },
+          {
+            "titulo": "Brome adds six high-protein, low-calorie options for GLP-1 users",
+            "medio": "MLive.com",
+            "enlace": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZm1VWUc3c1RuYlQ1a2ZmSlR5Q0pobmlJNDRQR3RFdTB4VWtpelY3ekY1b01UYlBDZ056R3pmMkpIeUwybmJydFBET1BneDVVMm5TbFZKeTV0b0ZfbGdfSEhNRWx0NHBvOUFnU2JyMmFRa3czbHU4SmRaTzB4M3hCUHZlejJRRExHWTFHTVdyRnJuY3JJbGtYXzdrR3ZuYWx4LXFnZWtMc2QwOF92MExadg?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
           }
         ]
       }
     },
     "indirectas": [
-      {
-        "tema": "Infraestructura de IA",
-        "rutas": [
-          {
-            "proyecto": "IREN-HORIZON",
-            "empresa": "IREN",
-            "ancla": "Microsoft",
-            "rol": "cliente",
-            "fuente": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
-          }
-        ],
-        "centros": false,
-        "titulo": "Microsoft and Chevron Sign 20-Year Power Deal For Texas Data Center",
-        "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNmtOMnRJVnZpV0VpVE1FdDZhSGJtLWtoY0Q0ODhXaVpfdzBmQU16X3A3MUw5TEo2T0VoRTBwZXlvX19kLXcyMFVXUE9yNGpxekRWcG4wOFQzYVJiMHJVWTEtY0JiOVhyeXlhaS1EX1ZaRDhPN1Q4S2tCOTlNT216eVl5WnhBeFpNa2RDOVBhWk1CdElYMWZ6eHZqSFBjN1k?oc=5",
-        "medio": "EnergyNow.com",
-        "origen": "dirigida"
-      },
       {
         "tema": "Nuclear avanzada",
         "rutas": [],
@@ -452,6 +424,24 @@
         "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbHlPNnRFRUJ1Qnh5azFRSVRfdmx2YjNXakw0UUFQTTJhM2VLMTlRcERENlRycTFVRWgzNTNZUlpvRklJWFBvSW1BZU5XeUtzTG8zLU5wTWJHOHk1NndIYWJwWjZpWWoxYVBWdFZCVnZVUWR3Q3M4NlI2cTB0Z2N4T2Z6aWIwck03Y09RZmlwYmg?oc=5",
         "medio": "EnergyNow.com",
         "origen": "dirigida"
+      }
+    ],
+    "cadenas_ia": [
+      {
+        "proyecto": "KILBY",
+        "titulo": "Microsoft and Chevron Sign 20-Year Power Deal For Texas Data Center",
+        "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNmtOMnRJVnZpV0VpVE1FdDZhSGJtLWtoY0Q0ODhXaVpfdzBmQU16X3A3MUw5TEo2T0VoRTBwZXlvX19kLXcyMFVXUE9yNGpxekRWcG4wOFQzYVJiMHJVWTEtY0JiOVhyeXlhaS1EX1ZaRDhPN1Q4S2tCOTlNT216eVl5WnhBeFpNa2RDOVBhWk1CdElYMWZ6eHZqSFBjN1k?oc=5",
+        "fuente": "https://www.chevron.com/newsroom/2026/q2/chevron-signs-20-year-power-agreement-with-microsoft-for-west-texas-data-center",
+        "proveedores": {
+          "CVX": "Energy Forge One, filial de Chevron, firmó el acuerdo eléctrico",
+          "GEV": "GE Vernova figura como fabricante previsto de turbinas principales",
+          "CAT": "Solar Turbines, filial de Caterpillar, figura para capacidad adicional"
+        },
+        "pendientes": [
+          "CAT",
+          "CVX"
+        ],
+        "comprobar": "Verificar emplazamiento, órdenes por fabricante y entregas. No atribuir compras a AZAD sin pedido específico."
       }
     ],
     "cierre": "2026-12-31",
