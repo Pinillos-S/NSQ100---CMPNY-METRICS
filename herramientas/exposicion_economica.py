@@ -1,4 +1,4 @@
-"""Ficha por proyecto del piloto. Importes en millones de USD. Salida de solo lectura."""
+"""Ficha por proyecto del piloto. Importes en la moneda de cada ficha. Salida de solo lectura."""
 import argparse
 import json
 from datetime import date
@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from herramientas.eventos_ancla import cruzar
+from herramientas.relaciones_ancla import seleccionar
 
 RAIZ = Path(__file__).resolve().parents[1]
 
@@ -34,11 +35,44 @@ def calcular(proyecto, d):
             raise ValueError("Revisar caja o margen")
         return {"caja_libre": d["caja_m"] - d["restringida_m"],
                 "escala_umbral": d["umbral_warrants_m"] / d["ventas_fy_m"]}
+    if proyecto in ("WOLF-MICRON", "HUT-RIVER-BEND", "RIOT-CORSICANA"):
+        r = {}
+        if proyecto == "WOLF-MICRON":
+            anual = d["ingenieria_m"] / d["anos"]
+            if anual != d["anual_m"]:
+                raise ValueError("Los anticipos no cuadran")
+        elif proyecto == "HUT-RIVER-BEND":
+            anual = d["contrato_m"] / d["anos"]
+        else:
+            if d["fase1"] + d["fase2"] + d["fase3"] != d["mw_it"]:
+                raise ValueError("Capacidad de las fases incompatible")
+            anual = d["mw_it"] * d["usd_kw_mes"] * 12 / 1000
+            r["tope_m"] = d["mw_it"] * d["tope_m_mw"]
+            r["fase1_m"] = d["fase1"] * d["usd_kw_mes"] * 12 / 1000
+        r.update(anual=anual, escala_ventas_pct=100 * anual / (4 * d["ventas_q_m"]),
+                 escala_capital_pct=100 * anual / d["capital_m"])
+        return r
+    if proyecto == "KRMN-THAAD":
+        return {"contratacion_ventas": d["contratacion_q_m"] / d["ventas_q_m"]}
+    if proyecto in ("XE-WASHINGTON", "XE-INDIANA"):
+        return {"mwe_unidad": d["mwe"] / d["unidades"]}
+    if proyecto == "RIOT-ROCKDALE-AMD":
+        if d["reembolsos_q_m"] > d["dc_q_m"]:
+            raise ValueError("Reembolsos superiores a los ingresos")
+        firme = d["entregados_mw"] + d["ampliacion_mw"]
+        return {"firme": firme, "potencial": firme + d["opcion_mw"] + d["derecho_mw"],
+                "reembolsos_pct": 100 * d["reembolsos_q_m"] / d["dc_q_m"]}
+    if proyecto == "AZAD-GEV":
+        return {"escala_fy": d["fase_crore"] / d["ventas_fy_crore"]}
+    if proyecto == "PEPTIDREAM-LLY":
+        return {"escala_fy_pct": 100 * d["pago_m_jpy"] / d["ventas_fy_m_jpy"]}
+    if proyecto == "ONDS-PALANTIR":
+        return {}
     raise ValueError("No hay método para este proyecto")
 
 
-def fichas(exposiciones, cruces, corte):
-    proyectos = {}
+def fichas(exposiciones, cruces, corte, inventario=()):
+    proyectos = {p["id"]: (p, []) for p in inventario}
     for evento, proyecto, impacto, _ in cruces:
         p = proyecto["id"]
         proyectos.setdefault(p, (proyecto, []))[1].append((evento["ancla"], impacto["canal"]))
@@ -51,6 +85,8 @@ def fichas(exposiciones, cruces, corte):
         if p in vistos:
             raise ValueError("Exposición duplicada")
         vistos.add(p)
+        if not ficha["fuentes"]:
+            raise ValueError("Falta la evidencia documental")
         for fecha, nombre, url in ficha["fuentes"].values():
             u = urlparse(url)
             if date.fromisoformat(fecha) > alta or not nombre or u.scheme != "https" or not u.hostname:
@@ -75,6 +111,32 @@ def fmt(x, dec=1):
 
 
 def detalle(p, d, r):
+    if p == "WOLF-MICRON":
+        return [f"Los {fmt(d['ingenieria_m'],0)} M previstos en {fmt(d['anos'],0)} años se distribuyen en anticipos de {fmt(r['anual'],0)} M por año contractual. Falta conciliar los trabajos acordados y los ingresos devengados.",
+                "La inversión en acciones y los subarrendamientos se mantienen fuera del cálculo."]
+    if p == "HUT-RIVER-BEND":
+        return [f"El plazo inicial de {fmt(d['anos'],0)} años cubre {fmt(d['mw_it'],0)} MW. Los {fmt(d['contrato_m'],0)} M equivalen a {fmt(r['anual'])} M al año en promedio simple.",
+                f"Hut 8 estimó por separado {fmt(d['noi_anual_m'],0)} M de ingreso operativo neto anual medio. El respaldo de Google no genera otra renta. Faltan entregas, inversión y servicio de deuda para estimar caja libre."]
+    if p == "RIOT-CORSICANA":
+        return [f"A {fmt(d['usd_kw_mes'],0)} USD por kW al mes, la primera fase de {fmt(d['fase1'],0)} MW supondría {fmt(r['fase1_m'])} M de renta bruta anual a plena entrega. Con las tres fases ({fmt(d['mw_it'],0)} MW) serían {fmt(r['anual'])} M, sin aplicar la escalada anual del {fmt(d['escalador_pct'],0)} %.",
+                f"El reembolso máximo de módulos a plena capacidad sería {fmt(r['tope_m'],0)} M a {fmt(d['tope_m_mw'],0)} M por MW efectivo. Depende de financiación y puede traducirse en créditos contra rentas. Es un tope acumulado, no un coste anual."]
+    if p == "KRMN-THAAD":
+        return [f"Los pedidos de todos los mercados sumaron cerca de {fmt(d['contratacion_q_m'],0)} M frente a {fmt(d['ventas_q_m'],0)} M de ventas en el tercer trimestre de 2026 ({fmt(r['contratacion_ventas'],2)} veces). La deuda neta del monitor era de {fmt(d['deuda_neta_m'],0)} M.",
+                f"No se desglosa el importe de THAAD a {fmt(d['anos'],0)} años. El cociente describe al grupo y no mide la dependencia de Lockheed Martin."]
+    if p in ("XE-WASHINGTON", "XE-INDIANA"):
+        return [f"Se estudian {fmt(d['unidades'],0)} unidades con {fmt(d['mwe'],0)} MWe en total ({fmt(r['mwe_unidad'],0)} MWe por unidad). El acuerdo de desarrollo no fija las ventas atribuibles a X-energy.",
+                f"El monitor recoge {fmt(d['caja_m'],0)} M de efectivo y un flujo libre de −{fmt(d['consumo_fcf_9m_m'],0)} M en nueve meses. Son cifras de la misma empresa en ambos proyectos. No se suman ni se asignan entre sedes."]
+    if p == "RIOT-ROCKDALE-AMD":
+        return [f"Al cierre de septiembre se habían entregado {fmt(d['entregados_mw'],0)} MW y contratado otros {fmt(d['ampliacion_mw'],0)} MW. Los {fmt(r['firme'],0)} MW comprometidos solo alcanzarían {fmt(r['potencial'],0)} MW con el ejercicio completo de derechos y opciones.",
+                f"Los reembolsos por acondicionamiento representaron {fmt(d['reembolsos_q_m'],3)} de {fmt(d['dc_q_m'],3)} M de ingresos trimestrales de centros de datos ({fmt(r['reembolsos_pct'])} %). No se extrapolan como renta recurrente de AMD."]
+    if p == "AZAD-GEV":
+        return [f"Los {fmt(d['fase_crore'],0)} crore de rupias de la fase anunciada equivalen a {fmt(r['escala_fy'],2)} veces los {fmt(d['ventas_fy_crore'],0)} crore de ventas operativas consolidadas de FY2026. Un crore son diez millones de rupias.",
+                "Se compara el importe original con un ejercicio de referencia. Se desconoce la parte pendiente de entrega y el margen."]
+    if p == "PEPTIDREAM-LLY":
+        return [f"El pago inicial previsto de unos {fmt(d['pago_m_jpy'],0)} millones de yenes equivale al {fmt(r['escala_fy_pct'])} % de los {fmt(d['ventas_fy_m_jpy'],0)} millones de ventas consolidadas de 2025.",
+                "La referencia es puntual. Quedan fuera las regalías y los hitos futuros. Falta comprobar cobro y reconocimiento contable."]
+    if p == "ONDS-PALANTIR":
+        return ["El anuncio de colaboración no desglosa ventas ni pagos a Ondas. La exposición queda sin cuantificar hasta que se identifiquen una adjudicación, su importe y el reparto entre participantes."]
     if p == "IREN-HORIZON":
         return [
             f"El acuerdo original abarca unos {fmt(d['mw_it'],0)} MW de carga informática. En noviembre IREN informó de que ya había entregado Horizon 1. La capacidad libre para otros pedidos queda sin cuantificar.",
@@ -99,21 +161,37 @@ def detalle(p, d, r):
 def informe(corte, ancla=None):
     def leer(nombre):
         return json.loads((RAIZ / "datos" / nombre).read_text(encoding="utf-8"), parse_float=Decimal)
-    cruces = cruzar(leer("eventos_ancla.json"), leer("relaciones_ancla.json"),
-                    leer("registro_clasificacion.json")["activos"], corte, ancla)
-    filas = list(fichas(leer("exposicion_economica.json"), cruces, corte))
+    proyectos = leer("relaciones_ancla.json")
+    activos = leer("registro_clasificacion.json")["activos"]
+    inventario = seleccionar(proyectos, activos, corte, ancla)
+    cruces = cruzar(leer("eventos_ancla.json"), proyectos, activos, corte, ancla)
+    filas = list(fichas(leer("exposicion_economica.json"), cruces, corte, inventario))
     out = [f"# Exposición económica · {corte}", "",
-           f"{len(filas)} proyectos. Cifras en millones de USD. El corte indica cuándo se incorporaron las fichas al piloto. "
+           f"{len(filas)} proyectos con ficha. M indica millones de USD salvo que se especifique otra moneda. El corte indica cuándo se incorporaron las fichas al piloto. "
            "Los importes reflejan horizontes distintos y no se suman entre proyectos.",
            "", "La exposición contractual y el efecto adicional de una noticia se evalúan por separado. "
            "Un importe desconocido queda sin cuantificar. No se asigna un valor cero ni se estima una variación bursátil."]
-    faltantes = {p["id"] for _, p, _, _ in cruces} - {fila[0]["proyecto"] for fila in filas}
+    escalas = [(proy["ticker"], d, r) for _, (proy, _), d, r in filas if "escala_capital_pct" in r]
+    if escalas:
+        out += ["", "## Escala de los importes anuales", "",
+                "La tabla distingue anticipos, medias contractuales y rentas brutas a plena capacidad. Cada base tiene un significado distinto y no permite ordenar inversiones.", "",
+                "| Empresa | Concepto | Base anual (M) | Ventas trimestrales (M) | Base / (4 × ventas)¹ | Capitalización (M) | Base / capitalización | Efectivo (M) |",
+                "|---|---|---:|---:|---:|---:|---:|---:|"]
+        for tk, d, r in escalas:
+            concepto = {"WOLF": "Anticipo", "HUT": "Media contractual", "RIOT": "Renta bruta a plena entrega"}[tk]
+            out.append(f"| {tk} | {concepto} | {fmt(r['anual'])} | {fmt(d['ventas_q_m'],0)} | {fmt(r['escala_ventas_pct'])} % | {fmt(d['capital_m'],0)} | {fmt(r['escala_capital_pct'])} % | {fmt(d['caja_m'],0)} |")
+        out += ["", "¹ Se divide la base anual entre cuatro veces las ventas del trimestre recogido por el monitor. Esta aproximación ignora la estacionalidad. La capitalización es orientativa y procede de la captura del 31/12/2026. Estos porcentajes no miden margen, rentabilidad ni peso real del cliente."]
+    faltantes = {p["id"] for p in inventario} - {fila[0]["proyecto"] for fila in filas}
     if faltantes:
         out += ["", "Proyectos sin ficha económica disponible al corte: " + ", ".join(sorted(faltantes)) + "."]
     for ficha, (proyecto, eventos), d, r in filas:
-        out += ["", f"## {proyecto['ticker']} · {proyecto['proyecto']}", "",
-                "Se incluyen acontecimientos de " + " y ".join(dict.fromkeys(a for a, _ in eventos)) + ".", ""]
+        out += ["", f"## {proyecto['ticker']} · {proyecto['proyecto']}", ""]
+        if eventos:
+            out.extend(["Se incluyen acontecimientos de " + " y ".join(dict.fromkeys(a for a, _ in eventos)) + ".", ""])
+        else:
+            out.extend(["Base documental del proyecto sin acontecimiento asociado en esta consulta.", ""])
         out.extend("- " + frase for frase in detalle(ficha["proyecto"], d, r))
+        out += ["- Próxima comprobación. " + proyecto["confirmacion"]]
         out += ["", " · ".join(f"[{titulo} ({fecha})]({url})" for fecha, titulo, url in ficha["fuentes"].values())]
     return "\n".join(out)
 
