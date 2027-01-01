@@ -216,6 +216,47 @@ def ficha_bursatil(titulo):
                              "historical prices", "historical stock prices", "stock price history"])
 
 
+CADENAS = leer(RAIZ / "datos/cadenas_ia.json")
+
+
+def proyectos_en_titular(clave):
+    return [pid for pid, ficha in CADENAS.items()
+            if any(regla and all(coincide(clave, [t]) for t in regla) for regla in ficha["reglas"])]
+
+
+def cadenas_ia(general, filas, activos):
+    noticias = general.copy()
+    for grupo in filas.values():
+        for clave, dato in grupo.items():
+            noticias.setdefault(clave, dato)
+    salida = []
+    for clave, dato in noticias.items():
+        if ficha_bursatil(clave):
+            continue
+        for pid in proyectos_en_titular(clave):
+            ficha = CADENAS[pid]
+            salida.append(dict(proyecto=pid, titulo=seguro(dato["titulo"]), enlace=dato["enlace"],
+                               fuente=ficha["fuente"], proveedores=ficha["proveedores"],
+                               pendientes=sorted(set(ficha["proveedores"]) - activos),
+                               comprobar=ficha["comprobar"]))
+    return salida
+
+
+def panel_cadenas(cadenas):
+    out = ["## Cadenas de suministro de IA", "",
+           "El titular orienta la revisión de un proyecto. Los proveedores proceden del documento enlazado y pueden no aparecer en la noticia. Fuera del registro indica solo que falta el símbolo en la clasificación.", "",
+           "[Mapa de proyectos y revisión de Kilby](CADENAS_IA.md)", ""]
+    if not cadenas:
+        return out + ["Sin coincidencias específicas en los titulares disponibles.", ""]
+    for h in cadenas[:12]:
+        out.append(f"- **{h['proyecto']}** · {enlace(h)} · [Documento del proyecto]({h['fuente']})")
+        for tk, rol in h["proveedores"].items():
+            marca = " · fuera del registro" if tk in h["pendientes"] else ""
+            out.append(f"  - {tk} · {rol}{marca}")
+        out.append("  - " + h["comprobar"])
+    return out + ["", f"Se muestran hasta doce de {len(cadenas)} cruces. Verificar cada vínculo antes de abrir una hipótesis.", ""]
+
+
 def exposiciones(general, filas, cfg, relaciones):
     """Solo cruzar términos en un mismo titular. No inferir pedidos entre noticias."""
     proyectos_por_id = {p["id"]: p for p in relaciones}
@@ -228,17 +269,20 @@ def exposiciones(general, filas, cfg, relaciones):
         if ficha_bursatil(clave):
             continue
         temas = [t for t, info in cfg["temas"].items() if coincide(clave, info["terminos"])]
+        identificados = proyectos_en_titular(clave) if temas else []
         for tema in temas:
             info = cfg["temas"][tema]
             rutas = []
             for pid in info["proyectos"]:
+                if identificados and pid not in identificados:
+                    continue
                 p = proyectos_por_id[pid]
                 if coincide(clave, cfg["empresas"][p["ticker"]]):
                     continue
                 for parte in p["partes"]:
                     if coincide(clave, [parte["nombre"]]):
                         rutas.append(dict(proyecto=pid, empresa=p["ticker"], ancla=parte["nombre"],
-                                          rol=parte["rol"], fuente=p["fuente"]))
+                                          rol=parte["rol"], fuente=p["fuente"], especifica=pid in identificados))
             cruce = (tema in ("Generación con gas", "Nuclear avanzada") and
                      coincide(clave, ["data center", "data centers", "data centre", "data centres",
                                       "datacenter", "datacenters"]))
@@ -261,7 +305,8 @@ def panel_exposiciones(hallazgos, cfg):
         out.append(f"- **{h['tema']}** · {h['origen']} · {h['medio']} · {enlace(h)}")
         for r in h["rutas"]:
             rol = r["rol"].replace("_", " ")
-            out.append(f"  - {r['ancla']} ({rol}) → [{r['proyecto']}]({r['fuente']})")
+            nivel = "proyecto compatible" if r["especifica"] else "solo contraparte, proyecto sin identificar"
+            out.append(f"  - {nivel} · {r['ancla']} ({rol}) → [{r['proyecto']}]({r['fuente']})")
         if h["rutas"]:
             out.append("  - " + cfg["temas"][h["tema"]]["contraste"])
         else:
@@ -351,7 +396,7 @@ def panel_dirigido(mapa, resumen, errores):
                   *ejemplos, ""]
 
 
-def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigidas=None, indirectas=None):
+def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigidas=None, indirectas=None, cadenas=None):
     hoy = muestra(ahora, datos, cfg)
     prensa, temas, frases = resumir(datos,cfg)
     trends = datos.get("Trends", {})
@@ -384,6 +429,8 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
     if dirigidas is not None:
         resumen, alertas_extra, errores = dirigidas
         out += panel_dirigido(mapa, resumen, errores)
+    if cadenas is not None:
+        out += panel_cadenas(cadenas)
     if indirectas is not None:
         out += panel_exposiciones(indirectas, cfg)
     out += ["## Descubrimiento fuera del catálogo", "",
@@ -440,13 +487,17 @@ def main(vista_previa=False):
     resumen, extra = seguimiento_dirigido(filas, cfg, mapa, general)
     print("Búsquedas dirigidas válidas:", len(resumen), "Sin muestra:", errores,
           "Menciones por tema:", {t: x["directos"] for t, x in resumen.items()})
+    activos = {x["ticker"] for x in leer(RAIZ/"datos/registro_clasificacion.json")["activos"]}
+    cadenas = cadenas_ia(general, filas, activos)
+    print("Cadenas IA:", sorted({h["proyecto"] for h in cadenas}))
     indirectas = exposiciones(general, filas, cfg, relaciones)
     print("Cruces indirectos:", len(indirectas), "Con contraparte:", sum(bool(h["rutas"]) for h in indirectas),
           "Fichas bursátiles dirigidas:", sum(x["fichas"] for x in resumen.values()))
-    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios, (resumen, extra, errores), indirectas)
+    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios, (resumen, extra, errores), indirectas, cadenas)
     hoy = muestra(ahora, datos, cfg)
     hoy["dirigidas"] = resumen
     hoy["indirectas"] = indirectas
+    hoy["cadenas_ia"] = cadenas
     hoy.update(cierre=str(corte) if corte else None, diferencias_pp=precios)
     print("Fuentes disponibles:", sorted(datos), "Sin cobertura:", fallos, "Cierre:", corte,
           "Empresas con precios:", sum(bool(x) for x in precios.values()))

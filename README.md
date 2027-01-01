@@ -84,6 +84,12 @@ El radar cruza un tema y una contraparte en el mismo titular, tanto en la prensa
 
 El piloto también busca centros de datos junto a turbinas de gas o energía nuclear. Sin contraparte identificada, el cruce solo aporta contexto sectorial. Antes de registrar una hipótesis hay que verificar el emplazamiento, el adjudicatario y el alcance del contrato. Consulta la [revisión de la primera muestra dirigida](informes/REVISION_NARRATIVAS_2027-01-01.md).
 
+#### Cadenas de suministro de IA
+
+Consulta el [mapa de Kilby, Horizon y River Bend](informes/CADENAS_IA.md). El radar contrasta los titulares disponibles con [reglas por proyecto](datos/cadenas_ia.json). Si identifica un proyecto concreto, descarta las rutas incompatibles basadas solo en una contraparte común. Sin una coincidencia específica, marca el proyecto como pendiente de identificar. Los proveedores proceden de documentos anteriores y pueden no aparecer en el titular.
+
+El informe señala qué símbolos faltan en la clasificación y conserva los cruces en `cadenas_ia` dentro del historial. No genera altas, notas ni hipótesis. Las nuevas reglas no alteran las cuotas de prensa general.
+
 ### Registro prospectivo
 
 1. Comprobar el proyecto, la contraparte y su papel en `datos/relaciones_ancla.json`. Si falta una relación, documentarla para futuros anuncios. El alta debe ser anterior al día UTC de publicación.

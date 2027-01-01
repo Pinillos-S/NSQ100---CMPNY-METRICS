@@ -177,3 +177,30 @@ class Radar(unittest.TestCase):
                     r.main()
                 self.assertEqual(json.loads(hist.read_text()),[previo])
                 self.assertFalse(informe.exists())
+
+    def test_kilby_sin_horizon(self):
+        datos = filas("Microsoft and Chevron sign 20-year power deal for Texas data center")
+        self.assertEqual(r.exposiciones(datos, {}, CFG, REL), [])
+        x = r.cadenas_ia(datos, {IA: datos}, {"GEV"})
+        self.assertEqual(len(x), 1)
+        self.assertEqual(x[0]["proyecto"], "KILBY")
+        self.assertEqual(x[0]["pendientes"], ["CAT","CVX"])
+        self.assertNotIn("AZAD", x[0]["proveedores"])
+
+    def test_proyectos_especificos(self):
+        datos = filas("Microsoft data center at Childress", "Hut 8 announces River Bend progress")
+        x = r.cadenas_ia({}, {IA: datos}, {"NVDA"})
+        self.assertEqual({y["proyecto"] for y in x}, {"IREN-HORIZON","HUT-RIVER-BEND"})
+        self.assertTrue(r.exposiciones(datos, {}, CFG, REL)[0]["rutas"][0]["especifica"])
+        self.assertIn("Vertiv", " ".join(r.panel_cadenas(x)))
+
+    def test_sin_proyecto_identificable(self):
+        datos = filas("Microsoft plans Texas data center", "Chevron power", "River Bend fishing")
+        self.assertFalse(r.cadenas_ia(datos, {}, set()))
+        self.assertFalse(r.exposiciones(datos, {}, CFG, REL)[0]["rutas"][0]["especifica"])
+
+    def test_catalogo_cadenas(self):
+        for ficha in r.CADENAS.values():
+            self.assertTrue(ficha["fuente"].startswith("https://"))
+            self.assertTrue(ficha["proveedores"] and ficha["comprobar"] and ficha["reglas"])
+            self.assertTrue(all(len(regla)>0 and all(r.normal(x) for x in regla) for regla in ficha["reglas"]))
