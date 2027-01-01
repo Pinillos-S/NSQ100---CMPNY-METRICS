@@ -1,0 +1,64 @@
+{
+  "corte": "2027-01-02",
+  "base": "2027-01-01",
+  "descuento_pct": 10,
+  "columnas": ["factor_a", "factor_b", "crecimiento_2a5_pct", "margen_neto_5_pct", "per_5", "aumento_acciones_total_pct"],
+  "empresas": {
+    "POWL": {
+      "base_a": "Cartera prevista para el ejercicio 2027",
+      "base_b": "Ventas anuales de referencia para trabajo nuevo",
+      "casos": [[0.80,0.05,3,11,15,5],[1,0.15,10,16,20,2],[1,0.30,16,18,25,0]],
+      "lectura": "El central supone conversión completa de los 1.300 M previstos y trabajo nuevo equivalente al 15 % de las ventas históricas. El margen queda por debajo del 17,59 % fiscal. Los anticipos pueden revertirse y los pedidos de centros de datos ya forman parte del negocio."
+    },
+    "AAON": {
+      "base_a": "Marca BASX, cuatro veces T3",
+      "base_b": "Marca AAON, cuatro veces T3",
+      "casos": [[0.75,0.90,3,6,15,5],[1.10,1,10,10,20,1],[1.35,1.08,14,13,25,0]],
+      "lectura": "El central exige crecimiento de BASX y estabilidad del resto respecto al ritmo del trimestre. El margen requiere absorber costes de Memphis. No se presupone que se ejecuten las recompras autorizadas.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm",
+      "basx_t3_m": 397.201, "aaon_t3_m": 310.229
+    },
+    "TSSI": {
+      "base_a": "Integración y logística, cuatro veces T3",
+      "base_b": "Otros segmentos, cuatro veces T3",
+      "casos": [[0.60,0.60,0,1,15,15],[1.15,1,8,5,20,6],[1.35,1.10,14,8,25,3]],
+      "lectura": "La cuota fija amortigua parte del riesgo, pero no protege el volumen. El cliente principal concentraba el 99 % de las ventas. El central requiere que integración crezca más que la intermediación y que ese cambio sostenga el margen."
+    },
+    "AAOI": {
+      "base_a": "Mínimo anunciado de 800G para 2027",
+      "base_b": "Ventas fuera de centros de datos, cuatro veces T3",
+      "casos": [[0.40,0.75,5,-2,null,55],[0.80,1,15,8,20,25],[1,1.10,24,13,25,12]],
+      "lectura": "Los factores del 800G miden ejecución reconocida en el año. Se excluyen otros clientes de centros de datos en el arranque para evitar solapamientos. Los láseres de 2028 y 2029 tendrían que caber dentro del crecimiento posterior. La expansión industrial y los cobros de Digicomm condicionan cuánto capital nuevo hará falta."
+    },
+    "TGEN": {
+      "base_a": "Ritmo anual del T3",
+      "base_b": null,
+      "casos": [[0.75,0,2,-10,null,65],[1,0,12,4,20,30],[1.30,0,25,10,25,15]],
+      "lectura": "El central mantiene el ritmo trimestral antes de crecer y exige cubrir gastos fijos. El favorable depende de instalaciones comerciales repetibles. El programa de Opus Bloom no se suma a ventas ni a caja.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000095/tgenq32026earningsrelease.htm",
+      "ventas_t3_m": 7.87
+    },
+    "EOSE": {
+      "base_a": "Cartera a septiembre de 2026 como referencia de escala",
+      "base_b": null,
+      "casos": [[0.35,0,6,-15,null,100],[0.60,0,20,3,20,50],[0.85,0,30,10,25,25]],
+      "lectura": "Se ensayan ventas equivalentes a una fracción de la cartera publicada. Parte pudo ejecutarse en 2026. La recuperación exige reducir el coste por batería y ampliar las ventas a terceros. Los créditos fiscales no se contabilizan como pedidos. El aumento de acciones contempla presión de financiación y posibles conversiones.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1805077/000162828026070528/eoseq3fy26earningsreleas.htm",
+      "cartera_m": 765
+    },
+    "NVTS": {
+      "base_a": "Cuatro veces el punto medio de la guía del cuarto trimestre",
+      "base_b": null,
+      "casos": [[0.90,0,15,-8,null,40],[1.40,0,45,12,20,20],[2,0,75,20,25,10]],
+      "lectura": "La guía es una previsión. El central exige pasar de ensayos a producción en serie. Incluso el favorable necesita un crecimiento excepcional y beneficio sostenido. Reservar capacidad con X-FAB consume capital antes de generar ventas.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm",
+      "guia_t4_m": 16
+    },
+    "SUPX": {
+      "base_a": "Umbral de anuncios agregados como escala ilustrativa",
+      "base_b": null,
+      "casos": [[0.02,0,0,-10,null,70],[0.15,0,15,2,20,30],[0.45,0,25,6,25,15]],
+      "lectura": "Los 1.000 M de referencia mezclan entidades y entregas de varios periodos. No son cartera disponible. Los factores son pruebas de escala, no tasas de cobro. WOODMAN no se suma. El margen atribuible debe absorber costes corporativos y minoritarios de Apex. La base es la más incierta del grupo."
+    }
+  }
+}
