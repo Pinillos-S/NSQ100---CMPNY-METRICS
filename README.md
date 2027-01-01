@@ -32,7 +32,7 @@ En RIOT, el recorrido va desde [las rentas y la deuda de cada instalación](info
 |---|---|---|
 | Fase 1 · Descubrimiento y auditoría | [Corte documentado](informes/CIERRE_FASE_1_2026-12-31.md) | Los monitores de Nasdaq 100, S&P 500, Crypto SEC y cripto en cadena alimentan la revisión de candidatos, dossiers y compromisos |
 | Fase 2 · Análisis profundo | **En curso** | Relacionar anuncios con proyectos, seguir hitos, modelar escenarios y registrar hipótesis antes del resultado |
-| Radar de narrativas de EE. UU. | [Piloto probado en el PR #42](https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/pull/42) | Comparar picos de búsqueda, presencia en prensa y rendimiento relativo. La primera ejecución en `main` con datos crea `informes/NARRATIVAS.md` |
+| Radar de narrativas de EE. UU. | [Piloto operativo](informes/NARRATIVAS.md) | Comparar picos de búsqueda, presencia en prensa y rendimiento relativo. El [historial](datos/historial_narrativas.json) conserva las muestras diarias |
 | Validación prospectiva | Método disponible, evidencia por acumular | Evaluar por separado el cumplimiento económico y la evolución frente al mercado y al sector |
 | Evolución propuesta | Pendiente de validación | Distinguir tendencias emergentes, persistentes y en agotamiento. Contrastar si coinciden con cambios documentados en financiación o contratos |
 
@@ -55,13 +55,28 @@ Cada monitor evita repetir la misma combinación de fuente y partes. Los anexos 
 
 ### Radar de narrativas de EE. UU.
 
-El flujo **Radar de narrativas** toma una muestra diaria a las 12:37 UTC y admite ejecución manual en main. También se puede ejecutar con `python -m herramientas.narrativas`. La primera ejecución con datos crea `informes/NARRATIVAS.md` y `datos/historial_narrativas.json`. Se conserva una muestra por día UTC durante 90 días. Una repetición con menos fuentes del mismo día no reemplaza la muestra.
+El flujo **Radar de narrativas** toma una muestra diaria a las 12:37 UTC y admite ejecución manual en main. También se puede ejecutar con `python -m herramientas.narrativas`. Consulta el [informe diario](informes/NARRATIVAS.md) y el [historial](datos/historial_narrativas.json). Se conserva una muestra por día UTC durante 90 días. Una repetición con menos fuentes del mismo día no reemplaza la muestra.
 
 - Google Trends señala picos de interés. Contamos las consultas coincidentes y los días en que aparecen durante la última semana. Se pueden perder picos entre capturas. No mide aprobación ni el volumen total de búsquedas.
 - Google News aporta titulares de negocios y tecnología de las últimas 24 horas. Se eliminan títulos idénticos normalizados. La cuota de cada tema se compara con su media en los siete días anteriores tras tres días comparables. Los huecos se indican con s/d.
 - Las consultas sin clasificar y las frases de dos palabras repetidas en distintos medios sirven para proponer temas. Revisar los ejemplos antes de ampliar `datos/temas_mercado.json`. Los cambios de configuración reinician la comparación.
 - Ocho temas se vinculan a los proyectos del piloto. Se separan las menciones directas de la exposición indirecta y se compara la rentabilidad ajustada de siete acciones con SPY a 5 y 20 sesiones, mediante Yahoo Finance. Son ventanas retrospectivas.
 - Una renegociación mencionada en prensa abre una pregunta. Antes de registrar una hipótesis, comparar los documentos originales, las obligaciones de las partes y el efecto económico. El radar no cambia valoraciones ni atribuye causalidad.
+
+#### Cómo leer las dos muestras de prensa
+
+La **prensa general** permite observar qué temas ganan espacio sin pedirle al buscador que los incluya. La trayectoria experimental usa seis días UTC consecutivos con las mismas secciones y configuración. Cuenta los días con al menos dos medios distintos en cada bloque de tres días. Un bloque tiene presencia sostenida si cumple ese mínimo al menos dos días.
+
+| Bloque anterior | Bloque reciente | Lectura |
+|---|---|---|
+| Sin presencia sostenida | Con presencia sostenida | Emergente en la muestra |
+| Con presencia sostenida | Con presencia sostenida | Persistente |
+| Con presencia sostenida | Sin presencia sostenida | Menor presencia |
+| Sin presencia sostenida | Sin presencia sostenida | Sin continuidad |
+
+Una base incompleta impide clasificar. Las ventanas de 24 horas pueden solaparse y varios medios pueden repetir una noticia. Los umbrales son exploratorios. No indican la etapa de un ciclo bursátil.
+
+Las **búsquedas dirigidas** consultan Google News por tema y alias de las empresas vinculadas. El radar vuelve a comprobar cada titular y separa las menciones del tema, de las empresas y de ambos juntos. Los adicionales excluyen títulos normalizados ya vistos en prensa general. Si la consulta falla o no devuelve entradas recientes válidas se muestra s/d. El historial conserva recuentos y hasta tres ejemplos por tema. Los indicios de cambios comerciales se etiquetan por procedencia y requieren revisión. Los titulares dirigidos quedan fuera de la cuota, la trayectoria y el descubrimiento de expresiones generales.
 
 ### Registro prospectivo
 
