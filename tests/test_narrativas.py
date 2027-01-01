@@ -129,3 +129,32 @@ class Radar(unittest.TestCase):
             dias[2][campo] = valor
             self.assertEqual(r.trayectoria(dias[0], dias, IA), "base incompleta")
         self.assertEqual(r.trayectoria(dias[0], dias[:2]*4, IA), "base incompleta")
+
+    def test_cliente_indirecto(self):
+        datos = filas("GE Vernova wins gas turbine order for data center")
+        hallazgos = r.exposiciones(datos, {"Generación con gas": datos}, CFG, REL)
+        self.assertEqual(len(hallazgos), 1)
+        ruta = hallazgos[0]["rutas"][0]
+        self.assertEqual((ruta["proyecto"], ruta["rol"]), ("AZAD-GEV", "cliente"))
+        self.assertIn(ruta["fuente"], " ".join(r.panel_exposiciones(hallazgos, CFG)))
+
+    def test_sin_atribucion(self):
+        datos = filas("GE Vernova results", "Gas turbines for data center",
+                      "Azad Engineering and GE Vernova discuss gas turbines")
+        hallazgos = r.exposiciones({}, {"Generación con gas": datos}, CFG, REL)
+        self.assertEqual([x["rutas"] for x in hallazgos], [[]])
+        self.assertEqual(hallazgos[0]["origen"], "dirigida")
+
+    def test_respaldo_no_cliente(self):
+        hallazgos = r.exposiciones(filas("Google data centers"), {}, CFG, REL)
+        rutas = hallazgos[0]["rutas"]
+        self.assertEqual({x["empresa"] for x in rutas}, {"HUT","WULF"})
+        self.assertEqual({x["rol"] for x in rutas}, {"respaldo_crediticio"})
+
+    def test_fichas_y_archivo_completo(self):
+        datos = filas("Hut 8 options chain", "Hut 8 seasonal returns chart",
+                      "Hut 8 opens campus", "Hut 8 expands", "Hut 8 updates plan")
+        x = r.seguimiento_dirigido({IA: datos}, CFG, MAPA, {})[0][IA]
+        self.assertEqual((x["directos"], x["fichas"], len(x["directas"])), (5,2,5))
+        self.assertFalse(any(d["ficha"] for d in x["ejemplos"]))
+        self.assertFalse(r.exposiciones(filas("Microsoft GPU options chain"), {}, CFG, REL))
