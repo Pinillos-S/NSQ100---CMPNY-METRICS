@@ -41,5 +41,219 @@
       "umbral_warrants_m": [280, "anual"], "ajuste_warrants_m": [0.5, "anual"],
       "caja_m": [12.2, "anual"], "restringida_m": [3.4, "anual"]
     }
+  },
+  {
+    "proyecto": "WOLF-MICRON",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-12-17",
+        "Joint Development Agreement with Micron",
+        "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+      ],
+      "monitor": [
+        "2026-12-31",
+        "Captura del monitor al 31/12",
+        "https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe.md"
+      ]
+    },
+    "datos": {
+      "ingenieria_m": [125, "base"],
+      "anos": [5, "base"],
+      "anual_m": [25, "base"],
+      "ventas_q_m": [155, "monitor"],
+      "capital_m": [1357, "monitor"],
+      "caja_m": [411, "monitor"]
+    }
+  },
+  {
+    "proyecto": "KRMN-THAAD",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-11-05",
+        "Resultados del tercer trimestre, nuevos contratos",
+        "https://www.sec.gov/Archives/edgar/data/2040127/000119312526449899/krmn-ex99_1.htm"
+      ],
+      "monitor": [
+        "2026-12-31",
+        "Captura del monitor al 31/12",
+        "https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe_sp500.md"
+      ]
+    },
+    "datos": {
+      "anos": [7, "base"],
+      "contratacion_q_m": [465, "base"],
+      "ventas_q_m": [202, "base"],
+      "deuda_neta_m": [791, "monitor"]
+    }
+  },
+  {
+    "proyecto": "HUT-RIVER-BEND",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2025-12-17",
+        "River Bend, condiciones del arrendamiento y respaldo",
+        "https://www.sec.gov/Archives/edgar/data/1964789/000110465925122052/hut-20251217xex99d1.htm"
+      ],
+      "monitor": [
+        "2026-12-31",
+        "Captura del monitor al 31/12",
+        "https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe_crypto_sec.md"
+      ]
+    },
+    "datos": {
+      "contrato_m": [7000, "base"],
+      "anos": [15, "base"],
+      "mw_it": [245, "base"],
+      "noi_anual_m": [454, "base"],
+      "ventas_q_m": [71, "monitor"],
+      "capital_m": [6172, "monitor"],
+      "caja_m": [157, "monitor"]
+    }
+  },
+  {
+    "proyecto": "XE-WASHINGTON",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-11-12",
+        "10-Q, proyectos y riesgos de financiación del desarrollo",
+        "https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm"
+      ],
+      "monitor": [
+        "2026-12-31",
+        "Captura del monitor al 31/12",
+        "https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe.md"
+      ]
+    },
+    "datos": {
+      "unidades": [4, "base"],
+      "mwe": [320, "base"],
+      "caja_m": [1044, "monitor"],
+      "consumo_fcf_9m_m": [394, "monitor"]
+    }
+  },
+  {
+    "proyecto": "XE-INDIANA",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-11-12",
+        "10-Q, proyecto con AEP y riesgos de financiación",
+        "https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm"
+      ],
+      "monitor": [
+        "2026-12-31",
+        "Captura del monitor al 31/12",
+        "https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe.md"
+      ]
+    },
+    "datos": {
+      "unidades": [12, "base"],
+      "mwe": [960, "base"],
+      "caja_m": [1044, "monitor"],
+      "consumo_fcf_9m_m": [394, "monitor"]
+    }
+  },
+  {
+    "proyecto": "RIOT-CORSICANA",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-11-04",
+        "10-Q, identificación de Anthropic y nota 3, Corsicana Lease",
+        "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+      ],
+      "monitor": [
+        "2026-12-31",
+        "Captura del monitor al 31/12",
+        "https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe_crypto_sec.md"
+      ]
+    },
+    "datos": {
+      "mw_it": [910, "base"],
+      "fase1": [400, "base"],
+      "fase2": [200, "base"],
+      "fase3": [310, "base"],
+      "usd_kw_mes": [130, "base"],
+      "escalador_pct": [3, "base"],
+      "tope_m_mw": [4, "base"],
+      "ventas_q_m": [181, "monitor"],
+      "capital_m": [6376, "monitor"],
+      "caja_m": [669, "monitor"]
+    }
+  },
+  {
+    "proyecto": "RIOT-ROCKDALE-AMD",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-11-04",
+        "10-Q, nota 3, AMD Lease y AMD Lease Amendment",
+        "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+      ]
+    },
+    "datos": {
+      "entregados_mw": [25, "base"],
+      "ampliacion_mw": [25, "base"],
+      "opcion_mw": [50, "base"],
+      "derecho_mw": [100, "base"],
+      "dc_q_m": [18.429, "base"],
+      "reembolsos_q_m": [10.173, "base"]
+    }
+  },
+  {
+    "proyecto": "ONDS-PALANTIR",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-03-12",
+        "8-K, anexo 99.1, anuncio conjunto",
+        "https://www.sec.gov/Archives/edgar/data/1646188/000121390026026689/ea028130801ex99-1.htm"
+      ]
+    },
+    "datos": {}
+  },
+  {
+    "proyecto": "AZAD-GEV",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2025-01-15",
+        "Comunicación bursátil de Azad, anexo, puntos 2 y 3",
+        "https://azad.in/wp-content/uploads/2025/01/Covering_Signed-3.pdf"
+      ],
+      "anual": [
+        "2026-05-22",
+        "Resultados consolidados FY2026",
+        "https://azad.in/wp-content/uploads/2026/05/Coveringsigned-3.pdf#page=7"
+      ]
+    },
+    "datos": {
+      "fase_crore": [960, "base"],
+      "ventas_fy_crore": [603, "anual"]
+    }
+  },
+  {
+    "proyecto": "PEPTIDREAM-LLY",
+    "registro": "2027-01-01",
+    "fuentes": {
+      "base": [
+        "2026-12-17",
+        "Relaciones con inversores, ampliación de licencia con Eli Lilly",
+        "https://www.peptidream.com/ir/blog/000686.html"
+      ],
+      "anual": [
+        "2026-02-16",
+        "Resultados consolidados de 2025",
+        "https://www.peptidream.com/ir/blog/000605.html"
+      ]
+    },
+    "datos": {
+      "pago_m_jpy": [10500, "base"],
+      "ventas_fy_m_jpy": [18500, "anual"]
+    }
   }
 ]
