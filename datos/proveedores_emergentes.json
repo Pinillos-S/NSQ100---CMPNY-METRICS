@@ -41,9 +41,9 @@
       "ventas_m": 19.96, "periodo": "9 meses al 30/09/2026",
       "caja_m": 5.333436, "cliente_pct": null,
       "pedido_m": null,
-      "evidencia": "Los pedidos de julio por 3,3 M USD incluyen una demostración. La cartera superior a 8 M USD comunicada en noviembre abarca varios mercados. No se atribuye ninguna de las dos cifras íntegramente a centros de datos.",
+      "evidencia": "Los pedidos de julio por 3,3 M USD incluyen una demostración. La cartera superior a 8 M USD comunicada en noviembre abarca varios mercados. No se atribuye ninguna de las dos cifras íntegramente a centros de datos. El [memorando con Opus Bloom](https://www.sec.gov/Archives/edgar/data/1537435/000153743526000100/tgen-20261215.htm) contempla hasta 150 M USD de financiación condicionada para un vehículo que compraría equipos. [Auditoría de Tecogen](AUDITORIA_TGEN.md).",
       "riesgo": "Pérdida atribuible de 5,86 M USD en nueve meses. La media básica de acciones del tercer trimestre pasó de 28,82 a 30,19 millones interanuales. La pérdida contable no equivale al consumo de caja.",
-      "siguiente": "Buscar una orden comercial separada de la demostración, potencia instalada, financiación, margen y cliente.",
+      "siguiente": "Comprobar la firma definitiva con Opus Bloom, el primer proyecto financiado, la entrega, el margen y el cobro. Revisar la posible prórroga en septiembre de 2027.",
       "documento": "https://www.tecogen.com/news-events/press-releases/detail/475/tecogen-business-update",
       "resultados": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000095/tgenq32026earningsrelease.htm"
     }

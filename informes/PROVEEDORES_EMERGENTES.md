@@ -32,10 +32,10 @@ El cliente concentraba el 97 % de las cuentas comerciales por cobrar. La media b
 
 ## TGEN · Tecogen · Refrigeración y energía
 
-Los pedidos de julio por 3,3 M USD incluyen una demostración. La cartera superior a 8 M USD comunicada en noviembre abarca varios mercados. No se atribuye ninguna de las dos cifras íntegramente a centros de datos.
+Los pedidos de julio por 3,3 M USD incluyen una demostración. La cartera superior a 8 M USD comunicada en noviembre abarca varios mercados. No se atribuye ninguna de las dos cifras íntegramente a centros de datos. El [memorando con Opus Bloom](https://www.sec.gov/Archives/edgar/data/1537435/000153743526000100/tgen-20261215.htm) contempla hasta 150 M USD de financiación condicionada para un vehículo que compraría equipos. [Auditoría de Tecogen](AUDITORIA_TGEN.md).
 
 Pérdida atribuible de 5,86 M USD en nueve meses. La media básica de acciones del tercer trimestre pasó de 28,82 a 30,19 millones interanuales. La pérdida contable no equivale al consumo de caja.
 
-**Próxima comprobación.** Buscar una orden comercial separada de la demostración, potencia instalada, financiación, margen y cliente.
+**Próxima comprobación.** Comprobar la firma definitiva con Opus Bloom, el primer proyecto financiado, la entrega, el margen y el cobro. Revisar la posible prórroga en septiembre de 2027.
 
 [Documento](https://www.tecogen.com/news-events/press-releases/detail/475/tecogen-business-update) · [Resultados](https://www.sec.gov/Archives/edgar/data/1537435/000153743526000095/tgenq32026earningsrelease.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/tgen/market-cap/)

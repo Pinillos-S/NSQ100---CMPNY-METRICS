@@ -1,0 +1,37 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "USD",
+  "pedidos_julio": 3300000,
+  "cartera_noviembre_superior_a": 8000000,
+  "obligaciones_septiembre": 4446436,
+  "programa": {
+    "fecha": "2026-12-15",
+    "plazo_meses": 9,
+    "limite": 150000000,
+    "participacion_prevista_pct": 10
+  },
+  "centros_datos": {
+    "pedido_comercial": null,
+    "entrega_mw": null,
+    "ingreso": null,
+    "cobro": null,
+    "margen": null
+  },
+  "caja": {
+    "inicial": 12430287,
+    "operacion_6m": -5461566,
+    "operacion_9m": -6846543,
+    "operacion_9m_anterior": -7608579,
+    "inversion_9m": -42206,
+    "financiacion_9m": -208102,
+    "final": 5333436
+  },
+  "fuentes": {
+    "Julio": "https://www.tecogen.com/news-events/press-releases/detail/475/tecogen-business-update",
+    "10-Q junio": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000066/tgen-20260630.htm",
+    "10-Q septiembre": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000097/tgen-20260930.htm",
+    "Resultados de noviembre": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000095/tgenq32026earningsrelease.htm",
+    "8-K diciembre": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000100/tgen-20261215.htm",
+    "Condiciones de Opus Bloom": "https://ir.tecogen.com/press-releases/detail/481"
+  }
+}
