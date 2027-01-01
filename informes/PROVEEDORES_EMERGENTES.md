@@ -77,13 +77,13 @@ La caja sin restricciones era de 13.000 USD. La línea renovable tenía 212,637 
 
 ## EOSE · Eos Energy Enterprises · Almacenamiento de larga duración
 
-Eos anunció con MN8 Energy un proyecto de baterías de zinc de 10 MW y 100 MWh en Virginia Occidental para abastecer centros de datos de Google. No se asigna un importe a partir de la capacidad.
+MN8 será propietaria y operadora de Mammoth Solar. Google comprará energía, capacidad y atributos ambientales. La entrada en servicio de los 10 MW y 100 MWh de zinc de Eos se prevé en 2030.
 
 En nueve meses, 123,481 M USD de ingresos procedían de una parte vinculada y la pérdida bruta consolidada fue de 137,431 M USD. No se atribuyen esas cifras a MN8.
 
-**Próxima comprobación.** Identificar comprador contractual, precio, fecha de puesta en servicio, garantías y cobros del proyecto.
+**Próxima comprobación.** Revisar la [auditoría de Eos](AUDITORIA_EOSE.md). Contrastar el margen, las ventas a FPUSA y afiliadas, los cobros fiscales 45X y la dilución.
 
-[Documento y resultados](https://www.sec.gov/Archives/edgar/data/1805077/000162828026070528/eoseq3fy26earningsreleas.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/eose/market-cap/)
+[Documento](https://www.sec.gov/Archives/edgar/data/1805077/000162828026070529/eose-20260930.htm) · [Resultados](https://www.sec.gov/Archives/edgar/data/1805077/000162828026070528/eoseq3fy26earningsreleas.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/eose/market-cap/)
 
 ## NVTS · Navitas Semiconductor · Semiconductores de potencia
 
