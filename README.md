@@ -129,6 +129,8 @@ Ejecuta `python -m herramientas.financiacion_proyectos` para reproducir la [conc
 
 Ejecuta `python -m herramientas.caja_proyectos` para reproducir el [análisis de caja tras el servicio de la deuda](informes/CAJA_PROYECTOS.md). Contrasta los modelos de River Bend y Justified con las emisiones definitivas e identifica los datos pendientes para Horizon y los dos contratos de RIOT.
 
+Empieza por el [análisis integrado de siete empresas](informes/ANALISIS_INTEGRADO.md) para consultar prioridades de investigación, escenarios conjuntos, evidencias y próximos hitos. Se reproduce con `python -m herramientas.analisis_integrado` y conserva el corte del 1 de enero de 2027.
+
 La captura original de expectativas se conserva. La versión `datos/expectativas_2027-01-01_conciliadas.json` mantiene las capitalizaciones originales y añade precio y CIK para contrastarlas con `datos/acciones_contrastadas.json`. Este registro manual se alimenta de documentos SEC revisados. Para una actualización, conserva las referencias anteriores y añade fecha del saldo, publicación, fuente y alcance. Solo se añade una emisión si está documentada, con fecha efectiva posterior a la del saldo de partida. No se incluyen derechos sin ejercer. Un saldo más reciente prevalece sobre la estimación anterior.
 
 Los tres monitores aplican el control tanto en la estimación rápida como en la ficha. Ante saldos intermedios incompatibles se omite la capitalización. Si se sustituye el número de acciones, la dilución interanual queda sin calcular hasta disponer de una base comparable. Los controles se limitan a los emisores y documentos revisados. Las nuevas emisiones no se incorporan automáticamente a este registro.

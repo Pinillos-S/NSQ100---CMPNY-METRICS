@@ -1,0 +1,83 @@
+{
+  "IREN": {
+    "foco": "Conversión de contratos en caja",
+    "evidencia": "La dirección pasó de unos 1.000 M de ingresos anualizados operativos a un objetivo contratado superior a 4.000 M, con puesta en servicio prevista para enero o febrero de 2027. El cálculo anualiza tarifas de GPU. La aceptación del cliente, la utilización y el tratamiento contable determinan las ventas reconocidas.",
+    "lectura": "La nube aportó 200 M de 228 M trimestrales. Su margen de segmento excluye depreciación y costes del emplazamiento. La depreciación y amortización consolidada fue de 148 M. La financiación del programa de 0,3 GW incluye fondos restringidos y anticipos pendientes. Los 6.000 M por captar del plan general no son un déficit de Horizon.",
+    "verificar": "Comprobar al cierre de febrero la capacidad aceptada. Después, comparar ventas trimestrales de nube, cobros, amortización de equipos y acciones con el trimestre anterior.",
+    "riesgo": "Si la capacidad entra en servicio pero no mejoran los cobros tras intereses y reposición, el crecimiento de ingresos anualizados no valida el margen neto.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm",
+      "https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm"
+    ]
+  },
+  "RIOT": {
+    "foco": "Refinanciación de Rockdale",
+    "evidencia": "El 30 de diciembre RIOT prorrogó hasta el 28 de febrero de 2027 la línea de 573 M del proyecto de 191 MW. El límite de crédito no equivale al saldo dispuesto. Esta obra es distinta de AMD en Rockdale y de Corsicana.",
+    "lectura": "La cartera de 1.151 MW incluye los tres contratos. RIOT estima unos 2.300 M de ingresos anuales medios tras la entrega, con escaladas y antes de compensar los módulos de Corsicana. Los ingresos medios no se pueden añadir a la base actual. La venta de bitcoin es otra fuente de caja y reduce las reservas.",
+    "verificar": "Antes del vencimiento, buscar cierre definitivo, saldo amortizado, coste, garantías y capital aportado por la matriz. Comprobar por separado la entrega adicional a AMD.",
+    "riesgo": "Una nueva prórroga sin financiación definitiva mantendría abierto el riesgo. Un cierre con mayor aportación propia exigiría revisar la dilución.",
+    "fuentes": [
+      "https://www.riotplatforms.com/riot-extends-573-million-rockdale-interim-financing-facility/",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d2.htm",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    ]
+  },
+  "ELVA": {
+    "foco": "Cobros y disponibilidad de crédito",
+    "evidencia": "En el ejercicio 2026 la operación generó 6,1 M antes del circulante. Inventario y cuentas por cobrar contribuyeron a absorber 27,1 M. La línea de 20 M tenía 18,585 M dispuestos. Quedaba un margen nominal de 1,415 M.",
+    "lectura": "Los pedidos iniciales de Janus por unos 26 M ofrecen una comprobación comercial distinta del umbral de compras de Amazon. Jamestown podría triplicar capacidad, pero solo ventas cobradas y margen recurrente sostendrían el crecimiento. El beneficio sin el efecto fiscal señalado fue de 0,8 M.",
+    "verificar": "En el siguiente trimestre, revisar cobros, antigüedad de cuentas por cobrar, inventario, crédito disponible y entregas de Janus. En el segundo trimestre natural, verificar la puesta en marcha de Jamestown.",
+    "riesgo": "Si los pedidos crecen pero las cuentas por cobrar y existencias siguen absorbiendo más efectivo del generado, aumenta la dependencia de financiación.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/ex99-2.htm"
+    ]
+  },
+  "WOLF": {
+    "foco": "Recuperación industrial y deuda",
+    "evidencia": "El margen bruto GAAP fue del −22 % en el primer trimestre fiscal de 2027. Incluso con más pedidos, la empresa debe superar el punto de equilibrio bruto antes de cubrir estructura e intereses.",
+    "lectura": "La colaboración con Micron mezcla capital, anticipos de ingeniería y pagos inmobiliarios. El 8-K contemplaba amortizar deuda por unos 723,7 M en diciembre. La captura de septiembre es anterior a la operación. El recuento de acciones sigue siendo parcial.",
+    "verificar": "Conciliar el pago efectivo de la amortización y el saldo de caja posterior. Revisar margen bruto GAAP, utilización de fábricas y coste financiero en el segundo trimestre fiscal.",
+    "riesgo": "Si la reducción de deuda consume la liquidez sin recuperación del margen, la aparente holgura de septiembre deja de ser representativa.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/895419/000089541926000075/ex991q1-27.htm",
+      "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+    ]
+  },
+  "KRMN": {
+    "foco": "Crecimiento orgánico frente a adquisiciones",
+    "evidencia": "El trimestre mostró un 66 % de crecimiento total frente a un 25 % orgánico. La cartera alcanzó 1.700 M para todos los mercados. La dirección plantea un ritmo orgánico del 20–25 % a largo plazo.",
+    "lectura": "Las adquisiciones de Seemann y Walker absorbieron unos 304,2 M en nueve meses, excluidos de la prueba de inversión física. El beneficio fiscal eleva el resultado neto trimestral. Mantener el ritmo total mediante compras exigiría medir también deuda e integración.",
+    "verificar": "Separar ventas adquiridas y orgánicas, conversión de cartera, margen después de impuestos y caja libre tras el gasto de adquisición. Pedir desglose de THAAD.",
+    "riesgo": "Si el crecimiento orgánico se acerca al 25 % pero el margen neto queda cerca del supuesto intermedio, la valoración sigue requiriendo adquisiciones, más crecimiento o un múltiplo superior.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/2040127/000119312526449899/krmn-ex99_1.htm",
+      "https://www.sec.gov/Archives/edgar/data/2040127/000119312526450476/krmn-20260930.htm"
+    ]
+  },
+  "HUT": {
+    "foco": "De la renta del proyecto a la matriz",
+    "evidencia": "El anuncio del 1 de diciembre amplió la cartera de contratos de IA hasta unos 35.400 M durante sus plazos iniciales. La dirección estima 2.200 M de resultado operativo anual medio de los inmuebles. El total ya incluye River Bend.",
+    "lectura": "El bono de River Bend carece de recurso a la matriz. La gran inversión consolidada frente a caja libre omite fondos restringidos para obras. El saldo del proyecto tras deuda sigue sujeto a reservas y gastos. La cartera completa incorpora otras fases con financiación propia por comprobar.",
+    "verificar": "En el segundo trimestre de 2027 verificar la primera sala aceptada de River Bend, el comienzo de rentas y las reservas liberables. Separar Beacon Point y el contrato de diciembre.",
+    "riesgo": "Si la entrega se retrasa o las restricciones impiden distribuir caja, el resultado operativo de los inmuebles sobrestima el beneficio accesible a la matriz.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_ex99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926122347/tm2628741d1_ex99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926049090/tm2612485d1_ex99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm"
+    ]
+  },
+  "WULF": {
+    "foco": "Entregas reales y refinanciación futura",
+    "evidencia": "El 16 de diciembre TeraWulf comunicó la entrega de CB-4 en Lake Mariner. La capacidad generadora de ingresos pasó a 270 MW y la renta anual media contratada a unos 500 M. La empresa esperaba alcanzar 438 MW al terminar el primer trimestre de 2027.",
+    "lectura": "Justified es otro proyecto. Su modelo anterior al cierre utilizaba un cupón inferior al definitivo y conservaba principal pendiente en el año de vencimiento. La garantía de terminación puede exigir fondos de la matriz. No se suman los dos calendarios de renta.",
+    "verificar": "Al cierre de marzo verificar los MW y cobros de Lake Mariner. Para Justified exigir un calendario actualizado de deuda, recompras y refinanciación a diciembre de 2031.",
+    "riesgo": "Si suben los MW pero el efectivo se destina a intereses, recompras de deuda o garantías, la capacidad por sí sola no acredita valor para el accionista.",
+    "fuentes": [
+      "https://investors.terawulf.com/news-events/press-releases/detail/151/terawulf-delivers-168-mw-ai-data-center-at-lake-mariner-increasing-average-annual-run-rate-lease-revenue-to-approximately-500-million",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
+    ]
+  }
+}
