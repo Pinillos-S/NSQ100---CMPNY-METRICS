@@ -1,0 +1,32 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "miles de USD",
+  "powell": {
+    "ejercicio": {"ventas": 1256246, "bruto": 392982, "operativo": 264988, "flujo": 433690, "inmovilizado": 18461, "contratos": 284199},
+    "oct_dic_2025": {"ventas": 251184, "bruto": 71418, "operativo": 42771, "flujo": 43638, "inmovilizado": 2029, "contratos": 19513},
+    "pedido_aprox": 85000, "adjudicaciones_centros_superiores_a": 900000,
+    "cartera_aprox": 2700000, "previsto_2027_aprox": 1300000,
+    "pedido_individual": {"cliente": null, "ubicacion": null, "anticipo": null, "entrega": null, "margen": null}
+  },
+  "aaon": {
+    "nueve_meses": {"ventas": 1842082, "bruto": 476735, "operativo": 233918, "flujo": 146892, "inmovilizado": 138097},
+    "ventas_2025": 1017859, "semestre_original": 1123912, "correccion": 10740, "ventas_t3": 707430,
+    "marca_basx": {"oklahoma": 461, "coil": 375054, "basx": 605781},
+    "marca_basx_2025": {"oklahoma": 2998, "coil": 153974, "basx": 209419},
+    "total_basx": 981296, "total_basx_2025": 366391,
+    "cartera": 1854493, "cartera_basx": 1355152,
+    "t3_basx": {"ventas": 231308, "bruto": 66401, "memphis_en_oklahoma_aprox": 20700},
+    "credito": {"limite": 600000, "dispuesto": 386709, "cartas": 654, "disponible": 212637},
+    "caja": 13, "recompra_autorizada": 400000
+  },
+  "fuentes": {
+    "Powell · 10-K, mercados, contratos y flujos": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+    "Powell · trimestre octubre a diciembre de 2025": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000015/powl-20251231.htm",
+    "Powell · adjudicaciones del cuarto trimestre fiscal": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000139/ex991-powlq4xfy2026earning.htm",
+    "Powell · conferencia de resultados": "https://stockanalysis.com/stocks/powl/transcripts/711531-q4-2026/",
+    "AAON · 10-Q, marcas, segmentos y controles": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm",
+    "AAON · corrección del primer semestre": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000087/R8.htm",
+    "AAON · conferencia sobre Memphis": "https://www.fool.com/earnings/call-transcripts/2026/11/10/aaon-aaon-q3-2026-earnings-call-transcript/",
+    "AAON · autorización de recompra": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000094/aaon-20261207.htm"
+  }
+}

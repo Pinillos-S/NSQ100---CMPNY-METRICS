@@ -23,6 +23,7 @@ El piloto del **1 de enero de 2027** cubre **11 empresas, 14 proyectos y 18 rela
 | Qué compra Google en Mammoth Solar | [Auditoría de Eos](informes/AUDITORIA_EOSE.md) | Distinguir ventas vinculadas, caja, créditos fiscales y dilución. Reproducir con `python -m herramientas.auditoria_eose` |
 | Qué implica la colaboración de Navitas con NVIDIA | [Auditoría de Navitas](informes/AUDITORIA_NVTS.md) | Distinguir pruebas, producción y capacidad contratada con X-FAB. Reproducir con `python -m herramientas.auditoria_nvts` |
 | Qué debe entregar Applied Optoelectronics | [Auditoría de AAOI](informes/AUDITORIA_AAOI.md) | Separar compromisos, capacidad, cobros y financiación. Reproducir con `python -m herramientas.auditoria_aaoi` |
+| Qué margen y caja generan Powell y AAON | [Auditoría conjunta](informes/AUDITORIA_POWL_AAON.md) | Comparar nueve meses y separar pedidos, marcas y segmentos. Reproducir con `python -m herramientas.auditoria_powl_aaon` |
 | Qué se ha cumplido | [Compromisos](informes/COMPROMISOS.md) y [materialización](informes/MATERIALIZACION_ANCLA.md) | Contrato, financiación, ejecución, dilución y próxima comprobación |
 | Qué crecimiento exige el precio | [Expectativas](informes/EXPECTATIVAS.md), [escenarios](informes/ESCENARIOS_EMPRESA.md) y [viabilidad](informes/VIABILIDAD_CRECIMIENTO.md) | Cómo cambian las ventas necesarias con el margen, el múltiplo y las nuevas acciones |
 | Cuánto dinero puede llegar a la matriz | [Liquidez](informes/LIQUIDEZ.md), [financiación](informes/FINANCIACION_PROYECTOS.md) y [caja de proyectos](informes/CAJA_PROYECTOS.md) | Qué queda después de la inversión, las restricciones y el servicio de la deuda |
@@ -123,6 +124,7 @@ El registro mantiene las hipótesis separadas del diario y de los ejemplos retro
 ## Criterios para interpretar los resultados
 
 - **Prioridad de investigación** indica qué conviene comprobar antes. La IA ayuda a revisar documentos y contrastar escenarios. La decisión de inversión sigue en manos de la persona que investiga.
-- **Un dato desconocido** queda pendiente. Una fecha de revisión alcanzada exige comprobar el avance. Por sí sola no demuestra incumplimiento.
+- **Cierre de cada auditoría.** En la misma sesión, investigar también las dudas detectadas, contrastar las fuentes del emisor con las de las contrapartes cuando se identifiquen y revisar documentos posteriores hasta la fecha de corte. Entregar un único informe final con cálculos y fuentes. Para cada cuestión sin resolver, explicar qué se consultó y distinguir entre información no localizada, fuentes contradictorias y hechos futuros.
+- **Un dato desconocido** se conserva sin valor. Una fecha de revisión alcanzada exige comprobar el avance. Por sí sola no demuestra incumplimiento.
 - **Un escenario** depende de sus supuestos. El objetivo histórico de estudiar movimientos del 15–20 % y el supuesto del 10 % anual usado en el análisis integrado responden a preguntas distintas. Ninguno representa una rentabilidad esperada.
 - **La ventaja de inversión sigue sin demostrarse.** Las reglas automáticas de entrada y salida ensayadas no acreditaron una ventaja. Los casos retrospectivos sirven para diseñar preguntas. La evaluación exige registrar hipótesis antes de conocer el resultado y conservar también los fallos y los casos no concluyentes.
