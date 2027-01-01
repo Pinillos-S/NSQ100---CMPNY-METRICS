@@ -45,3 +45,33 @@ class Proveedores(unittest.TestCase):
     def test_cambio_de_simbolo(self):
         activos = b.registrados([{"ticker":"OTRO","cik_o_slug":"0001320760"}], self.datos)
         self.assertNotIn("TSSI", b.filtrar(self.datos, activos))
+
+    def test_pedido_centro_datos_separado_del_gas(self):
+        filas = b.filtrar(self.datos, set())
+        self.assertAlmostEqual(filas["POWL"]["sobre_ventas"], 6.77, places=2)
+        self.assertAlmostEqual(filas["POWL"]["sobre_cap"], 1.52, places=2)
+        for simbolo in ("AAOI", "AAON", "EOSE", "NVTS"):
+            self.assertIsNone(filas[simbolo]["pedido_m"])
+            self.assertIsNone(filas[simbolo]["sobre_ventas"])
+
+    def test_proveedores_en_radar_por_nombre_y_simbolo(self):
+        titulares = ["Powell Industries wins contract", "Applied Optoelectronics",
+                     "AAON results", "Eos Energy Enterprises wins order", "NVTS",
+                     "Powell speaks", "NVIDIA and Microchip", "Google data center"]
+        grupo = {r.normal(t): {} for t in titulares}
+        radar = r.descubrir_proveedores(grupo, {}, {}, [], self.datos, [])
+        for tk in ("POWL", "AAOI", "AAON", "EOSE", "NVTS"):
+            self.assertEqual(radar["menciones"][tk], {"general": 1, "trends": None})
+
+    def test_identidad_y_fuentes(self):
+        empresas = self.datos["empresas"]
+        self.assertEqual(len({x["cik"].lstrip("0") for x in empresas.values()}), len(empresas))
+        for tk in ("POWL", "AAOI", "AAON", "EOSE", "NVTS"):
+            x = empresas[tk]
+            for campo in ("documento", "resultados"):
+                self.assertIn("/edgar/data/" + x["cik"] + "/", x[campo])
+
+    def test_precision_caja_y_fuente_unica(self):
+        salida = b.informe(self.datos, set())
+        self.assertIn("| 0,013 |", salida)
+        self.assertEqual(salida.count(self.datos["empresas"]["AAON"]["documento"]), 1)

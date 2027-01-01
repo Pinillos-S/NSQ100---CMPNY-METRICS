@@ -100,6 +100,8 @@ El informe señala qué símbolos faltan en la clasificación y conserva los cru
 
 #### Descubrimiento de proveedores
 
+El corte del 1 de enero de 2027 incluye ocho proveedores en seguimiento. A SuperX, TSS y Tecogen se añaden Powell Industries (distribución eléctrica), Applied Optoelectronics (óptica), AAON (refrigeración líquida), Eos Energy (almacenamiento) y Navitas (semiconductores de potencia). Solo se calculan ratios de pedido cuando se identifica una orden con importe propio.
+
 El [piloto](informes/PROVEEDORES_EMERGENTES.md) combina dos pasos. El radar diario busca anuncios de contratos en los titulares en inglés de las consultas dirigidas. Identifica posibles emisores por el texto anterior a verbos como *wins* o *secures*. También recoge las citas de terceros de 8-K y 6-K en los archivos de indicios, agrupando anexos del mismo acceso y ancla. La sección de proveedores y el historial separan estas pistas sin verificar de las fichas documentadas. La coincidencia de nombre puede fallar. Un comprador puede aparecer como proveedor.
 
 Para incorporar una pista, comprobar la identidad y el CIK, abrir el contrato y separar pedidos individuales, cifras agregadas y oportunidades. Documentar la capitalización en USD y la fecha en [el catálogo](datos/proveedores_emergentes.json). La primera selección es manual. El filtro excluye símbolos ya registrados, capitalizaciones sin dato o posteriores al corte y capturas con más de siete días de antigüedad respecto al corte. El límite exploratorio de 10.000 M USD incluye microcapitalizaciones. No se actualizan automáticamente precios ni estados financieros.
