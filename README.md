@@ -41,6 +41,16 @@ El primer barrido del 31/12/2026 encontró una mención conjunta de Micron y Wol
 
 Cada monitor evita repetir la misma combinación de fuente y partes. Los anexos del mismo acceso SEC cuentan como una sola fuente. Distintos enlaces, especialmente los de agregadores, pueden describir el mismo hecho. Antes de registrar una hipótesis hay que revisar el documento original, contrastarlo con los antecedentes y comprobar que el resultado sigue abierto.
 
+### Radar de narrativas de EE. UU.
+
+El flujo **Radar de narrativas** toma una muestra diaria a las 12:37 UTC y admite ejecución manual en main. También se puede ejecutar con `python -m herramientas.narrativas`. La primera ejecución con datos crea `informes/NARRATIVAS.md` y `datos/historial_narrativas.json`. Se conserva una muestra por día UTC durante 90 días. Una repetición con menos fuentes del mismo día no reemplaza la muestra.
+
+- Google Trends señala picos de interés. Contamos las consultas coincidentes y los días en que aparecen durante la última semana. Se pueden perder picos entre capturas. No mide aprobación ni el volumen total de búsquedas.
+- Google News aporta titulares de negocios y tecnología de las últimas 24 horas. Se eliminan títulos idénticos normalizados. La cuota de cada tema se compara con su media en los siete días anteriores tras tres días comparables. Los huecos se indican con s/d.
+- Las consultas sin clasificar y las frases de dos palabras repetidas en distintos medios sirven para proponer temas. Revisar los ejemplos antes de ampliar `datos/temas_mercado.json`. Los cambios de configuración reinician la comparación.
+- Ocho temas se vinculan a los proyectos del piloto. Se separan las menciones directas de la exposición indirecta y se compara la rentabilidad ajustada de siete acciones con SPY a 5 y 20 sesiones, mediante Yahoo Finance. Son ventanas retrospectivas.
+- Una renegociación mencionada en prensa abre una pregunta. Antes de registrar una hipótesis, comparar los documentos originales, las obligaciones de las partes y el efecto económico. El radar no cambia valoraciones ni atribuye causalidad.
+
 ### Registro prospectivo
 
 1. Comprobar el proyecto, la contraparte y su papel en `datos/relaciones_ancla.json`. Si falta una relación, documentarla para futuros anuncios. El alta debe ser anterior al día UTC de publicación.

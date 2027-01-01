@@ -1,0 +1,58 @@
+{
+  "temas": {
+    "Infraestructura de IA": {
+      "terminos": ["ai data center", "ai data centers", "data center", "data centers", "datacenter", "datacenters", "ai infrastructure", "gpu", "gpus", "ai compute", "ai cloud", "hyperscaler", "hyperscalers"],
+      "proyectos": ["IREN-HORIZON", "HUT-RIVER-BEND", "RIOT-CORSICANA", "RIOT-ROCKDALE-AMD", "WULF-JUSTIFIED"],
+      "contraste": "¿El cliente adelanta pagos o garantiza capacidad? Revisar aceptación, penalizaciones, coste de deuda y quién repone equipos."
+    },
+    "Semiconductores de potencia": {
+      "terminos": ["silicon carbide", "power semiconductors", "gallium nitride", "power chips", "power electronics"],
+      "proyectos": ["WOLF-MICRON"],
+      "contraste": "¿Se pasa de desarrollo financiado a pedidos mínimos vinculantes? Separar anticipos de ingresos y ventas de activos."
+    },
+    "Baterías industriales": {
+      "terminos": ["industrial batteries", "battery storage", "energy storage", "battery swapping", "electric forklifts", "warehouse automation"],
+      "proyectos": ["ELVA-INFINITY"],
+      "contraste": "¿Hay órdenes con volumen, plazo y cobro? Comparar compras reales con umbrales de warrants."
+    },
+    "Defensa antimisiles": {
+      "terminos": ["missile defense", "missile defence", "thaad", "missile interceptor", "golden dome"],
+      "proyectos": ["KRMN-THAAD"],
+      "contraste": "¿Una asignación presupuestaria se convierte en pedidos a este proveedor? Revisar importe y calendario."
+    },
+    "Nuclear avanzada": {
+      "terminos": ["nuclear power", "nuclear energy", "small modular reactor", "small modular reactors", "nuclear reactor", "nuclear reactors"],
+      "proyectos": ["XE-WASHINGTON", "XE-INDIANA", "XE-BEAVER-VALLEY"],
+      "contraste": "Distinguir permisos, estudios y opciones de una decisión firme de inversión."
+    },
+    "Drones y vigilancia aérea": {
+      "terminos": ["drones", "counter drone", "drone defense", "autonomous drones", "unmanned aircraft"],
+      "proyectos": ["ONDS-PALANTIR"],
+      "contraste": "¿Hay compra efectiva o solo integración tecnológica? Verificar entregas y restricciones."
+    },
+    "Generación con gas": {
+      "terminos": ["gas turbines", "gas turbine", "gas power plants", "gas fired power"],
+      "proyectos": ["AZAD-GEV"],
+      "contraste": "Comprobar órdenes de componentes, anticipos y capacidad de producción."
+    },
+    "Fármacos peptídicos": {
+      "terminos": ["peptide drugs", "glp 1", "weight loss drugs", "obesity drugs"],
+      "proyectos": ["PEPTIDREAM-LLY"],
+      "contraste": "¿El programa está cubierto por la licencia concreta y se ha devengado un hito económico?"
+    }
+  },
+  "empresas": {
+    "IREN": ["iren limited", "iren stock", "iris energy"],
+    "HUT": ["hut 8", "hut8"],
+    "WULF": ["terawulf"],
+    "RIOT": ["riot platforms", "riot blockchain"],
+    "WOLF": ["wolfspeed"],
+    "KRMN": ["karman holdings", "karman space"],
+    "ELVA": ["electrovaya"],
+    "XE": ["x energy"],
+    "ONDS": ["ondas holdings", "ondas inc"],
+    "AZAD": ["azad engineering"],
+    "PEPTIDREAM": ["peptidream"]
+  },
+  "condiciones": ["amends", "amendment", "renegotiates", "renegotiated", "extends", "extension", "waiver", "waives", "prepayment", "upfront payment", "take or pay", "guarantee", "guarantees", "rate cut", "refinancing", "refinances", "cancels", "termination", "delays", "revised terms"]
+}

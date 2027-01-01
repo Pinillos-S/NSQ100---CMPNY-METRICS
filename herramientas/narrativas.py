@@ -1,0 +1,286 @@
+"""Observaciones diarias de atención pública, prensa y mercado en EE. UU."""
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from http.client import HTTPException
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+from herramientas.evaluar_hipotesis import NY, descargar
+from herramientas.radar_anclas import RAIZ, leer
+
+CONFIG = RAIZ / "datos/temas_mercado.json"
+HISTORIAL = RAIZ / "datos/historial_narrativas.json"
+INFORME = RAIZ / "informes/NARRATIVAS.md"
+FUENTES = {"Trends": "https://trends.google.com/trending/rss?geo=US",
+           "Negocios": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+           "Tecnología": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en"}
+DIA = timedelta(days=1)
+ERRORES = (OSError, HTTPException, ValueError, TypeError, KeyError, IndexError, OverflowError, ET.ParseError)
+
+
+def normal(texto):
+    return " ".join(re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKD", texto.casefold())))
+
+
+def seguro(texto):
+    limpio = " ".join(texto.split())[:180]
+    return re.sub(r"[^\w .,áéíóúÁÉÍÓÚñÑ%+:'’!?–-]", " ", limpio)
+
+
+def coincide(texto, terminos):
+    return any(" " + normal(t) + " " in " " + texto + " " for t in terminos if normal(t))
+
+
+def proyectos(cfg, relaciones):
+    ids = {p["id"]: p["ticker"] for p in relaciones}
+    resultado = {}
+    for tema, t in cfg["temas"].items():
+        if not t["terminos"] or not t["contraste"] or not t["proyectos"]:
+            raise ValueError(f"Tema incompleto: {tema}")
+        resultado[tema] = sorted({ids[pid] for pid in t["proyectos"]})
+        if set(resultado[tema]) - cfg["empresas"].keys():
+            raise ValueError("Empresa sin términos de identificación")
+    return resultado
+
+
+def obtener(url):
+    with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0 (Radar de narrativas)"}), timeout=15) as f:
+        xml = f.read(3000001)
+    if len(xml) > 3000000 or b"<!ENTITY" in xml.upper():
+        raise ValueError("RSS inválido")
+    return xml
+
+
+def parsear(xml, trends, ahora):
+    filas = {}
+    for item in ET.fromstring(xml).findall("./channel/item"):
+        titulo = (item.findtext("title") or "").strip()
+        medio = (item.findtext("source") or "").strip()
+        if medio:
+            titulo = titulo.removesuffix(" - " + medio)
+        try:
+            publicado = parsedate_to_datetime(item.findtext("pubDate") or "")
+            if not publicado.tzinfo or not timedelta(0) <= ahora-publicado < DIA:
+                continue
+        except (ValueError, TypeError, OverflowError):
+            continue
+        clave = normal(titulo)
+        if not clave or clave in filas:
+            continue
+        link = item.findtext("link") or ""
+        if trends:
+            link = "https://trends.google.com/trends/explore?geo=US&q=" + quote(titulo, safe="")
+        elif not re.fullmatch(r"https://news\.google\.com/[-a-zA-Z0-9_./?&=%+]+", link):
+            link = ""
+        filas[clave] = dict(titulo=titulo, medio=medio, enlace=link,
+                            volumen=item.findtext("{*}approx_traffic") or "")
+    if not filas:
+        raise ValueError("Sin registros recientes")
+    return filas
+
+
+def observar(ahora, proveedor=obtener):
+    datos, fallos = {}, {}
+    for nombre, url in FUENTES.items():
+        try:
+            datos[nombre] = parsear(proveedor(url), nombre == "Trends", ahora)
+        except ERRORES as exc:
+            fallos[nombre] = type(exc).__name__
+    return datos, fallos
+
+
+def mercados(ahora, simbolos, proveedor=descargar):
+    fin = ahora.astimezone(NY).date()-DIA
+    def serie(tk):
+        try:
+            return proveedor(tk, fin-45*DIA, fin, "ETF" if tk == "SPY" else "EQUITY")
+        except ERRORES:
+            return {}
+    spy = serie("SPY")
+    dias = sorted(d for d in spy if d <= fin)
+    if len(dias) < 6 or fin-dias[-1] > 5*DIA:
+        return None, {}
+    resultados = {}
+    for tk in sorted(simbolos):
+        precios = serie(tk)
+        resultados[tk] = {}
+        for n in (5, 20):
+            if len(dias) <= n:
+                continue
+            a, b = dias[-n-1], dias[-1]
+            if a in precios and b in precios:
+                resultados[tk][n] = 100*(precios[b]/precios[a] - spy[b]/spy[a])
+    return dias[-1], resultados
+
+
+def nuevas_frases(prensa, temas):
+    ignorar = set("the a an how what will after for of and to in on as by or is it this with "
+                  "its new says from at are has up not us you why that more than about into over "
+                  "first could be his their your here top these now all out can who stock stocks "
+                  "market markets news today live update updates report reports shares week year".split())
+    medios = defaultdict(set)
+    for titulo, dato in prensa.items():
+        if not dato["medio"]:
+            continue
+        tokens = titulo.split()
+        for a,b in zip(tokens, tokens[1:]):
+            frase = a+" "+b
+            if (a in ignorar or b in ignorar or min(len(a),len(b)) < 2 or not (a+b).isalpha()
+                    or frase in temas):
+                continue
+            medios[frase].add(normal(dato["medio"]))
+    return {f: len(m) for f,m in medios.items() if len(m) >= 2}
+
+
+def resumir(datos, cfg):
+    prensa = {}
+    for nombre, filas in datos.items():
+        if nombre != "Trends":
+            for k, v in filas.items():
+                prensa.setdefault(k, v)
+    trends = datos.get("Trends", {})
+    temas = {}
+    for nombre, t in cfg["temas"].items():
+        noticias = [x for x in prensa if coincide(x,t["terminos"])]
+        temas[nombre] = dict(consultas=[x for x in trends if coincide(x,t["terminos"])],
+                             noticias=noticias, medios=len({normal(prensa[x]["medio"]) for x in noticias
+                                                           if prensa[x]["medio"]}))
+    terminos = {normal(x) for t in cfg["temas"].values() for x in t["terminos"]}
+    return prensa, temas, nuevas_frases(prensa, terminos)
+
+
+def muestra(ahora, datos, cfg):
+    prensa, temas, frases = resumir(datos,cfg)
+    return dict(fecha=ahora.date().isoformat(), hora=ahora.isoformat(),
+                version=hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12],
+                fuentes=sorted(datos), total=len(prensa), consultas=list(datos.get("Trends", {})),
+                temas={k:dict(n=len(v["noticias"]), medios=v["medios"], busquedas=v["consultas"])
+                       for k,v in temas.items()}, frases=frases)
+
+
+def persistencia(hoy, historial, nombre):
+    fecha = date.fromisoformat(hoy["fecha"])
+    dias = {x["fecha"]: bool(x["temas"][nombre]["busquedas"])
+            for x in [*historial, hoy] if "Trends" in x["fuentes"]
+            and x["version"] == hoy["version"]
+            and 0 <= (fecha-date.fromisoformat(x["fecha"])).days < 7}
+    return f"{sum(dias.values())}/{len(dias)}" if dias else "s/d"
+
+
+def comparar(hoy, historial, nombre):
+    # Comparar solo días anteriores y las mismas secciones de prensa.
+    fuentes = set(hoy["fuentes"])-{"Trends"}
+    if not hoy["total"]:
+        return None, 0
+    d = date.fromisoformat(hoy["fecha"])
+    prev = {x["fecha"]: x for x in historial if 0 < (d-date.fromisoformat(x["fecha"])).days <= 7
+            and x["version"] == hoy["version"] and x["total"]
+            and set(x["fuentes"])-{"Trends"} == fuentes}
+    def peso(x):
+        return 100*x["temas"][nombre]["n"]/x["total"]
+    if len(prev) < 3:
+        return None, len(prev)
+    return peso(hoy)-sum(map(peso,prev.values()))/len(prev), len(prev)
+
+
+def enlace(d):
+    t = seguro(d["titulo"])
+    return f"[{t}]({d['enlace']})" if d["enlace"] else t
+
+
+def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios):
+    hoy = muestra(ahora, datos, cfg)
+    prensa, temas, frases = resumir(datos,cfg)
+    trends = datos.get("Trends", {})
+    out = [f"# Radar de narrativas · EE. UU. · {ahora:%Y-%m-%d %H:%M} UTC", "",
+           "Una consulta al alza, un titular y una subida bursátil son observaciones distintas. El radar ordena la revisión de evidencias. No modifica notas, contratos ni hipótesis.", "",
+           "## Cobertura de las últimas 24 horas", ""]
+    for nombre, url in FUENTES.items():
+        estado = (f"{len(datos[nombre])} entradas" if nombre in datos else
+                  f"sin cobertura ({fallos.get(nombre, 'sin muestra')})")
+        out.append(f"- [{nombre}]({url}) · {estado}")
+    out += ["", "## Temas vinculados a proyectos", "",
+            "| Tema | Consultas en tendencia | Días en Trends / observados (7 d) | Titulares / total | Medios | Cambio de cuota | Empresas expuestas |",
+            "|---|---:|---:|---:|---:|---:|---|"]
+    detalles = []
+    for nombre, t in sorted(temas.items(), key=lambda x: (-len(x[1]["consultas"]),-x[1]["medios"],x[0])):
+        cambio, n = comparar(hoy, historial, nombre)
+        diff = f"{cambio:+.1f} pp" if cambio is not None else f"base {n}/3" if prensa else "s/d"
+        noticias = f"{len(t['noticias'])}/{len(prensa)}" if prensa else "s/d"
+        out.append(f"| {nombre} | {len(t['consultas']) if trends else 's/d'} | {persistencia(hoy, historial, nombre)} | {noticias} | "
+                   f"{t['medios'] if prensa else 's/d'} | {diff} | {', '.join(mapa[nombre])} |")
+        if t["consultas"] or t["noticias"]:
+            detalles += [f"### {nombre}", "", cfg["temas"][nombre]["contraste"], ""]
+            for k in t["consultas"][:3]:
+                detalles.append(f"- Búsqueda · {enlace(trends[k])}")
+            for k in t["noticias"][:3]:
+                detalles.append(f"- {seguro(prensa[k]['medio'])} · {enlace(prensa[k])}")
+            detalles += ["- Proyectos · " + ", ".join(cfg["temas"][nombre]["proyectos"]), ""]
+    out += ["", "Los días en Trends cuentan apariciones del tema en las capturas disponibles, incluida la de hoy. El cambio compara el porcentaje de titulares del tema con su media diaria en los siete días anteriores. Exige tres días con las mismas secciones y configuración. Las categorías pueden solaparse. Los medios distintos pueden repetir la misma noticia.", "",
+            "## Descubrimiento fuera del catálogo", "",
+            "Consultas del RSS sin coincidencia temática, en el orden de la fuente. El volumen aproximado corresponde al pico registrado por Google. No representa las búsquedas totales del mercado.", ""]
+    usados = {x for t in temas.values() for x in t["consultas"]}
+    candidatos = [d for k,d in trends.items() if k not in usados]
+    out.extend([f"- {enlace(d)} · {seguro(d['volumen']) or 'volumen s/d'}" for d in candidatos[:15]]
+               or ["Sin consultas adicionales." if trends else "Google Trends sin cobertura."])
+    out += ["", "Expresiones de dos palabras en al menos dos medios, pendientes de interpretación. Pueden incluir nombres o ruido.", ""]
+    for frase, cantidad in sorted(frases.items(), key=lambda x:(-x[1],x[0]))[:12]:
+        dias = len({x["fecha"] for x in historial if 0 < (ahora.date()-date.fromisoformat(x["fecha"])).days <= 7
+                    and frase in x["frases"] and x["version"] == hoy["version"]})
+        ejemplo = next(d for k,d in prensa.items() if " "+frase+" " in " "+k+" ")
+        out.append(f"- **{frase}** · {cantidad} medios · {dias} días detectada en los siete anteriores · {enlace(ejemplo)}")
+    if not frases:
+        out.append("Sin expresiones repetidas." if prensa else "Prensa sin cobertura.")
+    out += ["", "## Mercado y menciones directas", "",
+            f"Último cierre de SPY utilizado · {corte or 's/d'}. Diferencia en puntos porcentuales entre la rentabilidad ajustada de cada acción y SPY en las mismas fechas. Se usa el último día completo disponible antes de la fecha de Nueva York.", "",
+            "| Empresa | 5 sesiones de SPY | 20 sesiones de SPY | Búsquedas directas | Titulares directos |",
+            "|---|---:|---:|---:|---:|"]
+    alertas = []
+    for tk, alias in sorted(cfg["empresas"].items()):
+        directo = [k for k in prensa if coincide(k,alias)]
+        consultas = sum(coincide(k,alias) for k in trends)
+        rend = precios.get(tk,{})
+        valores = [f"{rend[n]:+.2f}" if n in rend else "s/d" for n in (5,20)]
+        out.append(f"| {tk} | {valores[0]} | {valores[1]} | {consultas if trends else 's/d'} | "
+                   f"{len(directo) if prensa else 's/d'} |")
+        alertas.extend(f"- **{tk}** · {enlace(prensa[k])}" for k in directo if coincide(k,cfg["condiciones"]))
+    out += ["", "Solo se consultan cotizaciones de las siete empresas de la captura conciliada. Una asociación por proyecto es indirecta. Las menciones directas requieren un alias en la consulta o el titular y pueden ser ambiguas.", "",
+            "## Posibles cambios de condiciones", "",
+            *(alertas or ["Sin coincidencias directas en esta muestra." if prensa else "Prensa sin cobertura."]), "",
+            "Contrastar documento anterior y nuevo, fechas, cliente, importe, plazo, anticipo, garantías y penalizaciones. Identificar quién se beneficia y qué contraprestación aporta. Una coincidencia temporal con la atención pública no demuestra que haya causado la modificación.", "",
+            *detalles, "[Relaciones del piloto](RELACIONES_ANCLA.md) · [Seguimiento económico](MATERIALIZACION_ANCLA.md)"]
+    return "\n".join(out)+"\n"
+
+
+def main():
+    ahora = datetime.now(timezone.utc)
+    cfg = leer(CONFIG)
+    mapa = proyectos(cfg, leer(RAIZ/"datos/relaciones_ancla.json"))
+    hist = leer(HISTORIAL) if HISTORIAL.exists() else []
+    datos, fallos = observar(ahora)
+    if not datos:
+        sys.exit(f"Sin cobertura. Se conserva el último informe. {fallos}")
+    simbolos = leer(RAIZ/"datos/expectativas_2027-01-01_conciliadas.json")["empresas"]
+    corte, precios = mercados(ahora, simbolos)
+    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios)
+    hoy = muestra(ahora, datos, cfg)
+    hoy.update(cierre=str(corte) if corte else None, diferencias_pp=precios)
+    anterior = next((x for x in hist if x["fecha"] == hoy["fecha"]), None)
+    if anterior and not set(anterior["fuentes"]).issubset(datos):
+        sys.exit("La repetición pierde fuentes del mismo día. Se conserva la muestra previa.")
+    hist = [x for x in hist if 0 < (ahora.date()-date.fromisoformat(x["fecha"])).days < 90]
+    HISTORIAL.write_text(json.dumps(hist+[hoy], ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    INFORME.write_text(salida, encoding="utf-8")
+    print("Fuentes disponibles:", sorted(datos), "Sin cobertura:", fallos, "Cierre:", corte,
+          "Empresas con precios:", sum(bool(x) for x in precios.values()))
+
+
+if __name__ == "__main__":
+    main()
