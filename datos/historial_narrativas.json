@@ -1,0 +1,99 @@
+[
+  {
+    "fecha": "2027-01-01",
+    "hora": "2027-01-01T14:59:51.505707+00:00",
+    "version": "12e866e4b20d",
+    "fuentes": [
+      "Negocios",
+      "Tecnología",
+      "Trends"
+    ],
+    "total": 78,
+    "consultas": [
+      "premier league schedule",
+      "middlesbrough vs preston",
+      "desmond howard",
+      "marcus freeman",
+      "georgia game",
+      "swansea ma",
+      "millie bobby brown family photo",
+      "annette smith knight",
+      "2027 military pay",
+      "nobody wants this"
+    ],
+    "temas": {
+      "Infraestructura de IA": {
+        "n": 1,
+        "medios": 1,
+        "busquedas": []
+      },
+      "Semiconductores de potencia": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Baterías industriales": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Defensa antimisiles": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Nuclear avanzada": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Drones y vigilancia aérea": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Generación con gas": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Fármacos peptídicos": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      }
+    },
+    "frases": {},
+    "cierre": "2026-12-31",
+    "diferencias_pp": {
+      "ELVA": {
+        "5": 5.259050312310709,
+        "20": -11.513173056195313
+      },
+      "HUT": {
+        "5": -10.024176544120033,
+        "20": -21.908101058950592
+      },
+      "IREN": {
+        "5": 1.3437296520542374,
+        "20": -20.55287326174643
+      },
+      "KRMN": {
+        "5": -7.055443704568287,
+        "20": 12.54934694013804
+      },
+      "RIOT": {
+        "5": -3.0461753721489293,
+        "20": -16.142197179174623
+      },
+      "WOLF": {
+        "5": -3.50553754224866,
+        "20": 22.61493597730536
+      },
+      "WULF": {
+        "5": -7.4676335332846016,
+        "20": -25.180679063433086
+      }
+    }
+  }
+]
