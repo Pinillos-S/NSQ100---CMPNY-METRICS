@@ -1,0 +1,14 @@
+[
+  {
+    "id": "160c2b238cae026871a9aee2b52de19b490218a129853158639ee712f34714f0",
+    "proyecto": "RIOT-ROCKDALE-AMD",
+    "ticker": "RIOT",
+    "tipo": "calendario",
+    "revision": "2027-01-01",
+    "revisar_desde": "2026-12-01",
+    "estado": "por_verificar",
+    "captura_utc": "2027-01-01T02:57:10+00:00",
+    "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+    "extracto": "Los 10 MW estaban previstos para noviembre de 2026 y otros 15 MW para mayo de 2027. Revisar el primer tramo por separado del contrato de 191 MW de otro cliente."
+  }
+]
