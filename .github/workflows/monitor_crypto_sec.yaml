@@ -31,12 +31,18 @@ jobs:
         continue-on-error: true
         run: python -m herramientas.radar_anclas crypto_sec
 
+      - name: Revisar hitos y calendario de proyectos
+        id: hitos
+        continue-on-error: true
+        run: python -m herramientas.hitos_ancla crypto_sec
+
       - name: Commit updated report and state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add informes/informe_crypto_sec.md datos/vistos_crypto_sec.json
           if [ -f datos/indicios_crypto_sec.json ]; then git add datos/indicios_crypto_sec.json; fi
+          if [ -f datos/hitos_crypto_sec.json ]; then git add datos/hitos_crypto_sec.json; fi
           if git diff --staged --quiet; then exit 0; fi
           git commit -m "Actualización monitor Crypto SEC $(date -u +'%Y-%m-%d')"
           # Sube con reintentos: trae antes lo que otros workflows hayan publicado
@@ -46,4 +52,10 @@ jobs:
             sleep $((intento * 5))
           done
           echo "::error::No se pudieron subir los cambios tras 5 intentos"
+          exit 1
+
+      - name: Señalar fallo de hitos tras guardar el informe
+        if: steps.hitos.outcome == 'failure'
+        run: |
+          echo "::error::Falló la revisión de hitos. Revisar el informe de esta ejecución."
           exit 1

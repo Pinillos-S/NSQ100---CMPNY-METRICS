@@ -22,11 +22,17 @@ jobs:
         continue-on-error: true
         run: python -m herramientas.radar_anclas nasdaq
 
+      - name: Revisar hitos y calendario de proyectos
+        id: hitos
+        continue-on-error: true
+        run: python -m herramientas.hitos_ancla nasdaq
+
       - run: |
           git config user.name monitor
           git config user.email monitor@users.noreply.github.com
           git add datos/vistos.json informes/informe.md
           if [ -f datos/indicios_nasdaq.json ]; then git add datos/indicios_nasdaq.json; fi
+          if [ -f datos/hitos_nasdaq.json ]; then git add datos/hitos_nasdaq.json; fi
           git commit -m "informe diario" || exit 0
           # Sube con reintentos: trae antes lo que otros workflows hayan publicado
           for intento in 1 2 3 4 5; do
@@ -35,4 +41,10 @@ jobs:
             sleep $((intento * 5))
           done
           echo "::error::No se pudieron subir los cambios tras 5 intentos"
+          exit 1
+
+      - name: Señalar fallo de hitos tras guardar el informe
+        if: steps.hitos.outcome == 'failure'
+        run: |
+          echo "::error::Falló la revisión de hitos. Revisar el informe de esta ejecución."
           exit 1
