@@ -1,0 +1,54 @@
+{
+  "IREN-HORIZON": {
+    "prestamo": 413,
+    "bonos": 1575,
+    "retenido": 1050,
+    "liberado_octubre": 525,
+    "dispuesto_octubre": 388,
+    "prestamo_pendiente": 1132,
+    "bonos_pendientes": 525,
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm"
+    ]
+  },
+  "HUT-RIVER-BEND": {
+    "principal": 3250,
+    "ltc_pct": 95,
+    "gastos": 54,
+    "reintegro_previsto": 184,
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1964789/000110465926055894/hut-20260506xex99d1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm"
+    ]
+  },
+  "WULF-JUSTIFIED": {
+    "obra": 4765,
+    "precio_pct": 97.5,
+    "limite_csa": 656.25,
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
+    ]
+  },
+  "RIOT-CORSICANA": {
+    "obra_mw": 2,
+    "ltc_pct": [
+      80,
+      85,
+      90
+    ],
+    "interes_pct": 12,
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d2.htm",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    ]
+  },
+  "RIOT-ROCKDALE-AMD": {
+    "inversion": 169,
+    "prestamo_previsto": 180,
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d2.htm",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    ]
+  }
+}
