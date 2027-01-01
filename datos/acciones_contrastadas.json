@@ -1,0 +1,9 @@
+[
+  {"ticker":"WOLF","cik":895419,"fecha":"2026-12-18","publicado":"2026-12-23","saldo":53581878,"fecha_saldo":"2026-10-30","emitidas":5721299,"fuente":"https://www.sec.gov/Archives/edgar/data/895419/000110465926140573/xslSCHEDULE_13G_X02/primary_doc.xml","nota":"Saldo de octubre más acciones emitidas a Micron. Se excluyen 2.883.398 warrants prefinanciados. Estimación parcial."},
+  {"ticker":"ELVA","cik":1844450,"fecha":"2026-09-30","publicado":"2026-12-22","saldo":50235896,"fuente":"https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/form40f.htm","nota":"Portada del 40-F. La tabla de movimientos coincide. El texto del MD&A difiere en una acción."},
+  {"ticker":"KRMN","cik":2040127,"fecha":"2026-11-02","publicado":"2026-11-06","saldo":132533708,"fuente":"https://www.sec.gov/Archives/edgar/data/2040127/000119312526450476/krmn-20260930.htm","nota":"Portada del 10-Q."},
+  {"ticker":"HUT","cik":1964789,"fecha":"2026-11-02","publicado":"2026-11-04","saldo":120037556,"fuente":"https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm","nota":"Portada del 10-Q."},
+  {"ticker":"WULF","cik":1083301,"fecha":"2026-11-02","publicado":"2026-11-06","saldo":501521605,"fuente":"https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/R1.htm","nota":"Portada XBRL del 10-Q."},
+  {"ticker":"RIOT","cik":1167419,"fecha":"2026-11-02","publicado":"2026-11-04","saldo":375183965,"fuente":"https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm","nota":"Portada del 10-Q."},
+  {"ticker":"IREN","cik":1878848,"fecha":"2026-10-30","publicado":"2026-11-05","saldo":424357381,"fuente":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/R1.htm","nota":"Clase A de la portada XBRL. No se agregan los dos títulos de clase B."}
+]

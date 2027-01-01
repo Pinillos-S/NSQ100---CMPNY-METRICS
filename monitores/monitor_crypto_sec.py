@@ -872,10 +872,11 @@ def estimar_mcap_rapida(ticker, cik):
         px, cur = precio_orientativo(ticker)
         hh = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
         acc_info = _obtener_acciones(hh.get("facts", {}))
+        acc_info, aviso = portada.conciliar(acc_info, ticker, cik)
         if acc_info and acc_info["val"] > 0 and px > 0 and cur == "USD":
             mcap_m = px * acc_info["val"] / 1e6
             if mcap_m >= 0.5:
-                return mcap_m, f"{mcap_m:,.0f} M$ ({clasificar_mcap(mcap_m)})"
+                return mcap_m, f"{mcap_m:,.0f} M$ ({clasificar_mcap(mcap_m)})" + (f" · {aviso}" if aviso else "")
     except Exception:
         pass
     return None, "s/d"
@@ -1052,8 +1053,9 @@ def snapshot_oficial(ticker, nombre, rol, cik):
         deuda_neta_txt = "s/d"
 
     acciones, aviso_portada = portada.actualizar(acciones, cik, informes_recientes, _descargar_texto_sec)
-    if aviso_portada:
-        alertas.append(aviso_portada)
+    acciones, aviso_sec = portada.conciliar(acciones, ticker, cik)
+    if aviso_sec or aviso_portada:
+        alertas.append(aviso_sec or aviso_portada)
 
     precio = None
     moneda_px = ""
