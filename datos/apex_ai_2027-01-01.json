@@ -1,0 +1,29 @@
+{
+  "corte": "2027-01-01",
+  "pedidos": {
+    "inicio": "2026-07-01", "fin": "2026-10-20",
+    "umbral_exclusivo_usd": 1000000000,
+    "total_grupo_usd": null, "parte_apex_usd": null, "cartera_pendiente_apex_usd": null,
+    "ventas_externas_apex_usd": null, "cobros_clientes_apex_usd": null
+  },
+  "estructura": {
+    "supx_en_tecnologica_pct": 51, "tecnologica_en_fabricante_pct": 53,
+    "socio_pacto_pct": 35, "voto_consejo_combinado_pct": 88.9,
+    "control": "2026-07-10", "sustitucion_socio": "2026-09-11"
+  },
+  "junio": {
+    "capital_registrado_cny": 50000000, "compromiso_cny": 26500000,
+    "aportado_cny": 13250000, "compromiso_usd": 3908555, "aportado_usd": 1987500,
+    "pendiente_usd": 1921055, "inversion_contable_usd": 1985874,
+    "anticipo_apex_usd": 22035788, "total_deudores_vinculados_usd": 22362213
+  },
+  "fuentes": {
+    "20-F de SuperX · apartados 3, 4, 5 y 7, notas 10 y 27": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea0308507-20f_superx.htm",
+    "Anexo 8.1 · estructura y nota 2": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea030850701ex8-1.htm",
+    "Anexo 4.39 · pacto de julio": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea030850701ex4-39.htm",
+    "Anexo 4.40 · pacto de septiembre, artículos 2 a 4 y 7": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea030850701ex4-40.htm",
+    "Inversiones por puesta en equivalencia": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/R17.htm",
+    "Saldos con partes vinculadas": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/R24.htm",
+    "6-K del 21 de diciembre · revisión interna": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026131125/ea0316117-6k_superx.htm"
+  }
+}
