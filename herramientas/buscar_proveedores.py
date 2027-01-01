@@ -72,7 +72,9 @@ def pistas(filas, excluir):
 
 
 def numero(x):
-    return "s/d" if x is None else f"{x:.2f}".replace(".", ",")
+    if x is None:
+        return "s/d"
+    return (f"{x:.3f}" if 0 < abs(x) < 0.1 else f"{x:.2f}").replace(".", ",")
 
 
 def informe(datos, activos, limite=None):
@@ -80,16 +82,19 @@ def informe(datos, activos, limite=None):
     tope = datos["limite_musd"] if limite is None else limite
     out = [f"# Proveedores fuera del registro · {datos['corte']}", "",
            f"Piloto documental en millones de USD con un máximo configurable de {tope:g} M USD. Incluye microcapitalizaciones. Solo se admiten capitalizaciones positivas de los siete días previos o del corte. Estas fichas se investigaron manualmente. El radar diario recoge nuevas pistas por separado.", "",
-           "| Símbolo | Capitalización | Ventas | Periodo | Caja | Mayor cliente (%) | Pedido aislado | Pedido / ventas (%) | Pedido / capitalización (%) |",
+           "| Símbolo | Capitalización | Ventas | Periodo | Caja | Cliente destacado (% de ventas) | Pedido aislado | Pedido / ventas (%) | Pedido / capitalización (%) |",
            "|---|---:|---:|---|---:|---:|---:|---:|---:|"]
     for tk, x in filas.items():
         out.append(f"| {tk} | {numero(x['capital_m'])} | {numero(x['ventas_m'])} | {x['periodo']} | {numero(x['caja_m'])} | {numero(x['cliente_pct'])} | {numero(x['pedido_m'])} | {numero(x['sobre_ventas'])} | {numero(x['sobre_cap'])} |")
     out += ["", "La caja corresponde al final del periodo de ventas. Los periodos son distintos. Los ratios comparan el pedido anunciado con bases históricas, sin asumir reconocimiento de ingresos, cobro o beneficio. s/d indica evidencia insuficiente. Los enlaces de mercado son dinámicos.", ""]
     for tk, x in filas.items():
         mercado = f"https://stockanalysis.com/stocks/{tk.lower()}/" + ("statistics/" if tk == "TSSI" else "market-cap/")
+        fuentes = (f"[Documento y resultados]({x['documento']})"
+                   if x["documento"] == x["resultados"]
+                   else f"[Documento]({x['documento']}) · [Resultados]({x['resultados']})")
         out += [f"## {tk} · {x['nombre']} · {x['tema']}", "", x["evidencia"], "", x["riesgo"], "",
                 "**Próxima comprobación.** " + x["siguiente"], "",
-                f"[Documento]({x['documento']}) · [Resultados]({x['resultados']}) · [Capitalización del {x['fecha_cap']}]({mercado})", ""]
+                f"{fuentes} · [Capitalización del {x['fecha_cap']}]({mercado})", ""]
     return "\n".join(out)
 
 

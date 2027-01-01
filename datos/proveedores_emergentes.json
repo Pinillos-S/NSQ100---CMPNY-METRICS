@@ -23,7 +23,7 @@
       "cik": "1320760",
       "tema": "Integración de racks de IA",
       "capital_m": 147.73, "fecha_cap": "2026-12-31",
-      "ventas_m": 140.5, "periodo": "9 meses al 30/09/2026",
+      "ventas_m": 140.547, "periodo": "9 meses al 30/09/2026",
       "caja_m": 53.965, "cliente_pct": 99,
       "pedido_m": null,
       "evidencia": "El emisor describe mínimos mensuales con un fabricante estadounidense. Invirtió 57,1 M USD en adaptar las instalaciones hasta septiembre. No se ha identificado al cliente por nombre ni un valor total atribuible.",
@@ -38,7 +38,7 @@
       "cik": "1537435",
       "tema": "Refrigeración y energía",
       "capital_m": 42.87, "fecha_cap": "2026-12-31",
-      "ventas_m": 19.96, "periodo": "9 meses al 30/09/2026",
+      "ventas_m": 19.955725, "periodo": "9 meses al 30/09/2026",
       "caja_m": 5.333436, "cliente_pct": null,
       "pedido_m": null,
       "evidencia": "Los pedidos de julio por 3,3 M USD incluyen una demostración. La cartera superior a 8 M USD comunicada en noviembre abarca varios mercados. No se atribuye ninguna de las dos cifras íntegramente a centros de datos. El [memorando con Opus Bloom](https://www.sec.gov/Archives/edgar/data/1537435/000153743526000100/tgen-20261215.htm) contempla hasta 150 M USD de financiación condicionada para un vehículo que compraría equipos. [Auditoría de Tecogen](AUDITORIA_TGEN.md).",
@@ -46,6 +46,112 @@
       "siguiente": "Comprobar la firma definitiva con Opus Bloom, el primer proyecto financiado, la entrega, el margen y el cobro. Revisar la posible prórroga en septiembre de 2027.",
       "documento": "https://www.tecogen.com/news-events/press-releases/detail/475/tecogen-business-update",
       "resultados": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000095/tgenq32026earningsrelease.htm"
+    },
+    "POWL": {
+      "nombre": "Powell Industries",
+      "alias": [
+        "powell industries",
+        "powl"
+      ],
+      "cik": "80420",
+      "tema": "Distribución eléctrica",
+      "capital_m": 5590,
+      "fecha_cap": "2026-12-31",
+      "ventas_m": 1256.246,
+      "periodo": "FY al 30/09/2026",
+      "caja_m": 860.825,
+      "cliente_pct": null,
+      "pedido_m": 85,
+      "evidencia": "Powell comunicó un pedido de unos 85 M USD para un centro de datos en el cuarto trimestre fiscal. El contrato de gas natural licuado de unos 250 M USD corresponde a otro mercado.",
+      "riesgo": "La cartera admite cambios y cancelaciones. El importe del pedido no establece el margen ni el saldo pendiente.",
+      "siguiente": "Localizar el proyecto y conciliar entregas, anticipos y margen con la cartera del siguiente trimestre.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000139/ex991-powlq4xfy2026earning.htm",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm"
+    },
+    "AAOI": {
+      "nombre": "Applied Optoelectronics",
+      "alias": [
+        "applied optoelectronics",
+        "aaoi"
+      ],
+      "cik": "1158114",
+      "tema": "Interconexiones ópticas",
+      "capital_m": 2640,
+      "fecha_cap": "2026-12-31",
+      "ventas_m": 612.942,
+      "periodo": "9 meses al 30/09/2026",
+      "caja_m": 605.413,
+      "cliente_pct": 41.9,
+      "pedido_m": null,
+      "evidencia": "Las ventas a centros de datos sumaron 344,675 M USD en nueve meses, el 56,2 % del grupo. La categoría incluye infraestructura que puede tener otros usos además de IA.",
+      "riesgo": "Digicomm concentró el 41,9 % de las ventas, principalmente de televisión por cable, y el 56,7 % de las cuentas a cobrar. La empresa le concedió plazos más largos.",
+      "siguiente": "Contrastar cobros de Digicomm y rotación de inventario por separado del crecimiento de los transceptores para centros de datos.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm"
+    },
+    "AAON": {
+      "nombre": "AAON",
+      "alias": [
+        "aaon",
+        "the aaon group"
+      ],
+      "cik": "824142",
+      "tema": "Refrigeración líquida",
+      "capital_m": 6760,
+      "fecha_cap": "2026-12-31",
+      "ventas_m": 1842.082,
+      "periodo": "9 meses al 30/09/2026",
+      "caja_m": 0.013,
+      "cliente_pct": null,
+      "pedido_m": null,
+      "evidencia": "AAON atribuye el aumento de 223,8 M USD de las ventas de Coil Products a equipos BASX de refrigeración líquida para centros de datos. Es una variación interanual de nueve meses.",
+      "riesgo": "La caja sin restricciones era de 13.000 USD. La línea renovable tenía 212,637 M USD disponibles. Esa capacidad de crédito se mantiene fuera de la columna de caja.",
+      "siguiente": "Separar las ventas de la marca BASX entre segmentos y comprobar margen, utilización de Memphis y deuda.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm"
+    },
+    "EOSE": {
+      "nombre": "Eos Energy Enterprises",
+      "alias": [
+        "eos energy enterprises",
+        "eos energy",
+        "eose"
+      ],
+      "cik": "1805077",
+      "tema": "Almacenamiento de larga duración",
+      "capital_m": 586.18,
+      "fecha_cap": "2026-12-31",
+      "ventas_m": 208.469,
+      "periodo": "9 meses al 30/09/2026",
+      "caja_m": 271.162,
+      "cliente_pct": null,
+      "pedido_m": null,
+      "evidencia": "Eos anunció con MN8 Energy un proyecto de baterías de zinc de 10 MW y 100 MWh en Virginia Occidental para abastecer centros de datos de Google. No se asigna un importe a partir de la capacidad.",
+      "riesgo": "En nueve meses, 123,481 M USD de ingresos procedían de una parte vinculada y la pérdida bruta consolidada fue de 137,431 M USD. No se atribuyen esas cifras a MN8.",
+      "siguiente": "Identificar comprador contractual, precio, fecha de puesta en servicio, garantías y cobros del proyecto.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/1805077/000162828026070528/eoseq3fy26earningsreleas.htm",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/1805077/000162828026070528/eoseq3fy26earningsreleas.htm"
+    },
+    "NVTS": {
+      "nombre": "Navitas Semiconductor",
+      "alias": [
+        "navitas semiconductor",
+        "nvts"
+      ],
+      "cik": "1821769",
+      "tema": "Semiconductores de potencia",
+      "capital_m": 1760,
+      "fecha_cap": "2026-12-31",
+      "ventas_m": 33.118,
+      "periodo": "9 meses al 30/09/2026",
+      "caja_m": 531.479,
+      "cliente_pct": null,
+      "pedido_m": null,
+      "evidencia": "Navitas comunicó una colaboración con NVIDIA para una placa de 800 V a 12 V y un diseño de referencia de 800 V con Microchip. No se ha aislado una orden de compra en ese anuncio.",
+      "riesgo": "La pérdida operativa de nueve meses fue de 89,335 M USD. La categoría de infraestructura de IA del emisor incluye también redes y energía.",
+      "siguiente": "Buscar homologación, pedido en serie, unidades entregadas y ventas atribuibles a centros de datos.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm"
     }
   }
 }

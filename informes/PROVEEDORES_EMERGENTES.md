@@ -2,11 +2,16 @@
 
 Piloto documental en millones de USD con un máximo configurable de 10000 M USD. Incluye microcapitalizaciones. Solo se admiten capitalizaciones positivas de los siete días previos o del corte. Estas fichas se investigaron manualmente. El radar diario recoge nuevas pistas por separado.
 
-| Símbolo | Capitalización | Ventas | Periodo | Caja | Mayor cliente (%) | Pedido aislado | Pedido / ventas (%) | Pedido / capitalización (%) |
+| Símbolo | Capitalización | Ventas | Periodo | Caja | Cliente destacado (% de ventas) | Pedido aislado | Pedido / ventas (%) | Pedido / capitalización (%) |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
 | SUPX | 163,79 | 20,34 | FY al 30/06/2026 | 98,94 | 90,30 | 38,80 | 190,75 | 23,69 |
-| TSSI | 147,73 | 140,50 | 9 meses al 30/09/2026 | 53,97 | 99,00 | s/d | s/d | s/d |
+| TSSI | 147,73 | 140,55 | 9 meses al 30/09/2026 | 53,97 | 99,00 | s/d | s/d | s/d |
 | TGEN | 42,87 | 19,96 | 9 meses al 30/09/2026 | 5,33 | s/d | s/d | s/d | s/d |
+| POWL | 5590,00 | 1256,25 | FY al 30/09/2026 | 860,83 | s/d | 85,00 | 6,77 | 1,52 |
+| AAOI | 2640,00 | 612,94 | 9 meses al 30/09/2026 | 605,41 | 41,90 | s/d | s/d | s/d |
+| AAON | 6760,00 | 1842,08 | 9 meses al 30/09/2026 | 0,013 | s/d | s/d | s/d | s/d |
+| EOSE | 586,18 | 208,47 | 9 meses al 30/09/2026 | 271,16 | s/d | s/d | s/d | s/d |
+| NVTS | 1760,00 | 33,12 | 9 meses al 30/09/2026 | 531,48 | s/d | s/d | s/d | s/d |
 
 La caja corresponde al final del periodo de ventas. Los periodos son distintos. Los ratios comparan el pedido anunciado con bases históricas, sin asumir reconocimiento de ingresos, cobro o beneficio. s/d indica evidencia insuficiente. Los enlaces de mercado son dinámicos.
 
@@ -39,3 +44,53 @@ Pérdida atribuible de 5,86 M USD en nueve meses. La media básica de acciones d
 **Próxima comprobación.** Comprobar la firma definitiva con Opus Bloom, el primer proyecto financiado, la entrega, el margen y el cobro. Revisar la posible prórroga en septiembre de 2027.
 
 [Documento](https://www.tecogen.com/news-events/press-releases/detail/475/tecogen-business-update) · [Resultados](https://www.sec.gov/Archives/edgar/data/1537435/000153743526000095/tgenq32026earningsrelease.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/tgen/market-cap/)
+
+## POWL · Powell Industries · Distribución eléctrica
+
+Powell comunicó un pedido de unos 85 M USD para un centro de datos en el cuarto trimestre fiscal. El contrato de gas natural licuado de unos 250 M USD corresponde a otro mercado.
+
+La cartera admite cambios y cancelaciones. El importe del pedido no establece el margen ni el saldo pendiente.
+
+**Próxima comprobación.** Localizar el proyecto y conciliar entregas, anticipos y margen con la cartera del siguiente trimestre.
+
+[Documento](https://www.sec.gov/Archives/edgar/data/80420/000008042026000139/ex991-powlq4xfy2026earning.htm) · [Resultados](https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/powl/market-cap/)
+
+## AAOI · Applied Optoelectronics · Interconexiones ópticas
+
+Las ventas a centros de datos sumaron 344,675 M USD en nueve meses, el 56,2 % del grupo. La categoría incluye infraestructura que puede tener otros usos además de IA.
+
+Digicomm concentró el 41,9 % de las ventas, principalmente de televisión por cable, y el 56,7 % de las cuentas a cobrar. La empresa le concedió plazos más largos.
+
+**Próxima comprobación.** Contrastar cobros de Digicomm y rotación de inventario por separado del crecimiento de los transceptores para centros de datos.
+
+[Documento y resultados](https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/aaoi/market-cap/)
+
+## AAON · AAON · Refrigeración líquida
+
+AAON atribuye el aumento de 223,8 M USD de las ventas de Coil Products a equipos BASX de refrigeración líquida para centros de datos. Es una variación interanual de nueve meses.
+
+La caja sin restricciones era de 13.000 USD. La línea renovable tenía 212,637 M USD disponibles. Esa capacidad de crédito se mantiene fuera de la columna de caja.
+
+**Próxima comprobación.** Separar las ventas de la marca BASX entre segmentos y comprobar margen, utilización de Memphis y deuda.
+
+[Documento y resultados](https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/aaon/market-cap/)
+
+## EOSE · Eos Energy Enterprises · Almacenamiento de larga duración
+
+Eos anunció con MN8 Energy un proyecto de baterías de zinc de 10 MW y 100 MWh en Virginia Occidental para abastecer centros de datos de Google. No se asigna un importe a partir de la capacidad.
+
+En nueve meses, 123,481 M USD de ingresos procedían de una parte vinculada y la pérdida bruta consolidada fue de 137,431 M USD. No se atribuyen esas cifras a MN8.
+
+**Próxima comprobación.** Identificar comprador contractual, precio, fecha de puesta en servicio, garantías y cobros del proyecto.
+
+[Documento y resultados](https://www.sec.gov/Archives/edgar/data/1805077/000162828026070528/eoseq3fy26earningsreleas.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/eose/market-cap/)
+
+## NVTS · Navitas Semiconductor · Semiconductores de potencia
+
+Navitas comunicó una colaboración con NVIDIA para una placa de 800 V a 12 V y un diseño de referencia de 800 V con Microchip. No se ha aislado una orden de compra en ese anuncio.
+
+La pérdida operativa de nueve meses fue de 89,335 M USD. La categoría de infraestructura de IA del emisor incluye también redes y energía.
+
+**Próxima comprobación.** Buscar homologación, pedido en serie, unidades entregadas y ventas atribuibles a centros de datos.
+
+[Documento y resultados](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/nvts/market-cap/)
