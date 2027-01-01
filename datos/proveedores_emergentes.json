@@ -145,12 +145,12 @@
       "ventas_m": 33.118,
       "periodo": "9 meses al 30/09/2026",
       "caja_m": 531.479,
-      "cliente_pct": null,
+      "cliente_pct": 63,
       "pedido_m": null,
       "evidencia": "Navitas comunicó una colaboración con NVIDIA para una placa de 800 V a 12 V y un diseño de referencia de 800 V con Microchip. No se ha aislado una orden de compra en ese anuncio.",
       "riesgo": "La pérdida operativa de nueve meses fue de 89,335 M USD. La categoría de infraestructura de IA del emisor incluye también redes y energía.",
-      "siguiente": "Buscar homologación, pedido en serie, unidades entregadas y ventas atribuibles a centros de datos.",
-      "documento": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm",
+      "siguiente": "[Auditoría de Navitas](AUDITORIA_NVTS.md). Contrastar el pedido de pruebas de un cliente sin identificar con entregas en serie y revisar el coste de capacidad ociosa de X-FAB.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/1821769/000110465926137088/tm2631838d1_8k.htm",
       "resultados": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm"
     }
   }

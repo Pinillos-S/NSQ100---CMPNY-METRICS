@@ -11,7 +11,7 @@ Piloto documental en millones de USD con un máximo configurable de 10000 M USD.
 | AAOI | 2640,00 | 612,94 | 9 meses al 30/09/2026 | 605,41 | 41,90 | s/d | s/d | s/d |
 | AAON | 6760,00 | 1842,08 | 9 meses al 30/09/2026 | 0,013 | s/d | s/d | s/d | s/d |
 | EOSE | 586,18 | 208,47 | 9 meses al 30/09/2026 | 271,16 | s/d | s/d | s/d | s/d |
-| NVTS | 1760,00 | 33,12 | 9 meses al 30/09/2026 | 531,48 | s/d | s/d | s/d | s/d |
+| NVTS | 1760,00 | 33,12 | 9 meses al 30/09/2026 | 531,48 | 63,00 | s/d | s/d | s/d |
 
 La caja corresponde al final del periodo de ventas. Los periodos son distintos. Los ratios comparan el pedido anunciado con bases históricas, sin asumir reconocimiento de ingresos, cobro o beneficio. s/d indica evidencia insuficiente. Los enlaces de mercado son dinámicos.
 
@@ -91,6 +91,6 @@ Navitas comunicó una colaboración con NVIDIA para una placa de 800 V a 12 V y 
 
 La pérdida operativa de nueve meses fue de 89,335 M USD. La categoría de infraestructura de IA del emisor incluye también redes y energía.
 
-**Próxima comprobación.** Buscar homologación, pedido en serie, unidades entregadas y ventas atribuibles a centros de datos.
+**Próxima comprobación.** [Auditoría de Navitas](AUDITORIA_NVTS.md). Contrastar el pedido de pruebas de un cliente sin identificar con entregas en serie y revisar el coste de capacidad ociosa de X-FAB.
 
-[Documento y resultados](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/nvts/market-cap/)
+[Documento](https://www.sec.gov/Archives/edgar/data/1821769/000110465926137088/tm2631838d1_8k.htm) · [Resultados](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/nvts/market-cap/)
