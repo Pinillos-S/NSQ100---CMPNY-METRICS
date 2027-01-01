@@ -51,7 +51,7 @@ Powell comunicó un pedido de unos 85 M USD para un centro de datos en el cuarto
 
 La cartera admite cambios y cancelaciones. El importe del pedido no establece el margen ni el saldo pendiente.
 
-**Próxima comprobación.** Localizar el proyecto y conciliar entregas, anticipos y margen con la cartera del siguiente trimestre.
+**Próxima comprobación.** [Auditoría de Powell y AAON](AUDITORIA_POWL_AAON.md). El pedido de 85 M USD forma parte de las adjudicaciones anuales superiores a 900 M del sector. Las fuentes revisadas no individualizan ubicación, cliente, anticipo, entrega ni margen.
 
 [Documento](https://www.sec.gov/Archives/edgar/data/80420/000008042026000139/ex991-powlq4xfy2026earning.htm) · [Resultados](https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/powl/market-cap/)
 
@@ -71,7 +71,7 @@ AAON atribuye el aumento de 223,8 M USD de las ventas de Coil Products a equipos
 
 La caja sin restricciones era de 13.000 USD. La línea renovable tenía 212,637 M USD disponibles. Esa capacidad de crédito se mantiene fuera de la columna de caja.
 
-**Próxima comprobación.** Separar las ventas de la marca BASX entre segmentos y comprobar margen, utilización de Memphis y deuda.
+**Próxima comprobación.** [Auditoría de Powell y AAON](AUDITORIA_POWL_AAON.md). BASX aportó el 53,27 % de las ventas como marca. La dirección situó la utilización de Memphis cerca de un tercio. El informe concilia costes, crédito y cifras corregidas.
 
 [Documento y resultados](https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/aaon/market-cap/)
 
