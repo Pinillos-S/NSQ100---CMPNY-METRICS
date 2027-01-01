@@ -1,0 +1,51 @@
+{
+  "corte": "2027-01-01",
+  "limite_musd": 10000,
+  "empresas": {
+    "SUPX": {
+      "nombre": "SuperX AI Technology",
+      "alias": ["superx", "supx"],
+      "cik": "1897087",
+      "tema": "Servidores de IA",
+      "capital_m": 163.79, "fecha_cap": "2026-12-31",
+      "ventas_m": 20.340857, "periodo": "FY al 30/06/2026",
+      "caja_m": 98.93651, "cliente_pct": 90.3,
+      "pedido_m": 38.8,
+      "evidencia": "Pedido de WOODMAN a SuperX Japan para servidores NVIDIA B300 en Yokohama. El objetivo de entrega era mediados de noviembre de 2026. No se ha verificado la aceptación ni el cobro.",
+      "riesgo": "Margen bruto anual de −5,4 %. La concentración corresponde al ejercicio previo al pedido y no se atribuye a WOODMAN. Revisar la financiación externa y los convertibles de julio por 26,895 M USD.",
+      "siguiente": "Localizar entrega, factura, cobro y coste del hardware. Contrastar las acciones emitidas tras las conversiones.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026093254/ea030329801ex99-1.htm",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/0001213900-26-113814-index.htm"
+    },
+    "TSSI": {
+      "nombre": "TSS Inc.",
+      "alias": ["tss inc", "tssi"],
+      "cik": "1320760",
+      "tema": "Integración de racks de IA",
+      "capital_m": 147.73, "fecha_cap": "2026-12-31",
+      "ventas_m": 140.5, "periodo": "9 meses al 30/09/2026",
+      "caja_m": 53.965, "cliente_pct": 99,
+      "pedido_m": null,
+      "evidencia": "El emisor describe mínimos mensuales con un fabricante estadounidense. Invirtió 57,1 M USD en adaptar las instalaciones hasta septiembre. No se ha identificado al cliente por nombre ni un valor total atribuible.",
+      "riesgo": "El cliente concentraba el 97 % de las cuentas comerciales por cobrar. La media básica de acciones del tercer trimestre pasó de 25,538 a 28,219 millones interanuales.",
+      "siguiente": "Contrastar utilización, mínimos, cobros y servicio de deuda. Evitar atribuir el acuerdo a Dell sin prueba directa.",
+      "documento": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009564/tssi_10q.htm",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009565/tssi_ex991.htm"
+    },
+    "TGEN": {
+      "nombre": "Tecogen",
+      "alias": ["tecogen", "tgen"],
+      "cik": "1537435",
+      "tema": "Refrigeración y energía",
+      "capital_m": 42.87, "fecha_cap": "2026-12-31",
+      "ventas_m": 19.96, "periodo": "9 meses al 30/09/2026",
+      "caja_m": 5.333436, "cliente_pct": null,
+      "pedido_m": null,
+      "evidencia": "Los pedidos de julio por 3,3 M USD incluyen una demostración. La cartera superior a 8 M USD comunicada en noviembre abarca varios mercados. No se atribuye ninguna de las dos cifras íntegramente a centros de datos.",
+      "riesgo": "Pérdida atribuible de 5,86 M USD en nueve meses. La media básica de acciones del tercer trimestre pasó de 28,82 a 30,19 millones interanuales. La pérdida contable no equivale al consumo de caja.",
+      "siguiente": "Buscar una orden comercial separada de la demostración, potencia instalada, financiación, margen y cliente.",
+      "documento": "https://www.tecogen.com/news-events/press-releases/detail/475/tecogen-business-update",
+      "resultados": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000095/tgenq32026earningsrelease.htm"
+    }
+  }
+}

@@ -10,6 +10,9 @@ on:
       - 'tests/test_narrativas.py'
       - 'datos/temas_mercado.json'
       - 'datos/cadenas_ia.json'
+      - 'datos/proveedores_emergentes.json'
+      - 'herramientas/buscar_proveedores.py'
+      - 'tests/test_buscar_proveedores.py'
 permissions:
   contents: read
 jobs:

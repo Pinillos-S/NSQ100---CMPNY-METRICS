@@ -14,6 +14,7 @@ El piloto del **1 de enero de 2027** cubre **11 empresas, 14 proyectos y 18 rela
 | Quién depende de quién | [Relaciones](informes/RELACIONES_ANCLA.md) y [exposición económica](informes/EXPOSICION_ECONOMICA.md) | Si la contraparte actúa como cliente, financiador o garante y qué importe está comprometido |
 | Cuánto podría aportar un proyecto al proveedor | [Dell y Jacobs](informes/MATERIALIDAD_PROVEEDORES.md) | Comparar ventas, beneficio, cartera y capitalización. Reproducir el corte con `python -m herramientas.materialidad_proveedores` |
 | Qué escala tienen River Bend, Kilby y el suministro de AZAD | [Energía e infraestructura](informes/PROVEEDORES_ENERGIA.md) | Distinguir umbrales, pedidos y entregas. Reproducir con `python -m herramientas.proveedores_energia` |
+| Qué proveedores quedan por investigar | [Buscador de proveedores](informes/PROVEEDORES_EMERGENTES.md) | Revisar importe atribuible, concentración de clientes, caja y riesgo de dilución |
 | Qué se ha cumplido | [Compromisos](informes/COMPROMISOS.md) y [materialización](informes/MATERIALIZACION_ANCLA.md) | Contrato, financiación, ejecución, dilución y próxima comprobación |
 | Qué crecimiento exige el precio | [Expectativas](informes/EXPECTATIVAS.md), [escenarios](informes/ESCENARIOS_EMPRESA.md) y [viabilidad](informes/VIABILIDAD_CRECIMIENTO.md) | Cómo cambian las ventas necesarias con el margen, el múltiplo y las nuevas acciones |
 | Cuánto dinero puede llegar a la matriz | [Liquidez](informes/LIQUIDEZ.md), [financiación](informes/FINANCIACION_PROYECTOS.md) y [caja de proyectos](informes/CAJA_PROYECTOS.md) | Qué queda después de la inversión, las restricciones y el servicio de la deuda |
@@ -91,6 +92,14 @@ El piloto también busca centros de datos junto a turbinas de gas o energía nuc
 Consulta el [mapa de Kilby, Horizon y River Bend](informes/CADENAS_IA.md). El radar contrasta los titulares disponibles con [reglas por proyecto](datos/cadenas_ia.json). Si identifica un proyecto concreto, descarta las rutas incompatibles basadas solo en una contraparte común. Sin una coincidencia específica, marca el proyecto como pendiente de identificar. Los proveedores proceden de documentos anteriores y pueden no aparecer en el titular.
 
 El informe señala qué símbolos faltan en la clasificación y conserva los cruces en `cadenas_ia` dentro del historial. No genera altas, notas ni hipótesis. Las nuevas reglas no alteran las cuotas de prensa general.
+
+#### Descubrimiento de proveedores
+
+El [piloto](informes/PROVEEDORES_EMERGENTES.md) combina dos pasos. El radar diario busca anuncios de contratos en los titulares en inglés de las consultas dirigidas. Identifica posibles emisores por el texto anterior a verbos como *wins* o *secures*. También recoge las citas de terceros de 8-K y 6-K en los archivos de indicios, agrupando anexos del mismo acceso y ancla. La sección de proveedores y el historial separan estas pistas sin verificar de las fichas documentadas. La coincidencia de nombre puede fallar. Un comprador puede aparecer como proveedor.
+
+Para incorporar una pista, comprobar la identidad y el CIK, abrir el contrato y separar pedidos individuales, cifras agregadas y oportunidades. Documentar la capitalización en USD y la fecha en [el catálogo](datos/proveedores_emergentes.json). La primera selección es manual. El filtro excluye símbolos ya registrados, capitalizaciones sin dato o posteriores al corte y capturas con más de siete días de antigüedad respecto al corte. El límite exploratorio de 10.000 M USD incluye microcapitalizaciones. No se actualizan automáticamente precios ni estados financieros.
+
+Ejecutar `python -m herramientas.buscar_proveedores` para consultar la selección o añadir `--max-musd 2000` para limitar el tamaño. El seguimiento diario cuenta menciones de los alias en prensa general y Trends por separado. Estas cifras miden presencia en la muestra, sin puntuar ni dar de alta a ninguna empresa.
 
 ### Registro prospectivo
 
