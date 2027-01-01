@@ -21,8 +21,7 @@ def referencia(pid, d, r):
     return None
 
 
-def informe():
-    captura = leer(CAPTURA)
+def evidencia(captura):
     corte = date.fromisoformat(captura["fecha"])
     proyectos = leer(RAIZ/"datos/relaciones_ancla.json")
     validar(captura, proyectos)
@@ -35,6 +34,13 @@ def informe():
         grupos.setdefault(p["ticker"], []).append((p, f, d, r))
     if sum(map(len, grupos.values())) != len(universo):
         raise ValueError("Hay proyectos sin ficha económica")
+    return grupos, revisiones
+
+
+def informe():
+    captura = leer(CAPTURA)
+    corte = date.fromisoformat(captura["fecha"])
+    grupos, revisiones = evidencia(captura)
     out = [f"# Ventas requeridas y ejecución de proyectos · {corte}", "",
            "El escenario central requiere que el precio por acción crezca un 10 % anual en cinco años con PER final de 20 y margen neto del 10 %. Las ventas se expresan en millones de USD. El segundo escenario aumenta las acciones un 5 % cada año.", "",
            "## Exigencia por empresa", "",
