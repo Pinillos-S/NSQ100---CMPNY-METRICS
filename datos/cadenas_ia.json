@@ -1,0 +1,31 @@
+{
+  "KILBY": {
+    "reglas": [["project kilby"], ["kilby", "microsoft"], ["chevron", "microsoft", "power", "texas"]],
+    "fuente": "https://www.chevron.com/newsroom/2026/q2/chevron-signs-20-year-power-agreement-with-microsoft-for-west-texas-data-center",
+    "proveedores": {
+      "CVX": "Energy Forge One, filial de Chevron, firmó el acuerdo eléctrico",
+      "GEV": "GE Vernova figura como fabricante previsto de turbinas principales",
+      "CAT": "Solar Turbines, filial de Caterpillar, figura para capacidad adicional"
+    },
+    "comprobar": "Verificar emplazamiento, órdenes por fabricante y entregas. No atribuir compras a AZAD sin pedido específico."
+  },
+  "IREN-HORIZON": {
+    "reglas": [["iren", "horizon"], ["microsoft", "childress"], ["horizon 1", "microsoft"], ["horizon 2", "microsoft"], ["horizon 3", "microsoft"], ["horizon 4", "microsoft"]],
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_ex99-1.htm",
+    "proveedores": {
+      "DELL": "Dell suministra equipos y servicios auxiliares",
+      "NVDA": "NVIDIA aporta la tecnología GB300 del paquete"
+    },
+    "comprobar": "Contrastar envíos de Dell y aceptación de cada fase por Microsoft. Evitar sumar los chips al paquete completo."
+  },
+  "HUT-RIVER-BEND": {
+    "reglas": [["river bend", "hut 8"], ["river bend", "hut8"], ["river bend", "fluidstack"], ["river bend", "data center", "louisiana"]],
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1964789/000110465925122052/hut-20251217xex99d1.htm",
+    "proveedores": {
+      "ETR": "Entergy Louisiana participa en la capacidad eléctrica inicial",
+      "J": "Jacobs Solutions dirige ingeniería, compras y gestión de construcción",
+      "VRT": "Vertiv colabora en infraestructura crítica"
+    },
+    "comprobar": "Contrastar energización, alcance adjudicado y entregas por proveedor. La renta de Hut 8 no equivale a ventas de sus proveedores."
+  }
+}

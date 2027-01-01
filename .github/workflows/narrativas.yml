@@ -9,6 +9,7 @@ on:
       - 'herramientas/narrativas.py'
       - 'tests/test_narrativas.py'
       - 'datos/temas_mercado.json'
+      - 'datos/cadenas_ia.json'
 permissions:
   contents: read
 jobs:
