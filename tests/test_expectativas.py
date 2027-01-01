@@ -44,8 +44,8 @@ class ExpectativasTests(unittest.TestCase):
     def test_informe(self):
         texto = informe(self.datos, self.proyectos)
         self.assertEqual(texto+"\n", (RAIZ/"informes/EXPECTATIVAS.md").read_text(encoding="utf-8"))
-        self.assertEqual(texto.count("| [RIOT]"), 1)
-        self.assertNotIn("| [WOLF]",texto)
+        self.assertEqual(texto.split("## Sensibilidad")[0].count("| [RIOT]"), 1)
+        self.assertEqual(texto.count("| [WOLF]"), 2)
 
     def test_sin_duplicar_ni_omitir(self):
         self.datos["excluidas"]["RIOT"] = "Prueba"

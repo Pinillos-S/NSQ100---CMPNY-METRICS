@@ -10,13 +10,13 @@ La tabla distingue anticipos, medias contractuales y rentas brutas a plena capac
 
 | Empresa | Concepto | Base anual (M) | Ventas trimestrales (M) | Base / (4 × ventas)¹ | Capitalización (M) | Base / capitalización | Efectivo (M) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| WOLF | Anticipo | 25,0 | 155 | 4,0 % | En revisión | — | 411 |
+| WOLF | Anticipo | 25,0 | 155 | 4,0 % | Sin ajustar | — | 411 |
 | HUT | Media contractual | 466,7 | 71 | 164,3 % | 6.172,0 | 7,6 % | 157 |
 | RIOT | Renta bruta a plena entrega | 1.419,6 | 181 | 196,1 % | 6.376,0 | 22,3 % | 669 |
 
 ¹ Se divide la base anual entre cuatro veces las ventas del trimestre recogido por el monitor. Esta aproximación ignora la estacionalidad. La capitalización es orientativa y procede de la captura del 31/12/2026. Estos porcentajes no miden margen, rentabilidad ni peso real del cliente.
 
-WOLF queda sin comparación bursátil hasta conciliar la emisión a Micron. Véase [el contraste de acciones](EXPECTATIVAS.md).
+La captura del 31/12 de WOLF no incluye la emisión a Micron. Se omite su cociente histórico. La [captura conciliada del 01/01](EXPECTATIVAS.md) incorpora una estimación parcial.
 
 ## IREN · Horizon 1–4, infraestructura de IA
 

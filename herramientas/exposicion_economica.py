@@ -182,12 +182,12 @@ def informe(corte, ancla=None):
                 "|---|---|---:|---:|---:|---:|---:|---:|"]
         for tk, d, r in escalas:
             concepto = {"WOLF": "Anticipo", "HUT": "Media contractual", "RIOT": "Renta bruta a plena entrega"}[tk]
-            capital = fmt(d['capital_m']) if tk != "WOLF" else "En revisión"
+            capital = fmt(d['capital_m']) if tk != "WOLF" else "Sin ajustar"
             ratio = fmt(r['escala_capital_pct']) + " %" if tk != "WOLF" else "—"
             out.append(f"| {tk} | {concepto} | {fmt(r['anual'])} | {fmt(d['ventas_q_m'],0)} | {fmt(r['escala_ventas_pct'])} % | {capital} | {ratio} | {fmt(d['caja_m'],0)} |")
         out += ["", "¹ Se divide la base anual entre cuatro veces las ventas del trimestre recogido por el monitor. Esta aproximación ignora la estacionalidad. La capitalización es orientativa y procede de la captura del 31/12/2026. Estos porcentajes no miden margen, rentabilidad ni peso real del cliente."]
     if any(tk == "WOLF" for tk, _, _ in escalas):
-        out += ["", "WOLF queda sin comparación bursátil hasta conciliar la emisión a Micron. Véase [el contraste de acciones](EXPECTATIVAS.md)."]
+        out += ["", "La captura del 31/12 de WOLF no incluye la emisión a Micron. Se omite su cociente histórico. La [captura conciliada del 01/01](EXPECTATIVAS.md) incorpora una estimación parcial."]
     faltantes = {p["id"] for p in inventario} - {fila[0]["proyecto"] for fila in filas}
     if faltantes:
         out += ["", "Proyectos sin ficha económica disponible al corte: " + ", ".join(sorted(faltantes)) + "."]

@@ -1,0 +1,62 @@
+{
+  "fecha": "2027-01-01",
+  "revision": "fe610fca599c5555530cc1e88e3d7696d158cd7d",
+  "empresas": {
+    "ELVA": {
+      "informe": "informe",
+      "capital_m": 123,
+      "ventas_fy_m": 70.5,
+      "fuente_fy": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm",
+      "precio_usd": 3.59,
+      "cik": 1844450
+    },
+    "KRMN": {
+      "informe": "informe_sp500",
+      "capital_m": 4645,
+      "ventas_trimestre_m": 202,
+      "precio_usd": 35.05,
+      "cik": 2040127
+    },
+    "HUT": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 6229,
+      "ventas_trimestre_m": 71,
+      "precio_usd": 51.89,
+      "cik": 1964789
+    },
+    "RIOT": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 6378,
+      "ventas_trimestre_m": 181,
+      "precio_usd": 17.0,
+      "cik": 1167419
+    },
+    "WULF": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 4785,
+      "ventas_trimestre_m": 76,
+      "precio_usd": 9.54,
+      "cik": 1083301
+    },
+    "IREN": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 5360,
+      "ventas_trimestre_m": 228,
+      "precio_usd": 12.63,
+      "cik": 1878848
+    },
+    "WOLF": {
+      "informe": "informe",
+      "capital_m": 1382,
+      "ventas_trimestre_m": 155,
+      "precio_usd": 25.8,
+      "cik": 895419
+    }
+  },
+  "excluidas": {
+    "XE": "El monitor no ofrece capitalización.",
+    "ONDS": "Faltan datos de mercado en las tres capturas.",
+    "AZAD": "Pendiente de validar símbolo, moneda y mercado.",
+    "PEPTIDREAM": "Pendiente de validar símbolo, moneda y mercado."
+  }
+}

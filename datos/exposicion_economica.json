@@ -26,7 +26,7 @@
     "datos": {
       "mw_it": [401, "contrato"], "anos": [20, "contrato"],
       "renta_total_m": [19286, "modelo"], "opex_total_m": [2857, "modelo"],
-      "renta_2027_m": [40, "modelo"], "renta_2028_m": [612, "modelo"],
+      "renta_2027_m": [40, "modelo"], "renta_2028_m": [612, "modelo"], "renta_2031_m": [776, "modelo"],
       "tasa_modelo_pct": [8.5625, "modelo"], "principal_m": [5250, "cierre"], "cupon_pct": [10.25, "cierre"]
     }
   },
