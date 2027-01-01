@@ -182,5 +182,28 @@
     "confirmacion": "Identificar el cobro y su reconocimiento contable. Verificar por separado los hitos alcanzados y las regalías.",
     "riesgo": "Sin avances o ventas de los productos vinculados podrían no devengarse pagos adicionales.",
     "solo_documental": true
+  },
+  {
+    "id": "XE-BEAVER-VALLEY",
+    "ticker": "XE",
+    "proyecto": "Beaver Valley, nueva capacidad en Pensilvania",
+    "registro": "2027-01-01",
+    "publicacion": "2026-12-21",
+    "fuente": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_ex99-1.htm",
+    "seccion": "Vistra, anexo 99.1 del 8-K",
+    "partes": [
+      {
+        "nombre": "Amazon",
+        "rol": "financiacion_desarrollo"
+      },
+      {
+        "nombre": "Vistra",
+        "rol": "socio_desarrollo"
+      }
+    ],
+    "evidencia": "Vistra y X-energy acordaron estudiar doce unidades Xe-100 con 960 MW previstos. Amazon apoya la fase de desarrollo mediante un acuerdo con Vistra.",
+    "limite": "El contrato de compra de electricidad a 20 años cubre la capacidad existente. No acredita pedidos ni ventas de los nuevos reactores.",
+    "confirmacion": "Verificar viabilidad, decisión final de inversión y contrato que identifique los pagos a X-energy.",
+    "riesgo": "La compraventa de energía de la nueva instalación depende de la viabilidad y de su entrada en operación."
   }
 ]

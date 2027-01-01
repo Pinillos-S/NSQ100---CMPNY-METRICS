@@ -1,6 +1,6 @@
 # Seguimiento de proyectos al 2027-01-01
 
-13 de 13 proyectos con revisión documental. El corte selecciona la última revisión registrada de cada proyecto. Las fuentes pueden ser anteriores.
+14 de 14 proyectos con revisión documental. El corte selecciona la última revisión registrada de cada proyecto. Las fuentes pueden ser anteriores.
 
 Una firma acredita un acuerdo. La entrega, el cobro y el efecto por acción requieren comprobaciones independientes. Sin dato significa que las fuentes de la ficha no bastan para evaluar esa dimensión. La dilución se limita a instrumentos vinculados a la operación. No se asignan probabilidades ni puntuaciones.
 
@@ -30,6 +30,7 @@ Las fechas indican cuándo buscar evidencia. El paso de la fecha no implica incu
 | ONDS-PALANTIR | Colaboración | Sin dato | Sin dato | Sin dato | Por publicación |
 | AZAD-GEV | Firmado | Sin dato | Sin dato | Sin dato | Por publicación |
 | PEPTIDREAM-LLY | Firmado | Anticipos previstos | Sin dato | Sin dato | Por publicación |
+| XE-BEAVER-VALLEY | Preliminar | Condicionada | Estudio | Sin dato | Por publicación |
 
 ## IREN-HORIZON · Horizon 1–4, infraestructura de IA
 
@@ -178,3 +179,15 @@ Revisión del 2027-01-01.
 - **Próxima evidencia.** Identificar el cobro y su reconocimiento contable. Verificar por separado los hitos alcanzados y las regalías.
 
 [Relaciones con inversores, ampliación de licencia con Eli Lilly (2026-12-17)](https://www.peptidream.com/ir/blog/000686.html)
+
+## XE-BEAVER-VALLEY · Beaver Valley, nueva capacidad en Pensilvania
+
+Revisión del 2027-01-01.
+
+- **Firmeza contractual.** El acuerdo cubre el desarrollo de una posible nueva planta.
+- **Financiación.** Amazon financia desarrollo a través de Vistra. El anuncio no acredita financiación completa de la construcción.
+- **Ejecución.** Pendientes la viabilidad y la decisión final de inversión.
+- **Plazos y condiciones.** Comprobar el resultado del estudio antes de proyectar ventas. Separar el contrato de la central en servicio.
+- **Próxima evidencia.** Verificar viabilidad, decisión final de inversión y contrato que identifique los pagos a X-energy.
+
+[Vistra, anexo 99.1 del 8-K (2026-12-21)](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_ex99-1.htm)

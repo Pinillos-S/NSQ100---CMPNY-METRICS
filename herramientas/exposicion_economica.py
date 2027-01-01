@@ -54,7 +54,7 @@ def calcular(proyecto, d):
         return r
     if proyecto == "KRMN-THAAD":
         return {"contratacion_ventas": d["contratacion_q_m"] / d["ventas_q_m"]}
-    if proyecto in ("XE-WASHINGTON", "XE-INDIANA"):
+    if proyecto in ("XE-WASHINGTON", "XE-INDIANA", "XE-BEAVER-VALLEY"):
         return {"mwe_unidad": d["mwe"] / d["unidades"]}
     if proyecto == "RIOT-ROCKDALE-AMD":
         if d["reembolsos_q_m"] > d["dc_q_m"]:
@@ -123,9 +123,12 @@ def detalle(p, d, r):
     if p == "KRMN-THAAD":
         return [f"Los pedidos de todos los mercados sumaron cerca de {fmt(d['contratacion_q_m'],0)} M frente a {fmt(d['ventas_q_m'],0)} M de ventas en el tercer trimestre de 2026 ({fmt(r['contratacion_ventas'],2)} veces). La deuda neta del monitor era de {fmt(d['deuda_neta_m'],0)} M.",
                 f"No se desglosa el importe de THAAD a {fmt(d['anos'],0)} años. El cociente describe al grupo y no mide la dependencia de Lockheed Martin."]
+    if p == "XE-BEAVER-VALLEY":
+        return [f"El estudio abarca {fmt(d['unidades'],0)} unidades con {fmt(d['mwe'],0)} MW previstos ({fmt(r['mwe_unidad'],0)} MW por unidad).",
+                "Excluir el contrato a 20 años de la central existente. El acuerdo de desarrollo no cuantifica ingresos atribuibles a X-energy."]
     if p in ("XE-WASHINGTON", "XE-INDIANA"):
         return [f"Se estudian {fmt(d['unidades'],0)} unidades con {fmt(d['mwe'],0)} MWe en total ({fmt(r['mwe_unidad'],0)} MWe por unidad). El acuerdo de desarrollo no fija las ventas atribuibles a X-energy.",
-                f"El monitor recoge {fmt(d['caja_m'],0)} M de efectivo y un flujo libre de −{fmt(d['consumo_fcf_9m_m'],0)} M en nueve meses. Son cifras de la misma empresa en ambos proyectos. No se suman ni se asignan entre sedes."]
+                f"El monitor recoge {fmt(d['caja_m'],0)} M de efectivo y un flujo libre de −{fmt(d['consumo_fcf_9m_m'],0)} M en nueve meses. Son cifras de la misma empresa en los proyectos de Washington e Indiana. No se suman ni se asignan entre sedes."]
     if p == "RIOT-ROCKDALE-AMD":
         return [f"Al cierre de septiembre se habían entregado {fmt(d['entregados_mw'],0)} MW y contratado otros {fmt(d['ampliacion_mw'],0)} MW. Los {fmt(r['firme'],0)} MW comprometidos solo alcanzarían {fmt(r['potencial'],0)} MW con el ejercicio completo de derechos y opciones.",
                 f"Los reembolsos por acondicionamiento representaron {fmt(d['reembolsos_q_m'],3)} de {fmt(d['dc_q_m'],3)} M de ingresos trimestrales de centros de datos ({fmt(r['reembolsos_pct'])} %). No se extrapolan como renta recurrente de AMD."]
@@ -179,8 +182,12 @@ def informe(corte, ancla=None):
                 "|---|---|---:|---:|---:|---:|---:|---:|"]
         for tk, d, r in escalas:
             concepto = {"WOLF": "Anticipo", "HUT": "Media contractual", "RIOT": "Renta bruta a plena entrega"}[tk]
-            out.append(f"| {tk} | {concepto} | {fmt(r['anual'])} | {fmt(d['ventas_q_m'],0)} | {fmt(r['escala_ventas_pct'])} % | {fmt(d['capital_m'],0)} | {fmt(r['escala_capital_pct'])} % | {fmt(d['caja_m'],0)} |")
+            capital = fmt(d['capital_m']) if tk != "WOLF" else "En revisión"
+            ratio = fmt(r['escala_capital_pct']) + " %" if tk != "WOLF" else "—"
+            out.append(f"| {tk} | {concepto} | {fmt(r['anual'])} | {fmt(d['ventas_q_m'],0)} | {fmt(r['escala_ventas_pct'])} % | {capital} | {ratio} | {fmt(d['caja_m'],0)} |")
         out += ["", "¹ Se divide la base anual entre cuatro veces las ventas del trimestre recogido por el monitor. Esta aproximación ignora la estacionalidad. La capitalización es orientativa y procede de la captura del 31/12/2026. Estos porcentajes no miden margen, rentabilidad ni peso real del cliente."]
+    if any(tk == "WOLF" for tk, _, _ in escalas):
+        out += ["", "WOLF queda sin comparación bursátil hasta conciliar la emisión a Micron. Véase [el contraste de acciones](EXPECTATIVAS.md)."]
     faltantes = {p["id"] for p in inventario} - {fila[0]["proyecto"] for fila in filas}
     if faltantes:
         out += ["", "Proyectos sin ficha económica disponible al corte: " + ", ".join(sorted(faltantes)) + "."]

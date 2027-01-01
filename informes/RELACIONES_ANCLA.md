@@ -1,8 +1,8 @@
-# Relaciones comerciales · piloto al 2026-12-31
+# Relaciones comerciales · piloto al 2027-01-01
 
 ¿Qué hecho de una empresa ancla puede traducirse en pedidos, facturación o cobros para un proveedor, y qué evidencia permitiría descartarlo?
 
-Empresas con proyecto: 11. Proyectos distintos: 13. Relaciones por proyecto: 16. Pares empresa y contraparte: 15.
+Empresas con proyecto: 11. Proyectos distintos: 14. Relaciones por proyecto: 18. Pares empresa y contraparte: 16.
 
 Una misma empresa puede trabajar con la misma contraparte en varios proyectos. El radar agrupa esas menciones por pareja y fuente. Antes de registrar una hipótesis hay que identificar el proyecto afectado.
 
@@ -25,6 +25,7 @@ Las fichas marcadas como solo documentales carecen de instrumento validado para 
 | ONDS | Integración tecnológica con Palantir y World View | Palantir (socio tecnológico), World View (socio tecnológico) | 2026-12-31 | [2026-03-12](https://www.sec.gov/Archives/edgar/data/1646188/000121390026026689/ea028130801ex99-1.htm) |
 | AZAD (solo documental) | Álabes para turbinas de gas | GE Vernova (cliente) | 2026-12-31 | [2025-01-15](https://azad.in/wp-content/uploads/2025/01/Covering_Signed-3.pdf) |
 | PEPTIDREAM (solo documental) | Ampliación de la licencia de tecnología PDPS | Eli Lilly (licenciatario) | 2026-12-31 | [2026-12-17](https://www.peptidream.com/ir/blog/000686.html) |
+| XE | Beaver Valley, nueva capacidad en Pensilvania | Amazon (financiación del desarrollo), Vistra (socio de desarrollo) | 2027-01-01 | [2026-12-21](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_ex99-1.htm) |
 
 ## IREN · Horizon 1–4, infraestructura de IA
 
@@ -155,3 +156,13 @@ El pago inicial es distinto de los pagos por hitos y regalías sobre ventas futu
 - **Qué comprobar.** Identificar el cobro y su reconocimiento contable. Verificar por separado los hitos alcanzados y las regalías.
 - **Qué puede fallar.** Sin avances o ventas de los productos vinculados podrían no devengarse pagos adicionales.
 - [Fuente del emisor · Relaciones con inversores, ampliación de licencia con Eli Lilly](https://www.peptidream.com/ir/blog/000686.html)
+
+## XE · Beaver Valley, nueva capacidad en Pensilvania
+
+Vistra y X-energy acordaron estudiar doce unidades Xe-100 con 960 MW previstos. Amazon apoya la fase de desarrollo mediante un acuerdo con Vistra.
+
+El contrato de compra de electricidad a 20 años cubre la capacidad existente. No acredita pedidos ni ventas de los nuevos reactores.
+
+- **Qué comprobar.** Verificar viabilidad, decisión final de inversión y contrato que identifique los pagos a X-energy.
+- **Qué puede fallar.** La compraventa de energía de la nueva instalación depende de la viabilidad y de su entrada en operación.
+- [Fuente del emisor · Vistra, anexo 99.1 del 8-K](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_ex99-1.htm)

@@ -22,6 +22,7 @@ PROYECTOS = {
     "KRMN-THAAD": (r"THAAD",),
     "HUT-RIVER-BEND": (r"River Bend",),
     "XE-WASHINGTON": (r"Energy Northwest|Cascade Advanced Energy|Washington State",),
+    "XE-BEAVER-VALLEY": (r"Beaver Valley|Shippingport",),
     "XE-INDIANA": (r"AEP|American Electric Power|Sullivan County|Indiana",),
     "RIOT-CORSICANA": (r"Corsicana",),
     "RIOT-ROCKDALE-AMD": (r"Rockdale", r"AMD|Advanced Micro Devices"),

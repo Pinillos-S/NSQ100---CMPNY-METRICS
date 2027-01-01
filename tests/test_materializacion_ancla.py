@@ -15,7 +15,7 @@ class MaterializacionTests(unittest.TestCase):
     def test_informe_reproducible(self):
         actual = informe(self.corte)
         self.assertEqual(actual+"\n", (RAIZ/"informes/MATERIALIZACION_ANCLA.md").read_text(encoding="utf-8"))
-        self.assertIn("13 de 13 proyectos", actual)
+        self.assertIn("14 de 14 proyectos", actual)
         self.assertIn("RIOT-ROCKDALE-AMD · Revisar", actual)
         self.assertIn("RIOT-CORSICANA · Programado", actual)
 

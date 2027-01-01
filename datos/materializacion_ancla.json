@@ -245,5 +245,23 @@
     "ejecucion": null,
     "dilucion": null,
     "plazo": "Revisar por separado cobro, reconocimiento contable y cumplimiento de los hitos de licencia."
+  },
+  {
+    "proyecto": "XE-BEAVER-VALLEY",
+    "registro": "2027-01-01",
+    "contrato": [
+      "preliminar",
+      "El acuerdo cubre el desarrollo de una posible nueva planta."
+    ],
+    "financiacion": [
+      "condicionada",
+      "Amazon financia desarrollo a través de Vistra. El anuncio no acredita financiación completa de la construcción."
+    ],
+    "ejecucion": [
+      "estudio",
+      "Pendientes la viabilidad y la decisión final de inversión."
+    ],
+    "dilucion": null,
+    "plazo": "Comprobar el resultado del estudio antes de proyectar ventas. Separar el contrato de la central en servicio."
   }
 ]

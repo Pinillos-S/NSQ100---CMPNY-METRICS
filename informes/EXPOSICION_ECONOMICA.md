@@ -1,6 +1,6 @@
 # Exposición económica · 2027-01-01
 
-13 proyectos con ficha. M indica millones de USD salvo que se especifique otra moneda. El corte indica cuándo se incorporaron las fichas al piloto. Los importes reflejan horizontes distintos y no se suman entre proyectos.
+14 proyectos con ficha. M indica millones de USD salvo que se especifique otra moneda. El corte indica cuándo se incorporaron las fichas al piloto. Los importes reflejan horizontes distintos y no se suman entre proyectos.
 
 La exposición contractual y el efecto adicional de una noticia se evalúan por separado. Un importe desconocido queda sin cuantificar. No se asigna un valor cero ni se estima una variación bursátil.
 
@@ -10,11 +10,13 @@ La tabla distingue anticipos, medias contractuales y rentas brutas a plena capac
 
 | Empresa | Concepto | Base anual (M) | Ventas trimestrales (M) | Base / (4 × ventas)¹ | Capitalización (M) | Base / capitalización | Efectivo (M) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| WOLF | Anticipo | 25,0 | 155 | 4,0 % | 1.357 | 1,8 % | 411 |
-| HUT | Media contractual | 466,7 | 71 | 164,3 % | 6.172 | 7,6 % | 157 |
-| RIOT | Renta bruta a plena entrega | 1.419,6 | 181 | 196,1 % | 6.376 | 22,3 % | 669 |
+| WOLF | Anticipo | 25,0 | 155 | 4,0 % | En revisión | — | 411 |
+| HUT | Media contractual | 466,7 | 71 | 164,3 % | 6.172,0 | 7,6 % | 157 |
+| RIOT | Renta bruta a plena entrega | 1.419,6 | 181 | 196,1 % | 6.376,0 | 22,3 % | 669 |
 
 ¹ Se divide la base anual entre cuatro veces las ventas del trimestre recogido por el monitor. Esta aproximación ignora la estacionalidad. La capitalización es orientativa y procede de la captura del 31/12/2026. Estos porcentajes no miden margen, rentabilidad ni peso real del cliente.
+
+WOLF queda sin comparación bursátil hasta conciliar la emisión a Micron. Véase [el contraste de acciones](EXPECTATIVAS.md).
 
 ## IREN · Horizon 1–4, infraestructura de IA
 
@@ -86,7 +88,7 @@ Base documental del proyecto sin acontecimiento asociado en esta consulta.
 Base documental del proyecto sin acontecimiento asociado en esta consulta.
 
 - Se estudian 4 unidades con 320 MWe en total (80 MWe por unidad). El acuerdo de desarrollo no fija las ventas atribuibles a X-energy.
-- El monitor recoge 1.044 M de efectivo y un flujo libre de −394 M en nueve meses. Son cifras de la misma empresa en ambos proyectos. No se suman ni se asignan entre sedes.
+- El monitor recoge 1.044 M de efectivo y un flujo libre de −394 M en nueve meses. Son cifras de la misma empresa en los proyectos de Washington e Indiana. No se suman ni se asignan entre sedes.
 - Próxima comprobación. Verificar un contrato definitivo con alcance, importe y pagos atribuibles a X-energy en Washington.
 
 [10-Q, proyectos y riesgos de financiación del desarrollo (2026-11-12)](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm) · [Captura del monitor al 31/12 (2026-12-31)](https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe.md)
@@ -96,7 +98,7 @@ Base documental del proyecto sin acontecimiento asociado en esta consulta.
 Base documental del proyecto sin acontecimiento asociado en esta consulta.
 
 - Se estudian 12 unidades con 960 MWe en total (80 MWe por unidad). El acuerdo de desarrollo no fija las ventas atribuibles a X-energy.
-- El monitor recoge 1.044 M de efectivo y un flujo libre de −394 M en nueve meses. Son cifras de la misma empresa en ambos proyectos. No se suman ni se asignan entre sedes.
+- El monitor recoge 1.044 M de efectivo y un flujo libre de −394 M en nueve meses. Son cifras de la misma empresa en los proyectos de Washington e Indiana. No se suman ni se asignan entre sedes.
 - Próxima comprobación. Comprobar el alcance del contrato definitivo en Indiana y los pagos a X-energy por hitos concretos.
 
 [10-Q, proyecto con AEP y riesgos de financiación (2026-11-12)](https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/xe-20260930.htm) · [Captura del monitor al 31/12 (2026-12-31)](https://github.com/Pinillos-S/NSQ100---CMPNY-METRICS/blob/e604afdfb48d4a18b742ac27186bb56ccdcdf6c0/informes/informe.md)
@@ -149,3 +151,13 @@ Base documental del proyecto sin acontecimiento asociado en esta consulta.
 - Próxima comprobación. Identificar el cobro y su reconocimiento contable. Verificar por separado los hitos alcanzados y las regalías.
 
 [Relaciones con inversores, ampliación de licencia con Eli Lilly (2026-12-17)](https://www.peptidream.com/ir/blog/000686.html) · [Resultados consolidados de 2025 (2026-02-16)](https://www.peptidream.com/ir/blog/000605.html)
+
+## XE · Beaver Valley, nueva capacidad en Pensilvania
+
+Base documental del proyecto sin acontecimiento asociado en esta consulta.
+
+- El estudio abarca 12 unidades con 960 MW previstos (80 MW por unidad).
+- Excluir el contrato a 20 años de la central existente. El acuerdo de desarrollo no cuantifica ingresos atribuibles a X-energy.
+- Próxima comprobación. Verificar viabilidad, decisión final de inversión y contrato que identifique los pagos a X-energy.
+
+[Comunicado de Vistra, Amazon y X-energy (2026-12-21)](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_ex99-1.htm)

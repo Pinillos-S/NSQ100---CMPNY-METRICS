@@ -37,7 +37,8 @@ class PilotoTests(unittest.TestCase):
 
     def test_reproducir_informe_sin_mutar(self):
         previo = deepcopy(self.proyectos)
-        salida = informe(seleccionar(self.proyectos, self.activos, self.corte), self.corte)
+        corte = date(2027, 1, 1)
+        salida = informe(seleccionar(self.proyectos, self.activos, corte), corte)
         self.assertEqual(self.proyectos, previo)
         self.assertEqual(salida + "\n", (self.raiz/"informes/RELACIONES_ANCLA.md").read_text(encoding="utf-8"))
 
