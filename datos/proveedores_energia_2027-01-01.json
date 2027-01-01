@@ -1,0 +1,42 @@
+{
+  "corte": "2027-01-01",
+  "unidades": "millones de USD para EE. UU. y millones de INR para India",
+  "eeuu": {
+    "VRT": {
+      "proyecto": "HUT-RIVER-BEND", "ventas": 10236.6, "beneficio": 1652.4,
+      "capitalizacion": 67820, "fecha_cap": "31/12/2026", "cartera": null,
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm",
+      "contraste": "Vertiv describe sistemas de energía, refrigeración y control para varios campus de Hut 8. Solicitar el desglose de equipos aceptados y servicios de River Bend antes de atribuir ventas."
+    },
+    "ETR": {
+      "proyecto": "HUT-RIVER-BEND", "ventas": 11076.432, "beneficio": 1807.838,
+      "capitalizacion": 50550, "fecha_cap": "30/12/2026", "cartera": null,
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1427437/000006598426000325/R2.htm",
+      "contraste": "Los 330 MW iniciales de Entergy Louisiana miden capacidad. Comprobar fecha de conexión, consumo, tarifa, recuperación de inversión y costes repercutibles."
+    },
+    "GEV": {
+      "proyecto": "KILBY", "ventas": 33084, "beneficio": 6704,
+      "capitalizacion": 209750, "fecha_cap": "31/12/2026", "cartera": 197000,
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/R2.htm",
+      "contraste": "Chevron prevé turbinas principales de GE Vernova. Comprobar orden firme, unidades, calendario y servicios. La ganancia extraordinaria antes de impuestos por Prolec GE distorsiona el beneficio del periodo."
+    },
+    "CAT": {
+      "proyecto": "KILBY", "ventas": 58640, "beneficio": 9429,
+      "capitalizacion": 262480, "fecha_cap": "30/12/2026", "cartera": null,
+      "fuente": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm",
+      "contraste": "Chevron prevé capacidad adicional de Solar Turbines, filial de Caterpillar. Identificar las unidades adjudicadas y los servicios asociados. El total del campus no se asigna a la filial."
+    }
+  },
+  "AZAD": {
+    "proyecto": "AZAD-GEV", "ventas": [6029.75, 3635.34, 2827.17],
+    "beneficio": [1335.63, 660.87, 620.41],
+    "capitalizacion": 165140, "fecha_cap": "30/12/2026", "referencia_cartera_crore": 6500,
+    "fuente": "https://azad.in/wp-content/uploads/2026/11/Covering-7.pdf#page=9",
+    "cartera_fuente": "https://azad.in/wp-content/uploads/2026/11/Azad-Q2FY27-Transcript.pdf#page=13"
+  },
+  "adicionales": {
+    "Vertiv y Hut 8": "https://www.vertiv.com/en-us/insights/articles/educational-articles/industrialized-ai-factory-infrastructure-vertiv-and-hut-8/",
+    "Cartera de GE Vernova": "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance",
+    "Prolec GE, nota 19": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm"
+  }
+}
