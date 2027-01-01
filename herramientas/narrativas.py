@@ -12,6 +12,7 @@ from http.client import HTTPException
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+from herramientas import buscar_proveedores as buscador
 from herramientas.evaluar_hipotesis import NY, descargar
 from herramientas.radar_anclas import RAIZ, leer
 
@@ -396,7 +397,41 @@ def panel_dirigido(mapa, resumen, errores):
                   *ejemplos, ""]
 
 
-def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigidas=None, indirectas=None, cadenas=None):
+def descubrir_proveedores(general, filas, datos, registro, catalogo, indicios):
+    candidatas = buscador.filtrar(catalogo, buscador.registrados(registro, catalogo))
+    alias = [x["nombre"] for x in registro if x["carril"] == "A"]
+    alias += [x["ticker"] for x in registro if x["carril"] == "A" and len(x["ticker"]) >= 3]
+    alias += [a for x in catalogo["empresas"].values() for a in x["alias"]]
+    claves = {normal(a) for a in alias}
+    def excluir(nombre):
+        return normal(nombre) in claves or coincide(normal(nombre), alias)
+    conteos = {}
+    for tk, x in candidatas.items():
+        conteos[tk] = {origen: sum(coincide(k, x["alias"]) for k in grupo) if grupo else None
+                       for origen, grupo in [("general", general), ("trends", datos.get("Trends"))]}
+    return dict(menciones=conteos, pistas=buscador.pistas(filas, excluir),
+                sec=buscador.terceros(indicios, registro, catalogo["empresas"]),
+                corte=catalogo["corte"], cobertura=len(filas))
+
+
+def panel_proveedores(x):
+    out = ["## Proveedores por investigar", "",
+           f"[Fichas y umbrales al {x['corte']}](PROVEEDORES_EMERGENTES.md). "
+           "Menciones por alias en prensa general y Trends. Una ausencia solo describe la muestra.", ""]
+    for tk, conteo in x["menciones"].items():
+        valores = ["s/d" if n is None else str(n) for n in conteo.values()]
+        out.append(f"- {tk} · prensa {valores[0]} · Trends {valores[1]}")
+    out += ["", f"**Pistas pendientes de verificar.** {x['cobertura']} búsquedas dirigidas disponibles. "
+            f"{len(x['pistas'])} titulares y {len(x['sec'])} citas SEC acumuladas sin validar. "
+            "Se muestran hasta diez de cada grupo. Pueden incluir compradores y empresas grandes. Verificar identidad, papel contractual y capitalización.", ""]
+    for d in x["pistas"][:10]:
+        out.append(f"- {seguro(d['posible_emisor'])} · {d['tema']} · {enlace(d)}")
+    for d in sorted(x["sec"], key=lambda y: y["fecha"], reverse=True)[:10]:
+        out.append(f"- {seguro(d['fecha'])} · [{seguro(d['emisor'])}]({d['url']}) · cita a {seguro(d['ancla'])}")
+    return out + [""]
+
+
+def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigidas=None, indirectas=None, cadenas=None, proveedores=None):
     hoy = muestra(ahora, datos, cfg)
     prensa, temas, frases = resumir(datos,cfg)
     trends = datos.get("Trends", {})
@@ -431,6 +466,8 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
         out += panel_dirigido(mapa, resumen, errores)
     if cadenas is not None:
         out += panel_cadenas(cadenas)
+    if proveedores is not None:
+        out += panel_proveedores(proveedores)
     if indirectas is not None:
         out += panel_exposiciones(indirectas, cfg)
     out += ["## Descubrimiento fuera del catálogo", "",
@@ -487,17 +524,23 @@ def main(vista_previa=False):
     resumen, extra = seguimiento_dirigido(filas, cfg, mapa, general)
     print("Búsquedas dirigidas válidas:", len(resumen), "Sin muestra:", errores,
           "Menciones por tema:", {t: x["directos"] for t, x in resumen.items()})
-    activos = {x["ticker"] for x in leer(RAIZ/"datos/registro_clasificacion.json")["activos"]}
+    registro = leer(buscador.REGISTRO)["activos"]
+    activos = {x["ticker"] for x in registro}
+    indicios = [x for path in sorted((RAIZ/"datos").glob("indicios_*.json")) for x in leer(path)]
+    proveedores = descubrir_proveedores(general, filas, datos, registro, leer(buscador.DATOS), indicios)
+    print("Proveedores en seguimiento:", len(proveedores["menciones"]),
+          "Pistas de prensa:", len(proveedores["pistas"]), "SEC:", len(proveedores["sec"]))
     cadenas = cadenas_ia(general, filas, activos)
     print("Cadenas IA:", sorted({h["proyecto"] for h in cadenas}))
     indirectas = exposiciones(general, filas, cfg, relaciones)
     print("Cruces indirectos:", len(indirectas), "Con contraparte:", sum(bool(h["rutas"]) for h in indirectas),
           "Fichas bursátiles dirigidas:", sum(x["fichas"] for x in resumen.values()))
-    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios, (resumen, extra, errores), indirectas, cadenas)
+    salida = informe(ahora, datos, fallos, cfg, mapa, hist, corte, precios, (resumen, extra, errores), indirectas, cadenas, proveedores)
     hoy = muestra(ahora, datos, cfg)
     hoy["dirigidas"] = resumen
     hoy["indirectas"] = indirectas
     hoy["cadenas_ia"] = cadenas
+    hoy["proveedores"] = proveedores
     hoy.update(cierre=str(corte) if corte else None, diferencias_pp=precios)
     print("Fuentes disponibles:", sorted(datos), "Sin cobertura:", fallos, "Cierre:", corte,
           "Empresas con precios:", sum(bool(x) for x in precios.values()))
