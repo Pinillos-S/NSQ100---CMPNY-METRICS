@@ -1,0 +1,28 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "miles de USD salvo acciones y porcentajes",
+  "serie_nvidia": {"comprador": null, "importe": null, "entregas": null, "cobros": null},
+  "nueve_meses": {
+    "ventas": 33118, "ventas_2025": 38620, "ventas_t3": 13991, "ventas_t3_2025": 10112,
+    "distribuidor_a_pct": 63, "operativo": -89335, "neto": -299111, "ajuste_earnout": 210981
+  },
+  "caja": {
+    "inicial_total": 238602, "operacion": -66905, "inversion": -7781,
+    "financiacion": 367926, "final_total": 531842, "disponible": 531479,
+    "atm_bruto": 380731, "coste_atm": 7628
+  },
+  "capital": {"septiembre": 262162970, "noviembre": 269507528},
+  "claros": {"efectivo_neto_aprox": 126000, "acciones": 6912669, "contingentes_max": 1289869},
+  "xfab": {
+    "anticipo_max": 100000, "primer_tramo": 25000, "credito_previo": 5000,
+    "t2_2027": 25000, "t2_2028": 50000, "compensacion_pct": 30, "tope_ocioso_anual": 15000
+  },
+  "fuentes": {
+    "NVIDIA · proveedores de silicio": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories/",
+    "Navitas · resultados y placa de 800 V a 12 V": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm",
+    "Conferencia del 3 de noviembre · página 6": "https://ir.navitassemi.com/static-files/6470d1c3-dce4-4da5-9fa9-e99e4d2bb480#page=6",
+    "10-Q · septiembre de 2026, incluida la nota 16": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm",
+    "8-K · acuerdo con X-FAB": "https://www.sec.gov/Archives/edgar/data/1821769/000110465926137088/tm2631838d1_8k.htm",
+    "Contrato · apartados 4, 5 y 6": "https://www.sec.gov/Archives/edgar/data/1821769/000110465926137088/tm2631838d1_ex10-1.htm"
+  }
+}
