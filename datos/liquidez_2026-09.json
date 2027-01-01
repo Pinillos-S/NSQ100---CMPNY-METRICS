@@ -1,0 +1,110 @@
+{
+  "ELVA": {
+    "cierre": "2026-09-30",
+    "meses": 12,
+    "caja": 8.736,
+    "restringida": 3.44,
+    "flujo": -20.994,
+    "equipo": 7.134,
+    "depositos": 17.391,
+    "deuda_cp": 0,
+    "deuda": "El préstamo no tiene pagos en el primer año del cuadro contractual. En el segundo figuran 24,557 M sin descontar. La línea de crédito tenía 18,585 M dispuestos sobre 20 M, con un margen nominal de 1,415 M. La dirección consideraba suficientes sus recursos contando cobros y financiación.",
+    "inversion": "Los depósitos corresponden a equipos de Jamestown. El circulante absorbió 27,116 M en el ejercicio. Verificar los cobros de clientes y los desembolsos pendientes antes de extrapolar ese consumo.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1844450/000149315226057934/ex99-2.htm"
+    ]
+  },
+  "WOLF": {
+    "cierre": "2026-09-27",
+    "meses": 3,
+    "caja": 411.3,
+    "restringida": null,
+    "flujo": -84.2,
+    "equipo": 10.6,
+    "depositos": 0,
+    "deuda_cp": 0,
+    "deuda": "Los bonos del cierre vencían en 2030 y 2031. En diciembre se planteó amortizar los de 2030 por unos 723,7 M. Comprobar la liquidación y el efectivo neto tras la operación.",
+    "inversion": "Los 995,1 M de liquidez publicada incluyen inversiones a corto plazo. Solo se usa efectivo y equivalentes. El acuerdo con Micron contemplaba 200 M de colocación, 275 M por subarriendos sujetos a condiciones y anticipos de ingeniería de 25 M por año. No se añaden a la caja.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/895419/000089541926000075/ex991q1-27.htm",
+      "https://www.sec.gov/Archives/edgar/data/895419/000089541926000081/R16.htm",
+      "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+    ]
+  },
+  "KRMN": {
+    "cierre": "2026-09-30",
+    "meses": 9,
+    "caja": 68.168,
+    "restringida": null,
+    "flujo": 23.753,
+    "equipo": 35.226,
+    "depositos": 0,
+    "deuda_cp": 7.312,
+    "deuda": "Préstamo a plazo con vencimiento en abril de 2032. La línea de 150 M, sin saldo dispuesto en septiembre, vence en abril de 2030. Verificar condiciones antes de considerar nuevas disposiciones.",
+    "inversion": "El cálculo excluye adquisiciones. Las de Seemann y Walker absorbieron unos 304,2 M en nueve meses. Revisar nuevas compras, gasto de integración y capacidad de endeudamiento.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/2040127/000119312526450476/krmn-20260930.htm"
+    ]
+  },
+  "IREN": {
+    "cierre": "2026-09-30",
+    "meses": 3,
+    "caja": 3522,
+    "restringida": 2256,
+    "flujo": 529,
+    "equipo": 4824,
+    "depositos": 0,
+    "deuda_cp": 950,
+    "deuda": "Deuda corriente según balance. Otros 179 M de arrendamientos financieros corrientes quedan fuera. Revisar amortizaciones y fechas de disposición por instalación.",
+    "inversion": "Pagos de 2.131 M en activos físicos y 2.693 M en hardware. Se excluyen otros depósitos y anticipos sin desglose de equipo. El flujo operativo incluye un aumento de ingresos diferidos de 645 M. Para los 15.000 M de inversión restante prevista en el ejercicio 2027, la dirección identificó 9.000 M de recursos y 6.000 M por captar. Este plan se solapa con la prueba.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+    ]
+  },
+  "HUT": {
+    "cierre": "2026-09-30",
+    "meses": 9,
+    "caja": 156.865,
+    "restringida": 3555.96,
+    "flujo": -5.031,
+    "equipo": 1092.208,
+    "depositos": 0,
+    "deuda_cp": 226.13,
+    "deuda": "Préstamos, pagarés y otros pasivos financieros corrientes. El cuadro de vencimientos indica 26,41 M para el resto de 2026 y 200 M en 2027. El bono de River Bend vence en 2042.",
+    "inversion": "Además de la caja restringida hay 2.838,531 M de inversiones restringidas excluidas. Las cuentas restringidas de River Bend y Beacon Point financian obras y servicio de deuda. La brecha sin estos fondos no representa una ampliación necesaria. Conciliar gastos elegibles y liberaciones por proyecto. El pasivo corriente por compra de mineros de 290,592 M tiene condiciones de liquidación propias.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm"
+    ]
+  },
+  "WULF": {
+    "cierre": "2026-09-30",
+    "meses": 9,
+    "caja": 1602.127,
+    "restringida": 753.193,
+    "flujo": -178.948,
+    "equipo": 2230.788,
+    "depositos": 0,
+    "deuda_cp": 81.33,
+    "deuda": "Se separan 491,544 M en convertibles de 2030 clasificados a corto plazo por la opción de conversión. El calendario de septiembre muestra 210,662 M para 2027 y 2.875,758 M para 2030.",
+    "inversion": "La compra de equipos ya incluye depósitos. En diciembre Raylan cerró 5.250 M al 10,25 % con vencimiento en 2031. Confirmar las disposiciones y usos permitidos antes de compensar la inversión del grupo.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
+    ]
+  },
+  "RIOT": {
+    "cierre": "2026-09-30",
+    "meses": 9,
+    "caja": 669.052,
+    "restringida": 79.17,
+    "flujo": -487.119,
+    "equipo": 225.95,
+    "depositos": 48.217,
+    "deuda_cp": 67.482,
+    "deuda": "Los convertibles vencen en 2030. La línea de 200 M que vencía en abril de 2027 quedó cancelada en septiembre. No se vuelve a contar.",
+    "inversion": "Se incluyen depósitos de maquinaria. Las ventas de bitcoin aportaron 1.483,958 M en inversión y quedan fuera del flujo operativo. En Corsicana el reembolso de hasta 4 M por MW efectivo depende de la financiación y puede traducirse en créditos contra rentas. Revisar MW aceptados y forma de pago.",
+    "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    ]
+  }
+}
