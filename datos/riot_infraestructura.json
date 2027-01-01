@@ -1,0 +1,30 @@
+{
+  "entregas": [
+    "2027-09",
+    "2028-01",
+    "2028-07"
+  ],
+  "plazo": 15,
+  "rockdale": {
+    "mw": 191,
+    "plazo": 20,
+    "coste": [
+      2100,
+      2300
+    ],
+    "noi": [
+      361,
+      406
+    ],
+    "puente": 573,
+    "vence": "2027-02-28"
+  },
+  "amd_plazo": 10,
+  "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d1.htm",
+    "https://www.riotplatforms.com/riot-extends-573-million-rockdale-interim-financing-facility/",
+    "https://www.sec.gov/Archives/edgar/data/1878848/000114036125040072/ef20058139_ex99-2.htm"
+  ]
+}
