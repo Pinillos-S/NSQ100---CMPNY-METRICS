@@ -89,3 +89,11 @@ Los tres monitores buscan documentos de terceros que citan a sus anclas. El rada
 Antes de añadir un proyecto, abre el documento, verifica las entidades y comprueba si la cita corresponde a un acuerdo, un competidor o una referencia incidental. El radar no añade empresas, asigna puntuaciones ni crea hipótesis. Solo examina los documentos que los monitores incorporan a sus informes.
 
 Azad Engineering y PeptiDream cuentan con documentos específicos revisados de los emisores. Sus identificadores internos permiten buscar menciones en los informes disponibles. El sistema no descarga automáticamente avisos de sus bolsas locales. Ambas fichas permanecen fuera del registro prospectivo con precios hasta validar el instrumento, la moneda y el calendario aplicable.
+
+### Seguimiento de ejecución de los proyectos
+
+Consulta [el informe de materialización](informes/MATERIALIZACION_ANCLA.md) o ejecuta `python -m herramientas.materializacion_ancla --corte 2027-01-01`. El filtro opcional `--ancla Google` conserva una fila por proyecto. Para consultar el calendario a otra fecha, cambia el corte. La consulta utiliza la evidencia guardada y no descarga actualizaciones ni envía alertas.
+
+Cada revisión en `datos/materializacion_ancla.json` incluye contrato, financiación, ejecución, dilución y plazos. Un valor nulo indica evidencia insuficiente. La fuente principal procede de la ficha del proyecto. Las referencias complementarias se guardan en la revisión. Para actualizar un hito, añade otra ficha con el mismo identificador y una fecha de registro posterior. Conserva la versión previa. La fecha de revisión puede referirse a un objetivo anterior al alta si queda pendiente de contrastar.
+
+Las fechas del calendario son puntos de comprobación elegidos a partir de los objetivos publicados. No constituyen vencimientos legales. El informe no modifica hipótesis, compromisos ni puntuaciones. Para estimar probabilidades harían falta resultados prospectivos comparables y una comprobación de su calibración.

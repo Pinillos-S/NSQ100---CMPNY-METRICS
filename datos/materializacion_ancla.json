@@ -1,0 +1,249 @@
+[
+  {
+    "proyecto": "IREN-HORIZON",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "Servicios de GPU para Microsoft. La entrada en servicio se verifica por fase."
+    ],
+    "financiacion": [
+      "parcial",
+      "Para el conjunto de FY2027, IREN distinguió 9.000 M USD entre caja, financiación comprometida y anticipos, y otros 6.000 M por captar. No atribuir el déficit completo a Horizon."
+    ],
+    "ejecucion": [
+      "parcial",
+      "Horizon 1 entró en servicio. Las fases 2 a 4 seguían en construcción avanzada en noviembre."
+    ],
+    "dilucion": null,
+    "plazo": "Contrastar aceptación y facturación de cada fase restante con la siguiente actualización de IREN."
+  },
+  {
+    "proyecto": "WULF-JUSTIFIED",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "Anthropic arrienda la capacidad. El respaldo de Google no genera otra renta."
+    ],
+    "financiacion": [
+      "deuda_emitida",
+      "Raylan cerró una emisión garantizada al 10,25 % con vencimiento en 2031. Comprobar calendario de disposiciones y sobrecostes."
+    ],
+    "ejecucion": [
+      "en_curso",
+      "Hay un contrato de ingeniería y construcción con Fluor. La entrega a Anthropic sigue pendiente de acreditar."
+    ],
+    "dilucion": null,
+    "plazo": "Puesta en servicio escalonada prevista entre finales de 2027 y el segundo trimestre de 2028. Revisar la primera entrega tras el cierre de 2027.",
+    "revisar_desde": "2028-01-01",
+    "fuentes": [
+      [
+        "2026-12-28",
+        "Raylan, cierre de la emisión",
+        "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm"
+      ]
+    ]
+  },
+  {
+    "proyecto": "ELVA-INFINITY",
+    "registro": "2027-01-01",
+    "contrato": [
+      "marco",
+      "Amazon conserva el proceso de pedidos. El umbral de compras de los warrants no es un mínimo contratado."
+    ],
+    "financiacion": null,
+    "ejecucion": null,
+    "dilucion": [
+      "derechos",
+      "Amazon puede adquirir hasta 13.880.345 acciones. Parte de los derechos se consolidó al firmar y el resto depende de compras. Separar consolidación de ejercicio."
+    ],
+    "plazo": "Revisar cada publicación de resultados en busca de pedidos, ventas y derechos ejercidos. No se asigna una fecha de pedido."
+  },
+  {
+    "proyecto": "WOLF-MICRON",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "Acuerdo de desarrollo por cinco años. La ingeniería se contrata por trabajos acordados."
+    ],
+    "financiacion": [
+      "anticipos",
+      "Se pactaron anticipos por 25 M USD por año contractual. Verificar los cobros de manera independiente."
+    ],
+    "ejecucion": [
+      "en_curso",
+      "El primer alcance de trabajo aborda materiales de 300 mm. Falta acreditar su aceptación y el ingreso asociado."
+    ],
+    "dilucion": [
+      "acciones_y_derechos",
+      "Micron declaró 5.721.299 acciones y warrants prefinanciados sobre 2.883.398 adicionales. El límite de titularidad del 9,99 % condiciona el ejercicio. No volver a sumar acciones ya emitidas."
+    ],
+    "plazo": "Conciliar el primer año contractual con la siguiente publicación que detalle cobros y trabajos realizados.",
+    "fuentes": [
+      [
+        "2026-12-23",
+        "Micron, declaración 13G",
+        "https://www.sec.gov/Archives/edgar/data/723125/000110465926140573/xslSCHEDULE_13G_X02/primary_doc.xml"
+      ]
+    ]
+  },
+  {
+    "proyecto": "KRMN-THAAD",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "Suministro por siete años a Lockheed Martin. El total trimestral de contratación del grupo no permite cuantificar THAAD."
+    ],
+    "financiacion": null,
+    "ejecucion": null,
+    "dilucion": null,
+    "plazo": "Solicitar desglose del calendario de entregas. La duración del contrato no fija el importe de cada ejercicio."
+  },
+  {
+    "proyecto": "HUT-RIVER-BEND",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "Fluidstack arrienda 245 MW informáticos con respaldo de Google."
+    ],
+    "financiacion": [
+      "deuda_emitida",
+      "Hut 8 DC emitió 3.250 M USD al 6,192 % con vencimiento en 2042. Parte de los fondos está restringida."
+    ],
+    "ejecucion": [
+      "en_curso",
+      "En noviembre la empresa comunicó que la construcción avanzaba según el calendario. Falta acreditar la entrega de la primera sala."
+    ],
+    "dilucion": null,
+    "plazo": "Primera sala prevista para el segundo trimestre de 2027. Verificar la aceptación y el comienzo de rentas.",
+    "revisar_desde": "2027-07-01",
+    "fuentes": [
+      [
+        "2026-11-04",
+        "Hut 8, 10-Q y deuda de River Bend",
+        "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm"
+      ],
+      [
+        "2026-11-04",
+        "Hut 8, avance de construcción",
+        "https://www.sec.gov/Archives/edgar/data/1964789/000110465926122347/tm2628741d1_ex99-1.htm"
+      ]
+    ]
+  },
+  {
+    "proyecto": "XE-WASHINGTON",
+    "registro": "2027-01-01",
+    "contrato": [
+      "preliminar",
+      "Desarrollo con Energy Northwest para cuatro reactores. Falta un contrato definitivo atribuible a X-energy."
+    ],
+    "financiacion": [
+      "condicionada",
+      "La financiación de desarrollo depende de Amazon. Un mismo cambio de prioridades puede afectar a las dos sedes."
+    ],
+    "ejecucion": [
+      "estudio",
+      "La propuesta aún requiere decisiones de desarrollo y ejecución. La potencia prevista no acredita capacidad operativa."
+    ],
+    "dilucion": null,
+    "plazo": "Revisar hitos financiados, permisos y decisión de inversión con Energy Northwest antes de proyectar ventas."
+  },
+  {
+    "proyecto": "XE-INDIANA",
+    "registro": "2027-01-01",
+    "contrato": [
+      "preliminar",
+      "Desarrollo con AEP para doce unidades. Falta un contrato definitivo atribuible a X-energy."
+    ],
+    "financiacion": [
+      "condicionada",
+      "La financiación de desarrollo depende de Amazon. Un mismo cambio de prioridades puede afectar a las dos sedes."
+    ],
+    "ejecucion": [
+      "estudio",
+      "La propuesta aún requiere decisiones de desarrollo y ejecución. La potencia prevista no acredita capacidad operativa."
+    ],
+    "dilucion": null,
+    "plazo": "Revisar hitos financiados, permisos y decisión de inversión con AEP antes de proyectar ventas."
+  },
+  {
+    "proyecto": "RIOT-CORSICANA",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "El contrato con Anthropic entró en vigor el 4 de noviembre de 2026. Las rentas dependen de la entrega por bloques."
+    ],
+    "financiacion": [
+      "condicionada",
+      "El reembolso de módulos depende de la financiación. Si no se obtiene en los términos previstos, pueden aplicarse créditos contra rentas con un interés anual del 12 %."
+    ],
+    "ejecucion": null,
+    "dilucion": null,
+    "plazo": "El primer bloque tiene como fecha objetivo el 28 de junio de 2027. Verificar su puesta en servicio antes de imputar rentas.",
+    "revisar_desde": "2027-06-29"
+  },
+  {
+    "proyecto": "RIOT-ROCKDALE-AMD",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "La ampliación ejercida suma 25 MW a los 25 iniciales. Separar los derechos restantes."
+    ],
+    "financiacion": [
+      "parcial",
+      "El contrato prevé reembolso de costes de acondicionamiento más margen. No acredita la cobertura financiera de toda la ampliación."
+    ],
+    "ejecucion": [
+      "parcial",
+      "La fuente acredita los primeros 25 MW. Queda por documentar la entrega del tramo adicional de 10 MW."
+    ],
+    "dilucion": null,
+    "plazo": "Los 10 MW estaban previstos para noviembre de 2026 y otros 15 MW para mayo de 2027. Revisar el primer tramo por separado del contrato de 191 MW de otro cliente.",
+    "revisar_desde": "2026-12-01"
+  },
+  {
+    "proyecto": "ONDS-PALANTIR",
+    "registro": "2027-01-01",
+    "contrato": [
+      "colaboracion",
+      "La integración anunciada con Palantir y World View no acredita un pedido."
+    ],
+    "financiacion": null,
+    "ejecucion": null,
+    "dilucion": null,
+    "plazo": "Buscar adjudicación con importe y cliente. El anuncio posterior de Regna AI no acredita por sí mismo ventas de esta colaboración.",
+    "fuentes": [
+      [
+        "2026-10-12",
+        "Ondas, anuncio separado de Regna AI",
+        "https://www.sec.gov/Archives/edgar/data/1646188/000121390026108757/ea030839001ex99-3.htm"
+      ]
+    ]
+  },
+  {
+    "proyecto": "AZAD-GEV",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "El suministro a GE Vernova International se comunicó por fases. No se conoce el saldo pendiente de la fase anunciada."
+    ],
+    "financiacion": null,
+    "ejecucion": null,
+    "dilucion": null,
+    "plazo": "Contrastar los envíos y cobros con la siguiente publicación local que identifique la fase. No extrapolar un plazo a partir del importe."
+  },
+  {
+    "proyecto": "PEPTIDREAM-LLY",
+    "registro": "2027-01-01",
+    "contrato": [
+      "firmado",
+      "Ampliación de licencia tecnológica a Eli Lilly con pago inicial previsto. Los hitos y regalías son contingentes."
+    ],
+    "financiacion": [
+      "anticipos",
+      "El pago inicial anunciado de unos 10.500 millones de yenes requiere confirmación de cobro."
+    ],
+    "ejecucion": null,
+    "dilucion": null,
+    "plazo": "Revisar por separado cobro, reconocimiento contable y cumplimiento de los hitos de licencia."
+  }
+]
