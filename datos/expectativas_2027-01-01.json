@@ -1,0 +1,44 @@
+{
+  "fecha": "2027-01-01",
+  "revision": "fe610fca599c5555530cc1e88e3d7696d158cd7d",
+  "empresas": {
+    "ELVA": {
+      "informe": "informe",
+      "capital_m": 123,
+      "ventas_fy_m": 70.5,
+      "fuente_fy": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/ex99-1.htm"
+    },
+    "KRMN": {
+      "informe": "informe_sp500",
+      "capital_m": 4645,
+      "ventas_trimestre_m": 202
+    },
+    "HUT": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 6229,
+      "ventas_trimestre_m": 71
+    },
+    "RIOT": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 6378,
+      "ventas_trimestre_m": 181
+    },
+    "WULF": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 4785,
+      "ventas_trimestre_m": 76
+    },
+    "IREN": {
+      "informe": "informe_crypto_sec",
+      "capital_m": 5360,
+      "ventas_trimestre_m": 228
+    }
+  },
+  "excluidas": {
+    "XE": "El monitor no ofrece capitalización.",
+    "WOLF": "El número de acciones que se deduce del monitor no recoge la emisión a Micron del 18/12/2026. Reconciliar antes de usarlo.",
+    "ONDS": "Faltan datos de mercado en las tres capturas.",
+    "AZAD": "Pendiente de validar símbolo, moneda y mercado.",
+    "PEPTIDREAM": "Pendiente de validar símbolo, moneda y mercado."
+  }
+}

@@ -108,3 +108,9 @@ Cada ejecución de Nasdaq, S&P 500 y Crypto SEC revisa su informe recién genera
 - **Límites.** El sistema no descarga documentos adicionales ni revisa bolsas locales. Puede omitir novedades sin términos identificables o sin extracto. Para incorporar otro proyecto con seguimiento, añade sus términos a `PROYECTOS` y comprueba la cobertura en las pruebas. Si falla el análisis, el flujo intenta guardar primero el informe y después señala el error. Revisa esa versión del informe antes de que otra ejecución la sustituya.
 
 Los avisos son un historial de detecciones pendientes de contraste en el momento de la captura. No actualizan por sí solos el estado del proyecto, las hipótesis, el diario ni las notas.
+
+### Crecimiento requerido por la valoración
+
+[Escenarios por empresa](informes/EXPECTATIVAS.md) a partir de una captura fija. Ejecuta `python -m herramientas.expectativas` para reproducirla. El cálculo parte de la capitalización, el crecimiento hipotético del precio por acción y la posible emisión de acciones. Después aplica un PER y un margen neto al final del horizonte para despejar las ventas necesarias. Los escenarios ilustran sensibilidad, sin establecer una previsión de consenso ni una recomendación.
+
+Para actualizar, crea otra captura con fecha y revisión Git de los informes y pásala mediante `--captura`. Verifica moneda, periodo de ventas y número de acciones tras emisiones. Documenta por qué se excluye cada empresa sin cifras comparables. Los resultados se calculan una sola vez por emisor, independientemente de cuántos proyectos tenga. El informe no incorpora automáticamente nuevos precios.
