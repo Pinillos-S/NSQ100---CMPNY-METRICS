@@ -1,0 +1,39 @@
+{
+  "corte": "2027-01-01",
+  "unidad": "miles de USD salvo acciones y porcentajes",
+  "acuerdo_16t": {"cuota_pct": 10, "importe": null},
+  "acuerdo_noviembre": {
+    "minimo_800g_2027": 1500000, "minimo_laser_2028_29": 700000,
+    "total_aprox": 2200000, "demanda_indicativa_superior_a": 10000000,
+    "cliente": null, "ventas_reconocidas": null, "cobros": null
+  },
+  "nueve_meses": {
+    "ventas": 612942, "ventas_2025": 321441,
+    "centros": 344675, "centros_2025": 120775,
+    "catv": 258298, "telecom": 8698, "otros": 1271,
+    "operativo": -39160, "neto": -30762,
+    "por_cobrar": 413760, "digicomm_aprox": 234500, "digicomm_ventas_pct": 41.9
+  },
+  "trimestre": {"ventas": 269875, "centros": 155609, "operativo": -1442, "otros_netos": 10101, "impuestos": 2359, "neto": 6300},
+  "caja": {
+    "inicial": 216035, "operacion": -76653, "inversion": -1109533,
+    "financiacion": 1591645, "cambio": -37, "final": 621457,
+    "disponible": 605413, "restringida": 16044,
+    "equipos": -702149, "anticipos_equipos_y_otros": -406943,
+    "emisiones_netas": 1590647, "clientes": -169803, "existencias": -186621, "proveedores": 347473
+  },
+  "capital": {
+    "fecha_base": "2026-12-17", "junta": "2027-01-29", "autorizadas": 120000000,
+    "propuesta": 200000000, "circulacion": 95570279, "warrants_convertibles": 11623356,
+    "incentivos": 1511143, "planes": 2727632, "disponibles": 8567590, "atm_max": 550000
+  },
+  "fuentes": {
+    "10-Q de septiembre · estados, mercados, concentración y primer acuerdo": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+    "Capacidad y obras · 5 de noviembre": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008351/aaoi_ex9901.htm",
+    "Segundo acuerdo · 24 de noviembre": "https://investors.ao-inc.com/2026-11-24-AOI-Announces-Multi-Year-Long-Term-Agreement-with-Tier-1-Hyperscale-Datacenter-Customer",
+    "Financiación bancaria": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008310/aaoi_8k.htm",
+    "Compra de instalaciones": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008616/aaoi_8k.htm",
+    "Programa de emisión en mercado": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926129055/tm2629531d2_8k.htm",
+    "Convocatoria de junta · propuesta 1": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926139601/tm2631408-2_def14a.htm"
+  }
+}

@@ -57,11 +57,11 @@ La cartera admite cambios y cancelaciones. El importe del pedido no establece el
 
 ## AAOI · Applied Optoelectronics · Interconexiones ópticas
 
-Las ventas a centros de datos sumaron 344,675 M USD en nueve meses, el 56,2 % del grupo. La categoría incluye infraestructura que puede tener otros usos además de IA.
+Las ventas a centros de datos sumaron 344,675 M USD en nueve meses, el 56,2 % del grupo. La categoría incluye infraestructura que puede tener otros usos además de IA. El segundo acuerdo incluye mínimos aproximados de 1.500 M USD en 800G en 2027 y 700 M en láseres entre 2028 y 2029. Se registran por separado de los pedidos individuales.
 
 Digicomm concentró el 41,9 % de las ventas, principalmente de televisión por cable, y el 56,7 % de las cuentas a cobrar. La empresa le concedió plazos más largos.
 
-**Próxima comprobación.** Contrastar cobros de Digicomm y rotación de inventario por separado del crecimiento de los transceptores para centros de datos.
+**Próxima comprobación.** [Auditoría de AAOI](AUDITORIA_AAOI.md). Verificar la junta del 29 de enero de 2027, las entregas estadounidenses de 800G, los cobros de Digicomm y la financiación.
 
 [Documento y resultados](https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm) · [Capitalización del 2026-12-31](https://stockanalysis.com/stocks/aaoi/market-cap/)
 
