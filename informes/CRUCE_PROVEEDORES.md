@@ -1,26 +1,26 @@
 # Ocho proveedores · valoración, mercado y atención
 
-Radar del 2027-01-01 UTC · 72 titulares generales · 10 consultas en Trends. Cierre para rentabilidades relativas del 2026-12-31.
+Radar del 2027-01-02 UTC · 80 titulares generales · 10 consultas en Trends. Cierre para rentabilidades relativas del 2026-12-31.
 
 La brecha mide cuánto supera el valor central descontado al 10 % al cierre del 31/12/2026. Se mantiene fija para poder contrastar los [escenarios originales](ESCENARIOS_PROVEEDORES.md). Las dos columnas frente a SPY restan su rentabilidad ajustada a la de cada acción, en puntos porcentuales (pp).
 
 | Empresa | Brecha central | 5 sesiones vs. SPY (pp) | 20 sesiones vs. SPY (pp) | Titulares directos | Consultas directas | Cambio de cuota (pp) |
 |---|---:|---:|---:|---:|---:|---:|
-| POWL | -24,05 % | -7,87 | -13,98 | 0 | 0 | s/d |
+| POWL | -24,05 % | -7,87 | -13,99 | 0 | 0 | s/d |
 | AAON | -20,47 % | -5,69 | 0,46 | 0 | 0 | s/d |
 | TSSI | 13,27 % | -1,64 | 5,74 | 0 | 0 | s/d |
 | AAOI | -17,26 % | -8,42 | -30,48 | 0 | 0 | s/d |
 | TGEN | -55,85 % | -22,15 | -45,04 | 0 | 0 | s/d |
 | EOSE | -59,67 % | 10,35 | -6,80 | 0 | 0 | s/d |
-| NVTS | -72,09 % | -6,26 | -18,95 | 0 | 0 | s/d |
+| NVTS | -72,09 % | -6,26 | -18,96 | 0 | 0 | s/d |
 | SUPX | -70,94 % | 6,28 | -1,09 | 0 | 0 | s/d |
 
 ## Atención por tema
 
 | Tema | Prensa general | Consultas en Trends | Titulares temáticos en búsqueda dirigida | Cambio de cuota (pp) |
 |---|---:|---:|---:|---:|
-| Baterías industriales | 0 | 0 | 35 | s/d |
-| Infraestructura de IA | 0 | 0 | 2 | s/d |
+| Baterías industriales | 0 | 0 | 31 | s/d |
+| Infraestructura de IA | 1 | 0 | 2 | s/d |
 | Semiconductores de potencia | 0 | 0 | 0 | s/d |
 
 El cambio compara la cuota media diaria de titulares de los últimos siete días con la de los siete anteriores. Exige 14 días consecutivos con ambas secciones, misma configuración y, para empresas, mismo corte del catálogo. s/d indica cobertura insuficiente. Cero indica que el radar no detectó coincidencias en la muestra.

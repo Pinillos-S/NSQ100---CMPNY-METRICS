@@ -479,5 +479,526 @@
         "20": -25.180679063433086
       }
     }
+  },
+  {
+    "fecha": "2027-01-02",
+    "hora": "2027-01-02T00:15:38.344322+00:00",
+    "version": "12e866e4b20d",
+    "fuentes": [
+      "Negocios",
+      "Tecnología",
+      "Trends"
+    ],
+    "total": 80,
+    "consultas": [
+      "76ers vs bucks",
+      "cuba strikes",
+      "ohio state buckeyes football",
+      "truth social",
+      "notre dame coach faith conversion",
+      "breaking news",
+      "alex sarr",
+      "oil prices",
+      "giants claim carson wentz",
+      "elijah griffin"
+    ],
+    "temas": {
+      "Infraestructura de IA": {
+        "n": 1,
+        "medios": 1,
+        "busquedas": []
+      },
+      "Semiconductores de potencia": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Baterías industriales": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Defensa antimisiles": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Nuclear avanzada": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Drones y vigilancia aérea": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Generación con gas": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      },
+      "Fármacos peptídicos": {
+        "n": 0,
+        "medios": 0,
+        "busquedas": []
+      }
+    },
+    "frases": {
+      "wall street": 2,
+      "most popular": 2
+    },
+    "dirigidas": {
+      "Infraestructura de IA": {
+        "tematicos": 2,
+        "directos": 0,
+        "juntos": 0,
+        "adicionales": 2,
+        "fichas": 0,
+        "directas": [],
+        "ejemplos": [
+          {
+            "titulo": "Data Centers in the Southern Persian Gulf: A Strategic Opportunity for the U.S. or a Vulnerability?",
+            "medio": "WANA News Agency",
+            "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZmRLb05kRFJmQlBNaWNxUFhoYlQ4WEhqVFhWLUxOZ1BHOVVHREdlZlIzSTBGMzN5dXVUMEo5bjNmRUdmWWlJYzVkOHdEdVZfUmlUMndiZWVYNlJXc0gtdU50RDJlNWItaHBLR1hpbjFWa002ODU3ZGRKZ1E3SnJ3ZzB3Tloza19zREIwVmU1MnJ1OGtYZklkVWVqTDY3UkJuM05SeGFCaXluc044TzBQaUZaRmRNazg?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Gov. DeWine announces passage of Ohio data center bill",
+            "medio": "10TV",
+            "enlace": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNUkFyZVBBQU8tWGVtaC05UFY4b2phdVRNVXVKa2tkQnpNV0JqRkNiei03dnRJZ1BkSXJOcHNDSUhUMkpoQmtuTkhhQ0xiZ0UwNjh3cHpIXzB3UGYyZ29QdF80dllEZTRKT2FwOGNQRkh6Qk9vaXpreUhVbjhnd0NJa0szVzdsYlFuWEEyTU1vbk0zT1lDY2NOMmdDZGh5TDkya0Jtd1pOYjItemF2Mk1HZ3JWYzRSeW0yRC1FRFUwUFF6YWFfRmQ1UDhJSmlwX201OWV6SjYyY2RZZ1N3V3R1aVFQbDRMVUtFWmFON25ra1U?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          }
+        ]
+      },
+      "Semiconductores de potencia": {
+        "tematicos": 0,
+        "directos": 1,
+        "juntos": 0,
+        "adicionales": 1,
+        "fichas": 0,
+        "directas": [
+          {
+            "titulo": "Wolfspeed Shares Decline as Market Evaluates Recent Equity Developments",
+            "medio": "재경일보",
+            "enlace": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tMVpEcUxSU182UTV5MTVSU1lTdVBRVkpRdmpSUWZ6WExXa3pyLUxSbnNOUDFtemZmRGpqWm9CZW1BaWx4d1dlY3g3OHhvMThSOE1QamVrQTg2dWtmYzFMYk5B?oc=5",
+            "empresas": [
+              "WOLF"
+            ],
+            "tema": false,
+            "ficha": false
+          }
+        ],
+        "ejemplos": [
+          {
+            "titulo": "Wolfspeed Shares Decline as Market Evaluates Recent Equity Developments",
+            "medio": "재경일보",
+            "enlace": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tMVpEcUxSU182UTV5MTVSU1lTdVBRVkpRdmpSUWZ6WExXa3pyLUxSbnNOUDFtemZmRGpqWm9CZW1BaWx4d1dlY3g3OHhvMThSOE1QamVrQTg2dWtmYzFMYk5B?oc=5",
+            "empresas": [
+              "WOLF"
+            ],
+            "tema": false,
+            "ficha": false
+          }
+        ]
+      },
+      "Baterías industriales": {
+        "tematicos": 31,
+        "directos": 0,
+        "juntos": 0,
+        "adicionales": 31,
+        "fichas": 0,
+        "directas": [],
+        "ejemplos": [
+          {
+            "titulo": "A N.J. church wanted to lease its land for battery storage   then the township stepped in",
+            "medio": "NJ.com",
+            "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRmI1akhoWjZLRExkTjN5d2RoOVhRWHVnS1gzWUM5d2pXS050c0ZPTWs5ZWVNOFVJVmJzMkVQZmU3UXB6Ri1RVGFjWGtEMG55OGdFVV9DTmNFNUpsQkxySlI3ek8zM2FUOTZlMklxcGRPSFNHN3lVeXpwVWlKY25lMEJ3alFLMU96TkJYSWMySnlJY1UzWXJLR1VQMFhYaXN2MGh4UXlLUHA2ajJUNjlZamJHY0xKT3lsVjExT3NZZUZCZ3dnTVRNTDBYRzNRLWY4Yldj?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "A North County town council raises concerns about battery storage regulations",
+            "medio": "San Diego Union-Tribune",
+            "enlace": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTlhCODJhRy16VVJlOFY0QUlCOTVIYjFhbXJIcmxnS1RCV2pSdFpzTnV2bEJCNjRrZ1JIMWZSTU5UdG5nZG5tUEVBVEgzX0dXVEFTRW1VMmwxS3NuT0VHLU1BSEtwZ1loRlpVbWVfRnpqbTFVOXFtX0h6Wk5ULWROQmNmTmROXzZIQ1FvZ2pjUjRYT0JOZElweDFqYkgzdUZrYmNJMFlqZXk4LURZNFhoNHg4RlpMendwemNQdGdQS0NGQ2dh?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Adani Green Commissions 3,055 MWh Battery Storage and 56.1 MW Wind Projects  Shares Trade Flat",
+            "medio": "HDFC Sky",
+            "enlace": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQV9wSkY2eGR4YnpnMW9hWE1RSnJheXdGZFBrUlI2bU1ib29ySXlvMXFEZldaeXBXaXJLT3l3eVU4NmY3MUctd0FXMEtZZFY2Z0oySi1aS0dJelQ5bG8yeUFLX2s3ek5UR0RmdXJrQXJnQzJNTk5pUFlWYjNOOE01WFlXNmFKc3RqZ2lkU1RDbTFuS3doakVxbzdnUThzcmFu?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          }
+        ]
+      },
+      "Defensa antimisiles": {
+        "tematicos": 13,
+        "directos": 0,
+        "juntos": 0,
+        "adicionales": 13,
+        "fichas": 0,
+        "directas": [],
+        "ejemplos": [
+          {
+            "titulo": "Defence Ministry Clears Mission Sudarshan Chakra, India Plans Further Missile Defence Tests",
+            "medio": "The Hans India",
+            "enlace": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcXV4enJhSWdoRnhRVjR4Ukd3b2ZBclM5LUxha1BWbHBqS3hYa2NlWHE3dFR2SnVncVFBeUZMUEE5dnJabHdnOW5WUFh2TUxKR2xDa0Z6NUJzMHlNRWFZNDgxX2hzNk9kX3M3RG03YjRZMkF3Q1hfZnJhZ3JmTTZLSVhBUjJpNEF5NmhnY251bVFRekdMMWNFRGpiZkduR0tDMGlmMFhPWDdXVHBFV3lQUFBjRFJ4czNRcThnRWJEVUdjeTdmeWZTcEI2SENZRHc1NmtreXJrbUXSAd4BQVVfeXFMTjQyT2dhbEpiMk8yZDluTUVLR3BhWW9sWDJDSVlsbWNmc1NqdFc4cllqY2swSlVIMXljZjM3WVJXSFlTWk1XVy1PMFZneXpHaV9xbGY0blprOV81dzgxLWRDc2Y2ZDhvVjFBSDJqSEE0aDJGam91bmQwaXBxRC1seVVCTjRHeGwwTTYtYlB4WkJ1cy1tU3dUdlJwSXNpOXJ4S3ZQX0loVFNqTGFYeHJ0REpKWnpoUzNzdXQ2VkVaWXRIMFFvNG0tdDZDckFDUDliTXB5RkRzZEhqeHRPSnlR?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Finland: integrated into NATO air and missile defence, with data flowing both ways",
+            "medio": "Cyprus Inform",
+            "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYmZ3REhMSDFVSVpBbWNQYjdqM1NVYlllQmRhWFFjTHRRZ3N4Tjd3eEcyRExQWkxvWEh1ZFJIcVlLYmVyNDhhMnlxcV9sVlUyR3ozQmw5RjREeklDcWhtVUJCREEzZ2c1X3ZKN3FFa2RsRnVCUWFWcnRFcWxlWk8zUElwUFBvc1VKSXR2a281dms0aUQxUjM2SkJDZUlRcWpWNHRFbkpNMHg5Nkt3YlpyaVdzbjNVWmc?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Finland joins NATO’s integrated air and missile defense system",
+            "medio": "Operativ Məlumat Mərkəzi",
+            "enlace": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMXRHLWtsc2JKQ0NxUGJfUGVVRHJnLUp6ajZfMklPWnhkQ0dLR0JMX0JtQW1zR2xrZkVqblZFeDJKa1ppVWlqcHhGXzdEcHNDWlYzaFNNbVdOQW9GWWRGcEdsekthejhWMlh5b1VBdks1V1hnWEI2YmVJZlRpN1h3SGdvZHppY3FVSlk2cDBDRGhtRUFQd0lYUmVDUEsxUQ?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          }
+        ]
+      },
+      "Nuclear avanzada": {
+        "tematicos": 28,
+        "directos": 1,
+        "juntos": 0,
+        "adicionales": 29,
+        "fichas": 1,
+        "directas": [
+          {
+            "titulo": "X-Energy, Inc.  XE  Seasonal returns chart",
+            "medio": "Yahoo Finance Australia",
+            "enlace": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yR18wOGE1MFJqSWVVUksySDhYY2xybFBsLXBDZmJsY1YyZElFQVBMalR0MDlDMWx0ODctaXN1X0NsLVl4aFluTG80RmlYYVF2Uk9wc0d1RU00R1pERFNN?oc=5",
+            "empresas": [
+              "XE"
+            ],
+            "tema": false,
+            "ficha": true
+          }
+        ],
+        "ejemplos": [
+          {
+            "titulo": "Adani bets  2.5 lakh cr on nuclear power,  100 bn on AI data centres in five-sector push",
+            "medio": "TradingView",
+            "enlace": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZVFhMmNCMl9zelZSeUpHeXhySzR6VVpya0twWjBTV1A5dGRpTExKRGdpblVvUkQtSFNVcXFJR3ZqTWkwYWFGYUt4UVk2YXV5MDdwbUs5WlJPbXFIVjVhTWpjMXJKUFdBMVR2Qk1tbm1sUGx6Nm9HZ1FkMHZoc3F2clNtREJrRVRlWDdpZmF0Uk5VeGtBVG1HS3p4ZDl4QXhLdVZHdUFOZHVwQkZuOTJPaldjWlNVM2N1M2JBWEJGUUR1dFZsSG5JYTZoZElVNTE0eEFuM2dEOW15Zw?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Adani bets big on nuclear power and AI with  99bn investment plan",
+            "medio": "EasternEye",
+            "enlace": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQblQ4VVU0VzV0Vk5pcXVQTXhTUVpyV21rNW8xTWJhRVVRaHp4eldxQ0FyeW8teV9rNGRNdlZfX1J6UFZjMGw5b28xRmZOQ2NjcHBwLUtFalJLY2xuUUJMVVdQN0wxTmYyNU5jWkJBSzI4U05oVkNQb191VzVHYWtHY0sxSjFveUF6cHZKbHplQnFvSzU2U01iZVN3?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Adani bets Rs 2.5 lakh cr on nuclear power, commits  100B to AI data centres",
+            "medio": "YourStory.com",
+            "enlace": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcEdDTXA5QUt1RGhfTW1TZ2JfUDJ5Q1NBR1NLU1VzRHVwOXRiX0xWTVFaUnNNV3hrM1BQeXI1VGFPbkRoU3FJMmVyWUNCSHdsM180QlVlQkNkWUtxMklRLV9iS1ZtUGhIRktBZlBrd05QeFpuWlJ5emRvc3p1bDk1bHJ0OXJkWHRzWXlQQkt6TW9qQXBMdlp1aktMak50aG5ES3hvcFFZaw?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          }
+        ]
+      },
+      "Drones y vigilancia aérea": {
+        "tematicos": 74,
+        "directos": 0,
+        "juntos": 0,
+        "adicionales": 74,
+        "fichas": 0,
+        "directas": [],
+        "ejemplos": [
+          {
+            "titulo": "600 km h and Made in China: The Engines Behind Russia’s Jet Drones That Ukraine Can’t Stop",
+            "medio": "Kyiv Post",
+            "enlace": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBhSlRvOHRpSVhXa0ZaWjB6WWdLYUlCNUNIbkZ3ckw3cU9Ubm82M1R3MzNzYW5salV1RmFaYVdmQ1dKVE4zMmZTc3prVQ?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "A Sensor Built to Spot Road Debris Could Help Troops Shoot Down Drones",
+            "medio": "Military.com",
+            "enlace": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQR3Q2Y3ROY1RRbmZTMWZkRlhGREFURkl1V2VLQnlITzlTRGprZEZkTnFjVkRoUzYxZy05c0gxUTRrSXRSdUhnMGRIVk9hTk4zeEFIOW5vNHpJQzdXWkZ6MWo2ejFyaGdyaWV3cmkwek4zdUtRR3hveUlfVFFPQjB6T1lUZThZME1XNDBIX0l6QmVQV05abWc?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "'Absolute lie’: Iran denies supplying Cuba with attack drones after US strike on Havana",
+            "medio": "The Times of India",
+            "enlace": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNREVvN2JlWXdNWlBMNHBseVZCMEtYa1NUc2dpcVdxZmZaenJPSXNFS0ZIdmhadlQyS1JiV2FhNnd5blJjaDFKeWtMVm82clNsRVIwZ242ci1Ec1c0MEtGdXdPWU1jQVh6Zi1odHV4SmJfM2loMkpFUG1FR3RUak5mMi1EOHNqSV9wZTh4WWRKeU9STGJYQ2FUYWpNOEpMcnh3Z1RRRlhvZjZGYXB1TGNXRmtZMGNjb3h4Q0pKQjdzcTMzbUVnZXBQck00QTVLT3BZNjVqOGZpT2s2Z3pvODZZOUhIU3dkSEZYSUZhX2o2dEJNU2ZFaE0w0gH8AUFVX3lxTFBKcnVKU2MyS0dsb29LU1kxZkN4YzBsdjVmRzNqZUllMEg3dnBrMDNQYUpocXNTdmdyclRQeWRqQVNCekpQMlJid1VHYnJPWi1iOFJ6dTBQZHJWb0RJYkk2V2lESS1Kc0NibEw5Vy1OLUF1VF9nSXlHbDE5SXd6UnlUZ3l4TDdPNXczRElZQmZJUExJRGVmTENkYm8xcGZTaFdCcC12T0hoQmQ5LUVtSXd3TnplblppUTgyT0MxaERPSU4zOTBvTkc4UTJrRmsyY0ZPM0E1blJQVXpnRmZQTU1HVG1qUlJNNjF6eXQyT2NPbnZRaG9HWWdPNzJ3bw?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          }
+        ]
+      },
+      "Generación con gas": {
+        "tematicos": 3,
+        "directos": 0,
+        "juntos": 0,
+        "adicionales": 3,
+        "fichas": 0,
+        "directas": [],
+        "ejemplos": [
+          {
+            "titulo": "Cost to Build a Natural Gas-Fired Power Plant Surges 66%, BNEF Says",
+            "medio": "EnergyNow.com",
+            "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOYmQwdDBsazhzT2FUTC11R3k1a0ViMUZOOHdLcWhqWjBBQ2RWX0pJcmR2cXN2UjhTZnpXUDJsVTNBd3hfMnRnb2VuaHhFSEdHblRTTzVWcmpyT1J3QkZrWnN2SHd5MFN4YXd1QVZ1Mk91SlJRcTh3Vk9saVpPM2xEbHFwbnppbmcwRVNjTEt0bzVkNGxjeXFFVzRnbC0?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Sino-Moroccan Consortium Wins Contracts for Tahaddart 2 and 3 Gas Power Plants",
+            "medio": "The North Africa Post",
+            "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWmlNdll3YnhTbGl0WnktVGo0MHktcW5ja2RvaVl1XzZvdy1IdktVNU5LYUNFWVZFY2trTXhSbTZHaFJmZzlWRGxidk5MSk94WXlWdXJBQ0NHR1RjV0xaa1Q0eUFkS1NIbWoya1FmWFY0QTRFT2t3XzY4MGdyTlUwMXhiVGlwemdWMS1qMkxKV1VBQXp6OVBhNWo5Z0JTUEN4bnBzVk4yWmxJQzRGd3l2N3J0T2I3VDFoWHc?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "South Korea's Doosan Chairman Park Jeong-won Calls for Timely AI-Era Investment, Backing SK Siltron Deal and Gas Turbine Orders",
+            "medio": "BigGo Finance",
+            "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5QUUZtT2xsSl9wclZybEs4YU9KNGpMOVBJRWtoOW03MWtHaHRROHA4a1h5QUpfb1FwYmJ2bFpmU3BLc0ZncW5FXzM3TnJYN1dlTGNBMWR3OHdHaEEzVmR6Y19yQ0lNRllsZWN5Zk9NMnF4d0hoZEE?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          }
+        ]
+      },
+      "Fármacos peptídicos": {
+        "tematicos": 27,
+        "directos": 0,
+        "juntos": 0,
+        "adicionales": 27,
+        "fichas": 0,
+        "directas": [],
+        "ejemplos": [
+          {
+            "titulo": "All celebrities who have admitted to using GLP-1 from Oprah Winfrey to Elon Musk",
+            "medio": "Irish Star",
+            "enlace": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOa0FFUU5DM1p6ZkNyM05FTWdubFozMVVGQTc1Y3ZpeVB6WE1UWUVDXzJ1ZWlmazl3cnZYakJnVnMwNEExaDQteWNDTFpZdHdYdEs2bENVZzh6YU91dVdkQ0RRNFIzX2R0MjZHN2VvMlE0LTdDbHFQSzQzOUxaanRNR2hBTnFjYmQ2MVFQR2YtTVBMTUxYZjFnVlR4TDViX0Vj0gGbAUFVX3lxTFAxdFBOZWtGYmJYemhMN3BWQ1JtZXhTWENwM1N1clVlUFE2MHBuTC15eHFFVXU5cDJ2YTJzWTJNTXhtUGZhemk4RDl5M2NTUmlUbWFpV2ZkVTVMSjBuWmh2ZHBKbVhwZktYN2RiQTAwcmdkVy1zZGExeG5FV2pIb0VjNkowQmF3MlAyb1gxcVN4Q2E0NnNobmpaOUxr?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Big Pharma Is Riding High. But A  120 Billion Patent Cliff And Cheaper Weight-Loss Drugs Could Spoil The Party.",
+            "medio": "International Business Times",
+            "enlace": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVnVhTGFwXzk1YnhRTTJHWmtLME1WdE5XWEtvOWFPQlhTY00temo4eXAxY2lRaWQwM2ktYUJHMGQ3bmY4RUhTMTcxOWVNelRZb0lEV1FGQlhtQzE3VGdGWE9rbV9wREtMYW5yZjdHUldsTjNSOEM3cEw2ZjVzbnpVN1hFc3JvV0h5Uy10bQ?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          },
+          {
+            "titulo": "Brome adds six high-protein, low-calorie options for GLP-1 users",
+            "medio": "MLive.com",
+            "enlace": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZm1VWUc3c1RuYlQ1a2ZmSlR5Q0pobmlJNDRQR3RFdTB4VWtpelY3ekY1b01UYlBDZ056R3pmMkpIeUwybmJydFBET1BneDVVMm5TbFZKeTV0b0ZfbGdfSEhNRWx0NHBvOUFnU2JyMmFRa3czbHU4SmRaTzB4M3hCUHZlejJRRExHWTFHTVdyRnJuY3JJbGtYXzdrR3ZuYWx4LXFnZWtMc2QwOF92MExadg?oc=5",
+            "empresas": [],
+            "tema": true,
+            "ficha": false
+          }
+        ]
+      }
+    },
+    "indirectas": [
+      {
+        "tema": "Nuclear avanzada",
+        "rutas": [],
+        "centros": true,
+        "titulo": "Adani Group commits  2.5 lakh crore to nuclear energy, plans  100 billion AI data centre push",
+        "enlace": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQNDg1VjFTZFRjYV9IdllRQVhyU2dZY3ZRRVJDdWx3eWZkbXNxQW1pbU1oZGFWcTdfNEVPMGVKYThtWHV2Q2lzVzMxZURCdjA2YTlKSVV2TElvZUZSdGl5bVZQdXpkSTk5Y29KWV82bTFoOUx2d19jUUFEVTRTN0tkV0tpZGF0QkoweVI2UWp3ejJ6SG1MNWVGdWxnZGhZN0l1azBqTGYtRjNBZjcwT21iWGFNSlR6TjlxemJuVlctUXVFYnJGRnBsSUlyd1Zxd9IB0wFBVV95cUxPRm52QUtqS25ENjdpWHh6bG1nUFdoYkYzOThsODVESUVWcDlreFc4Q1h3a0FEVjVTWGhOOFZKN19iekpiNTFqWF92VmRoVk8xa2FoV3FzWldMRTU0ZndUUUJ2V2xrV3NjcWpqTHBOekNQdzFEeTJVY2NZQmlRREo4OG4xX2x0d2JiemxuU01QTFFERXhZRUZ5QU5WV3FzcUFkdml2bXQyeFBSM1dhQ1lHX1lObDRnZXdEQzFTeGp5UWo1TkRpdzNPM1lqM2tGWTF6STBJ?oc=5",
+        "medio": "CNBC TV18",
+        "origen": "dirigida"
+      },
+      {
+        "tema": "Nuclear avanzada",
+        "rutas": [],
+        "centros": true,
+        "titulo": "Adani Group picks 5 long-term bets from AI data centres to nuclear power",
+        "enlace": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOXzlkYUlxNkNqWDhjdHlXckljTjZOZ18xVkN3MEtRSVZXVXdwbko2QS1qVmVpbW9EUUUxMkR0VmlaTEhIUEtkVEJxZnRpNy1HeXRlNUJtQWs2d0NPVzhIeXh4MjJCLUhtRFhnWGNKTjdQckV1TFRzWWpoS3VXNDhDbFZTV1NZbEZhMXhyZ3M3WDBrYTdLVUNxQnJmMWVaT3BZbmQwQVBuZWVfakZ4Y1QxRk9BREY0bVFrc3NiZDdMS19hZWdqekcyOUtsRDZkV2x6OTdoZzlfQ2VKVFZtZllWdkpPNjBzMVRyOGFaZNIB8gFBVV95cUxQb2pLWFBKejNXWkh1a2xPSncwZWg4eDl0X2I0TXh0Q3AtVm15NW1acU51OC1ubU1LSHVVTTg4RUpNZkRDZkRpaEFwV3czZkx2MXdZT21tNjBXWll3cVo3bnEwUFBoekZsZEtFeUgwSGptVnVCOGhaM0p5aFNLek5NejFKcHJJallNNHNmQ3VSUkxwcnBYWXJFMlB6aDRkS1pRRXlGdGtOb2c2T3FpVXljN0VkcExxNXNNT1JQMHpsaE5NdXU2YmtOTmVOT292NC1LeURUOVpDQmktSG82enplLW52ZVc0ZGlKcmlpZjNEcmd1dw?oc=5",
+        "medio": "The Economic Times",
+        "origen": "dirigida"
+      },
+      {
+        "tema": "Nuclear avanzada",
+        "rutas": [],
+        "centros": true,
+        "titulo": "Adani bets  2.5 lakh cr on nuclear power,  100 bn on AI data centres in five-sector push",
+        "enlace": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZVFhMmNCMl9zelZSeUpHeXhySzR6VVpya0twWjBTV1A5dGRpTExKRGdpblVvUkQtSFNVcXFJR3ZqTWkwYWFGYUt4UVk2YXV5MDdwbUs5WlJPbXFIVjVhTWpjMXJKUFdBMVR2Qk1tbm1sUGx6Nm9HZ1FkMHZoc3F2clNtREJrRVRlWDdpZmF0Uk5VeGtBVG1HS3p4ZDl4QXhLdVZHdUFOZHVwQkZuOTJPaldjWlNVM2N1M2JBWEJGUUR1dFZsSG5JYTZoZElVNTE0eEFuM2dEOW15Zw?oc=5",
+        "medio": "TradingView",
+        "origen": "dirigida"
+      },
+      {
+        "tema": "Nuclear avanzada",
+        "rutas": [],
+        "centros": true,
+        "titulo": "Adani bets Rs 2.5 lakh cr on nuclear power, commits  100B to AI data centres",
+        "enlace": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcEdDTXA5QUt1RGhfTW1TZ2JfUDJ5Q1NBR1NLU1VzRHVwOXRiX0xWTVFaUnNNV3hrM1BQeXI1VGFPbkRoU3FJMmVyWUNCSHdsM180QlVlQkNkWUtxMklRLV9iS1ZtUGhIRktBZlBrd05QeFpuWlJ5emRvc3p1bDk1bHJ0OXJkWHRzWXlQQkt6TW9qQXBMdlp1aktMak50aG5ES3hvcFFZaw?oc=5",
+        "medio": "YourStory.com",
+        "origen": "dirigida"
+      }
+    ],
+    "cadenas_ia": [
+      {
+        "proyecto": "KILBY",
+        "titulo": "Microsoft and Chevron Sign 20-Year Power Deal For Texas Data Center",
+        "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNmtOMnRJVnZpV0VpVE1FdDZhSGJtLWtoY0Q0ODhXaVpfdzBmQU16X3A3MUw5TEo2T0VoRTBwZXlvX19kLXcyMFVXUE9yNGpxekRWcG4wOFQzYVJiMHJVWTEtY0JiOVhyeXlhaS1EX1ZaRDhPN1Q4S2tCOTlNT216eVl5WnhBeFpNa2RDOVBhWk1CdElYMWZ6eHZqSFBjN1k?oc=5",
+        "fuente": "https://www.chevron.com/newsroom/2026/q2/chevron-signs-20-year-power-agreement-with-microsoft-for-west-texas-data-center",
+        "proveedores": {
+          "CVX": "Energy Forge One, filial de Chevron, firmó el acuerdo eléctrico",
+          "GEV": "GE Vernova figura como fabricante previsto de turbinas principales",
+          "CAT": "Solar Turbines, filial de Caterpillar, figura para capacidad adicional"
+        },
+        "pendientes": [
+          "CAT",
+          "CVX"
+        ],
+        "comprobar": "Verificar emplazamiento, órdenes por fabricante y entregas. No atribuir compras a AZAD sin pedido específico."
+      }
+    ],
+    "proveedores": {
+      "menciones": {
+        "SUPX": {
+          "general": 0,
+          "trends": 0
+        },
+        "TSSI": {
+          "general": 0,
+          "trends": 0
+        },
+        "TGEN": {
+          "general": 0,
+          "trends": 0
+        },
+        "POWL": {
+          "general": 0,
+          "trends": 0
+        },
+        "AAOI": {
+          "general": 0,
+          "trends": 0
+        },
+        "AAON": {
+          "general": 0,
+          "trends": 0
+        },
+        "EOSE": {
+          "general": 0,
+          "trends": 0
+        },
+        "NVTS": {
+          "general": 0,
+          "trends": 0
+        }
+      },
+      "pistas": [
+        {
+          "tema": "Baterías industriales",
+          "posible_emisor": "LG",
+          "titulo": "LG to Supply Tesla With US$4.3 Billion of Batteries - Energy News, Top Headlines, Commentaries, Features & Events",
+          "enlace": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOV1BjNER0TEE5c2kzcGZHUXc5VzNYaVNMX1hmVTJScGdHWnN3Z0p5a3QxckhjVkJLQWZSXzZQc2UyYlZ2dnFLX2tsSE5jTlp0NkhuR0pzYlRjcmhVTjVKdTJvNlNjNHp0OEVheHBidUhBaDlWb2VHd0I5VmcyZmxMaFV5cFR1U0gy?oc=5"
+        },
+        {
+          "tema": "Generación con gas",
+          "posible_emisor": "Sino-Moroccan Consortium",
+          "titulo": "Sino-Moroccan Consortium Wins Contracts for Tahaddart 2 and 3 Gas Power Plants",
+          "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWmlNdll3YnhTbGl0WnktVGo0MHktcW5ja2RvaVl1XzZvdy1IdktVNU5LYUNFWVZFY2trTXhSbTZHaFJmZzlWRGxidk5MSk94WXlWdXJBQ0NHR1RjV0xaa1Q0eUFkS1NIbWoya1FmWFY0QTRFT2t3XzY4MGdyTlUwMXhiVGlwemdWMS1qMkxKV1VBQXp6OVBhNWo5Z0JTUEN4bnBzVk4yWmxJQzRGd3l2N3J0T2I3VDFoWHc?oc=5"
+        },
+        {
+          "tema": "Generación con gas",
+          "posible_emisor": "Moroccan-Chinese Consortium",
+          "titulo": "Moroccan-Chinese Consortium Wins $1 Bn Contract to Expand Tahaddart Gas Power Plant",
+          "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbDlDeklMZjJPZ0pPSEZSZlkzLURqMjZZU2Y3VjBwRmdacG9LUW1ISGRHVjBXSjUtTUVkTFNlVzFiYXhKdDZERV9hd3VDLVNGYjdMWV9VRy14VzVPWW4yWDV2bXBBZTcwUUJTcUMtOVRLMHZIcEljNkNRZG1lWW93bUJXZWdVaTZVZ0VKMFBLOUlCR19VbnU4X25oWVk0OWVLbWV6d1RuRkJSTUs1WENjeDFaUQ?oc=5"
+        }
+      ],
+      "sec": [],
+      "corte": "2027-01-01",
+      "cobertura": 8
+    },
+    "cierre": "2026-12-31",
+    "diferencias_pp": {
+      "AAOI": {
+        "5": -8.42396301386299,
+        "20": -30.483965530140377
+      },
+      "AAON": {
+        "5": -5.69355633005193,
+        "20": 0.46048857131496534
+      },
+      "ELVA": {
+        "5": 5.259050312310709,
+        "20": -11.513173056195313
+      },
+      "EOSE": {
+        "5": 10.345365421845475,
+        "20": -6.799576833983112
+      },
+      "HUT": {
+        "5": -10.024176544120033,
+        "20": -21.908101058950592
+      },
+      "IREN": {
+        "5": 1.3437296520542374,
+        "20": -20.55287326174643
+      },
+      "KRMN": {
+        "5": -7.055443704568287,
+        "20": 12.54934694013804
+      },
+      "NVTS": {
+        "5": -6.255578815352603,
+        "20": -18.955422814606703
+      },
+      "POWL": {
+        "5": -7.868002284268128,
+        "20": -13.987261152445996
+      },
+      "RIOT": {
+        "5": -3.0461753721489293,
+        "20": -16.142197179174623
+      },
+      "SUPX": {
+        "5": 6.277111622096654,
+        "20": -1.0927302904285785
+      },
+      "TGEN": {
+        "5": -22.154088369549584,
+        "20": -45.04463215270478
+      },
+      "TSSI": {
+        "5": -1.6405020158227757,
+        "20": 5.740100588920727
+      },
+      "WOLF": {
+        "5": -3.50553754224866,
+        "20": 22.61493597730536
+      },
+      "WULF": {
+        "5": -7.4676335332846016,
+        "20": -25.180679063433086
+      }
+    }
   }
 ]
