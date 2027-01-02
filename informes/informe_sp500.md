@@ -1,4 +1,4 @@
-# 2027-01-01 — Monitor SEC & Noticias S&P 500 v3.4
+# 2027-01-02 — Monitor SEC & Noticias S&P 500 v3.4
 
 *Sincronizado con `sync_monitores.json` (2026-12-31).*
 
@@ -26,19 +26,28 @@ Sin nuevos `8-K`/`6-K` de terceros en la ventana.
 
 ### Lockheed Martin (LMT — Ancla S&P)
 - **Alertas oficiales:** Inv. c/p desfasada (2011-12-31 vs 2026-09-27) [ShortTermInvestments]
+- Noticia [catalizador]: [Ondas Caps Off 2026 With Military Robotics Contract — RTX, Lockheed Martin Dominate Year-End Defense Deals - Stocktwits](https://news.google.com/rss/articles/CBMi-wFBVV95cUxNYUVmSmh1dG1ZU0VnejhVMHEtbHhvOXBfT05xTllybVFwcHdsRHl4eGVNU0VPb2xLdll6UFJ0RzFTZVJZR2d1VVFYWV8zMXJvd1FkajBzWFp2eWI2Qzhqc0UwYW1BcV85Tmd3RWhyY1NNam81TEl5ZHJabTJyXzVsTU9DaHE2dEgta3V5a3hqWVpIWk9zRW42NnRYVWpQUy12TjRYbDk0ZUxiZzF1Mi1NTVNORHp5dTZTWUxncmJpQnNIY25qRVNRdnpRMXpfZUV1S0FRbDhiS3RmZUpqaWxJLU1Kb1NZYW9NdmhIUGlvRXFEd2hja0pyc0xGNA?oc=5) — *Stocktwits*
+- Noticia [catalizador]: [Excluded from the 6th generation, is Lockheed Martin paying the price for its F-35 commercial strategy? - Meta-Defense](https://news.google.com/rss/articles/CBMiigFBVV95cUxPTDdOOGFiXzFBZTRMbm9Td2FITFRKcVhDWGdRbXV2bW1GbnpHUndWRml0NnVCa0g3TTY2Y3hQOXhXZS1pMmw1MkJnM0gyb1dtYmU2TmdZLS1JZzRVTU50M1FQZFNEdTBkTVZDdk9melJST3JLbThlX25CVVh3eTNsVGd5LTRaREhLcUE?oc=5) — *Meta-Defense*
+
+### RTX (RTX — Ancla S&P)
+- Noticia [catalizador]: [RTX: Positioned To Profit From Defense Spending Boom (RTX) - Seeking Alpha](https://news.google.com/rss/articles/CBMilwFBVV95cUxNcTU2bnE4WWNUSVZ1bUs5MVNIeGh4TGd3eGZJNDFpUnAxRFBIQ3ZmWHplWU4yUEI3NENxc0ZaZ1g2VkVINHJxdjV6MVJrdG8takRhX2hiVHZMUk9JeEJWYTRaOFB1R0QwNmc2czBoVlUwRHhsbTRVSTFmNjdkYlh3NjE3T1p2UXNWeFdrMHhlS3A5ZnFGdGpZ?oc=5) — *Seeking Alpha*
+- Noticia [catalizador]: [RTX Corporation Edges Lower Amid Broad Defense Sector Consolidation - 재경일보](https://news.google.com/rss/articles/CBMiYkFVX3lxTE05T2pvcWdTWlcxRDN4UEx5eERMdHhyWEtlWkJOdUZjSFdsS1NYWFBQNFcwWTNKVTNwTUs3bkxjYWFKSnlWZS1NNDgxSXo3eDFWODhpTmVMYkVFYnRxX1RQeERR?oc=5) — *재경일보*
+- Noticia [catalizador]: [RTX's $340 Billion Backlog Equals About 3.5 Years of Sales as Shares Rise - TradingView](https://news.google.com/rss/articles/CBMizAFBVV95cUxQVkZfeGpaUkgxcktaSHBITnpLaGNYcnl2N1dkbXdta3ljdXl2Uk5tU1NYZ3RxcHU2ZzBHRzFaOWdYZVRmRldKeG96TE9xd0ZmbTNqT01BdmxYUFpNcGVNVFoxNnRVNVFzMUFKVzA4S1hBMWI3QVhheXFSYWJwVkwxLWxXb1k5YWJoZEM1STJlV1djemxudG5pUGtIeEdEbnhoaTVOdWVFMGc1UTRQSkNMYVRqV2hYZzVDVk9wcGZ4UlplWE95YmlFRlY3MXQ?oc=5) — *TradingView*
+- Noticia [catalizador]: [One Strike Isn't a Defense Budget - The Globe and Mail](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMFU1eVlybWRVWTAxTnhEdDJnSzk5dERIOGMydE4wWnd6OC1TUjR6X0lDU0Q3b0VjcnRnRmYyRXhTeGEyV0JiWW5hWjlON1lrZkVOMm5QTUlIZEwtUWR3czlyQ3RGejdLa1p1bmd5a083b0FPYVBtdWhxcFJZaXFOM2s4SHZtaUdpeVRFRWp5dF8yVXNVRDlfOVJPSmN0YXZFZ0VCU1BnMktid2JDSUtHa2ZHbEl6QUgtb29R?oc=5) — *The Globe and Mail*
 
 ### GE Aerospace (GE — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Ingresos y EBIT con distinto periodo
-- Noticia: [40 Under 40: Jenna Heaphy of GE Aerospace keeps her bucket list filled to the brim - The Business Journals](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVzdZbFVmRmkzX0VoVHZtOWFKMDZtNHBJV3ZsVWxGTUJCc3N3X29ldWNnbkVxNVllMnF0U05qS1dfX3ktdGRvb1NMSjZhLUN3R1FpOTJOY2FIM2JPVkFEQ1JCbmlKNTlmVU1XSHUybTdqRVhtakU3ZkVIUnhEMXpfUlN1Xzh2aTB3Y3ZwUmoySUxrdG1ZaG9KeUNGSl95VkgyZmpGUU9vMzI?oc=5) — *The Business Journals*
 
 ### GE Vernova (GEV — Ancla S&P)
 - **Alertas oficiales:** Caja incluye efectivo restringido · Deuda c/p desfasada (2025-12-31 vs 2026-09-30) [ShortTermBorrowings]
+- Noticia [catalizador]: [GEV vs. DUK: Which Stock Offers a Stronger Investment Opportunity? - The Globe and Mail](https://news.google.com/rss/articles/CBMi4AFBVV95cUxOdU05anR4ZnNhcXVRNGJpYUxaVjdYTVQzYU04NC1rRnQyb0VJbWVjcWZhdXVuRExJX20za0R6NTJURER1RWpPa2xjUmhIX0NnMTVtOUREaDRJd2JvTjFrX09mZzkyTjg1QzFIX2o1d3BfVmdTZFRocHhYVE9YNU1fOWhQLXE1S3pzR05QTkJPQXUxZkFhVkxqcVoxMnNIUGNzUHNoMmduTmltS2FCbmFkLS0wSmtRQjUwcS1xVUExM2ZwSGxQbmdFTFQxWmUyTUkySjdjOFJrcEhoNEJkVjh0Nw?oc=5) — *The Globe and Mail*
 
 ### Eaton (ETN — Ancla S&P)
 - **Alertas oficiales:** Ingresos y EBIT con distinto periodo · Acciones XBRL >90d y portada no concluyente (verificar)
 
 ### NextEra Energy (NEE — Ancla S&P)
 - **Alertas oficiales:** Sin CapEx XBRL para calcular FCF · Acciones tomadas de portada (2026-09-30)
+- Noticia [catalizador]: [Is Renewables Backlog Growth Altering The Investment Case For NextEra Energy (NEE)? - Webull](https://news.google.com/rss/articles/CBMiWEFVX3lxTE1lOV9rY1YtV0Z0WERCcWJtdExJVVJCLThPaFlkVFpvS2hZS1hOcDB1MXJjLS1ZeHJpWVMtaEVBVkZnZW5VSVNQWFlwbW1qZzVPYzR4OW5LYjQ?oc=5) — *Webull*
 
 ### Eli Lilly (LLY — Ancla S&P)
 - **Alertas oficiales:** Inv. c/p desfasada (2025-09-30 vs 2026-09-30) [ShortTermInvestments] · CFO y CapEx con distinto periodo
