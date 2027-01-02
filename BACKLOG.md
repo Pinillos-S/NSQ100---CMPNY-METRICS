@@ -3,8 +3,9 @@
 ## Alternancia de investigación y operación
 
 - [x] Fase 7 · 02/01/2027. Simular error de cálculo y fallo de escritura, conservar los tres archivos y comprobar la recuperación con un reintento.
-- [ ] Próximo turno de investigación. Comprobar una relación comercial distinta de Corning–Meta (PR #69) con fuentes primarias fechadas. Evaluar exposición, ejecución, financiación y riesgos fuera del registro congelado.
+- [x] 02/01/2027. [Lumentum y NVIDIA](informes/LUMENTUM_NVIDIA.md) en seguimiento documental. Revisar producción en Greensboro, cobros y posible cambio de perímetro con Marvell.
 - [ ] Próximo turno de operación. Vincular cada intento con el corte de entrada, la versión y los informes generados. Comprobar la reproducción automática y probar alertas solo en simulación hasta validar el orden fuera de muestra.
+- [ ] Después de la trazabilidad, investigar otra relación comercial con evidencia primaria fuera del registro congelado.
 
 ## Hitos de datos y validación
 
@@ -19,5 +20,5 @@
 9. [x] Contrastar las ventas centrales de 2027 con los nueve meses publicados y las guías del T4 de AAOI y NVTS.
 10. [ ] Cuando se publiquen resultados del T4, comparar ventas y margen bruto no GAAP con los rangos de noviembre. Conservar las revisiones aparte y distinguir el resultado económico del bursátil.
 11. [x] Ampliar la cadena óptica con [Corning y Meta](informes/CORNING_META.md) fuera del registro inicial.
-12. [ ] Fase 7. Revisar la publicación diaria y simular un fallo y la recuperación en un entorno aislado. Verificar que se conserva el último informe válido y queda constancia del fallo.
+12. [x] Fase 7 (PR #70). Revisar la publicación diaria y simular un fallo y la recuperación en un entorno aislado. Verificar que se conserva el último informe válido y queda constancia del fallo.
 13. [ ] Alternar nuevos proveedores documentados con mejoras de trazabilidad y pruebas de alertas simuladas. Revisar Hickory cuando haya evidencia de producción o entregas.

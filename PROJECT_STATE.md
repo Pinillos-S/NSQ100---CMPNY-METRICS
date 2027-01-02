@@ -1,8 +1,10 @@
 # Estado de trabajo · 02/01/2027
 
-Base de trabajo en main 5f851f3 con #68 integrado. Rama `investigacion/corning-meta`. Dot se encarga de la integración.
+Base `c89e596` con #69 y #70 integrados. Rama `investigacion/lumentum-nvidia`. Integración a cargo de Dot.
 
-[Corning y Meta](informes/CORNING_META.md) quedan en seguimiento documental separado de los ocho puestos originales. Próximo bloque independiente de fase 7: probar fallo y recuperación de la publicación diaria sin afectar al último informe válido. Mantener las fechas de validación indicadas abajo.
+[Corning y Meta](informes/CORNING_META.md) y [Lumentum y NVIDIA](informes/LUMENTUM_NVIDIA.md) quedan fuera de los ocho puestos originales. Lumentum confirmó la adquisición de Greensboro. La inversión de NVIDIA en preferentes y las ventas de componentes se contabilizan por separado. Sin desglose de caja del contrato. Revisar entregas, cobros y la operación con Marvell.
+
+Siguiente bloque de fase 7. Registrar la versión, el corte de entrada y los informes de cada intento de publicación, incluidos los fallidos. Mantener las alertas en simulación.
 
 - Fase 3. [Liquidez](informes/LIQUIDEZ_PROVEEDORES.md) y [umbrales de riesgo](informes/RIESGO_PROVEEDORES.md) calculados para ocho empresas. No hay probabilidades calibradas a cinco años.
 - Fase 4. [Radar](informes/CRUCE_PROVEEDORES.md) con dos capturas reales en el corte, separadas por 4,51 horas. Solo la más reciente entra en la ventana semanal. Comprobar el último historial al reanudar.
@@ -23,7 +25,7 @@ Base `ed68bad`, rama `fase7/recuperacion-radar`. El flujo diario abría el cruce
 
 Prueba aislada con `python -m unittest discover -s tests -p test_narrativas.py`. Se fuerza un error de cálculo y otro al sustituir el tercer archivo. Se compara cada byte con el corte previo y se reintenta tras retirar el fallo de escritura. Sin consultas externas ni muestras añadidas. Con el historial y el texto del radar ya guardados se reprodujo el cruce del 02/01 sin diferencias. Suite completa local de 485 pruebas superada con Python 3.12.
 
-Sigue la investigación de otra relación comercial y después la trazabilidad de la publicación. Dos capturas no cubren 14 días. Los comunicados de [AAOI](https://www.sec.gov/Archives/edgar/data/1158114/000168316826008351/aaoi_ex9901.htm) y [NVTS](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm) de noviembre son guías del T4. No se verificaron resultados del T4 ni ha llegado la fecha base bursátil. Sin alertas predictivas.
+Dos capturas no cubren 14 días. Los comunicados de [AAOI](https://www.sec.gov/Archives/edgar/data/1158114/000168316826008351/aaoi_ex9901.htm) y [NVTS](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm) de noviembre son guías del T4. No se verificaron resultados del T4 ni ha llegado la fecha base bursátil. Sin alertas predictivas.
 
 ## Reproducción
 
