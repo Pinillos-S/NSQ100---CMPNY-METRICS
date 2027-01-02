@@ -48,7 +48,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01",
+   "revisado": "2027-01-02",
    "plazo_modificado": true
   },
   {
@@ -101,7 +101,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "KRMN-2027-03-15",
@@ -129,7 +129,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "HUT-2027-03-31",
@@ -201,7 +201,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "SKY-2027-03-31",
@@ -297,7 +297,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "XE-2027-03-31",
@@ -372,7 +372,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "ELVA-056741",
@@ -514,7 +514,7 @@
     }
    ],
    "seguimiento": [],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "WOLF-416987",
@@ -608,7 +608,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "XE-256369",
@@ -661,7 +661,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   },
   {
    "id": "ONDS-099531",
@@ -695,7 +695,7 @@
      "revision_completa": true
     }
    ],
-   "revisado": "2027-01-01"
+   "revisado": "2027-01-02"
   }
  ],
  "vistos": [
