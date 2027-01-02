@@ -26,6 +26,8 @@ El piloto del **1 de enero de 2027** cubre **11 empresas, 14 proyectos y 18 rela
 | Qué margen y caja generan Powell y AAON | [Auditoría conjunta](informes/AUDITORIA_POWL_AAON.md) | Comparar nueve meses y separar pedidos, marcas y segmentos. Reproducir con `python -m herramientas.auditoria_powl_aaon` |
 | Qué crecimiento exigirían las valoraciones de los ocho proveedores | [Comparativa y escenarios](informes/OCHO_PROVEEDORES.md) | Ventas de doce meses, caja y efecto de nuevas emisiones. Reproducir con `python -m herramientas.ocho_proveedores` |
 | Cómo cambia el valor por acción según la ejecución | [24 escenarios individuales](informes/ESCENARIOS_PROVEEDORES.md) | Ventas de 2027, márgenes, financiación y valoración en 2031. Reproducir con `python -m herramientas.escenarios_proveedores` |
+| Cuándo compensa el riesgo | [Umbrales por acción](informes/RIESGO_PROVEEDORES.md) | Peso favorable mínimo bajo distintas condiciones de financiación y reglas de calibración |
+| Cuánta financiación haría falta | [Liquidez y dilución](informes/LIQUIDEZ_PROVEEDORES.md) | Prueba mensual desde el balance de cada proveedor hasta diciembre de 2027 |
 | Qué previsiones cumplieron los proveedores | [Historial de ejecución](informes/EJECUCION_PROVEEDORES.md) | Ventas, márgenes, revisiones, hitos y financiación. Reproducir con `python -m herramientas.ejecucion_proveedores` |
 | Qué tendría que cambiar para justificar el precio | [Sensibilidad de ocho proveedores](informes/SENSIBILIDAD_PROVEEDORES.md) | Umbrales de ventas, crecimiento y margen con 384 combinaciones de ejecución, financiación y PER |
 | Qué empresas ganan atención | [Cruce de ocho proveedores](informes/CRUCE_PROVEEDORES.md) | Valoración fija, rendimiento frente a SPY, prensa, Trends e hitos |
@@ -45,13 +47,9 @@ En RIOT, el recorrido va desde [las rentas y la deuda de cada instalación](info
 
 ## Estado y hoja de ruta
 
-| Etapa | Situación | Alcance |
-|---|---|---|
-| Fase 1 · Descubrimiento y auditoría | [Corte documentado](informes/CIERRE_FASE_1_2026-12-31.md) | Los monitores de Nasdaq 100, S&P 500, Crypto SEC y cripto en cadena alimentan la revisión de candidatos, dossiers y compromisos |
-| Fase 2 · Análisis profundo | **En curso** | Relacionar anuncios con proyectos, seguir hitos, modelar escenarios y registrar hipótesis antes del resultado |
-| Radar de narrativas de EE. UU. | [Piloto operativo](informes/NARRATIVAS.md) | Comparar picos de búsqueda, presencia en prensa y rendimiento relativo. El [historial](datos/historial_narrativas.json) conserva las muestras diarias |
-| Validación prospectiva | Método disponible, evidencia por acumular | Evaluar por separado el cumplimiento económico y la evolución frente al mercado y al sector |
-| Evolución propuesta | Pendiente de validación | Distinguir tendencias emergentes, persistentes y en agotamiento. Contrastar si coinciden con cambios documentados en financiación o contratos |
+[Hoja de ruta](ROADMAP.md) · [Estado](PROJECT_STATE.md) · [Tareas](BACKLOG.md) · [Decisiones](DECISIONS.md) · [Cambios](CHANGELOG.md)
+
+El [descubrimiento](informes/CIERRE_FASE_1_2026-12-31.md) y la investigación tienen un corte documentado para el piloto. La fase 3 estudia viabilidad financiera y valoración. En paralelo, la fase 4 recoge [narrativas](informes/NARRATIVAS.md) e [historial](datos/historial_narrativas.json). El registro prospectivo está disponible para validar hipótesis antes de automatizar una clasificación.
 
 ### Cómo interpretar una narrativa
 
@@ -90,6 +88,8 @@ La **prensa general** permite observar qué temas ganan espacio sin pedirle al b
 | Con presencia sostenida | Con presencia sostenida | Persistente |
 | Con presencia sostenida | Sin presencia sostenida | Menor presencia |
 | Sin presencia sostenida | Sin presencia sostenida | Sin continuidad |
+
+Las clasificaciones de seis y catorce días exigen capturas separadas entre 18 y 30 horas. La tolerancia de seis horas es experimental. En el [cruce semanal](informes/CRUCE_PROVEEDORES.md) se requieren las dos secciones y cuatro de siete días con al menos dos medios para considerar sostenida la presencia. La entrada o la salida debe coincidir con el signo de la variación de cuota. Si discrepan, se informa de señales mixtas. El recuento de Trends y el contraste descriptivo de hoy con días sueltos permanecen separados de estas clasificaciones.
 
 Una base incompleta impide clasificar. Las ventanas de 24 horas pueden solaparse y varios medios pueden repetir una noticia. Los umbrales son exploratorios. No indican la etapa de un ciclo bursátil.
 

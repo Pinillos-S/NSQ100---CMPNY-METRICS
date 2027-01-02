@@ -1,5 +1,6 @@
 """Cruce descriptivo del radar diario con los escenarios congelados."""
-from datetime import date, timedelta
+from datetime import date
+from herramientas import calidad_radar
 from statistics import mean
 
 from herramientas import escenarios_proveedores as ep
@@ -33,19 +34,18 @@ def cambio(dias, clave, empresa=False):
     """Cambio en puntos de cuota media diaria, con el último día incluido."""
     cuotas = []
     fin = max(dias)
-    for i in range(14):
-        x = dias.get(fin - timedelta(days=i))
-        if not x or not x["total"] or x["version"] != dias[fin]["version"]:
-            return None
-        if not {"Negocios", "Tecnología"} <= set(x["fuentes"]):
-            return None
+    serie, _ = calidad_radar.ventana(dias)
+    if len(serie) != 14:
+        return None
+    for x in serie:
         if empresa:
-            if x.get("proveedores", {}).get("corte") != dias[fin].get("proveedores", {}).get("corte"):
+            corte = x.get("proveedores", {}).get("corte")
+            if not corte or corte != dias[fin].get("proveedores", {}).get("corte"):
                 return None
             n = menciones(x, clave).get("general")
         else:
             n = x["temas"].get(clave, {}).get("n")
-        if n is None:
+        if type(n) is not int or not 0 <= n <= x['total']:
             return None
         cuotas.append(100 * n / x["total"])
     return mean(cuotas[:7]) - mean(cuotas[7:])
@@ -99,6 +99,7 @@ def informe(hist, cfg):
             "Las menciones directas se basan en alias. Trends recoge consultas destacadas, sin medir volumen total. "
             "Los titulares dirigidos pueden solaparse con la prensa general. La atención sectorial no se atribuye a cada empresa y "
             "el rendimiento relativo no demuestra que una narrativa haya causado el movimiento.", "",
+            *calidad_radar.panel(dias),
             "## Hitos de las auditorías al 02/01/2027", "",
             "| Empresa | Tema de seguimiento | Evidencia que cambiaría la lectura |", "|---|---|---|"]
     for t in ep.ocho.ORDEN:

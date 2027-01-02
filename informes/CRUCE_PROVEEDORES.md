@@ -27,6 +27,12 @@ El cambio compara la cuota media diaria de titulares de los últimos siete días
 
 Las menciones directas se basan en alias. Trends recoge consultas destacadas, sin medir volumen total. Los titulares dirigidos pueden solaparse con la prensa general. La atención sectorial no se atribuye a cada empresa y el rendimiento relativo no demuestra que una narrativa haya causado el movimiento.
 
+## Continuidad semanal de la prensa general
+
+Días consecutivos comparables al cierre de la muestra: **1/14** (separación de 4,51 horas fuera del intervalo). Se exigen ambas secciones y una separación de 18 a 30 horas entre capturas diarias. El historial conserva también las observaciones excluidas.
+
+Se omite la clasificación semanal por falta de una ventana completa.
+
 ## Hitos de las auditorías al 02/01/2027
 
 | Empresa | Tema de seguimiento | Evidencia que cambiaría la lectura |
