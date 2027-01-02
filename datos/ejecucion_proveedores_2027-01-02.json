@@ -1,5 +1,9 @@
 {
   "corte": "2027-01-02",
+  "guias_t4_2026": {
+    "AAOI": {"ventas_m": [385, 420], "margen_bruto_no_gaap_pct": [29.5, 31], "fuente": "A1", "fecha": "2026-11-05"},
+    "NVTS": {"ventas_m": [15.5, 16.5], "margen_bruto_no_gaap_pct": [39.5, 41.5], "fuente": "n1", "fecha": "2026-11-03"}
+  },
   "trimestres": {
     "AAOI": [
       {

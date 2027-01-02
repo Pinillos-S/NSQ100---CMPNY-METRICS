@@ -8,3 +8,5 @@
 6. [x] Comparar los ocho proveedores por retorno central por acción y comprobar la estabilidad al variar la financiación.
 7. [x] Fijar [orden, fechas, referencias y tratamiento de ausencias](informes/REGISTRO_PROVEEDORES.md) para el primer contraste bursátil.
 8. [ ] Verificar el orden fuera de muestra antes de automatizar alertas. Mantener el corte inicial separado de los resultados futuros.
+9. [x] Contrastar las ventas centrales de 2027 con los nueve meses publicados y las guías del T4 de AAOI y NVTS.
+10. [ ] Cuando se publiquen resultados del T4, comparar ventas y margen bruto no GAAP con los rangos de noviembre. Conservar las revisiones aparte y distinguir el resultado económico del bursátil.
