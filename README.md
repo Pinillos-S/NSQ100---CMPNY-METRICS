@@ -45,13 +45,9 @@ En RIOT, el recorrido va desde [las rentas y la deuda de cada instalación](info
 
 ## Estado y hoja de ruta
 
-| Etapa | Situación | Alcance |
-|---|---|---|
-| Fase 1 · Descubrimiento y auditoría | [Corte documentado](informes/CIERRE_FASE_1_2026-12-31.md) | Los monitores de Nasdaq 100, S&P 500, Crypto SEC y cripto en cadena alimentan la revisión de candidatos, dossiers y compromisos |
-| Fase 2 · Análisis profundo | **En curso** | Relacionar anuncios con proyectos, seguir hitos, modelar escenarios y registrar hipótesis antes del resultado |
-| Radar de narrativas de EE. UU. | [Piloto operativo](informes/NARRATIVAS.md) | Comparar picos de búsqueda, presencia en prensa y rendimiento relativo. El [historial](datos/historial_narrativas.json) conserva las muestras diarias |
-| Validación prospectiva | Método disponible, evidencia por acumular | Evaluar por separado el cumplimiento económico y la evolución frente al mercado y al sector |
-| Evolución propuesta | Pendiente de validación | Distinguir tendencias emergentes, persistentes y en agotamiento. Contrastar si coinciden con cambios documentados en financiación o contratos |
+[Hoja de ruta](ROADMAP.md) · [Estado](PROJECT_STATE.md) · [Tareas](BACKLOG.md) · [Decisiones](DECISIONS.md) · [Cambios](CHANGELOG.md)
+
+El [descubrimiento](informes/CIERRE_FASE_1_2026-12-31.md) y la investigación tienen un corte documentado para el piloto. La fase 3 estudia viabilidad financiera y valoración. En paralelo, la fase 4 recoge [narrativas](informes/NARRATIVAS.md) e [historial](datos/historial_narrativas.json). El registro prospectivo está disponible para validar hipótesis antes de automatizar una clasificación.
 
 ### Cómo interpretar una narrativa
 
