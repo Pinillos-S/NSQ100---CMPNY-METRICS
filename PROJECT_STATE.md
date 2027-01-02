@@ -1,6 +1,8 @@
 # Estado de trabajo · 02/01/2027
 
-Base comprobada en main con el PR #67 integrado (26a1f20). Rama de continuación `fase5/ventas-guia-t4`. Revisar su PR y los cambios posteriores antes de retomar. La integración corresponde a Dot.
+Base de trabajo en main 5f851f3 con #68 integrado. Rama `investigacion/corning-meta`. Dot se encarga de la integración.
+
+[Corning y Meta](informes/CORNING_META.md) quedan en seguimiento documental separado de los ocho puestos originales. Próximo bloque independiente de fase 7: probar fallo y recuperación de la publicación diaria sin afectar al último informe válido. Mantener las fechas de validación indicadas abajo.
 
 - Fase 3. [Liquidez](informes/LIQUIDEZ_PROVEEDORES.md) y [umbrales de riesgo](informes/RIESGO_PROVEEDORES.md) calculados para ocho empresas. No hay probabilidades calibradas a cinco años.
 - Fase 4. [Radar](informes/CRUCE_PROVEEDORES.md) con dos capturas reales en el corte, separadas por 4,51 horas. Solo la más reciente entra en la ventana semanal. Comprobar el último historial al reanudar.
