@@ -6,4 +6,5 @@
 4. [x] Reproducir los informes y revisar los resultados en GitHub.
 5. [ ] Cuando existan ventanas completas, contrastar cambios de atención con términos comerciales fechados y registrar hipótesis prospectivas.
 6. [x] Comparar los ocho proveedores por retorno central por acción y comprobar la estabilidad al variar la financiación.
-7. [ ] Verificar el orden fuera de muestra antes de automatizar alertas. Mantener el corte inicial separado de los resultados futuros.
+7. [x] Fijar [orden, fechas, referencias y tratamiento de ausencias](informes/REGISTRO_PROVEEDORES.md) para el primer contraste bursátil.
+8. [ ] Verificar el orden fuera de muestra antes de automatizar alertas. Mantener el corte inicial separado de los resultados futuros.
