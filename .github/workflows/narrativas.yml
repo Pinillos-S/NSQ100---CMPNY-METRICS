@@ -52,7 +52,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m herramientas.narrativas
-      - run: python -m herramientas.cruce_proveedores > informes/CRUCE_PROVEEDORES.md
       - run: cat informes/NARRATIVAS.md informes/CRUCE_PROVEEDORES.md >> "$GITHUB_STEP_SUMMARY"
       - name: Guardar la muestra y el informe
         run: |

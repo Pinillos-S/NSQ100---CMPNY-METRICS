@@ -15,6 +15,14 @@ TSSI conserva el primer puesto central en nueve variantes de financiación, suje
 
 El PR #67 se abrió el 02/01/2027 a las 02:07:49 UTC, antes de la fecha efectiva del 03/01/2027 a las 00:00 UTC. Base prevista el 04/01. Tras los cierres del 05/01, 11/01 y 02/02, esperar al día siguiente en Nueva York y ejecutar `python -m herramientas.registro_proveedores --evaluar`. Conservar cada JSON por separado. Sin observaciones prospectivas todavía. Quedan pendientes el contraste económico y las ventanas completas de prensa.
 
+## Fase 7 · Recuperación del radar (02/01/2027)
+
+Base `ed68bad`, rama `fase7/recuperacion-radar`. El flujo diario abría el cruce con redirección antes de terminar el cálculo. Un error podía dejar un archivo vacío en el directorio de trabajo, aunque el paso fallido impedía el commit. Ahora `python -m herramientas.narrativas` genera historial, radar y cruce antes de sustituirlos. Un fallo se propaga al registro de ejecución y se restauran las sustituciones previas. El commit sigue siendo la unidad de publicación. La restauración local requiere que el proceso siga vivo y el disco permita recuperar las copias.
+
+Prueba aislada con `python -m unittest discover -s tests -p test_narrativas.py`. Se fuerza un error de cálculo y otro al sustituir el tercer archivo. Se compara cada byte con el corte previo y se reintenta tras retirar el fallo de escritura. Sin consultas externas ni muestras añadidas. Con el historial y el texto del radar ya guardados se reprodujo el cruce del 02/01 sin diferencias. Suite completa local de 485 pruebas superada con Python 3.12.
+
+Sigue la investigación de otra relación comercial y después la trazabilidad de la publicación. Dos capturas no cubren 14 días. Los comunicados de [AAOI](https://www.sec.gov/Archives/edgar/data/1158114/000168316826008351/aaoi_ex9901.htm) y [NVTS](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm) de noviembre son guías del T4. No se verificaron resultados del T4 ni ha llegado la fecha base bursátil. Sin alertas predictivas.
+
 ## Reproducción
 
 Ejecutar desde la raíz con Python 3.12.
