@@ -5,4 +5,5 @@
 3. [x] Comprobar comparabilidad y persistencia de narrativas con historia real y pruebas sintéticas separadas.
 4. [x] Reproducir los informes y revisar los resultados en GitHub.
 5. [ ] Cuando existan ventanas completas, contrastar cambios de atención con términos comerciales fechados y registrar hipótesis prospectivas.
-6. [ ] Diseñar la comparación de oportunidades y verificarla fuera de muestra antes de automatizar alertas.
+6. [x] Comparar los ocho proveedores por retorno central por acción y comprobar la estabilidad al variar la financiación.
+7. [ ] Verificar el orden fuera de muestra antes de automatizar alertas. Mantener el corte inicial separado de los resultados futuros.
