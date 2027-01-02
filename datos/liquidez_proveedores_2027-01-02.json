@@ -1,0 +1,141 @@
+{
+  "corte": "2027-01-02",
+  "fin": "2027-12",
+  "factores": [
+    0.5,
+    1,
+    1.5
+  ],
+  "descuentos": [
+    0,
+    20,
+    40
+  ],
+  "fuentes": {
+    "eo": "https://investors.eose.com/news-releases/news-release-details/eos-energy-receive-1485-million-net-proceeds-through-sale",
+    "nv": "https://www.sec.gov/Archives/edgar/data/1821769/000110465926137088/tm2631838d1_8k.htm",
+    "cl": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm",
+    "aa": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008616/aaoi_8k.htm",
+    "su": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026079883/ea0297787-6k_superx.htm",
+    "sp": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026093254/ea030329801ex99-1.htm",
+    "ao": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+    "cierre": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea0308507-20f_superx.htm"
+  },
+  "empresas": {
+    "POWL": {
+      "caja": 860.825,
+      "principal": 0,
+      "nota": "Sin saldo dispuesto en la línea estadounidense. La reversión de anticipos de clientes puede reducir el flujo.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+      "eventos": []
+    },
+    "AAON": {
+      "caja": 0.013,
+      "principal": 0,
+      "nota": "Barrido de caja contra la línea renovable. Había 212,637 M disponibles frente a 386,709 M utilizados. La financiación por deuda se ilustra aparte.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm",
+      "eventos": [],
+      "linea": 212.637
+    },
+    "TSSI": {
+      "caja": 53.965,
+      "principal": 5.35,
+      "nota": "Principal de 1,031 M en T4 de 2026 y 4,319 M en 2027. Los alquileres ordinarios se mantienen en el flujo. Berry Creek puede elevarlos.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009564/tssi_10q.htm",
+      "eventos": []
+    },
+    "AAOI": {
+      "caja": 605.413,
+      "principal": 59.99,
+      "nota": "Deuda corriente sin renovación. No se descuentan otra vez las aceptaciones comerciales. No se supone uso de la nueva línea de 30 M ni del préstamo para equipos de 170 M.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+      "eventos": [
+        [
+          "2026-10",
+          74.39,
+          "Última parte estimada del tercer ATM, 588 menos 513,61 ya registrados en septiembre",
+          "ao"
+        ],
+        [
+          "2026-11",
+          -102.25,
+          "Compra de edificios antes de ajustes",
+          "aa"
+        ]
+      ]
+    },
+    "TGEN": {
+      "caja": 5.333436,
+      "principal": 0.34082,
+      "nota": "Principal corriente de arrendamientos financieros. El pasivo de adquisición de 0,635 M puede incrementar la necesidad si se liquida en caja. El programa Opus no se trata como financiación de Tecogen. La dirección estimaba recursos suficientes para doce meses bajo su plan operativo. Esta prueba mantiene el consumo histórico durante quince meses.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000097/tgen-20260930.htm",
+      "eventos": []
+    },
+    "EOSE": {
+      "caja": 271.162,
+      "principal": 0,
+      "nota": "Excluye caja restringida. No se añade la financiación DOE ni cuotas 45X condicionadas. La nota vincula parte de la caja restringida al mínimo de liquidez de 15 M. No se resta dos veces.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/1805077/000162828026070529/eose-20260930.htm",
+      "eventos": [
+        [
+          "2026-12",
+          27,
+          "Primer cobro 45X aproximado, incluido en el rango total",
+          "eo"
+        ]
+      ]
+    },
+    "NVTS": {
+      "caja": 531.479,
+      "principal": 0.335,
+      "nota": "Arrendamiento financiero corriente. Se simula el segundo tramo X-FAB. No se incluye el tramo previsto para 2028 ni la penalización contingente por capacidad ociosa.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm",
+      "eventos": [
+        [
+          "2026-10",
+          -126,
+          "Claros, efectivo neto aproximado",
+          "cl"
+        ],
+        [
+          "2026-12",
+          -20,
+          "X-FAB, 25 menos 5 abonados previamente",
+          "nv"
+        ],
+        [
+          "2027-06",
+          -25,
+          "X-FAB, supuesto de cumplimiento de hitos del segundo trimestre",
+          "nv"
+        ]
+      ]
+    },
+    "SUPX": {
+      "caja": 98.93651,
+      "principal": 2.222872,
+      "nota": "Otros préstamos corrientes. Se supone pago de la nota en efectivo, sin conversión ni warrants. Se excluye el saldo de WOODMAN mientras no se acredite el cobro. El 20-F estima cobertura de circulante por doce meses desde la emisión de las cuentas, sujeta a cobros. El cálculo parte de junio y abarca dieciocho meses.",
+      "balance": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea0308507-20f_superx.htm",
+      "eventos": [
+        [
+          "2026-07",
+          26.895,
+          "Principal emitido a la par",
+          "cierre"
+        ],
+        [
+          "2026-08",
+          7.76,
+          "Anticipo estimado del 20 % del pedido de 38,8 M",
+          "sp"
+        ],
+        [
+          "2027-07",
+          -28.5683073885,
+          "Devolución y 365 días de interés al 6,22163 %",
+          "su"
+        ]
+      ]
+    }
+  }
+}

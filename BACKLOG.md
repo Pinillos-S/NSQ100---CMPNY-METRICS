@@ -1,6 +1,6 @@
 # Cola de investigación
 
-1. [ ] Modelar caja, vencimientos, financiación y dilución de ocho proveedores. Conciliar saldos y eventos con fuentes públicas.
+1. [x] Modelar caja, vencimientos, financiación y dilución de ocho proveedores. Conciliar saldos y eventos con fuentes públicas.
 2. [ ] Cuantificar umbrales de riesgo por acción y documentar requisitos de calibración.
 3. [ ] Comprobar comparabilidad y persistencia de narrativas con historia real y pruebas sintéticas separadas.
 4. [ ] Reproducir los informes y revisar los resultados en GitHub.
