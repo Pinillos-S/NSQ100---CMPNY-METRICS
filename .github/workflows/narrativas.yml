@@ -8,6 +8,9 @@ on:
       - '.github/workflows/narrativas.yml'
       - 'herramientas/narrativas.py'
       - 'tests/test_narrativas.py'
+      - 'herramientas/cruce_proveedores.py'
+      - 'tests/test_cruce_proveedores.py'
+      - 'datos/cruce_proveedores_2027-01-02.json'
       - 'datos/temas_mercado.json'
       - 'datos/cadenas_ia.json'
       - 'datos/proveedores_emergentes.json'
@@ -28,6 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_narrativas.py
+      - run: python -m unittest discover -s tests -p test_cruce_proveedores.py
       - run: python -m herramientas.narrativas --vista-previa
   publicar:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -44,12 +48,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m herramientas.narrativas
-      - run: cat informes/NARRATIVAS.md >> "$GITHUB_STEP_SUMMARY"
+      - run: python -m herramientas.cruce_proveedores > informes/CRUCE_PROVEEDORES.md
+      - run: cat informes/NARRATIVAS.md informes/CRUCE_PROVEEDORES.md >> "$GITHUB_STEP_SUMMARY"
       - name: Guardar la muestra y el informe
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos/historial_narrativas.json informes/NARRATIVAS.md
+          git add datos/historial_narrativas.json informes/NARRATIVAS.md informes/CRUCE_PROVEEDORES.md
           git diff --cached --quiet && exit 0
           git commit -m "Actualizar radar de narrativas"
           for intento in 1 2 3; do

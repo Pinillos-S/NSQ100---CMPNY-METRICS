@@ -12,7 +12,7 @@ from http.client import HTTPException
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from herramientas import buscar_proveedores as buscador
+from herramientas import buscar_proveedores as buscador, ocho_proveedores
 from herramientas.evaluar_hipotesis import NY, descargar
 from herramientas.radar_anclas import RAIZ, leer
 
@@ -500,7 +500,7 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
         out.append(f"| {tk} | {valores[0]} | {valores[1]} | {consultas if trends else 's/d'} | "
                    f"{len(directo) if prensa else 's/d'} |")
         alertas.extend(f"- **{tk}** · {enlace(prensa[k])}" for k in directo if not ficha_bursatil(k) and coincide(k,cfg["condiciones"]))
-    out += ["", "Solo se consultan cotizaciones de las siete empresas de la captura conciliada. Una asociación por proyecto es indirecta. Las menciones directas requieren un alias en la consulta o el titular y pueden ser ambiguas.", "",
+    out += ["", "Se consultan también los [ocho proveedores](CRUCE_PROVEEDORES.md). Una asociación por proyecto es indirecta. Las menciones directas requieren un alias en la consulta o el titular y pueden ser ambiguas.", "",
             "## Posibles cambios de condiciones", "",
             *(alertas or ["Sin coincidencias directas en esta muestra." if prensa else "Prensa sin cobertura."]), "",
             "Contrastar documento anterior y nuevo, fechas, cliente, importe, plazo, anticipo, garantías y penalizaciones. Identificar quién se beneficia y qué contraprestación aporta. Una coincidencia temporal con la atención pública no demuestra que haya causado la modificación.", "",
@@ -518,7 +518,7 @@ def main(vista_previa=False):
     if not datos:
         sys.exit(f"Sin cobertura. Se conserva el último informe. {fallos}")
     simbolos = leer(RAIZ/"datos/expectativas_2027-01-01_conciliadas.json")["empresas"]
-    corte, precios = mercados(ahora, simbolos)
+    corte, precios = mercados(ahora, set(simbolos).union(ocho_proveedores.ORDEN))
     filas, errores = buscar_proyectos(ahora, cfg, mapa)
     general = resumir(datos, cfg)[0]
     resumen, extra = seguimiento_dirigido(filas, cfg, mapa, general)
