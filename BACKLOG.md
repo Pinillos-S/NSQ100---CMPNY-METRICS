@@ -10,3 +10,6 @@
 8. [ ] Verificar el orden fuera de muestra antes de automatizar alertas. Mantener el corte inicial separado de los resultados futuros.
 9. [x] Contrastar las ventas centrales de 2027 con los nueve meses publicados y las guías del T4 de AAOI y NVTS.
 10. [ ] Cuando se publiquen resultados del T4, comparar ventas y margen bruto no GAAP con los rangos de noviembre. Conservar las revisiones aparte y distinguir el resultado económico del bursátil.
+11. [x] Ampliar la cadena óptica con [Corning y Meta](informes/CORNING_META.md) fuera del registro inicial.
+12. [ ] Fase 7. Revisar la publicación diaria y simular un fallo y la recuperación en un entorno aislado. Verificar que se conserva el último informe válido y queda constancia del fallo.
+13. [ ] Alternar nuevos proveedores documentados con mejoras de trazabilidad y pruebas de alertas simuladas. Revisar Hickory cuando haya evidencia de producción o entregas.
