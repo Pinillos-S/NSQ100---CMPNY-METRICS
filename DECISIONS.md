@@ -6,3 +6,4 @@
 - El corte de valoración sigue anclado al 31/12/2026. La liquidez comienza en el último balance de cada emisor. Los cambios posteriores deben identificarse por separado.
 - Las previsiones revisadas de un mismo ejercicio no añaden observaciones independientes. Se publican umbrales y escenarios condicionados hasta contar con evidencia prospectiva suficiente.
 - La frecuencia de titulares mide atención en una muestra. Para atribuir una mejora contractual hace falta una fuente sobre los términos y su fecha.
+- Para las clasificaciones de prensa se tolera una desviación de seis horas sobre el intervalo diario. Se trata de una regla experimental de calidad. La muestra original se conserva íntegra.

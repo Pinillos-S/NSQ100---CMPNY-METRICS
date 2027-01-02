@@ -12,7 +12,7 @@ from http.client import HTTPException
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from herramientas import buscar_proveedores as buscador, ocho_proveedores
+from herramientas import buscar_proveedores as buscador, calidad_radar, ocho_proveedores
 from herramientas.evaluar_hipotesis import NY, descargar
 from herramientas.radar_anclas import RAIZ, leer
 
@@ -357,7 +357,7 @@ def trayectoria(hoy, historial, tema):
     serie = [dias.get(fecha-i*DIA) for i in range(6)]
     if not hoy["total"]:
         return "s/d"
-    if not all(x and x["total"] for x in serie):
+    if not all(x and x["total"] for x in serie) or not calidad_radar.cadencia(serie):
         return "base incompleta"
     def presencia(bloque):
         return sum(x["temas"][tema]["medios"] >= 2 for x in bloque)
@@ -460,7 +460,7 @@ def informe(ahora, datos, fallos, cfg, mapa, historial, corte, precios, dirigida
                 detalles.append(f"- {seguro(prensa[k]['medio'])} · {enlace(prensa[k])}")
             detalles += ["- Proyectos · " + ", ".join(cfg["temas"][nombre]["proyectos"]), ""]
     out += ["", "Los días en Trends cuentan apariciones del tema en las capturas disponibles, incluida la de hoy. El cambio compara el porcentaje de titulares del tema con su media diaria en los siete días anteriores. Exige tres días con las mismas secciones y configuración. Las categorías pueden solaparse. Los medios distintos pueden repetir la misma noticia.", "",
-            "Trayectoria experimental de prensa general · días con dos o más medios en cada bloque de tres días (anterior → reciente). Se exigen seis días consecutivos comparables. Dos días de presencia por bloque marcan continuidad. No mide sentimiento ni rentabilidad.", ""]
+            "Trayectoria experimental de prensa general · días con dos o más medios en cada bloque de tres días (anterior → reciente). Se exigen seis días consecutivos comparables con intervalos de 18 a 30 horas. Dos días de presencia por bloque marcan continuidad. No mide sentimiento ni rentabilidad.", ""]
     if dirigidas is not None:
         resumen, alertas_extra, errores = dirigidas
         out += panel_dirigido(mapa, resumen, errores)

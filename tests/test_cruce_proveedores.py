@@ -10,7 +10,7 @@ class Cruce(unittest.TestCase):
         self.dias = {}
         for i in range(14):
             d = date(2027, 1, 1) + timedelta(days=i)
-            self.dias[d] = dict(fecha=str(d), version="a", fuentes=["Negocios", "Tecnología"],
+            self.dias[d] = dict(fecha=str(d), hora=f"{d}T12:00:00+00:00", version="a", fuentes=["Negocios", "Tecnología"],
                                 total=100 if i < 7 else 50, temas={"tema": {"n": 2}},
                                 proveedores=dict(corte="a", menciones={"TSSI": {"general": 1}}))
         self.hoy = self.dias[max(self.dias)]

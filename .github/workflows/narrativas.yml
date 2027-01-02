@@ -9,6 +9,8 @@ on:
       - 'herramientas/narrativas.py'
       - 'tests/test_narrativas.py'
       - 'herramientas/cruce_proveedores.py'
+      - 'herramientas/calidad_radar.py'
+      - 'tests/test_calidad_radar.py'
       - 'tests/test_cruce_proveedores.py'
       - 'datos/cruce_proveedores_2027-01-02.json'
       - 'datos/temas_mercado.json'
@@ -32,6 +34,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_narrativas.py
       - run: python -m unittest discover -s tests -p test_cruce_proveedores.py
+      - run: python -m unittest discover -s tests -p test_calidad_radar.py
+      - run: python -m herramientas.cruce_proveedores
       - run: python -m herramientas.narrativas --vista-previa
   publicar:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
