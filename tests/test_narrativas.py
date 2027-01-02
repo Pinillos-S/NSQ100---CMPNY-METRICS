@@ -204,3 +204,49 @@ class Radar(unittest.TestCase):
             self.assertTrue(ficha["fuente"].startswith("https://"))
             self.assertTrue(ficha["proveedores"] and ficha["comprobar"] and ficha["reglas"])
             self.assertTrue(all(len(regla)>0 and all(r.normal(x) for x in regla) for regla in ficha["reglas"]))
+
+
+class PublicacionRadar(unittest.TestCase):
+    def setUp(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        carpeta = TemporaryDirectory()
+        self.addCleanup(carpeta.cleanup)
+        raiz = Path(carpeta.name)
+        self.hist = raiz / "historial.json"
+        self.radar = raiz / "NARRATIVAS.md"
+        self.cruce = raiz / "CRUCE_PROVEEDORES.md"
+        self.enterContext(patch.multiple(r, HISTORIAL=self.hist, INFORME=self.radar))
+        self.serie = [r.muestra(AHORA, {"Negocios": filas("GPU")}, CFG)]
+        r.publicar(self.serie, "Radar previo")
+        self.previo = self.archivos()
+        self.serie.append(r.muestra(AHORA + r.DIA, {"Negocios": filas("Red")}, CFG))
+
+    def archivos(self):
+        return {p.name: p.read_bytes() for p in self.hist.parent.iterdir()}
+
+    def test_error_de_calculo_conserva_corte(self):
+        with patch.object(r.cruce_proveedores, "informe", side_effect=ValueError("corte inválido")):
+            with self.assertRaisesRegex(ValueError, "corte inválido"):
+                r.publicar(self.serie, "Nuevo")
+        self.assertEqual(self.archivos(), self.previo)
+
+    def test_fallo_del_ultimo_reemplazo_y_reintento(self):
+        from pathlib import Path
+        reemplazar = Path.replace
+
+        def fallo(origen, destino):
+            if destino == self.cruce:
+                raise OSError("fallo simulado al guardar el cruce")
+            return reemplazar(origen, destino)
+
+        with patch.object(Path, "replace", fallo):
+            with self.assertRaisesRegex(OSError, "fallo simulado"):
+                r.publicar(self.serie, "Nuevo")
+        self.assertEqual(self.archivos(), self.previo)
+        r.publicar(self.serie, "Nuevo")
+        self.assertEqual(r.leer(self.hist), self.serie)
+        self.assertEqual(self.radar.read_text(encoding="utf-8"), "Nuevo")
+        esperado = r.cruce_proveedores.informe(r.leer(self.hist), r.leer(r.cruce_proveedores.DATOS))
+        self.assertEqual(self.cruce.read_text(encoding="utf-8"), esperado + "\n")
+        self.assertIn("2027-01-11", esperado)

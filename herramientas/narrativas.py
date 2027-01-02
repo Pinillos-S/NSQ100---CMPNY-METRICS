@@ -6,13 +6,17 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from contextlib import ExitStack
+from pathlib import Path
+from shutil import copy2
+from tempfile import TemporaryDirectory
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from herramientas import buscar_proveedores as buscador, calidad_radar, ocho_proveedores
+from herramientas import buscar_proveedores as buscador, calidad_radar, cruce_proveedores, ocho_proveedores
 from herramientas.evaluar_hipotesis import NY, descargar
 from herramientas.radar_anclas import RAIZ, leer
 
@@ -554,8 +558,35 @@ def main(vista_previa=False):
                      or not set(anterior.get("dirigidas", {})).issubset(resumen)):
         sys.exit("La repetición pierde fuentes del mismo día. Se conserva la muestra previa.")
     hist = [x for x in hist if 0 < (ahora.date()-date.fromisoformat(x["fecha"])).days < 90]
-    HISTORIAL.write_text(json.dumps(hist+[hoy], ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    INFORME.write_text(salida, encoding="utf-8")
+    publicar(hist + [hoy], salida)
+
+
+def publicar(historial, radar):
+    """Genera todo antes de reemplazar archivos. Git publica el conjunto en un commit."""
+    datos = json.dumps(historial, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    # Usar las mismas claves JSON que leerá la reproducción independiente.
+    cruce = cruce_proveedores.informe(json.loads(datos), leer(cruce_proveedores.DATOS))
+    if not radar.strip() or not cruce.strip():
+        raise ValueError("Informe vacío en el corte del radar")
+    archivos = [(HISTORIAL, datos), (INFORME, radar),
+                (INFORME.with_name("CRUCE_PROVEEDORES.md"), cruce + "\n")]
+    with ExitStack() as temporales, ExitStack() as restaurar:
+        preparados = []
+        for destino, contenido in archivos:
+            carpeta = Path(temporales.enter_context(TemporaryDirectory(dir=destino.parent)))
+            nuevo = carpeta / "nuevo"
+            nuevo.write_text(contenido, encoding="utf-8")
+            previo = carpeta / "previo"
+            if destino.exists():
+                copy2(destino, previo)
+            preparados.append((destino, nuevo, previo))
+        for destino, nuevo, previo in preparados:
+            nuevo.replace(destino)
+            if previo.exists():
+                restaurar.callback(previo.replace, destino)
+            else:
+                restaurar.callback(destino.unlink, missing_ok=True)
+        restaurar.pop_all()
 
 
 if __name__ == "__main__":

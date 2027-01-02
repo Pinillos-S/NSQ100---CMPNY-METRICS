@@ -1,5 +1,13 @@
 # Cola de investigación
 
+## Alternancia de investigación y operación
+
+- [x] Fase 7 · 02/01/2027. Simular error de cálculo y fallo de escritura, conservar los tres archivos y comprobar la recuperación con un reintento.
+- [ ] Próximo turno de investigación. Comprobar una relación comercial distinta de Corning–Meta (PR #69) con fuentes primarias fechadas. Evaluar exposición, ejecución, financiación y riesgos fuera del registro congelado.
+- [ ] Próximo turno de operación. Vincular cada intento con el corte de entrada, la versión y los informes generados. Comprobar la reproducción automática y probar alertas solo en simulación hasta validar el orden fuera de muestra.
+
+## Hitos de datos y validación
+
 1. [x] Modelar caja, vencimientos, financiación y dilución de ocho proveedores. Conciliar saldos y eventos con fuentes públicas.
 2. [x] Cuantificar umbrales de riesgo por acción y documentar requisitos de calibración.
 3. [x] Comprobar comparabilidad y persistencia de narrativas con historia real y pruebas sintéticas separadas.
