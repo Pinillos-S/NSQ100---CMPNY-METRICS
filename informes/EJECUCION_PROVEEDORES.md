@@ -17,6 +17,19 @@ Rango publicado → resultado. Entre paréntesis se indica la distancia al extre
 
 AAOI situó el margen del T3 a 0,30 puntos del mínimo. En NVTS el margen ajustado del T3 fue del 40 % frente al [21,5 % contable](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm). La diferencia del primer trimestre de 0,05 puntos sobre el techo ajustado está dentro de la precisión de redondeo del resultado. Ninguna de estas medidas equivale al margen neto terminal.
 
+## Qué exigen las ventas centrales de 2027 si se cumple la guía del T4
+
+Los 10-Q y comunicados del 5 de noviembre de 2026 (AAOI) y del 3 de noviembre (NVTS) permiten comparar dos bases. La primera suma la guía del T4 a las ventas acumuladas a septiembre. La segunda multiplica por cuatro la guía trimestral para medir el ritmo de salida, sin ajustar por estacionalidad. En ambas, el cambio es 100 × (ventas centrales de 2027 / base − 1). Importes en M USD salvo indicación.
+
+| Empresa | 9 meses | Diferencia (miles USD) | Guía ventas T4 | Margen bruto no GAAP T4 (%) | 2026 condicional | Central 2027 | Cambio vs. 2026 (%) | Cambio vs. 4 × T4 (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AAOI | [612,942](https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm) | 1 | [385–420](https://www.sec.gov/Archives/edgar/data/1158114/000168316826008351/aaoi_ex9901.htm) | 29,5–31 | 997,942–1032,942 | 1657,064 | 60,42 a 66,05 | -1,37 a 7,60 |
+| NVTS | [33,118](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm) | 0 | [15,5–16,5](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm) | 39,5–41,5 | 48,618–49,618 | 89,6 | 80,58 a 84,29 | 35,76 a 44,52 |
+
+La diferencia resta al acumulado del 10-Q la suma de los tres trimestres publicados. Se conserva el acumulado de AAOI sin atribuir una causa a los 1.000 USD de diferencia. NVTS expresó los rangos como 16 ± 0,5 M USD y 40,5 % ± 100 puntos básicos.
+
+El central de AAOI cabe dentro del ritmo anualizado de la guía, aunque depende de la mezcla de productos y la aceptación de entregas. NVTS tendría que superar incluso el extremo alto de su ritmo anualizado. Su escenario ya usa el punto medio de esa guía, por lo que la comparación no aporta evidencia independiente. La guía queda fuera del recuento de resultados. Al publicarse el T4, contrastar por separado ventas y margen con los rangos originales, conservando también los incumplimientos y cualquier revisión.
+
 ## Previsiones anuales de 2025
 
 Cada fila cuenta como un ejercicio. Las revisiones se leen de izquierda a derecha. La clasificación usa el último rango mostrado.

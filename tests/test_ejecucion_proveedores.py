@@ -45,3 +45,34 @@ class Ejecucion(unittest.TestCase):
             self.assertIn(url, salida)
         for t in e.ep.ocho.ORDEN:
             self.assertIn(f"[{t}](AUDITORIA_", salida)
+
+    def test_base_anual_y_ritmo(self):
+        anual, cambio, ritmo = e.exigencia(612.942, [385, 420], 1657.064)
+        self.assertAlmostEqual(anual[0], 997.942)
+        self.assertAlmostEqual(anual[1], 1032.942)
+        self.assertAlmostEqual(cambio[0], 60.42178554)
+        self.assertAlmostEqual(cambio[1], 66.04812705)
+        self.assertLess(ritmo[0], 0)
+        self.assertGreater(ritmo[1], 0)
+
+    def test_conciliacion_y_separacion(self):
+        escenarios = e.leer(e.ep.DATOS)
+        casos = e.ep.calcular(escenarios, e.leer(e.ep.ocho.DATOS))
+        aaoi, nvts = e.guias_t4(self.d, escenarios, casos)
+        self.assertIn(" | 1 | [385–420]", aaoi)
+        self.assertIn(" | 0 | [15,5–16,5]", nvts)
+        self.assertIn("35,76 a 44,52", nvts)
+        self.assertEqual(len(e.trimestres(self.d)), 6)
+
+    def test_ventas_invalidas(self):
+        for ventas in ([0, 1], [2, 1], [1, float("inf")]):
+            with self.assertRaises(ValueError):
+                e.exigencia(10, ventas, 20)
+
+    def test_guia_incompatible(self):
+        for clave, valor in [("ventas_m", [14, 16]), ("fecha", "2027-01-01"),
+                             ("fuente", "A1"), ("margen_bruto_no_gaap_pct", [45, 40])]:
+            d = e.leer(e.DATOS)
+            d["guias_t4_2026"]["NVTS"][clave] = valor
+            with self.subTest(clave=clave), self.assertRaises(ValueError):
+                e.informe(d, e.leer(e.ep.ocho.DATOS), e.leer(e.ep.DATOS))
