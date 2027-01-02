@@ -1,11 +1,11 @@
-# 2027-01-01 — Monitor On-Chain & Listados Crypto (Div. 2) v1.4.1
+# 2027-01-02 — Monitor On-Chain & Listados Crypto (Div. 2) v1.4.1
 
 *Sincronizado con `sync_monitores.json` (2026-12-31).*
 
 ## 0. Termómetro Macro On-Chain (Liquidez Stablecoins)
 
-- **Capitalización total Stablecoins:** **$280.10B** (7d: **+0.2%** · 30d: **-0.4%**)
-- **Principales:** **USDT** $169.05B (-2.4% 30d) · **USDC** $68.80B (-0.0% 30d) · **USDe** $5.08B (+5.0% 30d) · **USDS** $5.03B (+30.8% 30d)
+- **Capitalización total Stablecoins:** **$280.03B** (7d: **+0.2%** · 30d: **-0.4%**)
+- **Principales:** **USDT** $169.07B (-2.3% 30d) · **USDC** $68.68B (+0.1% 30d) · **USDe** $5.07B (+5.2% 30d) · **USDS** $5.05B (+31.7% 30d)
 
 ## 1. Foto oficial On-Chain — Anclas y Vigilancia (Carril C)
 
@@ -13,17 +13,17 @@ RUNE usa el módulo `thorchain-dex` para TVL, comisiones e ingresos. El precio c
 
 | Nivel / Rol | Token | Precio | MCap (Rango) | FDV (MCap/FDV) | TVL | Fees 30d (an.) | Rev. 30d | Holders Revenue 30d | P/Fees (MCap / FDV) | Listados Tier-1 |
 |---|---|---:|---|---|---|---|---|---|---:|---|
-| Ancla On-Chain | AAVE | $96.100 | $1.48B (Medio (0.5–2.5B)) | $1.54B (97% 🟢) | $14.14B | $72.2M ($866.5M/a) | $20.6M | $0 | 1.7× / 1.8× | BN Spot + CB Spot |
-| Ancla On-Chain | HYPE | $72.170 | $16.94B (Ancla (>2.5B)) | $68.40B (25% 🔴) | $7.29B | $110.7M ($1.33B/a) | $83.4M | $83.4M | 12.7× / 51.5× | BN Spot + CB Spot |
-| Ancla On-Chain | UNI | $4.860 | $2.94B (Ancla (>2.5B)) | $4.29B (69% 🟡) | $2.70B | $50.3M ($603.3M/a) | $6.4M | $6.4M | 4.9× / 7.1× | BN Spot + CB Spot |
-| Candidata 7,0/10 | SKY | $0.0440 | $1.02B (Medio (0.5–2.5B)) | $1.03B (99% 🟢) | $4.70B | $27.3M ($327.1M/a) | $15.6M | $7.4M | 3.1× / 3.1× | BN Spot + CB Spot |
-| ⏳ Pendiente | PENDLE | $0.9926 | $173.1M (Núcleo (50–500M)) | $290.4M (60% 🟡) | $467.8M | $512k ($6.1M/a) | $508k | $333k | 28.2× / 47.3× | BN Spot + CB Spot |
-| ⏳ Pendiente | ENA | $0.1253 | $1.70B (Medio (0.5–2.5B)) | $1.88B (91% 🟢) | $5.46B | $22.6M ($271.7M/a) | $227k | $0 | 6.3× / 6.9× | BN Spot + CB Spot |
-| ⏳ Pendiente | JTO | $0.1743 | $96.3M (Núcleo (50–500M)) | $174.3M (55% 🟡) | $598.2M | $5.2M ($62.6M/a) | $278k | $4k | 1.5× / 2.8× | BN Spot + CB Spot |
-| ⏳ Pendiente | MORPHO | $1.500 | $1.07B (Medio (0.5–2.5B)) | $1.50B (71% 🟡) | $9.01B | $37.8M ($453.8M/a) | $0 | $0 | 2.3× / 3.3× | BN Spot + CB Spot |
-| ⏳ Pendiente | RAY | $1.270 | $342.9M (Núcleo (50–500M)) | $704.7M (49% 🔴) | $682.1M | $7.5M ($90.3M/a) | $1.2M | $720k | 3.8× / 7.8× | BN Spot + CB Spot |
-| Vig. débil 4,5/10 | AERO | $0.4017 | $320.3M (Núcleo (50–500M)) | $857.9M (37% 🔴) | $271.6M | $9.8M ($117.0M/a) | $7.4M | $7.2M | 2.7× / 7.3× | BN Spot + CB Spot |
-| Vig. débil 4,5/10 | RUNE | $0.4706 | $154.6M (Núcleo (50–500M)) | $166.4M (93% 🟢) | $48.5M | $4.0M ($47.9M/a) | $1.1M | $36k | 3.2× / 3.5× | BN Spot |
+| Ancla On-Chain | AAVE | $89.870 | $1.39B (Medio (0.5–2.5B)) | $1.44B (97% 🟢) | $13.54B | $72.1M ($865.1M/a) | $18.7M | $0 | 1.6× / 1.7× | BN Spot + CB Spot |
+| Ancla On-Chain | HYPE | $67.650 | $15.87B (Ancla (>2.5B)) | $64.10B (25% 🔴) | $7.20B | $111.7M ($1.34B/a) | $83.4M | $83.4M | 11.8× / 47.8× | BN Spot + CB Spot |
+| Ancla On-Chain | UNI | $4.380 | $2.65B (Ancla (>2.5B)) | $3.87B (69% 🟡) | $2.60B | $49.2M ($589.9M/a) | $6.3M | $6.3M | 4.5× / 6.6× | BN Spot + CB Spot |
+| Candidata 7,0/10 | SKY | $0.0431 | $995.5M (Medio (0.5–2.5B)) | $1.00B (99% 🟢) | $4.70B | $27.3M ($327.4M/a) | $15.6M | $7.4M | 3.0× / 3.1× | BN Spot + CB Spot |
+| ⏳ Pendiente | PENDLE | $0.9145 | $159.4M (Núcleo (50–500M)) | $267.6M (60% 🟡) | $462.8M | $507k ($6.1M/a) | $503k | $330k | 26.2× / 44.0× | BN Spot + CB Spot |
+| ⏳ Pendiente | ENA | $0.1128 | $1.53B (Medio (0.5–2.5B)) | $1.69B (91% 🟢) | $5.45B | $22.6M ($271.4M/a) | $225k | $0 | 5.6× / 6.2× | BN Spot + CB Spot |
+| ⏳ Pendiente | JTO | $0.1572 | $86.8M (Núcleo (50–500M)) | $157.2M (55% 🟡) | $569.8M | $5.2M ($62.2M/a) | $277k | $3k | 1.4× / 2.5× | BN Spot + CB Spot |
+| ⏳ Pendiente | MORPHO | $1.350 | $962.5M (Medio (0.5–2.5B)) | $1.35B (71% 🟡) | $8.78B | $37.7M ($452.5M/a) | $0 | $0 | 2.1× / 3.0× | BN Spot + CB Spot |
+| ⏳ Pendiente | RAY | $1.190 | $322.6M (Núcleo (50–500M)) | $663.0M (49% 🔴) | $649.6M | $7.3M ($87.4M/a) | $1.1M | $698k | 3.7× / 7.6× | BN Spot + CB Spot |
+| Vig. débil 4,5/10 | AERO | $0.3651 | $291.2M (Núcleo (50–500M)) | $779.7M (37% 🔴) | $266.4M | $9.7M ($116.4M/a) | $7.3M | $7.2M | 2.5× / 6.7× | BN Spot + CB Spot |
+| Vig. débil 4,5/10 | RUNE | $0.4504 | $148.0M (Núcleo (50–500M)) | $159.3M (93% 🟢) | $46.8M | $3.8M ($45.5M/a) | $1.1M | $34k | 3.3× / 3.5× | BN Spot |
 
 *Fuentes: DeFiLlama (`TVL`, `Fees`, `Revenue`, `Holders Revenue` agregados por `parentProtocol`), CoinGecko (`MCap`, `FDV`, `Precio`) y APIs en vivo de Coinbase/Binance. MCap/FDV: 🟢 ≥75% · 🟡 50–74% · 🔴 15–49% (overhang alto) · 🔴⚠️ <15% (overhang extremo o dato distorsionado por migración).*
 
@@ -31,8 +31,8 @@ RUNE usa el módulo `thorchain-dex` para TVL, comisiones e ingresos. El precio c
 
 | Protocolo | Token | Categoría | MCap | MCap/FDV | Vol 24h | TVL | Fees 30d | Rev. 30d | Holders Revenue 30d | P/Fees | Estado Tier-1 |
 |---|---|---|---:|---|---:|---:|---:|---:|---|---:|---|
-| deBridge | DBR | Bridge | $102.2M | 65% 🟡 | $2.0M | $1.2M | $310k | $310k | $477k | 27.5× | Falta Binance |
-| SUNSwap V2 | SUN | Dexs | $251.5M | 97% 🟢 | $11.3M | $518.8M | $1.1M | $105k | $40k | 19.0× | Falta Coinbase |
+| deBridge | DBR | Bridge | $99.1M | 65% 🟡 | $2.1M | $1.2M | $311k | $311k | $494k | 26.5× | Falta Binance |
+| SUNSwap V2 | SUN | Dexs | $248.5M | 97% 🟢 | $10.4M | $518.4M | $1.1M | $104k | $40k | 18.7× | Falta Coinbase |
 
 *Filtro anti-humo: Pool pre-filtrado hasta 180 protocolos agregados por `gecko_id` (Fees 30d ≥ $250k o Rev. ≥ $100k), Volumen 24h ≥ $1M y ausente en Binance Spot y/o Coinbase Spot. 🔴⚠️ <15%: overhang extremo o migración.*
 
@@ -42,14 +42,9 @@ RUNE usa el módulo `thorchain-dex` para TVL, comisiones e ingresos. El precio c
 
 ### Anuncios Roadmap / Binance Alpha / Listados
 
-- **[Coinbase Roadmap / Listados]** [Coinbase Derivatives sets December 2036 expiry on 58 stock and ETF perpetual contracts - Crypto Briefing](https://news.google.com/rss/articles/CBMieEFVX3lxTE1XUF85SzdFWmtzMWFKXzRNN1pMb245aHlqVE54aGk5U2NocDh2bGFzVFBaZHVRemtuMWdPOWRCN2ZHSDZmeEhlX1ZmSkxYdGZaUHZDWjl2SHNQdU40TXdXaUxXM3VldGlrcTNEOWRpQjFoZWUwTFE4bw?oc=5) — *Crypto Briefing*
-- **[Coinbase Roadmap / Listados]** [A Federal Judge Halts Single Stock Perpetual Trading on Kalshi, Coinbase and Bitnomial - Howl.Link](https://news.google.com/rss/articles/CBMiO0FVX3lxTE5tdTNXVFUyb1h2cEd1NVcwakxIYU15UVA5WWJ3TzdKUXdTY25QOE5NaTdSMWljTmhHLWNz?oc=5) — *Howl.Link*
-- **[Coinbase Roadmap / Listados]** [Coinbase Plans to Add Expiration Dates to U.S. Stock Perpetual Futures to Bring Them Within Regulatory Framework - WEEX](https://news.google.com/rss/articles/CBMi_AFBVV95cUxPM0xSMUFGTmFNdlBmdGJ0RkM4WUZiYnZZcmhuNGNMUVZWbmlpSklLc1RtZXQ2R0xUb0VpVUFjbXRMOWJ2VWZqWHMxVnRVOFYwT25pZTY5Q2RlWkZPNFJtMEZ4blN5c2ZwcUdCVW5LRVcyd1R5SVJJckhZcnNxQ3UtSWxMUy00ZXpfNUtNYWJ5VE12SkxxVm9zdV9aTzQzV2lwM255NzlSeGdPelkwWG05WFdmaUpTUUNsZDduRl9fTHRhWUlWWUVmWnhDb09pVHpZeFkwSWRoMUoyd1lyTXZlM2FJSjZFMDNUMk5SQzF3NGZFcFVoQTVPdWs2SzQ?oc=5) — *WEEX*
-- **[Coinbase Roadmap / Listados]** [Coinbase Files New Rule After Court Blocks Equity Perpetual Trading - The Crypto Times](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUUxVUWRVSkJ1dHlVNlJ5Wi03c1lyZU9HbG9tMUM0THZ0UFI3ZkNPa1huVjkzRFZ2NndMMTlyODR6OGxpbWtCSGluNkhZQy1rU3NGRXBMTlZTZ0ltcG9vM1cxekU2OXlFSUVKdXhyaDRGWllvUDhJRWNTc2Q0eDZvbG0tM0dEQkJDMF95LTZUaG40ZlVzeG1mYzU5Sm8zcnBObTlYRWVRT2VBQQ?oc=5) — *The Crypto Times*
-- **[Coinbase Roadmap / Listados]** [Coinbase Seeks 2036 Expiration for 58 Stock Perpetual Contracts - TOKENPOST](https://news.google.com/rss/articles/CBMiW0FVX3lxTE1wY0EtZVdNUVR2VEFfZTJnS29zTzNfSklnb3JBeVBqdnBtbUJRRnNfVU5ZSXBvY1VnOUh3NFcyaFg5R1hEeXJNQlpQYzFiTmIzZ2NiUXEyaDZDMmM?oc=5) — *TOKENPOST*
-- **[Coinbase Roadmap / Listados]** [Huge DOGECOIN RALLY After Musk Tweet, COINBASE Listing News - NewsBreak: Local News & Alerts](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVGVPSG1YQ3ZZdHVaZ21NcFVGck5wRExOYml6dlZBNDdMX0owQnR6X29WTUdvOGl3b1lFcWdhYXYxcVBrQzhTa2VCUTYzZHNaelQwQXhpZEk3UE5ucUc1TXdSZExFY3ZWMmtYbjA2RTZLdEllUDJ2VXFCai1TR19GN3V6b1BwUXlMNlpPLTBPUVc0ZnU3ZWFrY19yM0dFWExGT3pjdEU3c3pEeTVWU3FOYjBrandFc2VvVFRV?oc=5) — *NewsBreak: Local News & Alerts*
-- **[Binance Alpha / Futures / Listados]** [Binance Alpha Spotlight Market Cap Falls 8.99% in Sector Snapshot - TOKENPOST](https://news.google.com/rss/articles/CBMiWkFVX3lxTE8wWFlGdWI0WVo2OXhjUDRzVHI4QTVwY1NobTZDb2paNldfYUluNzE0R050cTVjMFRiSWdEQzdwLU5vcC1aUURvNEpGVUhZX0F6NFhLLU5PRmZ4QQ?oc=5) — *TOKENPOST*
-- **[Binance Alpha / Futures / Listados]** [Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards (2026-12-31) - Binance](https://news.google.com/rss/articles/CBMikAFBVV95cUxPV2JoZ2NXYWxZN05JVkJTY2xrM0pZb1pvRm9oUWVzd2QxU2xLUkphU0l5OUN0bWxzTGJIb2lQOGdRaDMzdHRfU1NJOHlvUzQ2UWM2UTMzazRNN3NDOHNEVWtjckI1dG41TXpVZnllNi05Z1RjTXZGRWRaX0d3dXhXRFFnMVdVLTJ1V3dGdzdvLWs?oc=5) — *Binance*
+- **[Coinbase Roadmap / Listados]** [Judge Pauses Stock Perpetuals Approvals for Coinbase, Kalshi - CoinMarketCap](https://news.google.com/rss/articles/CBMilwFBVV95cUxNeGNjeEFHWnI0R1ljSHRCYXI1b2pfTUVNclpLSzJ1Mmp0Z2J0T2xNUmRLZ3NnQndlXzFKZTgxMHdIZDZzM3dnMWtic0QtMXItS3JvYzEyMjZfb0dHcXZ0UzNDaUlWWG56bnUyNXAxMjhnenNvUGRmZEJQak9GQ3Y5Y09XdEJubERXY3FfenNxWFNTdEMxaUo4?oc=5) — *CoinMarketCap*
+- **[Coinbase Roadmap / Listados]** [US judge blocks Kalshi and Coinbase stock perpetuals over leverage and SEC rules - The News International](https://news.google.com/rss/articles/CBMivwFBVV95cUxOYXA2VjhGMEJMNVJXLXB4eTc0UVp0VE51WlR1XzQwUUFOckVZdkdKTFc4WGVTR2JjVV9LZXotaHZlb3lLNzl5ZU5GRUtvenhnOUE1WDNvaWNqb2lBN1djV3N3OVRucEpFc2pwSHJUZW9YQnNRb3BKQ0Z6Wmd3WWZ4RzNudTJHcU5yRDhGZWNJeTNYX0RmbVpQWWZfTUpxdUcySDJzZWh5RUZrdTFCWEJRV3hDSXZCa05WajVzTDhuWdIBuwFBVV95cUxQaWx3OXRlelVkNVRnZDlBTTBaZ3Q1UjAxcmM2MHZReEU1ZnVJb09qWE5mMXNNVWZwMUNkdURWMHRyUENwcWJ1Z2tUQklVU1NIVVZvMHhRdVFOSURETU14c2VkZ1pubW55cU1WNXV5d3RaSS1Fdi1fWXp6SGVzV1h4MTEyS2J5ZUFDR25jTzZqSWxpWGprMG5iMUVSeUdUaWx0ZUtJWjlmdFo1ZnhxeDdPM0tqOEViVTJoVHB3?oc=5) — *The News International*
+- **[Binance Alpha / Futures / Listados]** [Binance Spot Trading - Rapid Note-Taking App For Android - App Store - lorena.sp.gov.br](https://news.google.com/rss/articles/CBMimAFBVV95cUxPMGlTMFFIR2lVbmhnSEU4cHdzbldOb3NZQXo4ZGNES2o2OXR1aWZmcHRwMy1zc3E0MnI5czZYVnppNTBfbUJVWXloN2s2dEkxWkg1SVRJdVYybDRVdXIyNFBMeVBDTUVmYlYyQTBfdjE4RlhtWEhCUVgySGhGSUNEZUtjWTZydjR6SXBWdFdZTHI2SkpITlowLQ?oc=5) — *lorena.sp.gov.br*
 
 ## 4. Novedades por protocolo (Gobernanza Snapshot, Código GitHub y Alertas)
 
@@ -63,7 +58,7 @@ RUNE usa el módulo `thorchain-dex` para TVL, comisiones e ingresos. El precio c
 - **Alertas tokenomics:** Holders Revenue reportado de cero en 30 días
 
 ### Morpho (MORPHO — ⏳ Pendiente)
-- **Alertas tokenomics:** Holders Revenue reportado de cero en 30 días · Liquidez baja (Vol/MCap < 1%)
+- **Alertas tokenomics:** Holders Revenue reportado de cero en 30 días
 
 ### Raydium (RAY — ⏳ Pendiente)
 - **Alertas tokenomics:** ⚠️ Overhang alto (MCap/FDV 49%)
