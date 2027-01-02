@@ -1,0 +1,198 @@
+{
+  "corte": "2027-01-02",
+  "trimestres": {
+    "AAOI": [
+      {
+        "periodo": 1,
+        "fecha_guia": "2026-02-26",
+        "fecha_real": "2026-05-07",
+        "guia": "I4",
+        "fuente": "I5",
+        "ventas": [
+          150,
+          165,
+          151.144
+        ],
+        "margen": [
+          29,
+          31,
+          29.2
+        ]
+      },
+      {
+        "periodo": 2,
+        "fecha_guia": "2026-05-07",
+        "fecha_real": "2026-08-06",
+        "guia": "I5",
+        "fuente": "A0",
+        "ventas": [
+          180,
+          198,
+          191.922
+        ],
+        "margen": [
+          29,
+          30,
+          29.8
+        ]
+      },
+      {
+        "periodo": 3,
+        "fecha_guia": "2026-08-06",
+        "fecha_real": "2026-11-05",
+        "guia": "A0",
+        "fuente": "A1",
+        "ventas": [
+          255,
+          290,
+          269.875
+        ],
+        "margen": [
+          29,
+          30.5,
+          28.7
+        ]
+      }
+    ],
+    "NVTS": [
+      {
+        "periodo": 1,
+        "fecha_guia": "2026-02-24",
+        "fecha_real": "2026-05-05",
+        "guia": "M2",
+        "fuente": "J1",
+        "ventas": [
+          8,
+          8.5,
+          8.598
+        ],
+        "margen": [
+          38.45,
+          38.95,
+          39
+        ]
+      },
+      {
+        "periodo": 2,
+        "fecha_guia": "2026-05-05",
+        "fecha_real": "2026-07-27",
+        "guia": "J1",
+        "fuente": "n0",
+        "ventas": [
+          9.5,
+          10.5,
+          10.529
+        ],
+        "margen": [
+          38.5,
+          40,
+          39.5
+        ]
+      },
+      {
+        "periodo": 3,
+        "fecha_guia": "2026-07-27",
+        "fecha_real": "2026-11-03",
+        "guia": "n0",
+        "fuente": "n1",
+        "ventas": [
+          13,
+          14,
+          13.991
+        ],
+        "margen": [
+          38.7,
+          40.7,
+          40
+        ]
+      }
+    ]
+  },
+  "anuales": {
+    "TSSI": {
+      "metrica": "Crecimiento del EBITDA ajustado (%)",
+      "guias": [
+        [
+          50,
+          null,
+          "D8"
+        ],
+        [
+          75,
+          null,
+          "D9"
+        ],
+        [
+          50,
+          75,
+          "t0"
+        ]
+      ],
+      "real": 83,
+      "fuente": "T0"
+    },
+    "EOSE": {
+      "metrica": "Ventas (M USD)",
+      "guias": [
+        [
+          150,
+          190,
+          "E2"
+        ],
+        [
+          150,
+          160,
+          "Y0"
+        ]
+      ],
+      "real": 114.2,
+      "fuente": "E1"
+    }
+  },
+  "parciales": {
+    "AAON": {
+      "ventas_2025": 1442.076,
+      "crecimiento_max": 20,
+      "ventas_9m": 1842.082,
+      "coste_9m": 1365.347,
+      "margen_min": 29
+    },
+    "TSSI": {
+      "ebitda_9m": 14.503,
+      "guia": [
+        21,
+        23
+      ]
+    }
+  },
+  "fuentes": {
+    "I4": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826001315/aaoi_ex9901.htm",
+    "I5": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826003562/aaoi_ex9901.htm",
+    "A0": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826006055/aaoi_ex9901.htm",
+    "A1": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008351/aaoi_ex9901.htm",
+    "M2": "https://www.sec.gov/Archives/edgar/data/1821769/000182176926000003/exhibit991-navitassemicond.htm",
+    "J1": "https://www.sec.gov/Archives/edgar/data/1821769/000110465926055620/tm2613492d1_ex99-1.htm",
+    "n0": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026049795/exhibit991-navitassemicond.htm",
+    "n1": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991-navitassemicond.htm",
+    "D8": "https://www.sec.gov/Archives/edgar/data/1320760/000165495425005741/tssi_ex991.htm",
+    "D9": "https://www.sec.gov/Archives/edgar/data/1320760/000165495425009129/tssi_ex991.htm",
+    "t0": "https://www.sec.gov/Archives/edgar/data/1320760/000165495425012990/tssi_ex991.htm",
+    "T0": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426002115/tssi_ex991.htm",
+    "E2": "https://investors.eose.com/static-files/207eb7f5-8390-4be9-9c35-9b2d6179eed8#page=5",
+    "Y0": "https://investors.eose.com/news-releases/news-release-details/eos-energy-enterprises-delivers-highest-company-quarterly",
+    "E1": "https://investors.eose.com/news-releases/news-release-details/eos-energy-enterprises-reports-fourth-quarter-and-full-year-2025",
+    "D1": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426009565/tssi_ex991.htm",
+    "b1": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000003/liveaaonpressreleaseexs.htm",
+    "b0": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000088/aaon-20260930.htm",
+    "C2": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000005/aaon-20251231.htm",
+    "F1": "https://www.sec.gov/Archives/edgar/data/80420/000008042025000017/powell2024ars.pdf#page=6",
+    "F0": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+    "K1": "https://www.sec.gov/Archives/edgar/data/80420/000008042025000057/ex991-powlq2xfy2025earning.htm",
+    "g1": "https://www.tecogen.com/news-events/press-releases/detail/475/tecogen-business-update",
+    "H0": "https://ir.tecogen.com/all-sec-filings/content/0001537435-26-000095/tgenq32026earningsrelease.htm",
+    "H1": "https://ir.tecogen.com/all-sec-filings/content/0001537435-26-000097/tgen-20260930.htm?TB_iframe=true&height=auto&preload=false&width=auto",
+    "s1": "https://www.sec.gov/Archives/edgar/data/1897087/000121390025067858/ea025039601ex99-1_superxai.htm",
+    "s0": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026009815/ea027482701ex99-1_superx.htm",
+    "S0": "https://www.sec.gov/Archives/edgar/data/1897087/000121390026113814/ea0308507-20f_superx.htm"
+  }
+}
